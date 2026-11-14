@@ -12,6 +12,7 @@
     "test:watch": "vitest",
     "announce": "node scripts/announce.ts",
     "market:backfill": "node scripts/backfill-creators.ts",
+    "market:boost": "node scripts/boost-downloads.ts",
     "release": "release-it",
     "release:patch": "release-it patch",
     "release:minor": "release-it minor",
