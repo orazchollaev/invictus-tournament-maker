@@ -1,5 +1,56 @@
 # Changelog
 
+## [4.1.0](https://github.com/orazchollaev/invictus-tournament-maker/compare/v4.0.1...v4.1.0) (2026-11-14)
+
+### 🚀 New Features
+
+- **ads:** add interstitials at tournament end and after a simulation ([e2aa34d](https://github.com/orazchollaev/invictus-tournament-maker/commit/e2aa34da8fcb4bf3975ab3e413cd9a1989ed5580))
+- **ads:** share one full-screen ad clock tuned by Remote Config ([12f5422](https://github.com/orazchollaev/invictus-tournament-maker/commit/12f542294acb1aaa0c3f10baf438d568bb2e445a))
+- **announcements:** add admin panel for managing announcements ([03e5566](https://github.com/orazchollaev/invictus-tournament-maker/commit/03e556686d22dbe8aa02312e93f31cd6c5be716d))
+- **announcements:** show scheduled multilingual announcements from Firestore ([fb3f8f6](https://github.com/orazchollaev/invictus-tournament-maker/commit/fb3f8f6560a8e845a8e565df662e52534467f21f))
+- **crashlytics:** report JS errors to Crashlytics as non-fatals ([c9f44f8](https://github.com/orazchollaev/invictus-tournament-maker/commit/c9f44f89d9fcafb83da02f89dcb6f53c72846ae4))
+- **engine:** per-tournament home advantage and neutral final ([83c2389](https://github.com/orazchollaev/invictus-tournament-maker/commit/83c2389595dc101b279d95b0e7d92507b3ad7350))
+- **i18n:** translate new market strings ([451de66](https://github.com/orazchollaev/invictus-tournament-maker/commit/451de664280f31e0f63504c6b46b2c267bd04557))
+- **league:** add promotion play-offs and optional relegation ([c72b3ba](https://github.com/orazchollaev/invictus-tournament-maker/commit/c72b3ba04fa47a76f7ff3429d0282e563e9241b0))
+- **market:** add creators list and weekly top creator badge ([ba94372](https://github.com/orazchollaev/invictus-tournament-maker/commit/ba943726abbdb0368b5c3bd3784d62999b5346c9))
+- **market:** filter datasets by type ([4923a32](https://github.com/orazchollaev/invictus-tournament-maker/commit/4923a32c510212a7e1fd7a5a5103a109829c46f3))
+- **market:** preview and pick teams before downloading ([0f1b89e](https://github.com/orazchollaev/invictus-tournament-maker/commit/0f1b89e05440e04576c7dbae0651f1290c07cbee))
+- **market:** share team pictures in low quality ([20d7481](https://github.com/orazchollaev/invictus-tournament-maker/commit/20d74812a82b483037ec2c9e3e6f26509fcaa382))
+- **nav:** highlight settings tab on the market page ([461979c](https://github.com/orazchollaev/invictus-tournament-maker/commit/461979c4448d3d3288633f39510eaf52f69a8247))
+- **nav:** icon-only liquid glass bottom nav with draggable lens ([474a786](https://github.com/orazchollaev/invictus-tournament-maker/commit/474a786869a0187ecfdcbb06f71a08762d4dd296))
+- **scripts:** add pnpm announce to publish announcements ([d8fad86](https://github.com/orazchollaev/invictus-tournament-maker/commit/d8fad86314130437e537e7bdbddc27ff7f460df7))
+- **settings:** turn team abbreviations off by default ([e4590ce](https://github.com/orazchollaev/invictus-tournament-maker/commit/e4590ce9cd5ce847d37dd73a2ec946132a4f47ce))
+- **support:** lead with a watch-an-ad option and log wallet steps ([72ad796](https://github.com/orazchollaev/invictus-tournament-maker/commit/72ad7962ee75e390baedd7825c83b1380d726797))
+- **support:** show one way to give at a time in the support modal ([ae89ded](https://github.com/orazchollaev/invictus-tournament-maker/commit/ae89ded1062fb30b39facf3815e6182df282c9a7))
+- **support:** show the Binance Pay ID ([e99a23a](https://github.com/orazchollaev/invictus-tournament-maker/commit/e99a23a0824f4c32fb259952f83f7c774cb8fa78))
+- **tournament:** open draw ceremony and full bracket view in AppModal ([9929fb5](https://github.com/orazchollaev/invictus-tournament-maker/commit/9929fb58e65e880303788d841ad94caf2fa7e791))
+- **tournament:** simplify settings page and move Monte Carlo to the detail menu ([f1203cb](https://github.com/orazchollaev/invictus-tournament-maker/commit/f1203cbf1d38b01e5b102424b7a3c0cfa0f7b123))
+- **tournament:** venue settings on create and settings pages ([30d5097](https://github.com/orazchollaev/invictus-tournament-maker/commit/30d50971fa199614608a51060a213e5bc2c28f31))
+- **ui:** add AppCollapsible for the create page team adjustments ([c2c6ccf](https://github.com/orazchollaev/invictus-tournament-maker/commit/c2c6ccfa59b2cfc1ce9647d05930ea2e5a71bb24))
+- **ui:** add AppSlider and use it for the power sliders ([8e2ec98](https://github.com/orazchollaev/invictus-tournament-maker/commit/8e2ec9861060e75083ed26cd0a57829de5045403))
+- **ui:** redesign list page cards ([e0aeed8](https://github.com/orazchollaev/invictus-tournament-maker/commit/e0aeed84ebeb7f56ed213525a86b81a1df87b787))
+- **ui:** share one page header across detail pages ([97c11c2](https://github.com/orazchollaev/invictus-tournament-maker/commit/97c11c29e6dab101860036c0d3e5ae2902ec96ec))
+
+### 🐛 Bug Fixes
+
+- **ads:** show an interstitial for sample data instead of a forced rewarded ad ([5372461](https://github.com/orazchollaev/invictus-tournament-maker/commit/5372461e2852e05bfd45a4c652d3a46d26ae70ca))
+- **analytics:** stop reporting ResizeObserver loop notices as errors ([7e1757d](https://github.com/orazchollaev/invictus-tournament-maker/commit/7e1757d0dbc2ddcf683c4655753a8505d1b0ac87))
+- **bracket:** open large brackets at a readable scale ([176a521](https://github.com/orazchollaev/invictus-tournament-maker/commit/176a52199267beae93ac55e144e1a0270155f9de))
+- **market:** list first-time creators before their first download ([d25eb73](https://github.com/orazchollaev/invictus-tournament-maker/commit/d25eb737d5e8902696bddc310433b68ac4f8c790))
+- **simulation:** send simulation settings to the Monte Carlo worker ([975e56a](https://github.com/orazchollaev/invictus-tournament-maker/commit/975e56a6adf3572eed63ca834ccf289165507c48))
+- **tournament:** keep double elimination playoff on new season ([b8b1ca2](https://github.com/orazchollaev/invictus-tournament-maker/commit/b8b1ca21140b538b8f995bf275ea0a035517533c))
+
+### ♻️ Refactoring
+
+- **settings:** move the mobile category menu onto AppMenu ([5cb11fe](https://github.com/orazchollaev/invictus-tournament-maker/commit/5cb11fe0e3581ffce6d13ffbb2999e39c3f2c2e1))
+- **ui:** build AppButtonGroup on reka ToggleGroup ([6bff6ad](https://github.com/orazchollaev/invictus-tournament-maker/commit/6bff6adf0a1002960e6a7b4892e95c07161ce10b))
+
+### 🔧 Maintenance
+
+- bump gradle version ([261f2e1](https://github.com/orazchollaev/invictus-tournament-maker/commit/261f2e1cc3a16dd2c4dc3665bb13d84972aa9947))
+- bump gradle version ([a177eec](https://github.com/orazchollaev/invictus-tournament-maker/commit/a177eec1cc573010c347521d16f02af62e39c04e))
+- **deps:** remove unused jspdf, jspdf-autotable, sharp and workbox-window ([2d15fa9](https://github.com/orazchollaev/invictus-tournament-maker/commit/2d15fa9409ff2e32ae847ab867d9af5709d1d569))
+
 ## [4.0.1](https://github.com/orazchollaev/invictus-tournament-maker/compare/v4.0.0...v4.0.1) (2026-11-05)
 
 ### 🐛 Bug Fixes
