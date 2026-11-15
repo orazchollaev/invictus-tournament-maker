@@ -1,4 +1,5 @@
 import type { Team } from "@/modules/teams/types"
+import { saveFile } from "@/lib/fileShare"
 import type { Tournament } from "../types"
 
 /** Per-team totals accumulated across every simulated run. */
@@ -46,17 +47,18 @@ function mean(total: number, runs: number): number {
   return parseFloat((total / runs).toFixed(PRECISION))
 }
 
+/**
+ * Through saveFile, not a download link: a link does nothing in the Android
+ * WebView, so on the phone the export used to silently go nowhere.
+ */
 function download(content: string, mime: string, filename: string) {
-  const url = URL.createObjectURL(new Blob([content], { type: mime }))
-  const a = document.createElement("a")
-  a.href = url
-  a.download = filename
-  a.click()
-  URL.revokeObjectURL(url)
+  void saveFile({ blob: new Blob([content], { type: mime }), filename })
 }
 
+/** The tournament name is user text; strip what a file path cannot hold. */
 function baseFilename(ctx: SimExportContext) {
-  return `${ctx.tournament.name}_sim_${ctx.result.runs}`
+  const name = ctx.tournament.name.replace(/[\\/:*?"<>|]+/g, "_").trim() || "tournament"
+  return `${name}_sim_${ctx.result.runs}`
 }
 
 export function buildJsonPayload(ctx: SimExportContext) {
@@ -142,7 +144,7 @@ export function buildCsv(ctx: SimExportContext): string {
   return [headers, ...rows].map((r) => r.join(",")).join("\n")
 }
 
-/** Downloads the simulation table as JSON or CSV. */
+/** Saves the simulation table as JSON or CSV (the share sheet on Android). */
 export function useSimResultExport(getContext: () => SimExportContext | null) {
   function saveJSON() {
     const ctx = getContext()
