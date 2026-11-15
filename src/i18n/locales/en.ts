@@ -337,6 +337,15 @@
       goals: "Goals {a}–{b}",
       overall: "Overall",
     },
+    friendly: {
+      title: "Friendly match",
+      neutral: "Neutral venue",
+      requiresWinner: "Winner required",
+      requiresWinnerHint: "Level games go to extra time and penalties",
+      watchLive: "Watch live",
+      done: "Done",
+      empty: "Friendlies don't count towards history or stats.",
+    },
     detail: {
       tabs: {
         overview: "Overview",

@@ -29,6 +29,8 @@ const props = defineProps<{
   subtitle?: string
   /** A replay of a match already on record has nothing to hand back. */
   replay?: boolean
+  /** Replaces "Use result" on the closing button, for callers with no score field to fill. */
+  doneLabel?: string
 }>()
 
 const emit = defineEmits<{
@@ -210,7 +212,7 @@ onMounted(live.start)
         <span>{{ t("liveMatch.skip") }}</span>
       </button>
       <button v-else class="primary" @click="done">
-        {{ replay ? t("common.close") : t("liveMatch.useResult") }}
+        {{ replay ? t("common.close") : (doneLabel ?? t("liveMatch.useResult")) }}
       </button>
     </template>
   </AppModal>

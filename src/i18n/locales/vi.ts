@@ -321,6 +321,15 @@ export default {
       goals: "Bàn thắng {a}–{b}",
       overall: "Tổng quan",
     },
+    friendly: {
+      title: "Giao hữu",
+      neutral: "Sân trung lập",
+      requiresWinner: "Phải có đội thắng",
+      requiresWinnerHint: "Hòa sẽ đá hiệp phụ và luân lưu",
+      watchLive: "Xem trực tiếp",
+      done: "Xong",
+      empty: "Trận giao hữu không tính vào lịch sử hay thống kê.",
+    },
     detail: {
       tabs: {
         overview: "Tổng quan",

@@ -324,6 +324,15 @@ export default {
       goals: "Tore {a}–{b}",
       overall: "Gesamt",
     },
+    friendly: {
+      title: "Freundschaftsspiel",
+      neutral: "Neutraler Platz",
+      requiresWinner: "Sieger erforderlich",
+      requiresWinnerHint: "Bei Gleichstand gibt es Verlängerung und Elfmeterschießen",
+      watchLive: "Live ansehen",
+      done: "Fertig",
+      empty: "Freundschaftsspiele zählen nicht für Historie oder Statistiken.",
+    },
     detail: {
       tabs: {
         overview: "Übersicht",

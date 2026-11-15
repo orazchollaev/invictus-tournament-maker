@@ -323,6 +323,15 @@ export default {
       goals: "Buts {a}–{b}",
       overall: "Général",
     },
+    friendly: {
+      title: "Match amical",
+      neutral: "Terrain neutre",
+      requiresWinner: "Vainqueur obligatoire",
+      requiresWinnerHint: "En cas d'égalité : prolongation puis tirs au but",
+      watchLive: "Regarder en direct",
+      done: "Terminé",
+      empty: "Les matchs amicaux ne comptent ni dans l'historique ni dans les statistiques.",
+    },
     detail: {
       tabs: {
         overview: "Aperçu",

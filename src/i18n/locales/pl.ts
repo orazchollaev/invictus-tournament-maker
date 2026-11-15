@@ -320,6 +320,15 @@ export default {
       goals: "Bramki {a}–{b}",
       overall: "Ogółem",
     },
+    friendly: {
+      title: "Mecz towarzyski",
+      neutral: "Neutralny teren",
+      requiresWinner: "Musi być zwycięzca",
+      requiresWinnerHint: "Remis oznacza dogrywkę i rzuty karne",
+      watchLive: "Oglądaj na żywo",
+      done: "Gotowe",
+      empty: "Mecze towarzyskie nie liczą się do historii ani statystyk.",
+    },
     detail: {
       tabs: {
         overview: "Przegląd",

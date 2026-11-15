@@ -320,6 +320,15 @@ export default {
       goals: "ประตู {a}–{b}",
       overall: "ภาพรวม",
     },
+    friendly: {
+      title: "นัดกระชับมิตร",
+      neutral: "สนามกลาง",
+      requiresWinner: "ต้องมีผู้ชนะ",
+      requiresWinnerHint: "หากเสมอจะต่อเวลาและดวลจุดโทษ",
+      watchLive: "ดูสด",
+      done: "เสร็จสิ้น",
+      empty: "นัดกระชับมิตรไม่นับรวมในประวัติหรือสถิติ",
+    },
     detail: {
       tabs: {
         overview: "ภาพรวม",

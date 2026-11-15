@@ -322,6 +322,15 @@ export default {
       goals: "Doelpunten {a}–{b}",
       overall: "Algemeen",
     },
+    friendly: {
+      title: "Oefenwedstrijd",
+      neutral: "Neutraal terrein",
+      requiresWinner: "Winnaar vereist",
+      requiresWinnerHint: "Bij gelijkspel volgen verlenging en strafschoppen",
+      watchLive: "Live bekijken",
+      done: "Klaar",
+      empty: "Oefenwedstrijden tellen niet mee voor historie of statistieken.",
+    },
     detail: {
       tabs: {
         overview: "Overzicht",

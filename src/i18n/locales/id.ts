@@ -322,6 +322,15 @@ export default {
       goals: "Gol {a}–{b}",
       overall: "Keseluruhan",
     },
+    friendly: {
+      title: "Laga persahabatan",
+      neutral: "Lapangan netral",
+      requiresWinner: "Harus ada pemenang",
+      requiresWinnerHint: "Hasil imbang lanjut ke perpanjangan waktu dan adu penalti",
+      watchLive: "Tonton langsung",
+      done: "Selesai",
+      empty: "Laga persahabatan tidak dihitung dalam riwayat atau statistik.",
+    },
     detail: {
       tabs: {
         overview: "Ikhtisar",

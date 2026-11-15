@@ -16,7 +16,7 @@ import {
   AppSelect,
 } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"
-import { CompareStatRow } from "../components/compare"
+import { CompareFriendlyCard, CompareStatRow } from "../components/compare"
 import { TeamMatchList } from "../components/detail"
 import { useHeadToHead } from "../composables/useHeadToHead"
 
@@ -213,6 +213,8 @@ const split = computed(() => {
             :color-b="colorB"
           />
         </div>
+
+        <CompareFriendlyCard :home-team="teamA" :away-team="teamB" :teams="teamsStore.teams" />
 
         <TeamMatchList
           v-if="meetings.length"

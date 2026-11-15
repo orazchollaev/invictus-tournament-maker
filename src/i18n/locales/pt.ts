@@ -323,6 +323,15 @@ export default {
       goals: "Golos {a}–{b}",
       overall: "Geral",
     },
+    friendly: {
+      title: "Jogo amigável",
+      neutral: "Campo neutro",
+      requiresWinner: "Tem de haver vencedor",
+      requiresWinnerHint: "Empates vão a prolongamento e penáltis",
+      watchLive: "Ver em direto",
+      done: "Concluído",
+      empty: "Os amigáveis não contam para o histórico nem para as estatísticas.",
+    },
     detail: {
       tabs: {
         overview: "Visão Geral",

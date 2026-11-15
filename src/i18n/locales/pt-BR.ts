@@ -323,6 +323,15 @@ export default {
       goals: "Gols {a}–{b}",
       overall: "Geral",
     },
+    friendly: {
+      title: "Amistoso",
+      neutral: "Campo neutro",
+      requiresWinner: "Precisa de vencedor",
+      requiresWinnerHint: "Empates vão para prorrogação e pênaltis",
+      watchLive: "Assistir ao vivo",
+      done: "Concluído",
+      empty: "Amistosos não contam para o histórico nem para as estatísticas.",
+    },
     detail: {
       tabs: {
         overview: "Visão Geral",

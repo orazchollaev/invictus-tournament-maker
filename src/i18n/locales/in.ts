@@ -320,6 +320,15 @@ export default {
       goals: "गोल {a}–{b}",
       overall: "कुल मिलाकर",
     },
+    friendly: {
+      title: "फ्रेंडली मैच",
+      neutral: "तटस्थ मैदान",
+      requiresWinner: "विजेता ज़रूरी",
+      requiresWinnerHint: "बराबरी पर अतिरिक्त समय और पेनल्टी",
+      watchLive: "लाइव देखें",
+      done: "हो गया",
+      empty: "फ्रेंडली मैच इतिहास या आँकड़ों में नहीं गिने जाते।",
+    },
     detail: {
       tabs: {
         overview: "अवलोकन",

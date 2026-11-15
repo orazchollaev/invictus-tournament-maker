@@ -320,6 +320,15 @@ export default {
       goals: "득점 {a}–{b}",
       overall: "전체",
     },
+    friendly: {
+      title: "친선 경기",
+      neutral: "중립 경기장",
+      requiresWinner: "승자 결정",
+      requiresWinnerHint: "무승부 시 연장전과 승부차기 진행",
+      watchLive: "라이브 보기",
+      done: "완료",
+      empty: "친선 경기는 기록과 통계에 포함되지 않습니다.",
+    },
     detail: {
       tabs: {
         overview: "개요",

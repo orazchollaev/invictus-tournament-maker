@@ -320,6 +320,15 @@ export default {
       goals: "الأهداف {a}–{b}",
       overall: "عام",
     },
+    friendly: {
+      title: "مباراة ودية",
+      neutral: "ملعب محايد",
+      requiresWinner: "يجب تحديد فائز",
+      requiresWinnerHint: "التعادل يؤدي إلى أشواط إضافية وركلات ترجيح",
+      watchLive: "شاهد مباشرة",
+      done: "تم",
+      empty: "المباريات الودية لا تُحتسب في السجل أو الإحصائيات.",
+    },
     detail: {
       tabs: {
         overview: "نظرة عامة",

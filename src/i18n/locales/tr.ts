@@ -338,6 +338,15 @@
       goals: "Goller {a}–{b}",
       overall: "Genel",
     },
+    friendly: {
+      title: "Dostluk maçı",
+      neutral: "Tarafsız saha",
+      requiresWinner: "Kazanan belirlensin",
+      requiresWinnerHint: "Berabere biten maç uzatma ve penaltılara gider",
+      watchLive: "Canlı izle",
+      done: "Bitti",
+      empty: "Dostluk maçları geçmişe ve istatistiklere sayılmaz.",
+    },
     detail: {
       tabs: {
         overview: "Genel Bakış",

@@ -321,6 +321,15 @@ export default {
       goals: "گل‌ها {a}–{b}",
       overall: "کلی",
     },
+    friendly: {
+      title: "بازی دوستانه",
+      neutral: "زمین بی‌طرف",
+      requiresWinner: "برنده لازم است",
+      requiresWinnerHint: "تساوی به وقت اضافه و پنالتی می‌رسد",
+      watchLive: "تماشای زنده",
+      done: "تمام",
+      empty: "بازی‌های دوستانه در تاریخچه و آمار حساب نمی‌شوند.",
+    },
     detail: {
       tabs: {
         overview: "نمای کلی",

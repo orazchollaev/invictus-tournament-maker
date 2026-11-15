@@ -323,6 +323,15 @@ export default {
       goals: "Голы {a}–{b}",
       overall: "Общее",
     },
+    friendly: {
+      title: "Товарищеский матч",
+      neutral: "Нейтральное поле",
+      requiresWinner: "Нужен победитель",
+      requiresWinnerHint: "При ничьей — дополнительное время и пенальти",
+      watchLive: "Смотреть в прямом эфире",
+      done: "Готово",
+      empty: "Товарищеские матчи не учитываются в истории и статистике.",
+    },
     detail: {
       tabs: {
         overview: "Обзор",

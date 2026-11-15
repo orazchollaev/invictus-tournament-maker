@@ -321,6 +321,15 @@ export default {
       goals: "得点 {a}–{b}",
       overall: "総合",
     },
+    friendly: {
+      title: "親善試合",
+      neutral: "中立地",
+      requiresWinner: "勝者を決める",
+      requiresWinnerHint: "引き分けは延長戦とPK戦へ",
+      watchLive: "ライブで観る",
+      done: "完了",
+      empty: "親善試合は履歴や統計に含まれません。",
+    },
     detail: {
       tabs: {
         overview: "概要",

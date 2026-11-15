@@ -324,6 +324,15 @@ export default {
       goals: "Gol {a}–{b}",
       overall: "Generale",
     },
+    friendly: {
+      title: "Amichevole",
+      neutral: "Campo neutro",
+      requiresWinner: "Serve un vincitore",
+      requiresWinnerHint: "In caso di pareggio si va ai supplementari e ai rigori",
+      watchLive: "Guarda dal vivo",
+      done: "Fatto",
+      empty: "Le amichevoli non contano nello storico né nelle statistiche.",
+    },
     detail: {
       tabs: {
         overview: "Panoramica",

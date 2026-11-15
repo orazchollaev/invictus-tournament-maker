@@ -323,6 +323,15 @@ export default {
       goals: "Gollar {a}–{b}",
       overall: "Umumiy",
     },
+    friendly: {
+      title: "O'rtoqlik o'yini",
+      neutral: "Neytral maydon",
+      requiresWinner: "G'olib aniqlansin",
+      requiresWinnerHint: "Durang bo'lsa, qo'shimcha vaqt va penaltilar",
+      watchLive: "Jonli tomosha",
+      done: "Tayyor",
+      empty: "O'rtoqlik o'yinlari tarix va statistikaga hisoblanmaydi.",
+    },
     detail: {
       tabs: {
         overview: "Umumiy",
