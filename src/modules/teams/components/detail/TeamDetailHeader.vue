@@ -1,17 +1,17 @@
 <script setup lang="ts">
 /**
  * Top row of the team page, on the same AppPageHeader as every other detail
- * page: back · crest · name over its power rating · compare.
+ * page: back · crest · name over its power rating · friendly · compare.
  */
 import { computed } from "vue"
-import { Swords } from "@lucide/vue"
+import { Handshake, Swords } from "@lucide/vue"
 import { useI18n } from "vue-i18n"
 import { AppButton, AppIcon, AppPageHeader, AppStarRating } from "@/components/ui"
 import { TeamCrest } from "@/modules/teams/components"
 import type { Team } from "@/modules/teams/types"
 
 const props = defineProps<{ team: Team }>()
-defineEmits<{ back: []; compare: [] }>()
+defineEmits<{ back: []; compare: []; friendly: [] }>()
 
 const { t } = useI18n()
 
@@ -32,6 +32,14 @@ const powerStars = computed(() => Math.round((props.team.power / 99) * 10) / 2)
     </template>
 
     <template #actions>
+      <AppButton
+        icon-only
+        :title="t('teams.friendly.title')"
+        :aria-label="t('teams.friendly.title')"
+        @click="$emit('friendly')"
+      >
+        <AppIcon :icon="Handshake" size="md" />
+      </AppButton>
       <AppButton
         icon-only
         :title="t('teams.compare.button')"

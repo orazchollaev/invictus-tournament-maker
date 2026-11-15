@@ -312,6 +312,7 @@ export default {
     },
     compare: {
       title: "Jamoalarni solishtirish",
+      entry: "Solishtirish va o'rtoqlik o'yini",
       button: "Solishtirish",
       pickTeam: "Jamoani tanlang",
       noTeams: "Jamoa topilmadi",

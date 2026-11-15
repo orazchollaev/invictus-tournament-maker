@@ -327,6 +327,7 @@
     },
     compare: {
       title: "Takımları karşılaştır",
+      entry: "Karşılaştır & dostluk maçı",
       button: "Karşılaştır",
       pickTeam: "Takım seç",
       noTeams: "Takım bulunamadı",

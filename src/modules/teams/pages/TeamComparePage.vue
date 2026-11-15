@@ -41,6 +41,10 @@ const bId = computed({
   set: (b) => router.replace({ query: { ...route.query, b } }),
 })
 
+// Opened from a "Friendly match" entry: the friendly card leads, straight under
+// the scoreboard, instead of waiting below the stats.
+const friendlyFirst = computed(() => route.query.friendly === "1")
+
 const teamA = computed(() => teamsStore.teams.find((x) => x.id === aId.value))
 const teamB = computed(() => teamsStore.teams.find((x) => x.id === bId.value))
 
@@ -83,7 +87,7 @@ const split = computed(() => {
 <template>
   <div class="page">
     <AppPageHeader
-      :title="t('teams.compare.title')"
+      :title="friendlyFirst ? t('teams.friendly.title') : t('teams.compare.title')"
       :subtitle="teamA && teamB ? `${teamA.name} – ${teamB.name}` : undefined"
       @back="router.back()"
     />
@@ -174,6 +178,13 @@ const split = computed(() => {
           <p v-else class="hero-never">{{ t("teams.compare.neverMet") }}</p>
         </AppCard>
 
+        <CompareFriendlyCard
+          v-if="friendlyFirst"
+          :home-team="teamA"
+          :away-team="teamB"
+          :teams="teamsStore.teams"
+        />
+
         <div class="section">
           <AppSectionHeader :title="t('teams.compare.overall')" />
           <CompareStatRow
@@ -214,7 +225,12 @@ const split = computed(() => {
           />
         </div>
 
-        <CompareFriendlyCard :home-team="teamA" :away-team="teamB" :teams="teamsStore.teams" />
+        <CompareFriendlyCard
+          v-if="!friendlyFirst"
+          :home-team="teamA"
+          :away-team="teamB"
+          :teams="teamsStore.teams"
+        />
 
         <TeamMatchList
           v-if="meetings.length"

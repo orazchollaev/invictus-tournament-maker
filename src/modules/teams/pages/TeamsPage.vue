@@ -23,6 +23,7 @@ import {
 } from "@/components/ui"
 import {
   ClipboardList,
+  Handshake,
   Grid3x3,
   List,
   Pencil,
@@ -44,17 +45,20 @@ const showCoachesModal = ref(false)
 const editingTeam = ref<Team | null>(null)
 const query = ref("")
 
-type MenuKey = "edit" | "compare" | "delete"
+type MenuKey = "edit" | "compare" | "friendly" | "delete"
 
 const menuItems = computed<AppMenuItem<MenuKey>[]>(() => [
   { key: "edit", label: t("common.edit"), icon: Pencil },
   { key: "compare", label: t("teams.compare.button"), icon: Swords },
+  { key: "friendly", label: t("teams.friendly.title"), icon: Handshake },
   { key: "delete", label: t("common.delete"), icon: Trash2, danger: true },
 ])
 
 function onMenu(team: Team, key: MenuKey) {
   if (key === "edit") editingTeam.value = team
   else if (key === "compare") router.push({ path: "/teams/compare", query: { a: team.id } })
+  else if (key === "friendly")
+    router.push({ path: "/teams/compare", query: { a: team.id, friendly: "1" } })
   else store.remove(team.id)
 }
 
@@ -133,7 +137,7 @@ const pagedTeams = computed(() => {
         <AppButton
           v-if="store.teams.length > 1"
           icon-only
-          :title="t('teams.compare.title')"
+          :title="t('teams.compare.entry')"
           @click="router.push('/teams/compare')"
         >
           <AppIcon :icon="Swords" size="xs" />

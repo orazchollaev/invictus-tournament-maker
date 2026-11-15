@@ -310,6 +310,7 @@ export default {
     },
     compare: {
       title: "مقایسه تیم‌ها",
+      entry: "مقایسه و بازی دوستانه",
       button: "مقایسه",
       pickTeam: "یک تیم انتخاب کنید",
       noTeams: "تیمی پیدا نشد",

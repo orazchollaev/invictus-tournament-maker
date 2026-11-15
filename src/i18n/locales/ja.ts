@@ -310,6 +310,7 @@ export default {
     },
     compare: {
       title: "チーム比較",
+      entry: "比較・親善試合",
       button: "比較",
       pickTeam: "チームを選択",
       noTeams: "チームが見つかりません",

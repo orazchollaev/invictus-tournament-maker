@@ -309,6 +309,7 @@ export default {
     },
     compare: {
       title: "เปรียบเทียบทีม",
+      entry: "เปรียบเทียบและนัดกระชับมิตร",
       button: "เปรียบเทียบ",
       pickTeam: "เลือกทีม",
       noTeams: "ไม่พบทีม",

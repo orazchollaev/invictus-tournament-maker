@@ -326,6 +326,7 @@
     },
     compare: {
       title: "Compare teams",
+      entry: "Compare & friendly",
       button: "Compare",
       pickTeam: "Pick a team",
       noTeams: "No teams found",

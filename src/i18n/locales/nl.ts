@@ -311,6 +311,7 @@ export default {
     },
     compare: {
       title: "Teams vergelijken",
+      entry: "Vergelijken & oefenwedstrijd",
       button: "Vergelijk",
       pickTeam: "Kies een team",
       noTeams: "Geen teams gevonden",

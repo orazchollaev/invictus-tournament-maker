@@ -310,6 +310,7 @@ export default {
     },
     compare: {
       title: "So sánh đội",
+      entry: "So sánh & giao hữu",
       button: "So sánh",
       pickTeam: "Chọn đội",
       noTeams: "Không tìm thấy đội nào",

@@ -90,6 +90,7 @@ const tabValue = computed({
         :team="team"
         @back="router.back()"
         @compare="router.push({ path: '/teams/compare', query: { a: team.id } })"
+        @friendly="router.push({ path: '/teams/compare', query: { a: team.id, friendly: '1' } })"
       />
 
       <AppTabs v-model="tabValue">

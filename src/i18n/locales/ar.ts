@@ -309,6 +309,7 @@ export default {
     },
     compare: {
       title: "مقارنة الفرق",
+      entry: "مقارنة ومباراة ودية",
       button: "قارن",
       pickTeam: "اختر فريقًا",
       noTeams: "لم يتم العثور على فرق",

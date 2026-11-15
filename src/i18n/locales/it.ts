@@ -313,6 +313,7 @@ export default {
     },
     compare: {
       title: "Confronta squadre",
+      entry: "Confronta e amichevole",
       button: "Confronta",
       pickTeam: "Scegli una squadra",
       noTeams: "Nessuna squadra trovata",

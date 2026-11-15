@@ -312,6 +312,7 @@ export default {
     },
     compare: {
       title: "Comparar times",
+      entry: "Comparar e amistoso",
       button: "Comparar",
       pickTeam: "Escolher time",
       noTeams: "Nenhum time encontrado",

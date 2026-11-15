@@ -311,6 +311,7 @@ export default {
     },
     compare: {
       title: "Bandingkan tim",
+      entry: "Bandingkan & laga persahabatan",
       button: "Bandingkan",
       pickTeam: "Pilih tim",
       noTeams: "Tim tidak ditemukan",

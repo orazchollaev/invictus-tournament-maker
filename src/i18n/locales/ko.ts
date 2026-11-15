@@ -309,6 +309,7 @@ export default {
     },
     compare: {
       title: "팀 비교",
+      entry: "비교 및 친선 경기",
       button: "비교",
       pickTeam: "팀 선택",
       noTeams: "팀을 찾을 수 없습니다",

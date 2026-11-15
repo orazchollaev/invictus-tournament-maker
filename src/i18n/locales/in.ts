@@ -309,6 +309,7 @@ export default {
     },
     compare: {
       title: "टीमों की तुलना",
+      entry: "तुलना और फ्रेंडली मैच",
       button: "तुलना करें",
       pickTeam: "टीम चुनें",
       noTeams: "कोई टीम नहीं मिली",
