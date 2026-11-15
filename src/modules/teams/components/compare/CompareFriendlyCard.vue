@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * A friendly between the two teams on the compare page: roll it instantly or
- * watch it live. Friendlies are kept only for as long as the page is open —
+ * watch it live. Friendlies are kept until the app closes (useFriendlies) —
  * they never touch a tournament, so history, head-to-head, form and injuries
  * stay exactly as they were.
  */
@@ -13,6 +13,7 @@ import { usePlayersStore } from "@/modules/players/store"
 import { TeamBadge } from "@/modules/teams/components"
 import { LiveMatchModal, MatchStatsModal } from "@/modules/tournament/components/match-stats"
 import type { Team } from "@/modules/teams/types"
+import { useFriendlies } from "@/modules/teams/composables/useFriendlies"
 import { playFriendly, type FriendlyMatch } from "@/modules/teams/utils/friendly"
 
 const props = defineProps<{
@@ -27,9 +28,13 @@ const playersStore = usePlayersStore()
 const neutral = ref(false)
 const requiresWinner = ref(false)
 
-/** Newest first. Capped so a long session of rematches does not grow the page forever. */
-const MAX_KEPT = 10
-const played = ref<FriendlyMatch[]>([])
+/** Shown newest first: up to ten of this pairing's friendlies this session. */
+const SHOWN = 10
+const { forPair, keep } = useFriendlies(
+  computed(() => props.homeTeam.id),
+  computed(() => props.awayTeam.id)
+)
+const played = computed(() => forPair.value.slice(0, SHOWN))
 
 function play(): FriendlyMatch {
   return playFriendly(
@@ -41,10 +46,6 @@ function play(): FriendlyMatch {
     },
     { neutral: neutral.value, requiresWinner: requiresWinner.value }
   )
-}
-
-function keep(match: FriendlyMatch) {
-  played.value = [match, ...played.value].slice(0, MAX_KEPT)
 }
 
 function simulate() {
