@@ -901,6 +901,7 @@ export default {
     simulate: "Симулировать",
     simulateRound: "Симулировать: {round}",
     simulateThirdPlace: "Симулировать матч за 3-е место",
+    undoSimulation: "Отменить последнюю симуляцию",
     simulateWeek: "Симулировать тур",
     simulateGroup: "Симулировать {group}",
     advanceToKnockout: "Перейти к плей-офф",

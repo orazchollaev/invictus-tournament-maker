@@ -897,6 +897,7 @@ export default {
     simulate: "شبیه‌سازی",
     simulateRound: "شبیه‌سازی {round}",
     simulateThirdPlace: "شبیه‌سازی رده‌بندی",
+    undoSimulation: "لغو آخرین شبیه‌سازی",
     simulateWeek: "شبیه‌سازی هفته",
     simulateGroup: "شبیه‌سازی {group}",
     advanceToKnockout: "رفتن به مرحله حذفی",

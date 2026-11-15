@@ -891,6 +891,7 @@ export default {
     simulate: "محاكاة",
     simulateRound: "محاكاة {round}",
     simulateThirdPlace: "محاكاة مباراة تحديد المركز الثالث",
+    undoSimulation: "تراجع عن آخر محاكاة",
     simulateWeek: "محاكاة الجولة",
     simulateGroup: "محاكاة {group}",
     advanceToKnockout: "الانتقال إلى مرحلة خروج المغلوب",

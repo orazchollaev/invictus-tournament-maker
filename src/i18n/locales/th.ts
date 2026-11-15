@@ -894,6 +894,7 @@ export default {
     simulate: "จำลองผล",
     simulateRound: "จำลอง {round}",
     simulateThirdPlace: "จำลองนัดชิงอันดับ 3",
+    undoSimulation: "ยกเลิกการจำลองล่าสุด",
     simulateWeek: "จำลองสัปดาห์",
     simulateGroup: "จำลอง {group}",
     advanceToKnockout: "เลื่อนขั้นสู่น็อกเอาต์",

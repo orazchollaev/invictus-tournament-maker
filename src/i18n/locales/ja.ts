@@ -898,6 +898,7 @@ export default {
     simulate: "シミュレーション",
     simulateRound: "{round}をシミュレート",
     simulateThirdPlace: "3位決定戦をシミュレート",
+    undoSimulation: "直前のシミュレーションを取り消す",
     simulateWeek: "節をシミュレート",
     simulateGroup: "{group}をシミュレート",
     advanceToKnockout: "ノックアウトステージへ進む",

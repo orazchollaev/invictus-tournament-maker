@@ -906,6 +906,7 @@
     simulate: "Simüle Et",
     simulateRound: "Simüle Et: {round}",
     simulateThirdPlace: "3.'lük Maçını Simüle Et",
+    undoSimulation: "Son Simülasyonu Geri Al",
     simulateWeek: "Haftayı Simüle Et",
     simulateGroup: "{group} Simüle Et",
     advanceToKnockout: "Eleme Aşamasına Geç",

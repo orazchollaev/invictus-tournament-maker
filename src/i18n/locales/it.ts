@@ -902,6 +902,7 @@ export default {
     simulate: "Simula",
     simulateRound: "Sim {round}",
     simulateThirdPlace: "Sim 3° Posto",
+    undoSimulation: "Annulla ultima simulazione",
     simulateWeek: "Sim Settimana",
     simulateGroup: "Sim {group}",
     advanceToKnockout: "Passa all'Eliminazione",

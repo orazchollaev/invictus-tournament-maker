@@ -902,6 +902,7 @@
     simulate: "Simulate",
     simulateRound: "Sim {round}",
     simulateThirdPlace: "Sim 3rd Place",
+    undoSimulation: "Undo Last Simulation",
     simulateWeek: "Sim Week",
     simulateGroup: "Sim {group}",
     advanceToKnockout: "Advance to Knockout",

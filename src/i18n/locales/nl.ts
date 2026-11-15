@@ -902,6 +902,7 @@ export default {
     simulate: "Simuleren",
     simulateRound: "Sim {round}",
     simulateThirdPlace: "Sim 3e plaats",
+    undoSimulation: "Laatste simulatie ongedaan maken",
     simulateWeek: "Sim week",
     simulateGroup: "Sim {group}",
     advanceToKnockout: "Door naar knock-out",

@@ -905,6 +905,7 @@ export default {
     simulate: "Simulieren",
     simulateRound: "{round} simulieren",
     simulateThirdPlace: "Spiel um Platz 3 simulieren",
+    undoSimulation: "Letzte Simulation rückgängig",
     simulateWeek: "Spieltag simulieren",
     simulateGroup: "{group} simulieren",
     advanceToKnockout: "Zur K.-o.-Phase",

@@ -899,6 +899,7 @@ export default {
     simulate: "सिमुलेट करें",
     simulateRound: "सिम {round}",
     simulateThirdPlace: "तीसरे स्थान को सिमुलेट करें",
+    undoSimulation: "आख़िरी सिमुलेशन पूर्ववत करें",
     simulateWeek: "सप्ताह सिमुलेट करें",
     simulateGroup: "सिम {group}",
     advanceToKnockout: "नॉकआउट में आगे बढ़ें",

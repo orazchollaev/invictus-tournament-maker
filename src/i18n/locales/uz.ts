@@ -902,6 +902,7 @@ export default {
     simulate: "Simulyatsiya",
     simulateRound: "Sim {round}",
     simulateThirdPlace: "Sim 3-o'rin",
+    undoSimulation: "Oxirgi simulyatsiyani bekor qilish",
     simulateWeek: "Sim hafta",
     simulateGroup: "Sim {group}",
     advanceToKnockout: "Pley-offga o'tish",

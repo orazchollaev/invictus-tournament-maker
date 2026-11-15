@@ -7,10 +7,10 @@
  * mark meaning both "saved" and "advance to the knockout". Now only a step the
  * tournament is waiting on (advance, start the playoff, a new season) gets a
  * labelled button; Save shows only while there is something to save; and the
- * rest — simulate all, manager mode, settings — sit behind the ⋯ menu.
+ * rest — simulate all, undo, manager mode, settings — sit behind the ⋯ menu.
  */
 import { computed } from "vue"
-import { ArrowRight, BarChart2, RefreshCw, Save, Settings, UserCog, Zap } from "@lucide/vue"
+import { ArrowRight, BarChart2, RefreshCw, Save, Settings, Undo2, UserCog, Zap } from "@lucide/vue"
 import {
   AppButton,
   AppIcon,
@@ -47,6 +47,8 @@ const props = defineProps<{
   canBecomeManager?: boolean
   /** Monte Carlo branches per fixed format; a custom phase graph fits none. */
   canPredict?: boolean
+  /** The last simulation can still be taken back (see the store's undo). */
+  canUndo?: boolean
   /** Changes since the last save; the Save button shows only while there are some. */
   unsaved?: boolean
   saving?: boolean
@@ -56,6 +58,7 @@ const emit = defineEmits<{
   back: []
   openNewSeason: []
   simulateAll: []
+  undo: []
   openSettings: []
   advance: []
   startPlayoff: []
@@ -94,7 +97,7 @@ const nextStep = computed(() => {
   return null
 })
 
-type MenuKey = "simulateAll" | "predict" | "manager" | "settings"
+type MenuKey = "simulateAll" | "undo" | "predict" | "manager" | "settings"
 
 const menuItems = computed(() => {
   const items: AppMenuItem<MenuKey>[] = []
@@ -105,6 +108,9 @@ const menuItems = computed(() => {
       icon: Zap,
       disabled: props.managerBlocked,
     })
+  }
+  if (props.canUndo) {
+    items.push({ key: "undo", label: t("tournament.undoSimulation"), icon: Undo2 })
   }
   if (props.canPredict) {
     items.push({
@@ -122,6 +128,7 @@ const menuItems = computed(() => {
 
 function onMenu(key: MenuKey) {
   if (key === "simulateAll") emit("simulateAll")
+  else if (key === "undo") emit("undo")
   else if (key === "predict") emit("predict")
   else if (key === "manager") emit("openManagerPicker")
   else emit("openSettings")

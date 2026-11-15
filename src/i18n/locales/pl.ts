@@ -899,6 +899,7 @@ export default {
     simulate: "Symuluj",
     simulateRound: "Symuluj {round}",
     simulateThirdPlace: "Symuluj mecz o 3. miejsce",
+    undoSimulation: "Cofnij ostatnią symulację",
     simulateWeek: "Symuluj kolejkę",
     simulateGroup: "Symuluj {group}",
     advanceToKnockout: "Awansuj do fazy pucharowej",

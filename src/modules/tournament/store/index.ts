@@ -119,6 +119,7 @@ export const useTournamentStore = defineStore(
           if (!liveIds.has(id)) {
             knownIds.delete(id)
             dirtyIds.delete(id)
+            dropUndo(id)
             if (hydrated.value) deleteTournamentRecord(id)
           }
         }
@@ -148,7 +149,6 @@ export const useTournamentStore = defineStore(
       return dirtyIds.has(id)
     }
 
-    /**
     // Android kills a backgrounded app without warning, and anything not yet
     // saved by hand would go with it — every result since the last Save. One
     // full write per unsaved tournament at the moment the app is hidden is the
@@ -161,6 +161,7 @@ export const useTournamentStore = defineStore(
       })
     }
 
+    /**
      * Loads every tournament from its own record. Runs once, before mount
      * — see main.ts. A storage failure here used to be fatal for the whole
      * app (an unawaited rejection meant `app.mount` never ran, i.e. a
@@ -359,11 +360,13 @@ export const useTournamentStore = defineStore(
           continue
         }
         wrapped[name] = (...args: never[]) =>
-          mutate(args[0], () => {
-            const out = action(...args)
-            if (typeof args[0] === "string") sweepStats(args[0])
-            return out
-          })
+          trackUndo(name, args[0], () =>
+            mutate(args[0], () => {
+              const out = action(...args)
+              if (typeof args[0] === "string") sweepStats(args[0])
+              return out
+            })
+          )
       }
       return wrapped as T
     }
@@ -415,6 +418,64 @@ export const useTournamentStore = defineStore(
       "simPhaseThirdPlace",
       "simulateCustomTournament",
     ])
+
+    // ─── Undo ──────────────────────────────────────────────────────
+    /**
+     * One step of undo, for simulations only: "Simulate all" sits one tap away
+     * in the ⋯ menu, and before this the only way back from a mistaken tap was
+     * resetting the whole tournament.
+     *
+     * Before a simulation commits, the tournament as it stood is kept here.
+     * Any other change to that tournament — a typed result, a draw, a settings
+     * edit — drops it, so an undo never rolls back something the user did by
+     * hand after the simulation. Match reports arriving later from the stats
+     * worker go through `mutate` directly, not through an action, and leave it
+     * alone. Memory only: an undo does not survive a restart.
+     */
+    const UNDOABLE_ACTIONS = new Set([...MANAGED_SIM_ACTIONS, "simulateTournament"])
+    const undoSnapshots = new Map<string, Tournament>()
+    const undoReady = reactive(new Set<string>())
+
+    function dropUndo(id: string) {
+      undoSnapshots.delete(id)
+      undoReady.delete(id)
+    }
+
+    /** Run a top-level action, keeping or dropping the undo step depending on what it was. */
+    function trackUndo<T>(name: string, id: unknown, run: () => T): T {
+      if (typeof id !== "string" || workingList) return run()
+      const before = revision(id)
+      const live = UNDOABLE_ACTIONS.has(name) ? tournaments.value.find((x) => x.id === id) : null
+      const snapshot = live ? clonePlain(toRaw(live)) : null
+      const out = run()
+      if (revision(id) !== before) {
+        if (snapshot) {
+          undoSnapshots.set(id, snapshot)
+          undoReady.add(id)
+        } else {
+          dropUndo(id)
+        }
+      }
+      return out
+    }
+
+    function canUndo(id: string): boolean {
+      return undoReady.has(id)
+    }
+
+    /** Put the tournament back as it was before its last simulation. False if there is none. */
+    function undoLastSimulation(id: string): boolean {
+      const snapshot = undoSnapshots.get(id)
+      if (!snapshot) return false
+      dropUndo(id)
+      mutate(id, () => {
+        const draft = working.value.find((x) => x.id === id) as Record<string, unknown> | undefined
+        if (!draft) return
+        for (const key of Object.keys(draft)) delete draft[key]
+        Object.assign(draft, snapshot)
+      })
+      return true
+    }
 
     function isManagerBlocked(tournamentId: unknown): boolean {
       if (typeof tournamentId !== "string") return false
@@ -841,9 +902,15 @@ export const useTournamentStore = defineStore(
       ...withStats(withManagerGuard(withManagerBracketSettle(phases))),
       createMultiTierLeagueTournament,
       setFixtureResult: (...args: Parameters<typeof setFixtureResult>) =>
-        mutate(args[0], () => setFixtureResult(...args)),
+        trackUndo("setFixtureResult", args[0], () =>
+          mutate(args[0], () => setFixtureResult(...args))
+        ),
       simulateTournament: (tournamentId: string) =>
-        mutate(tournamentId, () => simulateTournament(tournamentId)),
+        trackUndo("simulateTournament", tournamentId, () =>
+          mutate(tournamentId, () => simulateTournament(tournamentId))
+        ),
+      canUndo,
+      undoLastSimulation,
       migrateLegacyMatchStats,
     }
   },

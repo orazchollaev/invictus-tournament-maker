@@ -895,6 +895,7 @@ export default {
     simulateAll: "전체 시뮬레이션",
     simulate: "시뮬레이션",
     simulateRound: "{round} 시뮬레이션",
+    undoSimulation: "마지막 시뮬레이션 취소",
     simulateThirdPlace: "3위전 시뮬레이션",
     simulateWeek: "주차 시뮬레이션",
     simulateGroup: "{group} 시뮬레이션",

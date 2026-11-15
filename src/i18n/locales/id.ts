@@ -899,6 +899,7 @@ export default {
     simulate: "Simulasikan",
     simulateRound: "Simulasikan {round}",
     simulateThirdPlace: "Simulasikan Perebutan Tempat ke-3",
+    undoSimulation: "Batalkan Simulasi Terakhir",
     simulateWeek: "Simulasikan Pekan",
     simulateGroup: "Simulasikan {group}",
     advanceToKnockout: "Lanjut ke Babak Gugur",

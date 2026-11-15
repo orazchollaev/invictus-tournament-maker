@@ -896,6 +896,7 @@ export default {
     simulate: "Mô phỏng",
     simulateRound: "Mô phỏng {round}",
     simulateThirdPlace: "Mô phỏng hạng 3",
+    undoSimulation: "Hoàn tác mô phỏng gần nhất",
     simulateWeek: "Mô phỏng tuần",
     simulateGroup: "Mô phỏng {group}",
     advanceToKnockout: "Chuyển sang loại trực tiếp",
