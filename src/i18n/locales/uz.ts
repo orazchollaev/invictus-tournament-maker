@@ -107,11 +107,11 @@ export default {
       },
       create: {
         title: "Turnir yarating",
-        desc: "Turnirlar bo'limida “+ Yangi turnir” tugmasini bosing, nom bering va jamoalarni tanlang. Formatni tanlang — Olimpiya tizimi, Guruhlar + pley-off yoki Liga — so'ng guruhlar soni, har bir juftlikdagi o'yinlar (bitta yoki uy va mehmonda) hamda g'alaba/durang ochkolari kabi sozlamalarni belgilang.",
+        desc: "Turnirlar bo‘limida “+ Yangi turnir” tugmasini bosing, nom bering va jamoalarni tanlang. Yetti formatdan birini tanlang — Olimpiya tizimi, Ikki karra yutqazish, Guruhlar + pley-off, Liga, Liga + pley-off, Shveytsariya tizimi yoki Maxsus — so‘ng har bosqichdagi o‘yinlar soni va g‘alaba yoki durang uchun ochkolarni sozlang.",
       },
       play: {
         title: "O'yinlarni o'tkazing yoki simulyatsiya qiling",
-        desc: "Hisoblarni “Natijani kiritish” orqali o'zingiz kiriting yoki hammasini bir zumda o'ynash uchun “Hammasini simulyatsiya” tugmasini bosing. Guruhlar, Setka, Liga, Statistika va Taqvim bo'limlarini ko'rib chiqing, guruh bosqichi tugagach “Pley-offga o'tish”dan foydalaning.",
+        desc: "Hisoblarni “Natijani kiritish” orqali o‘zingiz kiriting yoki ⋯ menyusidan “Hammasini simulyatsiya”ni tanlab hammasini birdaniga o‘ynating; shu menyudagi “Oxirgi simulyatsiyani bekor qilish” oxirgi simulyatsiyani qaytaradi. Guruh bosqichi tugagach, “Pley-offga o'tish” bilan davom eting.",
       },
       simulate: {
         title: "Monte-Karlo simulyatsiyasini ishga tushiring",

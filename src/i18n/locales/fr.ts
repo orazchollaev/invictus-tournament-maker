@@ -107,11 +107,11 @@ export default {
       },
       create: {
         title: "Créez un tournoi",
-        desc: "Dans l'onglet « Tournois », appuyez sur « + Nouveau tournoi », nommez-le et choisissez les équipes. Sélectionnez un format — Élimination directe, Groupes + Élimination, ou Championnat — puis réglez des options comme le nombre de groupes, les manches par match (aller simple ou aller-retour) et les points pour une victoire/un nul.",
+        desc: "Dans l’onglet Tournois, touchez « + Nouveau tournoi », nommez-le et choisissez les équipes. Choisissez l’un des sept formats — Élimination directe, Double élimination, Groupes + Élimination, Championnat, Championnat + Élimination, Système Suisse ou Personnalisé — puis réglez des options comme le nombre de matchs par tour et les points pour une victoire ou un nul.",
       },
       play: {
         title: "Jouez ou simulez les matchs",
-        desc: "Saisissez vous-même les scores avec « Définir le résultat », ou appuyez sur « Tout simuler » pour tout jouer instantanément. Parcourez les onglets Groupes, Tableau, Championnat, Stats et Calendrier, puis utilisez « Passer à l'élimination » une fois la phase de groupes terminée.",
+        desc: "Saisissez les scores vous-même avec « Définir le résultat », ou ouvrez le menu ⋯ et choisissez « Tout simuler » pour tout jouer d’un coup ; « Annuler la dernière simulation », dans le même menu, annule la dernière simulation. Une fois une phase de groupes terminée, continuez avec « Passer à l'élimination ».",
       },
       simulate: {
         title: "Lancez une simulation Monte Carlo",

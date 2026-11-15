@@ -107,11 +107,11 @@ export default {
       },
       create: {
         title: "Crea un torneo",
-        desc: "In la pestaña Torneos, toca “+ Nuevo torneo”, dale un nombre y elige los equipos. Selecciona un formato — Eliminatoria directa, Grupos + Eliminatoria, o Liga — luego define opciones como el número de grupos, partidos por eliminatoria (ida sola o ida y vuelta) y puntos por victoria/empate.",
+        desc: "En la pestaña Torneos, toca “+ Nuevo torneo”, ponle nombre y elige los equipos. Escoge uno de los siete formatos — Cuadro eliminatorio, Doble eliminación, Grupos + Eliminatorias, Liga, Liga + Eliminatorias, Sistema Suizo o Personalizado — y ajusta opciones como partidos por eliminatoria y puntos por victoria o empate.",
       },
       play: {
         title: "Juega o simula partidos",
-        desc: "Introduce los resultados tú mismo con “Definir resultado”, o pulsa “Simular todo” para jugarlo todo al instante. Explora las pestañas de Grupos, Eliminatorias, Liga, Estadísticas y Calendario, y usa “Avanzar a eliminatorias” una vez terminada la fase de grupos.",
+        desc: "Introduce los resultados tú mismo con “Ingresar resultado” o abre el menú ⋯ y elige “Simular todo” para jugarlo todo de una vez; “Deshacer última simulación”, en el mismo menú, deshace la última simulación. Cuando termine una fase de grupos, continúa con “Avanzar a la Fase Eliminatoria”.",
       },
       simulate: {
         title: "Ejecuta una simulación de Montecarlo",

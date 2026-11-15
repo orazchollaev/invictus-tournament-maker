@@ -108,11 +108,11 @@ export default {
       },
       create: {
         title: "Crea un torneo",
-        desc: "Nella scheda Tornei, tocca “+ Nuovo Torneo”, dagli un nome e scegli le squadre. Scegli un formato — Tabellone a Eliminazione, Gironi + Eliminazione o Campionato — poi imposta opzioni come numero di gironi, partite per incontro (andata singola o andata e ritorno) e punti per vittoria/pareggio.",
+        desc: "Nella scheda Tornei tocca “+ Nuovo Torneo”, dagli un nome e scegli le squadre. Scegli uno dei sette formati — Tabellone a Eliminazione, Doppia eliminazione, Gironi + Eliminazione, Campionato, Campionato + Eliminazione, Sistema Svizzero o Personalizzato — poi imposta opzioni come partite per turno e punti per vittoria o pareggio.",
       },
       play: {
         title: "Gioca o simula le partite",
-        desc: "Inserisci i risultati tu stesso con “Imposta Risultato”, oppure premi “Simula Tutto” per giocare tutto all'istante. Sfoglia le schede Gironi, Tabellone, Campionato, Statistiche e Calendario, e usa “Passa all'Eliminazione” una volta conclusa la fase a gironi.",
+        desc: "Inserisci tu i risultati con “Imposta Risultato”, oppure apri il menu ⋯ e scegli “Simula Tutto” per giocare tutto in una volta; “Annulla ultima simulazione”, nello stesso menu, annulla l’ultima simulazione. Finita una fase a gironi, prosegui con “Passa all'Eliminazione”.",
       },
       simulate: {
         title: "Esegui una simulazione Monte Carlo",

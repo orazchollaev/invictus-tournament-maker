@@ -122,11 +122,11 @@
       },
       create: {
         title: "Bir turnuva oluşturun",
-        desc: "Turnuvalar sekmesinde “+ Yeni Turnuva” seçeneğine dokunun, turnuvaya bir isim verin ve takımları seçin. Bir format seçin (Eleme Usulü Braket, Gruplar + Eleme veya Lig) ve ardından grup sayısı, maç başına ayak sayısı (tek maç veya iç saha & dış saha) ve galibiyet/beraberlik puanları gibi seçenekleri ayarlayın.",
+        desc: "Turnuvalar sekmesinde “+ Yeni Turnuva” düğmesine dokun, bir isim ver ve takımları seç. Yedi formattan birini seç — Eleme Bracketi, Çift Eleme, Gruplar + Eleme, Lig, Lig + Eleme, İsviçre Sistemi veya Özel — sonra maç başına ayak sayısı ve galibiyet/beraberlik puanı gibi ayarları yap.",
       },
       play: {
         title: "Maçları oynayın veya simüle edin",
-        desc: "Skorları “Sonucu Ayarla” ile kendiniz girin veya her şeyi anında oynamak için “Tümünü Simüle Et” seçeneğine basın. Gruplar, Braket, Lig, İstatistikler ve Fikstür sekmelerine göz atın ve grup aşaması bittiğinde “Elemelere Geç” seçeneğini kullanın.",
+        desc: "Skorları “Sonuç Gir” ile kendin gir ya da ⋯ menüsünden “Tümünü Simüle Et” seçeneğiyle hepsini bir kerede oynat; aynı menüdeki “Son Simülasyonu Geri Al” son simülasyonu geri alır. Grup aşaması bitince “Eleme Aşamasına Geç” ile devam et.",
       },
       simulate: {
         title: "Monte Carlo simülasyonu çalıştırın",

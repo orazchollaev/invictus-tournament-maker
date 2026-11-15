@@ -109,11 +109,11 @@ export default {
       },
       create: {
         title: "Turnier erstellen",
-        desc: "Tippe im Tab „Turniere“ auf „+ Neues Turnier“, benenne es und wähle die Teams. Wähle ein Format — K.-o.-Runde, Gruppen + K.-o. oder Liga — und lege dann Optionen wie Gruppenanzahl, Spiele pro Paarung (Hin- oder Hin-und-Rückspiel) und Punkte für Sieg/Unentschieden fest.",
+        desc: "Tippe im Tab „Turniere“ auf „+ Neues Turnier“, gib einen Namen ein und wähle die Teams. Wähle eines von sieben Formaten — K.-o.-Turnierbaum, Doppeltes K.o., Gruppen + K.-o., Liga, Liga + K.-o., Schweizer System oder Benutzerdefiniert — und lege dann Optionen wie Spiele pro Runde und Punkte für Sieg oder Unentschieden fest.",
       },
       play: {
         title: "Spiele spielen oder simulieren",
-        desc: "Trage Ergebnisse selbst über „Ergebnis eintragen“ ein oder tippe auf „Alle simulieren“, um alles sofort durchzuspielen. Sieh dir die Tabs Gruppen, Turnierbaum, Liga, Statistiken und Spielplan an und nutze „Zur K.-o.-Runde“, sobald die Gruppenphase beendet ist.",
+        desc: "Trage Ergebnisse selbst mit „Ergebnis festlegen“ ein oder wähle im ⋯-Menü „Alle simulieren“, um alles auf einmal zu spielen; „Letzte Simulation rückgängig“ im selben Menü nimmt die letzte Simulation zurück. Ist eine Gruppenphase vorbei, geht es mit „Zur K.-o.-Phase“ weiter.",
       },
       simulate: {
         title: "Monte-Carlo-Simulation ausführen",

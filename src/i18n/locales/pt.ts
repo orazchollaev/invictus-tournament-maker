@@ -107,11 +107,11 @@ export default {
       },
       create: {
         title: "Crie um torneio",
-        desc: "No separador Torneios, toque em “+ Novo Torneio”, dê-lhe un nome e escolha as equipas. Escolha um formato — Eliminatória Direta, Grupos + Eliminatória, ou Liga — depois defina opções como o número de grupos, partidas por eliminatória (mão única ou ida e volta) e pontos por vitória/empate.",
+        desc: "No separador Torneios, toque em “+ Novo torneio”, dê-lhe um nome e escolha as equipas. Escolha um de sete formatos — Chaveamento eliminatório, Dupla eliminação, Grupos + Eliminatórias, Liga, Liga + Eliminatórias, Sistema Suíço ou Personalizado — e defina opções como jogos por eliminatória e pontos por vitória ou empate.",
       },
       play: {
         title: "Jogue ou simule partidas",
-        desc: "Introduza os resultados você mesmo com “Definir Resultado”, ou clique em “Simular Tudo” para jogar tudo instantaneamente. Navegue pelos separadores Grupos, Eliminatórias, Liga, Estatísticas e Calendário, e use “Avançar para Eliminatórias” assim que a fase de grupos terminar.",
+        desc: "Introduza os resultados com “Inserir resultado”, ou abra o menu ⋯ e escolha “Simular tudo” para jogar tudo de uma vez; “Desfazer última simulação”, no mesmo menu, desfaz a última simulação. Terminada uma fase de grupos, avance com “Avançar para a Fase Eliminatória”.",
       },
       simulate: {
         title: "Execute uma simulação de Monte Carlo",

@@ -122,11 +122,11 @@
       },
       create: {
         title: "Create a tournament",
-        desc: "On the Tournaments tab, tap “+ New Tournament”, name it and pick the teams. Choose a format — Knockout Bracket, Groups + Knockout, or League — then set options like number of groups, legs per match (single or home & away) and points for a win/draw.",
+        desc: "On the Tournaments tab, tap “+ New Tournament”, name it and pick the teams. Choose one of seven formats — Knockout Bracket, Double Elimination, Groups + Knockout, League, League + Knockout, Swiss System or Custom — then set options like legs per match and points for a win or draw.",
       },
       play: {
         title: "Play or simulate matches",
-        desc: "Enter scores yourself with “Set Result”, or hit “Simulate All” to play everything instantly. Browse the Groups, Bracket, League, Stats and Fixtures tabs, and use “Advance to Knockout” once the group stage is done.",
+        desc: "Enter scores yourself with “Set Result”, or open the ⋯ menu and choose “Simulate All” to play everything at once; “Undo Last Simulation” in the same menu takes the last simulation back. When a group stage is done, move on with “Advance to Knockout”.",
       },
       simulate: {
         title: "Run a Monte Carlo simulation",

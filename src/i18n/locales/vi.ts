@@ -105,11 +105,11 @@ export default {
       },
       create: {
         title: "Tạo giải đấu",
-        desc: "Trong tab Giải đấu, nhấn “+ Giải đấu mới”, đặt tên và chọn các đội. Chọn thể thức — Nhánh loại trực tiếp, Vòng bảng + Loại trực tiếp hoặc League — sau đó thiết lập số bảng, số lượt đấu (một lượt hoặc sân nhà & sân khách) và điểm cho thắng/hòa.",
+        desc: "Ở thẻ Giải đấu, chạm “+ Giải đấu mới”, đặt tên và chọn các đội. Chọn một trong bảy thể thức — Nhánh loại trực tiếp, Loại trực tiếp kép, Vòng bảng + Loại trực tiếp, League, League + Loại trực tiếp, Hệ thống Swiss hoặc Tùy chỉnh — rồi đặt các tùy chọn như số trận mỗi vòng và điểm cho thắng hoặc hòa.",
       },
       play: {
         title: "Thi đấu hoặc mô phỏng trận đấu",
-        desc: "Nhập tỷ số bằng “Đặt kết quả”, hoặc nhấn “Mô phỏng tất cả” để mô phỏng ngay. Xem các tab Bảng, Nhánh đấu, League, Thống kê và Lịch thi đấu, rồi dùng “Chuyển sang loại trực tiếp” khi vòng bảng hoàn tất.",
+        desc: "Tự nhập tỉ số bằng “Đặt kết quả”, hoặc mở menu ⋯ và chọn “Mô phỏng tất cả” để đá hết một lượt; “Hoàn tác mô phỏng gần nhất” trong cùng menu sẽ hoàn tác lần mô phỏng gần nhất. Khi vòng bảng kết thúc, tiếp tục với “Chuyển sang loại trực tiếp”.",
       },
       simulate: {
         title: "Chạy mô phỏng Monte Carlo",

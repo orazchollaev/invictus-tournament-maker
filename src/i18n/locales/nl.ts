@@ -106,11 +106,11 @@ export default {
       },
       create: {
         title: "Maak een toernooi",
-        desc: "Tik op het tabblad Toernooien op “+ Nieuw toernooi”, geef het een naam en kies de teams. Kies een format — Knock-outschema, Groepen + knock-out of Competitie — en stel opties in zoals het aantal groepen, wedstrijden per duel (enkel of thuis & uit) en punten voor winst/gelijkspel.",
+        desc: "Tik op het tabblad Toernooien op “+ Nieuw toernooi”, geef het een naam en kies de teams. Kies een van de zeven formats — Knock-outschema, Dubbele eliminatie, Groepen + knock-out, Competitie, Competitie + knock-out, Zwitsers systeem of Aangepast — en stel daarna opties in zoals wedstrijden per ronde en punten voor winst of gelijkspel.",
       },
       play: {
         title: "Speel of simuleer wedstrijden",
-        desc: "Vul zelf uitslagen in met “Uitslag invoeren”, of tik op “Alles simuleren” om alles direct te spelen. Blader door de tabbladen Groepen, Schema, Competitie, Statistieken en Programma, en gebruik “Door naar knock-out” zodra de groepsfase klaar is.",
+        desc: "Vul uitslagen zelf in met “Uitslag invoeren”, of open het ⋯-menu en kies “Alles simuleren” om alles in één keer te spelen; “Laatste simulatie ongedaan maken” in hetzelfde menu draait de laatste simulatie terug. Is een groepsfase klaar, ga dan verder met “Door naar knock-out”.",
       },
       simulate: {
         title: "Draai een Monte Carlo-simulatie",

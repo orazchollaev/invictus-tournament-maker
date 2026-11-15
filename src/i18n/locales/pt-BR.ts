@@ -107,11 +107,11 @@ export default {
       },
       create: {
         title: "Crie um torneio",
-        desc: "Na aba Torneios, toque em “+ Novo Torneio”, dê um nome e escolha os times. Escolha um formato — Mata-Mata, Grupos + Mata-Mata ou Pontos Corridos — e depois ajuste opções como número de grupos, jogos por confronto (ida única ou ida e volta) e pontos para vitória/empate.",
+        desc: "Na aba Torneios, toque em “+ Novo Torneio”, dê um nome e escolha os times. Escolha um dos sete formatos — Mata-Mata, Dupla eliminação, Grupos + Mata-Mata, Pontos Corridos, Pontos Corridos + Mata-Mata, Sistema Suíço ou Personalizado — e defina opções como jogos por fase e pontos por vitória ou empate.",
       },
       play: {
         title: "Jogue ou simule as partidas",
-        desc: "Insira os placares você mesmo com “Definir Resultado”, ou toque em “Simular Tudo” para jogar tudo na hora. Navegue pelas abas Grupos, Chaveamento, Pontos Corridos, Estatísticas e Jogos, e use “Avançar para o Mata-Mata” assim que a fase de grupos terminar.",
+        desc: "Digite os placares você mesmo com “Definir Resultado”, ou abra o menu ⋯ e escolha “Simular Tudo” para jogar tudo de uma vez; “Desfazer última simulação”, no mesmo menu, desfaz a última simulação. Quando uma fase de grupos terminar, avance com “Avançar para o Mata-Mata”.",
       },
       simulate: {
         title: "Rode uma simulação Monte Carlo",

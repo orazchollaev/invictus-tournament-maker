@@ -105,11 +105,11 @@ export default {
       },
       create: {
         title: "Utwórz turniej",
-        desc: "W zakładce Turnieje dotknij „+ Nowy turniej”, nadaj nazwę i wybierz drużyny. Wybierz format — Drabinka pucharowa, Grupy + Play-off lub Liga — a następnie ustaw opcje, takie jak liczba grup, mecze w rundzie (pojedynczy lub dwumecz) oraz punkty za zwycięstwo/remis.",
+        desc: "Na karcie Turnieje dotknij „+ Nowy turniej”, nadaj nazwę i wybierz drużyny. Wybierz jeden z siedmiu formatów — Drabinka pucharowa, Podwójna eliminacja, Grupy + faza pucharowa, Liga, Liga + faza pucharowa, System szwajcarski lub Własny — a potem ustaw opcje, takie jak liczba meczów w rundzie i punkty za zwycięstwo lub remis.",
       },
       play: {
         title: "Rozgrywaj lub symuluj mecze",
-        desc: "Wpisuj wyniki ręcznie za pomocą „Ustaw wynik” lub naciśnij „Symuluj wszystko”, aby rozegrać wszystko od razu. Przeglądaj zakładki Grupy, Drabinka, Liga, Statystyki i Terminarz, a po zakończeniu fazy grupowej użyj „Awansuj do fazy pucharowej”.",
+        desc: "Wpisuj wyniki samodzielnie przez „Ustaw wynik” albo otwórz menu ⋯ i wybierz „Symuluj wszystko”, aby rozegrać wszystko naraz; „Cofnij ostatnią symulację” w tym samym menu cofa ostatnią symulację. Po fazie grupowej przejdź dalej przez „Awansuj do fazy pucharowej”.",
       },
       simulate: {
         title: "Uruchom symulację Monte Carlo",

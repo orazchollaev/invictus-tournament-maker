@@ -107,11 +107,11 @@ export default {
       },
       create: {
         title: "Buat turnamen",
-        desc: "Pada tab Turnamen, ketuk “+ Turnamen Baru”, beri nama, dan pilih timnya. Pilih format — Braket Sistem Gugur, Grup + Gugur, atau Liga — lalu atur opsi seperti jumlah grup, leg per pertandingan (tunggal atau kandang & tandang), dan poin untuk menang/seri.",
+        desc: "Di tab Turnamen, ketuk “+ Turnamen Baru”, beri nama, lalu pilih tim. Pilih salah satu dari tujuh format — Braket Sistem Gugur, Eliminasi Ganda, Grup + Sistem Gugur, Liga, Liga + Sistem Gugur, Sistem Swiss atau Kustom — lalu atur opsi seperti jumlah laga per babak dan poin untuk menang atau seri.",
       },
       play: {
         title: "Mainkan atau simulasikan pertandingan",
-        desc: "Masukkan skor sendiri dengan “Tetapkan Hasil”, atau tekan “Simulasikan Semua” untuk memainkan semuanya secara instan. Telusuri tab Grup, Braket, Liga, Statistik, dan Jadwal, serta gunakan “Maju ke Babak Gugur” setelah fase grup selesai.",
+        desc: "Masukkan skor sendiri dengan “Tetapkan Hasil”, atau buka menu ⋯ dan pilih “Simulasikan Semua” untuk memainkan semuanya sekaligus; “Batalkan Simulasi Terakhir” di menu yang sama membatalkan simulasi terakhir. Setelah fase grup selesai, lanjutkan dengan “Lanjut ke Babak Gugur”.",
       },
       simulate: {
         title: "Jalankan simulasi Monte Carlo",
