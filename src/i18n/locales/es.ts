@@ -810,6 +810,9 @@ export default {
       },
       invalidFile: "Archivo de copia de seguridad no válido.",
       partialImport: "Importado, pero no se pudieron leer {count} torneo(s) y se omitieron.",
+      importConfirmMsg:
+        "Restaurar esta copia reemplaza todos tus equipos, jugadores y torneos actuales. ¿Continuar?",
+      importConfirmLabel: "Restaurar",
     },
     resetSettings: {
       title: "Restablecer configuración",

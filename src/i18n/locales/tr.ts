@@ -816,6 +816,9 @@
       },
       invalidFile: "Geçersiz yedek dosyası.",
       partialImport: "İçe aktarıldı, ancak {count} turnuva okunamadı ve atlandı.",
+      importConfirmMsg:
+        "Bu yedeği geri yüklemek mevcut tüm takımlarını, oyuncularını ve turnuvalarını değiştirir. Devam edilsin mi?",
+      importConfirmLabel: "Geri Yükle",
     },
     resetSettings: {
       title: "Ayarları Sıfırla",

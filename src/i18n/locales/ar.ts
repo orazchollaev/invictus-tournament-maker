@@ -805,6 +805,9 @@ export default {
       },
       invalidFile: "ملف النسخ الاحتياطي غير صالح.",
       partialImport: "تم الاستيراد، لكن تعذرت قراءة {count} بطولة وتم تخطيها.",
+      importConfirmMsg:
+        "استعادة هذه النسخة تستبدل كل الفرق واللاعبين والبطولات الحالية. هل تريد المتابعة؟",
+      importConfirmLabel: "استعادة",
     },
     resetSettings: {
       title: "إعادة ضبط الإعدادات",

@@ -814,6 +814,9 @@ export default {
       invalidFile: "Ungültige Sicherungsdatei.",
       partialImport:
         "Importiert, aber {count} Turnier(e) konnten nicht gelesen werden und wurden übersprungen.",
+      importConfirmMsg:
+        "Das Wiederherstellen dieser Sicherung ersetzt alle aktuellen Teams, Spieler und Turniere. Fortfahren?",
+      importConfirmLabel: "Wiederherstellen",
     },
     resetSettings: {
       title: "Einstellungen zurücksetzen",

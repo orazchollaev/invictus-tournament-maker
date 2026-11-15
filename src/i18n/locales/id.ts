@@ -810,6 +810,9 @@ export default {
       },
       invalidFile: "File cadangan tidak valid.",
       partialImport: "Diimpor, tetapi {count} turnamen tidak dapat dibaca dan dilewati.",
+      importConfirmMsg:
+        "Memulihkan cadangan ini akan mengganti semua tim, pemain, dan turnamen saat ini. Lanjutkan?",
+      importConfirmLabel: "Pulihkan",
     },
     resetSettings: {
       title: "Atur Ulang Pengaturan",

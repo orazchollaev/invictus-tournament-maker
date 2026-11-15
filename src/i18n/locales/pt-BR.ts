@@ -810,6 +810,9 @@ export default {
       },
       invalidFile: "Arquivo de backup inválido.",
       partialImport: "Importado, mas {count} torneio(s) não puderam ser lidos e foram ignorados.",
+      importConfirmMsg:
+        "Restaurar este backup substitui todos os seus times, jogadores e torneios atuais. Continuar?",
+      importConfirmLabel: "Restaurar",
     },
     resetSettings: {
       title: "Redefinir Configurações",

@@ -809,6 +809,9 @@ export default {
       },
       invalidFile: "فایل پشتیبان نامعتبر است.",
       partialImport: "وارد شد، اما {count} تورنمنت قابل خواندن نبود و نادیده گرفته شد.",
+      importConfirmMsg:
+        "بازیابی این پشتیبان همه تیم‌ها، بازیکنان و تورنمنت‌های فعلی را جایگزین می‌کند. ادامه می‌دهید؟",
+      importConfirmLabel: "بازیابی",
     },
     resetSettings: {
       title: "بازنشانی تنظیمات",

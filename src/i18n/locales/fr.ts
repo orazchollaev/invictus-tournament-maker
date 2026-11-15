@@ -813,6 +813,9 @@ export default {
       },
       invalidFile: "Fichier de sauvegarde invalide.",
       partialImport: "Importé, mais {count} tournoi(s) n’ont pas pu être lus et ont été ignorés.",
+      importConfirmMsg:
+        "Restaurer cette sauvegarde remplace toutes vos équipes, joueurs et tournois actuels. Continuer ?",
+      importConfirmLabel: "Restaurer",
     },
     resetSettings: {
       title: "Réinitialiser les paramètres",

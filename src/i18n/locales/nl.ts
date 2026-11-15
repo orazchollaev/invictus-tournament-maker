@@ -811,6 +811,9 @@ export default {
       invalidFile: "Ongeldig back-upbestand.",
       partialImport:
         "Geïmporteerd, maar {count} toernooi(en) konden niet worden gelezen en zijn overgeslagen.",
+      importConfirmMsg:
+        "Deze back-up terugzetten vervangt al je huidige teams, spelers en toernooien. Doorgaan?",
+      importConfirmLabel: "Terugzetten",
     },
     resetSettings: {
       title: "Instellingen resetten",

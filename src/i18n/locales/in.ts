@@ -808,6 +808,9 @@ export default {
       },
       invalidFile: "अमान्य बैकअप फ़ाइल।",
       partialImport: "इम्पोर्ट हो गया, लेकिन {count} टूर्नामेंट पढ़े नहीं जा सके और छोड़ दिए गए।",
+      importConfirmMsg:
+        "यह बैकअप बहाल करने से आपकी सभी मौजूदा टीमें, खिलाड़ी और टूर्नामेंट बदल जाएँगे। जारी रखें?",
+      importConfirmLabel: "बहाल करें",
     },
     resetSettings: {
       title: "सेटिंग्स रीसेट करें",

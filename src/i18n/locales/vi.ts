@@ -808,6 +808,9 @@ export default {
       },
       invalidFile: "Tệp sao lưu không hợp lệ.",
       partialImport: "Đã nhập, nhưng {count} giải đấu không đọc được và đã bị bỏ qua.",
+      importConfirmMsg:
+        "Khôi phục bản sao lưu này sẽ thay thế toàn bộ đội, cầu thủ và giải đấu hiện tại. Tiếp tục?",
+      importConfirmLabel: "Khôi phục",
     },
     resetSettings: {
       title: "Đặt lại cài đặt",

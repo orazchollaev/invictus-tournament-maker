@@ -807,6 +807,8 @@ export default {
       },
       invalidFile: "잘못된 백업 파일입니다.",
       partialImport: "가져왔지만 토너먼트 {count}개를 읽을 수 없어 건너뛰었습니다.",
+      importConfirmMsg: "이 백업을 복원하면 현재 모든 팀, 선수, 대회가 대체됩니다. 계속할까요?",
+      importConfirmLabel: "복원",
     },
     resetSettings: {
       title: "설정 초기화",

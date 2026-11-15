@@ -240,6 +240,14 @@ export function useDataManagement() {
 
           const parsed = JSON.parse(text)
           if (typeof parsed !== "object" || parsed === null) throw new Error()
+          // Asked here, once the file is known to be readable and before the
+          // writes below start: restoring replaces everything the app holds,
+          // and a backup picked by mistake used to wipe it without a word.
+          const ok = await showConfirm(t("settings.dataManagement.importConfirmMsg"), {
+            confirmLabel: t("settings.dataManagement.importConfirmLabel"),
+            dangerous: true,
+          })
+          if (!ok) return
           let droppedTournaments = 0
           const importedKeys = Object.keys(parsed)
             .filter((k) => k in IMPORT_KEY_MAP)

@@ -813,6 +813,9 @@
       },
       invalidFile: "Invalid backup file.",
       partialImport: "Imported, but {count} tournament(s) could not be read and were skipped.",
+      importConfirmMsg:
+        "Restoring this backup replaces all your current teams, players and tournaments. Continue?",
+      importConfirmLabel: "Restore",
     },
     resetSettings: {
       title: "Reset Settings",

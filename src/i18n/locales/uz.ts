@@ -813,6 +813,9 @@ export default {
       invalidFile: "Zaxira fayli noto'g'ri.",
       partialImport:
         "Import qilindi, lekin {count} ta turnirni o'qib bo'lmadi va ular o'tkazib yuborildi.",
+      importConfirmMsg:
+        "Bu zaxirani tiklash hozirgi barcha jamoalar, o‘yinchilar va turnirlarni almashtiradi. Davom etilsinmi?",
+      importConfirmLabel: "Tiklash",
     },
     resetSettings: {
       title: "Sozlamalarni tiklash",

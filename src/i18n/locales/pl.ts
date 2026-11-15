@@ -809,6 +809,9 @@ export default {
       invalidFile: "Nieprawidłowy plik kopii zapasowej.",
       partialImport:
         "Zaimportowano, ale części turniejów nie udało się odczytać i zostały pominięte (liczba: {count}).",
+      importConfirmMsg:
+        "Przywrócenie tej kopii zastąpi wszystkie obecne drużyny, zawodników i turnieje. Kontynuować?",
+      importConfirmLabel: "Przywróć",
     },
     resetSettings: {
       title: "Resetuj ustawienia",

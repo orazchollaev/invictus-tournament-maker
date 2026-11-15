@@ -809,6 +809,9 @@ export default {
       invalidFile: "無効なバックアップファイルです。",
       partialImport:
         "インポートしましたが、{count}件の大会を読み込めなかったためスキップしました。",
+      importConfirmMsg:
+        "このバックアップを復元すると、現在のチーム・選手・大会がすべて置き換わります。続けますか？",
+      importConfirmLabel: "復元",
     },
     resetSettings: {
       title: "設定をリセット",

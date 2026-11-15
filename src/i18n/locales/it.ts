@@ -814,6 +814,9 @@ export default {
       invalidFile: "File di backup non valido.",
       partialImport:
         "Importato, ma {count} torneo/i non è stato possibile leggerli e sono stati saltati.",
+      importConfirmMsg:
+        "Ripristinare questo backup sostituisce tutte le squadre, i giocatori e i tornei attuali. Continuare?",
+      importConfirmLabel: "Ripristina",
     },
     resetSettings: {
       title: "Reimposta Impostazioni",
