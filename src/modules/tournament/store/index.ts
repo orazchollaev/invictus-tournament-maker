@@ -84,7 +84,8 @@ export const useTournamentStore = defineStore(
      * they happen: a big tournament costs a full serialise per write, and on a weak
      * Android WebView that is what runs it out of memory. The user saves from the
      * tournament page (`saveNow`) and is asked before leaving with unsaved changes.
-     * A tournament being created or removed is still written at once.
+     * A tournament being created or removed is still written at once, and every
+     * unsaved one is written when the app goes to the background (see below).
      */
     const dirtyIds = reactive(new Set<string>())
 
@@ -148,6 +149,18 @@ export const useTournamentStore = defineStore(
     }
 
     /**
+    // Android kills a backgrounded app without warning, and anything not yet
+    // saved by hand would go with it — every result since the last Save. One
+    // full write per unsaved tournament at the moment the app is hidden is the
+    // cost the per-edit writes were dropped to avoid, paid once instead of on
+    // every result.
+    if (typeof document !== "undefined") {
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState !== "hidden") return
+        for (const id of [...dirtyIds]) void saveNow(id)
+      })
+    }
+
      * Loads every tournament from its own record. Runs once, before mount
      * — see main.ts. A storage failure here used to be fatal for the whole
      * app (an unawaited rejection meant `app.mount` never ran, i.e. a
