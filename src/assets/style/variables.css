@@ -112,8 +112,8 @@
   --sticky-top: calc(var(--header-height) + var(--safe-top));
 
   /* Floating mobile bottom nav. --mobile-nav-offset is the height any
-     bottom-anchored element must clear to sit above it: the pill, the
-     gap under it, and the system navigation bar. */
+     bottom-anchored element must clear to sit above it: the bar, the gap
+     under it, and the system navigation bar. */
   --mobile-nav-height: 58px;
   --mobile-nav-gap: var(--sp-2);
   --mobile-nav-offset: calc(var(--mobile-nav-height) + var(--mobile-nav-gap) + var(--safe-bottom));
