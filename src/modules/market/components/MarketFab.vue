@@ -29,9 +29,9 @@ const { t } = useI18n()
 </template>
 
 <style scoped>
-/* Same corner as .delete-all-fab (a 42px round button). Drawn like the bottom
-   nav it floats above: a plain glass capsule with a hairline edge, the accent
-   only on the icon. */
+/* Same corner as .delete-all-fab (a 42px round button). A solid capsule on
+   the surface colour, like the bottom bar under it, with a hairline edge and
+   a soft shadow; the accent only on the icon. */
 .market-fab {
   --fab-slot: calc(var(--safe-bottom) + var(--sp-4));
   --fab-stack: calc(42px + var(--sp-2));
@@ -44,9 +44,9 @@ const { t } = useI18n()
   gap: 6px;
   height: 40px;
   padding: 0 var(--sp-4) 0 14px;
-  border: 0.5px solid color-mix(in srgb, var(--text) 10%, transparent);
+  border: 1px solid var(--border-light);
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  background: var(--surface);
   color: var(--text);
   font-family: var(--font-ui);
   font-size: var(--fs-sm);
@@ -79,9 +79,8 @@ const { t } = useI18n()
 }
 
 /* Before :focus-visible, which has to win over it. */
-/* The same darker glass as the bottom nav in the dark theme. */
+/* A deeper shadow so it still lifts off a dark page. */
 [data-theme="dark"] .market-fab {
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
 }
 
