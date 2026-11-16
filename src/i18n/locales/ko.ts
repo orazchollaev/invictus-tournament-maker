@@ -970,23 +970,36 @@ export default {
         group: "조별리그",
         league: "리그",
         swiss: "스위스",
-        knockout: "토너먼트",
+        knockout: "결선 토너먼트",
+        playoff: "플레이오프 라운드",
+      },
+      kindHints: {
+        group: "조별로 나뉘어 상위 팀이 진출",
+        league: "하나의 순위표 — 모두가 서로 맞붙음",
+        swiss: "하나의 순위표 — 각 팀은 일부 상대와만 경기",
+        playoff: "녹아웃 대결 — 승자가 다음 단계로 진출",
+        knockout: "우승팀이 나올 때까지 진행 — 흐름이 여기서 끝남",
       },
       node: {
         name: "단계 이름",
         teams: "팀 {count}개",
+        entrants: "직행 +{count}",
         config: "설정",
         final: "결승",
         remove: "단계 삭제",
       },
       guide: {
         lead: "여러 단계로 토너먼트를 구성하고 서로 연결하세요.",
-        add: "위의 버튼으로 단계를 추가하세요 — 조별리그, 리그 순위표, 스위스 라운드 또는 토너먼트.",
+        add: "위의 버튼으로 단계를 추가하세요 — 조별리그, 리그 순위표, 스위스 라운드, 플레이오프 라운드 또는 결선 토너먼트.",
         connect:
           "단계의 오른쪽 포트에서 다음 단계의 왼쪽 포트로 드래그하세요. 터치스크린에서는 한 포트를 탭한 다음 다른 포트를 탭하세요.",
         configure: "단계의 설정에서 방식을 정하고, 연결에서 진출할 순위를 선택하세요.",
         final:
-          "우승자를 가리는 단계를 결승으로 지정하세요. 토너먼트에는 출력 포트가 없으며, 그곳에서 흐름이 끝납니다.",
+          "우승자를 가리는 단계를 결승으로 지정하세요. 결선 토너먼트에는 출력 포트가 없으며, 그곳에서 흐름이 끝납니다.",
+        playoff:
+          "플레이오프 라운드는 한 번 이상의 녹아웃 라운드를 치르고 승자를 다음으로 보냅니다. 두 번째 연결을 추가하면 패자도 다른 단계로 보낼 수 있습니다.",
+        entrants:
+          "이후 단계는 팀을 직접 받을 수 있습니다. 그 단계의 설정에서 수를 정하고, 단계가 시작될 때 팀을 고르세요.",
         example:
           "일반적인 구성: 조별리그 → 리그 → 컵. 조별리그 진출팀이 리그로 가고, 리그 상위 4팀이 컵으로 가며, 컵이 결승이 됩니다.",
         dismiss: "확인",
@@ -1001,6 +1014,8 @@ export default {
         single: "{rank}위",
         range: "{from}-{to}위",
         teams: "팀 {count}개",
+        winners: "승자 {count}팀",
+        losers: "패자 {count}팀",
       },
       range: {
         title: "진출팀",
@@ -1010,6 +1025,8 @@ export default {
         hint: "{count}팀이 {to}(으)로 진출합니다.",
         disconnect: "연결 해제",
         groupNote: "{from}은(는) 자체 설정에서 진출팀을 정합니다 — 조별 진출 수와 와일드카드.",
+        winners: "승자",
+        losers: "패자",
       },
       config: {
         intake: "이 단계에 {count}팀 진출",
@@ -1029,6 +1046,38 @@ export default {
         wildcards: "와일드카드",
         wildcardsHint: "한 순위 아래로 마친 팀 중 상위 팀",
         advancing: "{count}팀 진출",
+        rounds: "라운드",
+        roundsHint: "라운드마다 팀 수가 절반으로 줄어듭니다",
+        playoffAdvancing: "승자 {count}팀 진출, {losers}팀 탈락",
+        playoffSeeded:
+          "시드 배정: 최상위가 최하위와 맞붙습니다 — 1위 대 꼴찌, 2위 대 뒤에서 두 번째.",
+        playoffRandom: "무작위: 자유 추첨으로 누구나 누구와도 만날 수 있습니다.",
+      },
+      entrants: {
+        title: "직행 팀",
+        count: "여기서 합류하는 팀",
+        countHint: "이 단계가 시작될 때 선택",
+        placement: "추첨 배정",
+        placements: {
+          top: "시드",
+          power: "전력순",
+          bottom: "비시드",
+        },
+        placementHint: {
+          top: "모든 진출팀보다 위에 시드됩니다. 강팀이 나중 라운드부터 나서는 방식입니다.",
+          power: "진출팀과 함께 팀 전력에 따라 순위가 매겨집니다.",
+          bottom: "모든 진출팀보다 아래에 배치됩니다.",
+        },
+        entryNote: "시작 단계입니다 — 대회의 팀을 그대로 받으므로 직행 팀이 없습니다.",
+        pickTitle: "{phase}에 합류할 팀은?",
+        pickSubtitle: "{count}팀 직행",
+        notEnough: "대회 밖의 팀은 {available}팀뿐입니다 — {count}팀이 필요합니다.",
+        start: "{phase} 시작",
+      },
+      playoff: {
+        winnersTo: "승자 → {phase}",
+        losersTo: "패자 → {phase}",
+        placesTo: "{from}-{to}위 → {phase}",
       },
       errors: {
         noPhases: "단계를 하나 이상 추가하세요.",
@@ -1036,7 +1085,8 @@ export default {
         multipleEntry: "시작 단계는 하나만 있을 수 있습니다.",
         cycle: "연결이 순환하고 있습니다.",
         unnamed: "이 단계에 이름을 지정하세요.",
-        knockoutHasOutput: "토너먼트 단계는 팀을 다음으로 보낼 수 없습니다.",
+        knockoutHasOutput:
+          "결선 토너먼트는 팀을 다음으로 보낼 수 없습니다 — 그렇게 하려면 플레이오프 라운드를 사용하세요.",
         noFinal: "단계 하나를 결승으로 지정하세요.",
         multipleFinal: "결승은 하나의 단계만 될 수 있습니다.",
         finalNotTerminal: "결승 단계는 팀을 다음으로 보낼 수 없습니다.",
@@ -1053,10 +1103,19 @@ export default {
         configMismatch: "이 단계의 설정이 유형과 맞지 않습니다.",
         danglingEdge: "삭제된 단계를 가리키는 연결이 있습니다.",
         selfEdge: "단계를 자기 자신에게 연결할 수 없습니다.",
+        playoffIsFinal: "플레이오프 라운드는 우승팀을 가리지 않습니다 — 결승이 될 수 없습니다.",
+        playoffNoOutput: "이 플레이오프 라운드의 승자를 다음 단계에 연결하세요.",
+        playoffSize:
+          "{intake}팀은 고르게 짝지을 수 없습니다 — 팀 수가 {divisor}의 배수여야 합니다.",
+        entryHasEntrants:
+          "시작 단계는 대회의 팀을 그대로 받습니다 — 직행 팀은 이후 단계에서만 가능합니다.",
+        playoffMixedRange:
+          "이 범위는 플레이오프 라운드 승자와 패자가 섞여 있습니다 — 1-{winners}위가 승자입니다.",
       },
       advance: "{phase}(으)로 진출",
       locked: "이 스테이지를 열려면 {phase}을(를) 완료하세요.",
       notStarted: "이 단계는 아직 시작되지 않았습니다.",
+      newSeasonFailed: "새 시즌을 만들 수 없습니다: {reason}",
     },
     create: {
       title: "새 토너먼트",
@@ -1664,6 +1723,8 @@ export default {
     semiFinals: "준결승",
     quarterFinals: "8강",
     roundOf: "{n}강",
+    playoff: "플레이오프 라운드",
+    playoffRound: "플레이오프 {n}라운드",
   },
   notFound: {
     message: "페이지를 찾을 수 없습니다",

@@ -972,23 +972,36 @@ export default {
         group: "グループ",
         league: "リーグ",
         swiss: "スイス式",
-        knockout: "ノックアウト",
+        knockout: "決勝トーナメント",
+        playoff: "プレーオフラウンド",
+      },
+      kindHints: {
+        group: "グループに分かれ、上位が勝ち上がる",
+        league: "1つの順位表 — 総当たりで対戦",
+        swiss: "1つの順位表 — 各チームは一部の相手とだけ対戦",
+        playoff: "勝ち抜け戦 — 勝者が次へ進む",
+        knockout: "優勝まで戦うトーナメント — ここで流れが終わる",
       },
       node: {
         name: "フェーズ名",
         teams: "{count} チーム",
+        entrants: "+{count} 直接参加",
         config: "設定",
         final: "決勝",
         remove: "フェーズを削除",
       },
       guide: {
         lead: "フェーズを組み合わせて大会を作り、それらをつなげます。",
-        add: "上のボタンからフェーズを追加します — グループステージ、リーグ表、スイス式ラウンド、ノックアウト。",
+        add: "上のボタンからフェーズを追加します — グループステージ、リーグ表、スイス式ラウンド、プレーオフラウンド、決勝トーナメント。",
         connect:
           "フェーズの右側のポートから次のフェーズの左側のポートへドラッグします。タッチ画面では、一方のポートをタップしてからもう一方をタップします。",
         configure: "フェーズの「設定」で形式を、接続で勝ち上がる順位を選びます。",
         final:
-          "優勝を決めるフェーズを「決勝」に指定します。ノックアウトには出力ポートがなく、そこで流れが終わります。",
+          "優勝を決めるフェーズを「決勝」に指定します。決勝トーナメントには出力ポートがなく、そこで流れが終わります。",
+        playoff:
+          "プレーオフラウンドは1回以上のノックアウトラウンドを行い、勝者を次へ送ります。2本目の接続を使えば、敗者を別のフェーズへ送ることもできます。",
+        entrants:
+          "後のフェーズはチームを直接受け入れられます。人数はそのフェーズの設定で決め、チームはフェーズ開始時に選びます。",
         example:
           "よくある構成: グループ → リーグ → カップ。グループの突破チームがリーグへ進み、リーグの上位4チームがカップへ進み、カップが決勝となります。",
         dismiss: "わかった",
@@ -1003,6 +1016,8 @@ export default {
         single: "{rank}位",
         range: "{from}-{to}位",
         teams: "{count} チーム",
+        winners: "勝者 {count}",
+        losers: "敗者 {count}",
       },
       range: {
         title: "勝ち上がるチーム",
@@ -1013,6 +1028,8 @@ export default {
         disconnect: "接続を解除",
         groupNote:
           "{from}は独自の設定で勝ち上がりを決めます — 各グループの突破数とワイルドカード。",
+        winners: "勝者",
+        losers: "敗者",
       },
       config: {
         intake: "このフェーズに{count}チームが進出",
@@ -1032,6 +1049,38 @@ export default {
         wildcards: "ワイルドカード",
         wildcardsHint: "1つ下の順位で終えたチームの中の上位",
         advancing: "{count}チームが勝ち上がり",
+        rounds: "ラウンド数",
+        roundsHint: "ラウンドごとにチーム数が半分になります",
+        playoffAdvancing: "勝者{count}チームが勝ち上がり、{losers}チームが敗退",
+        playoffSeeded: "シードあり: 上位が下位と対戦 — 1位対最下位、2位対下から2番目。",
+        playoffRandom: "ランダム: オープン抽選で、どのチーム同士も対戦する可能性があります。",
+      },
+      entrants: {
+        title: "直接参加",
+        count: "ここから参加するチーム",
+        countHint: "このフェーズの開始時に選択",
+        placement: "抽選での扱い",
+        placements: {
+          top: "シード",
+          power: "実力順",
+          bottom: "ノーシード",
+        },
+        placementHint: {
+          top: "すべての突破チームより上位にシードされます。強豪が後のラウンドから登場するのと同じです。",
+          power: "突破チームと一緒に、チームの実力で順位付けされます。",
+          bottom: "すべての突破チームの下に置かれます。",
+        },
+        entryNote:
+          "これは開始フェーズです — 大会のチームがそのまま入るため、直接参加はありません。",
+        pickTitle: "{phase}に参加するチームは？",
+        pickSubtitle: "{count}チームが直接参加",
+        notEnough: "大会外のチームは{available}チームのみです — {count}チーム必要です。",
+        start: "{phase}を開始",
+      },
+      playoff: {
+        winnersTo: "勝者 → {phase}",
+        losersTo: "敗者 → {phase}",
+        placesTo: "{from}-{to}位 → {phase}",
       },
       errors: {
         noPhases: "少なくとも1つのフェーズを追加してください。",
@@ -1039,7 +1088,8 @@ export default {
         multipleEntry: "開始フェーズは1つだけにできます。",
         cycle: "接続がループしています。",
         unnamed: "このフェーズに名前を付けてください。",
-        knockoutHasOutput: "ノックアウトからはチームを先に送れません。",
+        knockoutHasOutput:
+          "決勝トーナメントからはチームを先に送れません — その場合はプレーオフラウンドを使ってください。",
         noFinal: "1つのフェーズを決勝に指定してください。",
         multipleFinal: "決勝にできるフェーズは1つだけです。",
         finalNotTerminal: "決勝フェーズからはチームを先に送れません。",
@@ -1057,10 +1107,19 @@ export default {
         configMismatch: "このフェーズの設定が種類と一致しません。",
         danglingEdge: "存在しないフェーズを指している接続があります。",
         selfEdge: "フェーズを自分自身に接続することはできません。",
+        playoffIsFinal: "プレーオフラウンドでは優勝は決まりません — 決勝にはできません。",
+        playoffNoOutput: "このプレーオフラウンドの勝者を次のフェーズに接続してください。",
+        playoffSize:
+          "{intake}チームは均等に組み合わせられません — チーム数は{divisor}の倍数である必要があります。",
+        entryHasEntrants:
+          "開始フェーズには大会のチームがそのまま入ります — 直接参加は後のフェーズ用です。",
+        playoffMixedRange:
+          "この範囲はプレーオフラウンドの勝者と敗者が混在しています — 1-{winners}位が勝者です。",
       },
       advance: "{phase}へ進む",
       locked: "このステージを解放するには{phase}を終えてください。",
       notStarted: "このフェーズはまだ始まっていません。",
+      newSeasonFailed: "新しいシーズンを作成できませんでした: {reason}",
     },
     create: {
       title: "新規大会",
@@ -1673,6 +1732,8 @@ export default {
     semiFinals: "準決勝",
     quarterFinals: "準々決勝",
     roundOf: "ベスト{n}",
+    playoff: "プレーオフラウンド",
+    playoffRound: "プレーオフラウンド {n}回戦",
   },
   notFound: {
     message: "ページが見つかりません",

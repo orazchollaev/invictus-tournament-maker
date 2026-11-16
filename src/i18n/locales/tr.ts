@@ -981,24 +981,37 @@
         group: "Gruplar",
         league: "Lig",
         swiss: "İsviçre",
-        knockout: "Eleme",
+        knockout: "Final Eleme",
+        playoff: "Baraj",
+      },
+      kindHints: {
+        group: "Gruplara ayrılır; üst sıralar yükselir",
+        league: "Tek tablo — herkes herkesle oynar",
+        swiss: "Tek tablo — her takım rakiplerin bir kısmıyla oynar",
+        playoff: "Eleme maçları; kazananlar sonraki aşamaya geçer",
+        knockout: "Şampiyona kadar oynanır; dal burada biter",
       },
       node: {
         name: "Aşama adı",
         teams: "{count} takım",
+        entrants: "+{count} doğrudan katılır",
         config: "Ayarlar",
         final: "Final",
         remove: "Aşamayı kaldır",
       },
       guide: {
         lead: "Turnuvayı aşamalardan kur ve birbirine bağla.",
-        add: "Yukarıdaki butonlardan aşama ekle — grup, lig, İsviçre turu veya eleme.",
+        add: "Yukarıdaki butonlardan aşama ekle — grup, lig, İsviçre turu, baraj veya final eleme.",
         connect:
           "Bir aşamanın sağ portundan sonraki aşamanın sol portuna sürükle. Dokunmatik ekranda önce bir porta, sonra diğerine dokun.",
         configure:
           "Aşamanın Ayarlar’ından yapısını, bağlantısından hangi sıraların yükseleceğini belirle.",
         final:
-          "Kazananı belirleyen aşamayı Final olarak işaretle. Elemenin çıkış portu yoktur — dal orada biter.",
+          "Kazananı belirleyen aşamayı Final olarak işaretle. Final elemenin çıkış portu yoktur — dal orada biter.",
+        playoff:
+          "Baraj bir veya birkaç eleme turu oynar ve kazananları sonraki aşamaya gönderir — ikinci bir bağlantıyla kaybedenleri de başka bir aşamaya.",
+        entrants:
+          "Sonraki bir aşamaya doğrudan takım katılabilir: sayısını aşamanın Ayarlar’ından belirle, takımları aşama başlarken seç.",
         example:
           "Sık kullanılan şema: Gruplar → Lig → Kupa. Gruplar yükselenleri lige gönderir, ligin ilk dördü kupaya gider, kupa finaldir.",
         dismiss: "Anladım",
@@ -1013,6 +1026,8 @@
         single: "{rank}. sıra",
         range: "{from}-{to}. sıralar",
         teams: "{count} takım",
+        winners: "{count} kazanan",
+        losers: "{count} kaybeden",
       },
       range: {
         title: "Kimler yükselir",
@@ -1023,6 +1038,8 @@
         disconnect: "Bağlantıyı kaldır",
         groupNote:
           "{from} kimlerin yükseleceğini kendi ayarlarında belirler — grup başına yükselen sayısı ve wildcard.",
+        winners: "Kazananlar",
+        losers: "Kaybedenler",
       },
       config: {
         intake: "Bu aşamaya {count} takım geliyor",
@@ -1044,6 +1061,39 @@
         relegation: "Sezon sonu düşen takım",
         relegationHint: "Sondakiler ayrılır; yeni sezonda yerlerine kimin geleceğini sen seçersin",
         advancing: "{count} takım yükselir",
+        rounds: "Tur sayısı",
+        roundsHint: "Her tur takım sayısını yarıya indirir",
+        playoffAdvancing: "{count} kazanan yükselir, {losers} takım elenir",
+        playoffSeeded:
+          "Seri başı: en iyiler en zayıflarla eşleşir — 1. ile sonuncu, 2. ile sondan ikinci.",
+        playoffRandom: "Rastgele: serbest kura, herkes herkesle eşleşebilir.",
+      },
+      entrants: {
+        title: "Doğrudan katılanlar",
+        count: "Buraya katılan takım",
+        countHint: "Aşama başlarken seçilir",
+        placement: "Kurada",
+        placements: {
+          top: "Seri başı",
+          power: "Güce göre",
+          bottom: "Seri başı değil",
+        },
+        placementHint: {
+          top: "Yükselen her takımın üstünde seri başı olurlar — büyük takımların sonraki turdan girmesi gibi.",
+          power: "Yükselenlerle birlikte takım gücüne göre sıralanırlar.",
+          bottom: "Yükselen her takımın altına yerleşirler.",
+        },
+        entryNote:
+          "Bu başlangıç aşaması — turnuvanın kendi takımlarını alır, bu yüzden doğrudan katılan olmaz.",
+        pickTitle: "{phase} aşamasına kimler katılıyor?",
+        pickSubtitle: "{count} takım doğrudan katılır",
+        notEnough: "Turnuva dışında yalnızca {available} takım var — {count} gerekiyor.",
+        start: "{phase} aşamasını başlat",
+      },
+      playoff: {
+        winnersTo: "Kazananlar → {phase}",
+        losersTo: "Kaybedenler → {phase}",
+        placesTo: "{from}-{to}. sıralar → {phase}",
       },
       errors: {
         noPhases: "En az bir aşama ekleyin.",
@@ -1051,7 +1101,7 @@
         multipleEntry: "Yalnızca bir aşama başlangıç aşaması olabilir.",
         cycle: "Bağlantılar bir döngü oluşturuyor.",
         unnamed: "Bu aşamaya bir isim verin.",
-        knockoutHasOutput: "Eleme aşaması takım ilerletemez.",
+        knockoutHasOutput: "Final eleme takım ilerletemez — bunun için baraj kullanın.",
         noFinal: "Bir aşamayı final olarak işaretleyin.",
         multipleFinal: "Yalnızca bir aşama final olabilir.",
         finalNotTerminal: "Final aşaması takım ilerletemez.",
@@ -1068,10 +1118,18 @@
         configMismatch: "Bu aşamanın ayarları türüyle uyuşmuyor.",
         danglingEdge: "Bir bağlantı silinmiş bir aşamayı gösteriyor.",
         selfEdge: "Bir aşama kendisine bağlanamaz.",
+        playoffIsFinal: "Baraj şampiyon belirlemez — final olamaz.",
+        playoffNoOutput: "Bu barajın kazananlarını sonraki aşamaya bağlayın.",
+        playoffSize: "{intake} takım eşit eşleşemez — takım sayısı {divisor} ile tam bölünmeli.",
+        entryHasEntrants:
+          "Başlangıç aşaması turnuvanın kendi takımlarını alır — doğrudan katılım sonraki aşamalar içindir.",
+        playoffMixedRange:
+          "Bu aralık barajın kazananlarıyla kaybedenlerini karıştırıyor — kazananlar 1-{winners}. sıralar.",
       },
       advance: "{phase} aşamasına geç",
       locked: "Bu aşamanın açılması için {phase} bitmeli.",
       notStarted: "Bu aşama henüz başlamadı.",
+      newSeasonFailed: "Yeni sezon oluşturulamadı: {reason}",
     },
     create: {
       title: "Yeni Turnuva",
@@ -1685,6 +1743,8 @@
     semiFinals: "Yarı Final",
     quarterFinals: "Çeyrek Final",
     roundOf: "Son {n}",
+    playoff: "Baraj",
+    playoffRound: "Baraj {n}. Tur",
   },
   notFound: {
     message: "Sayfa bulunamadı",

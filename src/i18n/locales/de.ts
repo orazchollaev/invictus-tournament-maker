@@ -980,24 +980,37 @@ export default {
         group: "Gruppen",
         league: "Liga",
         swiss: "Schweizer",
-        knockout: "K.-o.-Runde",
+        knockout: "K.-o.-Endrunde",
+        playoff: "Play-off-Runde",
+      },
+      kindHints: {
+        group: "Aufteilung in Gruppen; die besten Plätze kommen weiter",
+        league: "Eine Tabelle – jeder spielt gegen jeden",
+        swiss: "Eine Tabelle – jedes Team trifft nur einige Gegner",
+        playoff: "Ausscheidungsduelle; die Sieger ziehen weiter",
+        knockout: "Turnierbaum bis zum Titel; hier endet der Zweig",
       },
       node: {
         name: "Phasenname",
         teams: "{count} Teams",
+        entrants: "+{count} steigen direkt ein",
         config: "Einstellungen",
         final: "Finale",
         remove: "Phase entfernen",
       },
       guide: {
         lead: "Baue das Turnier aus Phasen auf und verbinde sie miteinander.",
-        add: "Füge oben über die Schaltflächen eine Phase hinzu – eine Gruppenphase, eine Tabelle, eine Schweizer Runde oder eine K.-o.-Runde.",
+        add: "Füge oben über die Schaltflächen eine Phase hinzu – eine Gruppenphase, eine Tabelle, eine Schweizer Runde, eine Play-off-Runde oder eine K.-o.-Endrunde.",
         connect:
           "Ziehe vom rechten Port einer Phase auf den linken Port der nächsten. Auf einem Touchscreen tippe erst den einen, dann den anderen Port an.",
         configure:
           "Öffne die Einstellungen einer Phase, um ihre Form festzulegen, und ihre Verbindung, um zu wählen, welche Plätze weiterkommen.",
         final:
-          "Markiere die Phase, die den Sieger bestimmt, als Finale. Eine K.-o.-Runde hat keinen Ausgangsport – dort endet ein Zweig.",
+          "Markiere die Phase, die den Sieger bestimmt, als Finale. Eine K.-o.-Endrunde hat keinen Ausgangsport – dort endet ein Zweig.",
+        playoff:
+          "Eine Play-off-Runde spielt eine oder mehrere Ausscheidungsrunden und schickt die Sieger weiter – und mit einer zweiten Verbindung die Verlierer woandershin.",
+        entrants:
+          "Eine spätere Phase kann Teams direkt aufnehmen: Lege die Anzahl in ihren Einstellungen fest und wähle die Teams, wenn die Phase beginnt.",
         example:
           "Eine gängige Form: Gruppen → Liga → Pokal. Die Gruppen schicken ihre Qualifizierten in die Liga, die besten vier der Liga in den Pokal, und der Pokal ist das Finale.",
         dismiss: "Verstanden",
@@ -1012,6 +1025,8 @@ export default {
         single: "Platz {rank}",
         range: "Plätze {from}-{to}",
         teams: "{count} Teams",
+        winners: "{count} Sieger",
+        losers: "{count} Verlierer",
       },
       range: {
         title: "Wer kommt weiter",
@@ -1022,6 +1037,8 @@ export default {
         disconnect: "Trennen",
         groupNote:
           "{from} entscheidet in den eigenen Einstellungen, wer weiterkommt – Qualifizierte pro Gruppe plus Wildcards.",
+        winners: "Sieger",
+        losers: "Verlierer",
       },
       config: {
         intake: "{count} Teams erreichen diese Phase",
@@ -1041,6 +1058,39 @@ export default {
         wildcards: "Wildcards",
         wildcardsHint: "Die besten Teams, die einen Platz darunter landen",
         advancing: "{count} Teams kommen weiter",
+        rounds: "Runden",
+        roundsHint: "Jede Runde halbiert das Feld",
+        playoffAdvancing: "{count} Sieger kommen weiter, {losers} scheiden aus",
+        playoffSeeded:
+          "Gesetzt: Die Besten treffen auf die Schwächsten – 1. gegen Letzten, 2. gegen Vorletzten.",
+        playoffRandom: "Zufällig: freie Auslosung, jeder kann auf jeden treffen.",
+      },
+      entrants: {
+        title: "Direkteinsteiger",
+        count: "Teams, die hier einsteigen",
+        countHint: "Werden beim Start dieser Phase gewählt",
+        placement: "In der Auslosung",
+        placements: {
+          top: "Gesetzt",
+          power: "Nach Stärke",
+          bottom: "Ungesetzt",
+        },
+        placementHint: {
+          top: "Sie werden vor allen Qualifizierten gesetzt – so wie Topteams erst in einer späteren Runde einsteigen.",
+          power: "Sie werden zusammen mit den Qualifizierten nach Teamstärke eingeordnet.",
+          bottom: "Sie werden hinter allen Qualifizierten eingeordnet.",
+        },
+        entryNote:
+          "Dies ist die Startphase – sie nimmt die eigenen Teams des Turniers auf und hat daher keine Direkteinsteiger.",
+        pickTitle: "Wer steigt in {phase} ein?",
+        pickSubtitle: "{count} Teams steigen direkt ein",
+        notEnough: "Nur {available} Teams außerhalb des Turniers – {count} werden benötigt.",
+        start: "{phase} starten",
+      },
+      playoff: {
+        winnersTo: "Sieger → {phase}",
+        losersTo: "Verlierer → {phase}",
+        placesTo: "Plätze {from}-{to} → {phase}",
       },
       errors: {
         noPhases: "Füge mindestens eine Phase hinzu.",
@@ -1048,7 +1098,8 @@ export default {
         multipleEntry: "Nur eine Phase kann die Startphase sein.",
         cycle: "Die Verbindungen bilden eine Schleife.",
         unnamed: "Gib dieser Phase einen Namen.",
-        knockoutHasOutput: "Eine K.-o.-Runde kann keine Teams weiterschicken.",
+        knockoutHasOutput:
+          "Eine K.-o.-Endrunde kann keine Teams weiterschicken – nutze dafür eine Play-off-Runde.",
         noFinal: "Markiere eine Phase als Finale.",
         multipleFinal: "Nur eine Phase kann das Finale sein.",
         finalNotTerminal: "Die Finalphase kann keine Teams weiterschicken.",
@@ -1065,10 +1116,19 @@ export default {
         configMismatch: "Die Einstellungen dieser Phase passen nicht zu ihrem Typ.",
         danglingEdge: "Eine Verbindung zeigt auf eine Phase, die nicht mehr existiert.",
         selfEdge: "Eine Phase kann sich nicht mit sich selbst verbinden.",
+        playoffIsFinal: "Eine Play-off-Runde kürt keinen Sieger – sie kann nicht das Finale sein.",
+        playoffNoOutput: "Verbinde die Sieger dieser Play-off-Runde mit der nächsten Phase.",
+        playoffSize:
+          "{intake} Teams lassen sich nicht gleichmäßig paaren – die Teilnehmerzahl muss ein Vielfaches von {divisor} sein.",
+        entryHasEntrants:
+          "Die Startphase nimmt die eigenen Teams des Turniers auf – Direkteinsteiger gibt es nur in späteren Phasen.",
+        playoffMixedRange:
+          "Dieser Bereich mischt Sieger und Verlierer der Play-off-Runde – die Plätze 1-{winners} sind die Sieger.",
       },
       advance: "Weiter zu {phase}",
       locked: "Beende {phase}, um diese Stufe freizuschalten.",
       notStarted: "Diese Phase hat noch nicht begonnen.",
+      newSeasonFailed: "Die neue Saison konnte nicht erstellt werden: {reason}",
     },
     create: {
       title: "Neues Turnier",
@@ -1687,6 +1747,8 @@ export default {
     semiFinals: "Halbfinale",
     quarterFinals: "Viertelfinale",
     roundOf: "Runde der letzten {n}",
+    playoff: "Play-off-Runde",
+    playoffRound: "Play-off-Runde {n}",
   },
   notFound: {
     message: "Seite nicht gefunden",

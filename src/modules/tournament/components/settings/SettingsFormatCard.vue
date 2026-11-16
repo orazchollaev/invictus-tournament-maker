@@ -10,6 +10,7 @@ import { useI18n } from "vue-i18n"
 import { House, LayoutGrid, List, Shuffle, Trophy } from "@lucide/vue"
 import { AppCard, AppChip, AppConfigButton, AppIcon } from "@/components/ui"
 import { MAX_TIER_COUNT } from "@/constants"
+import { entryPhases } from "@/engine"
 import type { Tournament } from "@/modules/tournament/types"
 import type { TournamentSettingsDraft } from "@/modules/tournament/composables/useTournamentSettingsDraft"
 import { useSettingsFormatConfig } from "@/modules/tournament/composables/useSettingsFormatConfig"
@@ -36,6 +37,11 @@ const openModal = ref<ConfigModal | null>(null)
 const configuringPhaseId = ref<string | null>(null)
 const configuringPhase = computed(() =>
   props.tournament.phases?.find((p) => p.id === configuringPhaseId.value)
+)
+const configuringIsEntry = computed(
+  () =>
+    entryPhases(props.tournament.phases ?? [], props.tournament.phaseEdges ?? [])[0]?.id ===
+    configuringPhaseId.value
 )
 
 const formatName = computed(() => {
@@ -138,6 +144,7 @@ const teamCount = computed(() => props.draft.teamIds.value.length)
     v-if="configuringPhase"
     :phase="configuringPhase"
     :intake="configuringPhase.teamIds.length"
+    :is-entry="configuringIsEntry"
     readonly
     @close="configuringPhaseId = null"
   />

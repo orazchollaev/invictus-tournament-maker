@@ -15,8 +15,9 @@ import { useI18n } from "vue-i18n"
 import { VueFlow, type Connection, type Edge, type Node, type NodeDragEvent } from "@vue-flow/core"
 import { Background } from "@vue-flow/background"
 import { Controls } from "@vue-flow/controls"
-import { groupOutputCount, type PhaseGraphError } from "@/engine"
+import type { PhaseGraphError } from "@/engine"
 import type { PhaseEdge, TournamentPhase } from "@/modules/tournament/types"
+import { phaseEdgeLabel } from "@/modules/tournament/utils/phaseEdgeLabel"
 import PhaseNode from "./PhaseNode.vue"
 import "@vue-flow/core/dist/style.css"
 import "@vue-flow/controls/dist/style.css"
@@ -59,22 +60,10 @@ const nodes = computed<Node[]>(() =>
   }))
 )
 
-/**
- * What the connection says on the canvas. A group phase decides who advances in
- * its own settings, so its edge shows the count it carries rather than a range
- * of places the user cannot edit here.
- */
+/** What the connection says on the canvas — see phaseEdgeLabel. */
 function edgeLabel(edge: PhaseEdge): string {
   const source = props.phases.find((p) => p.id === edge.fromPhaseId)
-  if (source?.kind === "group") {
-    return t("tournament.phases.edge.teams", {
-      count: groupOutputCount(source, props.intakeOf(source.id)),
-    })
-  }
-  if (edge.fromRank === edge.toRank) {
-    return t("tournament.phases.edge.single", { rank: edge.fromRank })
-  }
-  return t("tournament.phases.edge.range", { from: edge.fromRank, to: edge.toRank })
+  return phaseEdgeLabel(t, edge, source, source ? props.intakeOf(source.id) : 0)
 }
 
 const flowEdges = computed<Edge[]>(() =>

@@ -26,6 +26,7 @@ import type {
   ManagerState,
   Match,
   MatchResult,
+  EntrantPlacement,
   PhaseConfig,
   PhaseEdge,
   PhaseKind,
@@ -38,12 +39,19 @@ import type {
 import type { Formation, PlayStyle } from "@/modules/teams/types"
 import type { PlayerPosition } from "@/modules/players/types"
 import { PLAYER_POSITIONS } from "@/modules/players/types"
-import { DEFAULT_FORMATION, DEFAULT_STYLE, FORMATION_LIST, PLAY_STYLES } from "@/engine"
+import {
+  DEFAULT_FORMATION,
+  DEFAULT_STYLE,
+  FORMATION_LIST,
+  PLAY_STYLES,
+  inferPlayoffEdgeSets,
+} from "@/engine"
 import { packStats } from "@/engine/events/packStats"
 import { reconcileLineupSlots } from "../utils/managerLineup"
 
 const FORMATS: TournamentFormat[] = ["bracket", "group+bracket", "league", "swiss", "custom"]
-const PHASE_KINDS: PhaseKind[] = ["group", "league", "swiss", "knockout"]
+const PHASE_KINDS: PhaseKind[] = ["group", "league", "swiss", "knockout", "playoff"]
+const ENTRANT_PLACEMENTS: EntrantPlacement[] = ["top", "power", "bottom"]
 const PHASE_STATUSES: PhaseStatus[] = ["pending", "active", "done"]
 
 type Raw = Record<string, unknown>
@@ -269,7 +277,30 @@ function normalizePhaseConfig(value: unknown, kind: PhaseKind): PhaseConfig | nu
     } as unknown as PhaseConfig
   }
 
+  // The round count sizes the whole fixture; a broken one would build nothing.
+  if (kind === "playoff") {
+    return {
+      kind: "playoff",
+      playoff: {
+        roundCount: Math.max(1, Math.round(num(inner.roundCount, 1))),
+        seedMode: inner.seedMode === "random" ? "random" : "seeded",
+        legMode: inner.legMode === "double" ? "double" : "single",
+      },
+    }
+  }
+
   return value as unknown as PhaseConfig
+}
+
+function normalizeEntrants(value: unknown): TournamentPhase["entrants"] {
+  if (!isObject(value)) return undefined
+  const count = Math.max(0, Math.round(num(value.count, 0)))
+  if (!count) return undefined
+  const placement = str(value.placement) as EntrantPlacement | undefined
+  return {
+    count,
+    placement: placement && ENTRANT_PLACEMENTS.includes(placement) ? placement : "top",
+  }
 }
 
 function normalizePhase(value: unknown): TournamentPhase | null {
@@ -295,6 +326,10 @@ function normalizePhase(value: unknown): TournamentPhase | null {
     teamIds: stringArray(value.teamIds),
     status: statusRaw && PHASE_STATUSES.includes(statusRaw) ? statusRaw : "pending",
   }
+  const entrants = normalizeEntrants(value.entrants)
+  if (entrants) phase.entrants = entrants
+  const entrantIds = stringArray(value.entrantIds)
+  if (entrantIds.length) phase.entrantIds = entrantIds
   if (typeof value.promotionTier === "number" && value.promotionTier >= 1) {
     phase.promotionTier = Math.round(value.promotionTier)
   }
@@ -327,7 +362,9 @@ function normalizeEdge(value: unknown): PhaseEdge | null {
   if (!id || !fromPhaseId || !toPhaseId) return null
   const fromRank = Math.max(1, Math.round(num(value.fromRank, 1)))
   const toRank = Math.max(fromRank, Math.round(num(value.toRank, fromRank)))
-  return { id, fromPhaseId, toPhaseId, fromRank, toRank }
+  const edge: PhaseEdge = { id, fromPhaseId, toPhaseId, fromRank, toRank }
+  if (value.carries === "winners" || value.carries === "losers") edge.carries = value.carries
+  return edge
 }
 
 /**
@@ -358,6 +395,9 @@ function normalizePhaseGraph(raw: Raw): {
       seenEdges.add(e.id)
       return true
     })
+  // Records from before play-off edges named their set carry stale place
+  // numbers that would let knocked-out sides through — see inferPlayoffEdgeSets.
+  inferPlayoffEdgeSets(phases, phaseEdges)
 
   return { phases, phaseEdges }
 }

@@ -974,24 +974,37 @@ export default {
         group: "Grupy",
         league: "Liga",
         swiss: "System szwajcarski",
-        knockout: "Faza pucharowa",
+        knockout: "Faza finałowa",
+        playoff: "Baraże",
+      },
+      kindHints: {
+        group: "Podział na grupy; awansują najwyższe miejsca",
+        league: "Jedna tabela — każdy gra z każdym",
+        swiss: "Jedna tabela — każda drużyna gra tylko z częścią rywali",
+        playoff: "Mecze eliminacyjne; zwycięzcy idą dalej",
+        knockout: "Drabinka rozgrywana do mistrza; tu kończy się gałąź",
       },
       node: {
         name: "Nazwa fazy",
         teams: "Drużyny: {count}",
+        entrants: "Bezpośrednio: +{count}",
         config: "Ustawienia",
         final: "Finał",
         remove: "Usuń fazę",
       },
       guide: {
         lead: "Zbuduj turniej z faz i połącz je ze sobą.",
-        add: "Dodaj fazę przyciskami powyżej — fazę grupową, tabelę, rundę szwajcarską lub fazę pucharową.",
+        add: "Dodaj fazę przyciskami powyżej — fazę grupową, tabelę, rundę szwajcarską, baraże lub fazę finałową.",
         connect:
           "Przeciągnij z prawego portu fazy do lewego portu następnej fazy. Na ekranie dotykowym stuknij jeden port, a potem drugi.",
         configure:
           "Otwórz Ustawienia fazy, aby ustalić jej kształt, a jej połączenie, aby wybrać, które miejsca awansują.",
         final:
-          "Oznacz fazę, która wyłania zwycięzcę, jako Finał. Faza pucharowa nie ma portu wyjściowego — na niej kończy się gałąź.",
+          "Oznacz fazę, która wyłania zwycięzcę, jako Finał. Faza finałowa nie ma portu wyjściowego — na niej kończy się gałąź.",
+        playoff:
+          "Baraże to jedna lub więcej rund eliminacyjnych — zwycięzcy idą dalej, a przy drugim połączeniu przegrani trafiają gdzie indziej.",
+        entrants:
+          "Późniejsza faza może przyjąć drużyny bezpośrednio: ustaw ich liczbę w jej Ustawieniach, a wybierz je, gdy faza się rozpocznie.",
         example:
           "Typowy układ: Grupy → Liga → Puchar. Grupy wysyłają awansujących do ligi, czołowa czwórka ligi trafia do pucharu, a puchar jest finałem.",
         dismiss: "Rozumiem",
@@ -1006,6 +1019,8 @@ export default {
         single: "Miejsce {rank}",
         range: "Miejsca {from}-{to}",
         teams: "Drużyny: {count}",
+        winners: "Zwycięzcy: {count}",
+        losers: "Przegrani: {count}",
       },
       range: {
         title: "Kto awansuje",
@@ -1016,6 +1031,8 @@ export default {
         disconnect: "Rozłącz",
         groupNote:
           "{from} ustala awans we własnych ustawieniach — awansujący z każdej grupy plus dzikie karty.",
+        winners: "Zwycięzcy",
+        losers: "Przegrani",
       },
       config: {
         intake: "Drużyny w tej fazie: {count}",
@@ -1035,6 +1052,39 @@ export default {
         wildcards: "Dzikie karty",
         wildcardsHint: "Najlepsze z drużyn o jedno miejsce niżej",
         advancing: "Awansujące drużyny: {count}",
+        rounds: "Rundy",
+        roundsHint: "Każda runda zmniejsza stawkę o połowę",
+        playoffAdvancing: "Awansują: {count}, odpadają: {losers}",
+        playoffSeeded:
+          "Z rozstawieniem: najlepsi grają z najsłabszymi — 1. z ostatnim, 2. z przedostatnim.",
+        playoffRandom: "Losowo: otwarte losowanie, każdy może trafić na każdego.",
+      },
+      entrants: {
+        title: "Bezpośrednie wejście",
+        count: "Drużyny wchodzące tutaj",
+        countHint: "Wybierane na starcie tej fazy",
+        placement: "W losowaniu",
+        placements: {
+          top: "Rozstawione",
+          power: "Według siły",
+          bottom: "Nierozstawione",
+        },
+        placementHint: {
+          top: "Są rozstawione wyżej niż wszyscy awansujący — tak jak czołowe drużyny wchodzą do gry w późniejszej rundzie.",
+          power: "Są klasyfikowane razem z awansującymi według siły drużyny.",
+          bottom: "Są umieszczane niżej niż wszyscy awansujący.",
+        },
+        entryNote:
+          "To faza startowa — przyjmuje własne drużyny turnieju, więc nie ma bezpośredniego wejścia.",
+        pickTitle: "Kto wchodzi do fazy {phase}?",
+        pickSubtitle: "Drużyny wchodzące bezpośrednio: {count}",
+        notEnough: "Drużyny spoza turnieju: {available} — potrzeba: {count}.",
+        start: "Rozpocznij fazę {phase}",
+      },
+      playoff: {
+        winnersTo: "Zwycięzcy → {phase}",
+        losersTo: "Przegrani → {phase}",
+        placesTo: "Miejsca {from}-{to} → {phase}",
       },
       errors: {
         noPhases: "Dodaj co najmniej jedną fazę.",
@@ -1042,7 +1092,7 @@ export default {
         multipleEntry: "Tylko jedna faza może być fazą startową.",
         cycle: "Połączenia tworzą pętlę.",
         unnamed: "Nadaj tej fazie nazwę.",
-        knockoutHasOutput: "Faza pucharowa nie może przekazywać drużyn dalej.",
+        knockoutHasOutput: "Faza finałowa nie może przekazywać drużyn dalej — użyj do tego baraży.",
         noFinal: "Oznacz jedną fazę jako finał.",
         multipleFinal: "Tylko jedna faza może być finałem.",
         finalNotTerminal: "Faza finałowa nie może przekazywać drużyn dalej.",
@@ -1059,10 +1109,19 @@ export default {
         configMismatch: "Ustawienia tej fazy nie pasują do jej typu.",
         danglingEdge: "Połączenie wskazuje na fazę, która już nie istnieje.",
         selfEdge: "Faza nie może łączyć się sama ze sobą.",
+        playoffIsFinal: "Baraże nie wyłaniają mistrza — nie mogą być finałem.",
+        playoffNoOutput: "Połącz zwycięzców tych baraży z następną fazą.",
+        playoffSize:
+          "Liczby drużyn ({intake}) nie da się równo podzielić na pary — musi być wielokrotnością liczby {divisor}.",
+        entryHasEntrants:
+          "Faza startowa przyjmuje własne drużyny turnieju — bezpośrednie wejście dotyczy tylko późniejszych faz.",
+        playoffMixedRange:
+          "Ten zakres łączy zwycięzców i przegranych baraży — miejsca 1-{winners} to zwycięzcy.",
       },
       advance: "Przejdź do fazy {phase}",
       locked: "Zakończ fazę {phase}, aby odblokować ten etap.",
       notStarted: "Ta faza jeszcze się nie rozpoczęła.",
+      newSeasonFailed: "Nie udało się utworzyć nowego sezonu: {reason}",
     },
     create: {
       title: "Nowy turniej",
@@ -1675,6 +1734,8 @@ export default {
     semiFinals: "Półfinały",
     quarterFinals: "Ćwierćfinały",
     roundOf: "Runda {n}",
+    playoff: "Baraże",
+    playoffRound: "Baraże, runda {n}",
   },
   notFound: {
     message: "Nie znaleziono strony",

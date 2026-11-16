@@ -10,11 +10,17 @@
  */
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { ArrowRight, LayoutGrid, List, Settings2, Shuffle, Trophy, X } from "@lucide/vue"
+import { ArrowRight, LayoutGrid, List, Settings2, Shuffle, Swords, Trophy, X } from "@lucide/vue"
 import { AppModal, AppButton } from "@/components/ui"
 import { useSettingsStore } from "@/modules/settings/store"
-import type { PhaseConfig, PhaseKind } from "@/modules/tournament/types"
-import { edgeIntake, phaseOutputCount } from "@/engine"
+import type {
+  PhaseConfig,
+  PhaseEdgeCarries,
+  PhaseEntrants,
+  PhaseKind,
+} from "@/modules/tournament/types"
+import { edgeIntake, entryPhases, phaseOutputCount, playoffWinnerCount } from "@/engine"
+import { phaseEdgeLabel } from "@/modules/tournament/utils/phaseEdgeLabel"
 import {
   useCustomPhaseGraph,
   type PhaseGraphDraft,
@@ -75,6 +81,7 @@ const PALETTE: { kind: PhaseKind; icon: typeof Trophy }[] = [
   { kind: "group", icon: LayoutGrid },
   { kind: "league", icon: List },
   { kind: "swiss", icon: Shuffle },
+  { kind: "playoff", icon: Swords },
   { kind: "knockout", icon: Trophy },
 ]
 
@@ -83,20 +90,13 @@ const connectionRows = computed(() =>
   graph.edges.value.map((edge) => {
     const from = graph.phases.value.find((p) => p.id === edge.fromPhaseId)
     const to = graph.phases.value.find((p) => p.id === edge.toPhaseId)
-    const derived = from?.kind === "group"
-    const carried = edgeIntake(edge, from, from ? graph.intakeOf(from.id) : 0)
     return {
       edge,
       fromName: from?.name ?? "?",
       toName: to?.name ?? "?",
-      derived,
-      // A group's count comes from its own settings, so there is no range to
-      // name — just how many travel.
-      carriedLabel: derived
-        ? t("tournament.phases.edge.teams", { count: carried })
-        : edge.fromRank === edge.toRank
-          ? t("tournament.phases.edge.single", { rank: edge.fromRank })
-          : t("tournament.phases.edge.range", { from: edge.fromRank, to: edge.toRank }),
+      // A group's count comes from its own settings, so there is no range to edit.
+      derived: from?.kind === "group",
+      carriedLabel: phaseEdgeLabel(t, edge, from, from ? graph.intakeOf(from.id) : 0),
     }
   })
 )
@@ -110,13 +110,30 @@ function addPhase(kind: PhaseKind) {
   graph.addPhase(kind, count ? `${base} ${count + 1}` : base)
 }
 
-function applyConfig(config: PhaseConfig) {
-  if (configuringId.value) graph.setConfig(configuringId.value, config)
+function applyConfig(config: PhaseConfig, entrants?: PhaseEntrants) {
+  if (configuringId.value) {
+    graph.setConfig(configuringId.value, config)
+    graph.setEntrants(configuringId.value, entrants)
+  }
   configuringId.value = null
 }
 
-function applyRange(fromRank: number, toRank: number) {
-  if (editingEdgeId.value) graph.setRange(editingEdgeId.value, fromRank, toRank)
+/** The starting phase takes the tournament's own field, so it has no direct entrants. */
+const configuringIsEntry = computed(() => {
+  const phase = configuringPhase.value
+  if (!phase) return false
+  return entryPhases(graph.phases.value, graph.edges.value).some((p) => p.id === phase.id)
+})
+
+/** A play-off's winners head its standing — the number the range sheet offers as a preset. */
+const editingEdgeWinners = computed(() => {
+  const source = editingEdgeSource.value
+  if (source?.kind !== "playoff") return undefined
+  return playoffWinnerCount(source, graph.intakeOf(source.id))
+})
+
+function applyRange(fromRank: number, toRank: number, carries?: PhaseEdgeCarries) {
+  if (editingEdgeId.value) graph.setRange(editingEdgeId.value, fromRank, toRank, carries)
   editingEdgeId.value = null
 }
 
@@ -142,10 +159,25 @@ function handleSave() {
     @close="emit('close')"
   >
     <div class="phase-editor">
+      <!-- Each kind says what it does, not only what it is called: the two
+           elimination kinds differ in exactly one way (the play-off round sends
+           its winners on, the final knockout crowns a champion), and a name
+           alone was not enough to tell them apart. -->
       <div class="phase-palette">
-        <AppButton v-for="item in PALETTE" :key="item.kind" size="xs" @click="addPhase(item.kind)">
-          <component :is="item.icon" :size="14" />
-          {{ t(`tournament.phases.kinds.${item.kind}`) }}
+        <AppButton
+          v-for="item in PALETTE"
+          :key="item.kind"
+          size="xs"
+          class="phase-palette-item"
+          @click="addPhase(item.kind)"
+        >
+          <component :is="item.icon" :size="15" class="phase-palette-icon" />
+          <span class="phase-palette-text">
+            <span class="phase-palette-name">{{ t(`tournament.phases.kinds.${item.kind}`) }}</span>
+            <span class="phase-palette-hint">
+              {{ t(`tournament.phases.kindHints.${item.kind}`) }}
+            </span>
+          </span>
         </AppButton>
       </div>
 
@@ -223,6 +255,7 @@ function handleSave() {
     v-if="configuringPhase"
     :phase="configuringPhase"
     :intake="graph.intakeOf(configuringPhase.id)"
+    :is-entry="configuringIsEntry"
     @save="applyConfig"
     @close="configuringId = null"
   />
@@ -235,6 +268,7 @@ function handleSave() {
     :available="editingEdgeAvailable"
     :derived="editingEdgeSource?.kind === 'group'"
     :carried="editingEdgeCarried"
+    :winners="editingEdgeWinners"
     @save="applyRange"
     @remove="removeEdge"
     @close="editingEdgeId = null"

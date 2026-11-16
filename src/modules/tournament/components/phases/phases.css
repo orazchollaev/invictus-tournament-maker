@@ -18,10 +18,42 @@
 }
 
 .phase-palette {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: var(--sp-1);
   flex-shrink: 0;
+}
+
+/* A two-line card rather than a chip: the name, and what the kind does. */
+.phase-palette-item {
+  justify-content: flex-start;
+  align-items: flex-start;
+  text-align: start;
+  white-space: normal;
+  min-width: 0;
+}
+
+.phase-palette-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.phase-palette-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.phase-palette-name {
+  font-weight: 700;
+}
+
+.phase-palette-hint {
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-muted);
 }
 
 .phase-editor-help {
@@ -163,6 +195,15 @@
   gap: 6px;
   font-size: 10px;
   color: var(--text-muted);
+}
+
+.phase-node-entrants {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent);
 }
 
 .phase-node-foot {
@@ -327,6 +368,32 @@
   font-size: var(--fs-xs);
   line-height: 1.5;
   color: var(--text-muted);
+}
+
+.phase-entrants-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
+}
+
+.phase-entrants-fill {
+  display: flex;
+  gap: var(--sp-1);
+}
+
+.phase-entrants-picks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.phase-range-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
 }
 
 .phase-config-note--lead {

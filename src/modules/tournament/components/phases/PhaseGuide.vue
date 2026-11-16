@@ -9,19 +9,21 @@
  * keeps a way back in.
  */
 import { useI18n } from "vue-i18n"
-import { MousePointerClick, Plus, Flag, Route } from "@lucide/vue"
+import { MousePointerClick, Plus, Flag, Route, Swords, UserPlus } from "@lucide/vue"
 import { AppButton } from "@/components/ui"
 
 const emit = defineEmits<{ dismiss: [] }>()
 
 const { t } = useI18n()
 
-/** Four steps, in the order the user has to do them. */
+/** The steps in the order the user meets them; the last two are optional tools. */
 const STEPS = [
   { icon: Plus, key: "add" },
   { icon: Route, key: "connect" },
   { icon: MousePointerClick, key: "configure" },
   { icon: Flag, key: "final" },
+  { icon: Swords, key: "playoff" },
+  { icon: UserPlus, key: "entrants" },
 ] as const
 </script>
 

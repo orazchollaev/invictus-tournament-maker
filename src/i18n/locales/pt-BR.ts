@@ -974,24 +974,37 @@ export default {
         group: "Grupos",
         league: "Pontos Corridos",
         swiss: "Suíço",
-        knockout: "Mata-Mata",
+        knockout: "Mata-mata final",
+        playoff: "Repescagem",
+      },
+      kindHints: {
+        group: "Divisão em grupos; os primeiros colocados avançam",
+        league: "Uma tabela — todos jogam contra todos",
+        swiss: "Uma tabela — cada time enfrenta só alguns adversários",
+        playoff: "Confrontos eliminatórios; os vencedores seguem em frente",
+        knockout: "Chaveamento disputado até o campeão; o ramo termina aqui",
       },
       node: {
         name: "Nome da fase",
         teams: "{count} times",
+        entrants: "+{count} entram direto",
         config: "Configurações",
         final: "Final",
         remove: "Remover fase",
       },
       guide: {
         lead: "Monte o torneio a partir de fases e conecte-as entre si.",
-        add: "Adicione uma fase pelos botões acima — uma fase de grupos, uma tabela, uma rodada suíça ou um mata-mata.",
+        add: "Adicione uma fase pelos botões acima — uma fase de grupos, uma tabela, uma rodada suíça, uma repescagem ou um mata-mata final.",
         connect:
           "Arraste da porta direita de uma fase até a porta esquerda da seguinte. Em uma tela sensível ao toque, toque em uma porta e depois na outra.",
         configure:
           "Abra as Configurações de uma fase para definir seu formato, e a conexão dela para escolher quais colocações avançam.",
         final:
-          "Marque como Final a fase que decide o campeão. Um mata-mata não tem porta de saída — é onde um ramo termina.",
+          "Marque como Final a fase que decide o campeão. Um mata-mata final não tem porta de saída — é onde um ramo termina.",
+        playoff:
+          "Uma repescagem tem uma ou mais rodadas eliminatórias e envia os vencedores adiante — e, com uma segunda conexão, os perdedores para outro lugar.",
+        entrants:
+          "Uma fase posterior pode receber times diretamente: defina quantos nas Configurações dela e escolha-os quando a fase começar.",
         example:
           "Uma estrutura comum: Grupos → Pontos Corridos → Copa. Os grupos enviam os classificados para os pontos corridos, os quatro primeiros vão para a copa, e a copa é a final.",
         dismiss: "Entendi",
@@ -1006,6 +1019,8 @@ export default {
         single: "Colocação {rank}",
         range: "Colocações {from}-{to}",
         teams: "{count} times",
+        winners: "{count} vencedores",
+        losers: "{count} perdedores",
       },
       range: {
         title: "Quem avança",
@@ -1016,6 +1031,8 @@ export default {
         disconnect: "Desconectar",
         groupNote:
           "{from} decide quem avança nas próprias configurações — classificados por grupo, mais os repescados.",
+        winners: "Vencedores",
+        losers: "Perdedores",
       },
       config: {
         intake: "{count} times chegam a esta fase",
@@ -1035,6 +1052,39 @@ export default {
         wildcards: "Repescados",
         wildcardsHint: "Os melhores times que terminam uma colocação abaixo",
         advancing: "{count} times avançam",
+        rounds: "Rodadas",
+        roundsHint: "Cada rodada reduz os times pela metade",
+        playoffAdvancing: "{count} vencedores avançam, {losers} são eliminados",
+        playoffSeeded:
+          "Com cabeças de chave: os melhores enfrentam os piores — 1º contra o último, 2º contra o penúltimo.",
+        playoffRandom: "Aleatório: sorteio livre, qualquer um pode enfrentar qualquer um.",
+      },
+      entrants: {
+        title: "Entradas diretas",
+        count: "Times que entram aqui",
+        countHint: "Escolhidos quando esta fase começa",
+        placement: "No sorteio",
+        placements: {
+          top: "Cabeças de chave",
+          power: "Por força",
+          bottom: "Sem cabeça de chave",
+        },
+        placementHint: {
+          top: "Ficam acima de todos os classificados, como os grandes que entram numa fase posterior.",
+          power: "São ranqueados junto com os classificados pela força do time.",
+          bottom: "Ficam abaixo de todos os classificados.",
+        },
+        entryNote:
+          "Esta é a fase inicial — ela recebe os times do próprio torneio, por isso não tem entradas diretas.",
+        pickTitle: "Quem entra em {phase}?",
+        pickSubtitle: "{count} times entram direto",
+        notEnough: "Só {available} times fora do torneio — são necessários {count}.",
+        start: "Iniciar {phase}",
+      },
+      playoff: {
+        winnersTo: "Vencedores → {phase}",
+        losersTo: "Perdedores → {phase}",
+        placesTo: "Colocações {from}-{to} → {phase}",
       },
       errors: {
         noPhases: "Adicione pelo menos uma fase.",
@@ -1042,7 +1092,8 @@ export default {
         multipleEntry: "Só uma fase pode ser a fase inicial.",
         cycle: "As conexões formam um ciclo.",
         unnamed: "Dê um nome a esta fase.",
-        knockoutHasOutput: "Um mata-mata não pode enviar times adiante.",
+        knockoutHasOutput:
+          "Um mata-mata final não pode enviar times adiante — use uma repescagem para isso.",
         noFinal: "Marque uma fase como final.",
         multipleFinal: "Só uma fase pode ser a final.",
         finalNotTerminal: "A fase final não pode enviar times adiante.",
@@ -1059,10 +1110,19 @@ export default {
         configMismatch: "As configurações desta fase não correspondem ao seu tipo.",
         danglingEdge: "Uma conexão aponta para uma fase que não existe mais.",
         selfEdge: "Uma fase não pode se conectar a si mesma.",
+        playoffIsFinal: "Uma repescagem não coroa ninguém — ela não pode ser a final.",
+        playoffNoOutput: "Conecte os vencedores desta repescagem à próxima fase.",
+        playoffSize:
+          "{intake} times não podem ser emparelhados por igual — o total deve ser múltiplo de {divisor}.",
+        entryHasEntrants:
+          "A fase inicial recebe os times do próprio torneio — entradas diretas são para fases posteriores.",
+        playoffMixedRange:
+          "Este intervalo mistura vencedores e perdedores da repescagem — as posições 1-{winners} são os vencedores.",
       },
       advance: "Avançar para {phase}",
       locked: "Conclua {phase} para desbloquear esta etapa.",
       notStarted: "Esta fase ainda não começou.",
+      newSeasonFailed: "Não foi possível criar a nova temporada: {reason}",
     },
     create: {
       title: "Novo Torneio",
@@ -1682,6 +1742,8 @@ export default {
     semiFinals: "Semifinais",
     quarterFinals: "Quartas de Final",
     roundOf: "{n} avos de final",
+    playoff: "Repescagem",
+    playoffRound: "Repescagem, rodada {n}",
   },
   notFound: {
     message: "Página não encontrada",

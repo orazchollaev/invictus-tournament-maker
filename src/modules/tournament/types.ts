@@ -266,7 +266,7 @@ export interface ManagerState {
  * the engine's group/league/bracket helpers, the match iterator, manager mode
  * and the stats sweep work on a phase without knowing it is one.
  */
-export type PhaseKind = "group" | "league" | "swiss" | "knockout"
+export type PhaseKind = "group" | "league" | "swiss" | "knockout" | "playoff"
 
 /** How a phase's incoming qualifiers are arranged into its fixture. */
 export type PhaseSeedMode = "seeded" | "random"
@@ -330,8 +330,44 @@ export interface PhaseKnockoutConfig {
 }
 
 /**
+ * A play-off: one or more elimination rounds whose survivors move on, rather
+ * than a bracket played down to a champion. The Champions League's knockout
+ * play-off round is the shape — 9th to 24th meet in two-legged ties and the
+ * winners join the top eight in the round of 16.
+ *
+ * Its standing is the winners first, then the losers, so an edge naming places
+ * 1–8 out of a sixteen-team play-off carries the winners and 9–16 the losers.
+ */
+export interface PhasePlayoffConfig {
+  /** Elimination rounds played before the survivors move on. 1 = a single round of ties. */
+  roundCount: number
+  /** seeded = best against worst (1 v 16, 2 v 15 …); random = an open draw. */
+  seedMode: PhaseSeedMode
+  legMode: LegMode
+}
+
+/**
+ * Where teams joining a phase directly sit in its draw, relative to the teams
+ * arriving from earlier phases:
+ * - top: ahead of every qualifier, the way top seeds enter a later round.
+ * - power: everyone ranked together by strength.
+ * - bottom: behind every qualifier.
+ */
+export type EntrantPlacement = "top" | "power" | "bottom"
+
+/**
+ * Teams that join a phase directly instead of qualifying into it. The number
+ * is fixed with the graph, so every size downstream can be checked up front;
+ * which teams they are is picked when the phase starts.
+ */
+export interface PhaseEntrants {
+  count: number
+  placement: EntrantPlacement
+}
+
+/**
  * Discriminated by `kind` so a phase's config can never be read as the wrong
- * shape — the whole point of storing four different sets of options in one
+ * shape — the whole point of storing five different sets of options in one
  * array.
  */
 export type PhaseConfig =
@@ -339,6 +375,7 @@ export type PhaseConfig =
   | { kind: "league"; league: PhaseLeagueConfig }
   | { kind: "swiss"; swiss: PhaseSwissConfig }
   | { kind: "knockout"; knockout: PhaseKnockoutConfig }
+  | { kind: "playoff"; playoff: PhasePlayoffConfig }
 
 /**
  * One connection in the blueprint: which slice of a phase's final standing
@@ -358,7 +395,16 @@ export interface PhaseEdge {
   toPhaseId: string
   fromRank: number
   toRank: number
+  /**
+   * Out of a play-off only: the edge carries its winners or its losers, and the
+   * places follow from the play-off's field size whenever it is measured. The
+   * stored ranks are then only a snapshot — they would go stale the moment the
+   * play-off's intake changed.
+   */
+  carries?: PhaseEdgeCarries
 }
+
+export type PhaseEdgeCarries = "winners" | "losers"
 
 export type PhaseStatus = "pending" | "active" | "done"
 
@@ -383,6 +429,14 @@ export interface TournamentPhase {
   /** Blueprint canvas position. Presentation only. */
   pos: { x: number; y: number }
   config: PhaseConfig
+  /** Teams that join this phase directly. Never set on the entry phase. */
+  entrants?: PhaseEntrants
+  /**
+   * The teams picked for those places. Kept through a reset and into the next
+   * season as the suggestion the picker opens with; they only count as part of
+   * the tournament (`t.teamIds`) once the phase has started.
+   */
+  entrantIds?: string[]
   /** Teams seeded into this phase. Empty until its sources have resolved. */
   teamIds: string[]
   status: PhaseStatus

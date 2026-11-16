@@ -28,6 +28,12 @@ const props = defineProps<{
    * comes from `tournament`, which the detail page hands a phase-scoped view.
    */
   phaseId?: string
+  /**
+   * Always the classic layout. For a custom play-off phase: the double-sided
+   * view mirrors two halves into a final and a champion, which a play-off —
+   * a bracket cut short, whose survivors move on — does not have.
+   */
+  classicOnly?: boolean
 }>()
 
 const { t } = useI18n()
@@ -46,6 +52,7 @@ const isMobileViewport = typeof window !== "undefined" && window.innerWidth <= 6
 const activeBracket = computed(() => {
   // The losers bracket has no mirror image, so the double-sided layout is out.
   if (props.tournament.doubleElim) return BracketDoubleElim
+  if (props.classicOnly) return BracketClassic
   const style = settings.bracketStyle
   if (style === "double-sided") return BracketDoubleSide
   if (style === "classic") return BracketClassic

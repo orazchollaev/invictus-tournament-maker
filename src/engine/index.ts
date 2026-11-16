@@ -256,6 +256,8 @@ export {
   findPhase,
   topoOrder,
   edgeSize,
+  edgeRange,
+  inferPlayoffEdgeSets,
   edgeIntake,
   groupOutputCount,
   phaseOutputCount,
@@ -285,6 +287,17 @@ export {
   customWinnerId,
   isCustomFinished,
   phaseOfMatch,
+  phaseEntrantCount,
+  playoffRoundCount,
+  playoffWinnerCount,
+  playoffSlotOrder,
+  playoffPhaseDraw,
+  phaseSeedMode,
+  entryFieldIds,
+  phaseEntrantsReady,
+  setPhaseEntrants,
+  phaseFieldIds,
+  phaseAwaitsEntrants,
 } from "./customPhases"
 export type { PhaseGraphError } from "./customPhases"
 export {

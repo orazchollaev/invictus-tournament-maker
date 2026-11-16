@@ -6,11 +6,15 @@ import { useTournamentStore } from "@/modules/tournament/store"
 import { useSettingsStore } from "@/modules/settings/store"
 import {
   isCustomFormat,
+  entryFieldIds,
   entryPhases,
   entryPhaseDrawOrder,
   buildPots,
   buildPlayoffPots,
-  incomingQualifierIds,
+  phaseEntrantCount,
+  phaseFieldIds,
+  phaseSeedMode,
+  playoffPhaseDraw,
   computeCrossDrawPlan,
   getLeaguePlayoffData,
   isSwiss,
@@ -85,9 +89,17 @@ export function useTournamentCeremonies(
     return store.canStartPlayoff(t.id)
   })
 
-  const tournamentTeams = computed(() =>
-    allTeams.value.filter((t) => tournament.value?.teamIds.includes(t.id) ?? false)
-  )
+  /**
+   * The field a new season starts from. For a custom tournament that leaves out
+   * the teams that joined a later phase directly — that phase picks its own
+   * entrants again when it starts.
+   */
+  const tournamentTeams = computed(() => {
+    const t = tournament.value
+    if (!t) return []
+    const ids = new Set(isCustomFormat(t) ? entryFieldIds(t) : t.teamIds)
+    return allTeams.value.filter((tm) => ids.has(tm.id))
+  })
 
   const manualSeasonTeams = computed(() => {
     if (pendingOverrideTeamIds.value) {
@@ -181,11 +193,13 @@ export function useTournamentCeremonies(
         return
       }
       // A league entry phase has nothing to reveal — everyone plays everyone.
+      // A play-off entry draws its own pairing, which the season ceremony (with
+      // its team editing) cannot hold fixed, so it seeds itself instead.
       const entryKind = entryPhases(t.phases ?? [], t.phaseEdges ?? [])[0]?.kind
-      if (settings.drawCeremony && entryKind && entryKind !== "league") {
+      if (settings.drawCeremony && entryKind && entryKind !== "league" && entryKind !== "playoff") {
         openSeasonCeremony("seeded", false)
       } else {
-        startNewLeagueSeason(t.teamIds)
+        startNewLeagueSeason(entryFieldIds(t))
       }
       return
     }
@@ -239,12 +253,7 @@ export function useTournamentCeremonies(
       ? {
           kind: entry.kind === "group" ? "group" : entry.kind === "swiss" ? "swiss" : "bracket",
           teams: tournamentTeams.value,
-          drawMode:
-            entryCfg?.kind === "group"
-              ? entryCfg.group.seedMode
-              : entryCfg?.kind === "knockout"
-                ? entryCfg.knockout.seedMode
-                : drawMode,
+          drawMode: phaseSeedMode(entry) ?? drawMode,
           groupCount: entryCfg?.kind === "group" ? entryCfg.group.groupCount : undefined,
           swiss:
             entryCfg?.kind === "swiss"
@@ -484,17 +493,14 @@ export function useTournamentCeremonies(
     const phase = t.phases?.find((p) => p.id === phaseId)
     if (!phase || phase.kind === "league") return false
 
-    const ids = new Set(incomingQualifierIds(t, phaseId))
+    // The qualifiers plus anyone joining the phase directly, in seeding order.
+    const fieldIds = phaseFieldIds(t, phaseId, allTeams.value)
+    const ids = new Set(fieldIds)
     const teams = allTeams.value.filter((tm) => ids.has(tm.id))
     if (teams.length < 2) return false
 
     const cfg = phase.config
-    const drawMode: DrawMode =
-      cfg.kind === "group"
-        ? cfg.group.seedMode
-        : cfg.kind === "knockout"
-          ? cfg.knockout.seedMode
-          : "seeded"
+    const drawMode: DrawMode = phaseSeedMode(phase) ?? "seeded"
 
     const ctx: CeremonyContext = {
       kind: phase.kind === "group" ? "group" : phase.kind === "swiss" ? "swiss" : "bracket",
@@ -517,26 +523,35 @@ export function useTournamentCeremonies(
     // not by power — "Group Winners" and "Runners-up" are the pots the user
     // expects to see, and buildPlayoffPots already builds exactly those from a
     // set of groups. Handing it a view of the source phase is all that takes.
+    //
+    // Direct entrants are in no group, so with any of them the pots fall back
+    // to the ordinary power split.
     const groupSource =
-      phase.kind === "knockout" && drawMode === "seeded"
+      phase.kind === "knockout" && drawMode === "seeded" && !phaseEntrantCount(phase)
         ? knockoutGroupSource(t, phaseId)
         : undefined
-    ceremonyPots.value = groupSource
-      ? buildPlayoffPots(
-          {
-            ...t,
-            groups: groupSource.groups,
-            qualifiersPerGroup:
-              groupSource.config.kind === "group"
-                ? groupSource.config.group.qualifiersPerGroup
-                : undefined,
-            wildcardCount:
-              groupSource.config.kind === "group" ? groupSource.config.group.wildcardCount : 0,
-          },
-          allTeams.value
-        )
-      : buildPots(ctx)
-    ceremonyFixedPlan.value = undefined
+    // A play-off pairs without byes, which the ceremony's own bracket draw
+    // cannot do, so the phase works out its pairing and the ceremony reveals it.
+    const playoffDraw =
+      phase.kind === "playoff" ? playoffPhaseDraw(phase, fieldIds, allTeams.value) : undefined
+    ceremonyPots.value = playoffDraw
+      ? playoffDraw.pots
+      : groupSource
+        ? buildPlayoffPots(
+            {
+              ...t,
+              groups: groupSource.groups,
+              qualifiersPerGroup:
+                groupSource.config.kind === "group"
+                  ? groupSource.config.group.qualifiersPerGroup
+                  : undefined,
+              wildcardCount:
+                groupSource.config.kind === "group" ? groupSource.config.group.wildcardCount : 0,
+            },
+            allTeams.value
+          )
+        : buildPots(ctx)
+    ceremonyFixedPlan.value = playoffDraw?.plan
     ceremonySeasonOpts.value = undefined
     ceremonyPhaseId.value = phaseId
     ceremonyAction.value = "phase"
@@ -545,12 +560,36 @@ export function useTournamentCeremonies(
     return true
   }
 
-  /** The header's Advance button for a custom tournament. */
-  function onAdvancePhase(phaseId: string) {
+  /** The phase whose direct entrants are being picked, while the picker is open. */
+  const entrantsPhaseId = ref<string | null>(null)
+
+  function startPhase(phaseId: string) {
     const t = tournament.value
     if (!t) return
     if (settings.drawCeremony && openPhaseCeremony(phaseId)) return
     store.advancePhase(t.id, phaseId)
+  }
+
+  /**
+   * The header's Advance button for a custom tournament. A phase that takes
+   * teams directly asks who they are first — every time, even with last
+   * season's pick on hand, since that pick is only the suggestion it opens with.
+   */
+  function onAdvancePhase(phaseId: string) {
+    const phase = tournament.value?.phases?.find((p) => p.id === phaseId)
+    if (phase && phaseEntrantCount(phase) > 0) {
+      entrantsPhaseId.value = phaseId
+      return
+    }
+    startPhase(phaseId)
+  }
+
+  function onEntrantsConfirm(teamIds: string[]) {
+    const t = tournament.value
+    const phaseId = entrantsPhaseId.value
+    entrantsPhaseId.value = null
+    if (!t || !phaseId) return
+    if (store.setPhaseEntrants(t.id, phaseId, teamIds)) startPhase(phaseId)
   }
 
   function onAdvance() {
@@ -601,6 +640,8 @@ export function useTournamentCeremonies(
     handleQuickGroupDraw,
     onAdvance,
     onAdvancePhase,
+    entrantsPhaseId,
+    onEntrantsConfirm,
     handlePlayoffManualConfirm,
   }
 }

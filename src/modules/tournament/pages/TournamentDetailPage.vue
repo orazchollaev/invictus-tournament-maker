@@ -30,7 +30,7 @@ import {
 } from "@/engine"
 import { phaseTournamentView } from "../utils/phaseView"
 import { ManagerTeamPanel, ManagerTeamPickerModal } from "../components/manager"
-import { PhasePanel } from "../components/phases"
+import { PhaseEntrantsModal, PhasePanel } from "../components/phases"
 import { hasPendingManagedFixture } from "../utils/managerFixtures"
 import { useTournamentDetail } from "../composables/useTournamentDetail"
 import { useTournamentTabs } from "../composables/useTournamentTabs"
@@ -168,8 +168,15 @@ const {
   handleQuickGroupDraw,
   onAdvance,
   onAdvancePhase,
+  entrantsPhaseId,
+  onEntrantsConfirm,
   handlePlayoffManualConfirm,
 } = useTournamentCeremonies(tournament, allTeams, startNewSeason, startNewLeagueSeason, isMultiTier)
+
+/** The phase whose direct entrants are being picked, while that picker is open. */
+const entrantsPhase = computed(() =>
+  tournament.value?.phases?.find((p) => p.id === entrantsPhaseId.value)
+)
 
 const allGroupsDone = computed(
   () => tournament.value?.groups?.every((g) => g.matches.every((m) => m.result !== null)) ?? false
@@ -483,6 +490,15 @@ const showStartPlayoffButton = computed(
       @complete="onCeremonyComplete"
       @use-old-draw="onCeremonyUseOldDraw"
       @cancel="showCeremony = false"
+    />
+
+    <PhaseEntrantsModal
+      v-if="entrantsPhase && tournament"
+      :tournament="tournament"
+      :phase="entrantsPhase"
+      :all-teams="allTeams"
+      @confirm="onEntrantsConfirm"
+      @close="entrantsPhaseId = null"
     />
 
     <NewSeasonRelegationModal

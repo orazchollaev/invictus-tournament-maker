@@ -301,6 +301,39 @@ describe("phase graphs", () => {
     }
   })
 
+  it("keeps a play-off phase and repairs a broken round count", () => {
+    const raw = customRaw()
+    const phases = raw.phases as Record<string, unknown>[]
+    phases[1] = {
+      ...phases[1],
+      kind: "playoff",
+      isFinal: false,
+      config: { kind: "playoff", playoff: { roundCount: "two", seedMode: "odd", legMode: 9 } },
+    }
+    const cfg = normalizeTournament(raw)!.phases![1].config
+    expect(cfg).toEqual({
+      kind: "playoff",
+      playoff: { roundCount: 1, seedMode: "seeded", legMode: "single" },
+    })
+  })
+
+  it("keeps a phase's direct entrants, dropping an empty or broken setting", () => {
+    const raw = customRaw()
+    const phases = raw.phases as Record<string, unknown>[]
+    phases[1].entrants = { count: 4, placement: "power" }
+    phases[1].entrantIds = ["x", 3, "y"]
+    let t = normalizeTournament(raw)!
+    expect(t.phases![1].entrants).toEqual({ count: 4, placement: "power" })
+    expect(t.phases![1].entrantIds).toEqual(["x", "y"])
+
+    phases[1].entrants = { count: 2, placement: "sideways" }
+    t = normalizeTournament(raw)!
+    expect(t.phases![1].entrants).toEqual({ count: 2, placement: "top" })
+
+    phases[1].entrants = { count: 0, placement: "top" }
+    expect(normalizeTournament(raw)!.phases![1].entrants).toBeUndefined()
+  })
+
   it("drops a phase whose config is for a different kind", () => {
     const raw = customRaw()
     const phases = raw.phases as Record<string, unknown>[]

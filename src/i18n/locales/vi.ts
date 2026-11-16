@@ -971,24 +971,37 @@ export default {
         group: "Vòng bảng",
         league: "League",
         swiss: "Swiss",
-        knockout: "Loại trực tiếp",
+        knockout: "Loại trực tiếp chung kết",
+        playoff: "Vòng play-off",
+      },
+      kindHints: {
+        group: "Chia thành các bảng; các đội đứng đầu đi tiếp",
+        league: "Một bảng xếp hạng — tất cả gặp nhau",
+        swiss: "Một bảng xếp hạng — mỗi đội chỉ gặp một số đối thủ",
+        playoff: "Các cặp đấu loại; đội thắng đi tiếp",
+        knockout: "Nhánh đấu đến khi có nhà vô địch; nhánh kết thúc tại đây",
       },
       node: {
         name: "Tên giai đoạn",
         teams: "{count} đội",
+        entrants: "+{count} vào thẳng",
         config: "Cài đặt",
         final: "Chung kết",
         remove: "Xóa giai đoạn",
       },
       guide: {
         lead: "Xây dựng giải đấu từ các giai đoạn và nối chúng với nhau.",
-        add: "Thêm giai đoạn bằng các nút phía trên — vòng bảng, bảng xếp hạng, vòng Swiss hoặc loại trực tiếp.",
+        add: "Thêm giai đoạn bằng các nút phía trên — vòng bảng, bảng xếp hạng, vòng Swiss, vòng play-off hoặc loại trực tiếp chung kết.",
         connect:
           "Kéo từ cổng bên phải của một giai đoạn tới cổng bên trái của giai đoạn tiếp theo. Trên màn hình cảm ứng, chạm vào một cổng rồi chạm cổng kia.",
         configure:
           "Mở Cài đặt của giai đoạn để chọn cấu trúc, và mở kết nối để chọn những thứ hạng được đi tiếp.",
         final:
-          "Đánh dấu giai đoạn quyết định nhà vô địch là Chung kết. Loại trực tiếp không có cổng ra — đó là nơi một nhánh kết thúc.",
+          "Đánh dấu giai đoạn quyết định nhà vô địch là Chung kết. Loại trực tiếp chung kết không có cổng ra — đó là nơi một nhánh kết thúc.",
+        playoff:
+          "Vòng play-off gồm một hoặc nhiều lượt đấu loại, đưa đội thắng đi tiếp — và với kết nối thứ hai, đưa đội thua sang nơi khác.",
+        entrants:
+          "Một giai đoạn sau có thể nhận đội trực tiếp: đặt số lượng trong Cài đặt của giai đoạn đó và chọn đội khi giai đoạn bắt đầu.",
         example:
           "Một cấu trúc phổ biến: Vòng bảng → League → Cúp. Vòng bảng đưa các đội đi tiếp vào league, top 4 league vào cúp, và cúp là chung kết.",
         dismiss: "Đã hiểu",
@@ -1003,6 +1016,8 @@ export default {
         single: "Hạng {rank}",
         range: "Hạng {from}-{to}",
         teams: "{count} đội",
+        winners: "{count} đội thắng",
+        losers: "{count} đội thua",
       },
       range: {
         title: "Đội đi tiếp",
@@ -1013,6 +1028,8 @@ export default {
         disconnect: "Ngắt kết nối",
         groupNote:
           "{from} tự quyết định đội đi tiếp trong cài đặt riêng — số đội đi tiếp mỗi bảng, cộng suất đặc cách.",
+        winners: "Đội thắng",
+        losers: "Đội thua",
       },
       config: {
         intake: "{count} đội vào giai đoạn này",
@@ -1032,6 +1049,39 @@ export default {
         wildcards: "Suất đặc cách",
         wildcardsHint: "Các đội tốt nhất trong số đội xếp ngay dưới một bậc",
         advancing: "{count} đội đi tiếp",
+        rounds: "Số vòng",
+        roundsHint: "Mỗi vòng giảm một nửa số đội",
+        playoffAdvancing: "{count} đội thắng đi tiếp, {losers} đội bị loại",
+        playoffSeeded:
+          "Xếp hạt giống: đội mạnh nhất gặp đội yếu nhất — hạng 1 gặp hạng cuối, hạng 2 gặp hạng áp chót.",
+        playoffRandom: "Ngẫu nhiên: bốc thăm tự do, đội nào cũng có thể gặp nhau.",
+      },
+      entrants: {
+        title: "Đội vào thẳng",
+        count: "Số đội vào tại đây",
+        countHint: "Được chọn khi giai đoạn này bắt đầu",
+        placement: "Khi bốc thăm",
+        placements: {
+          top: "Hạt giống",
+          power: "Theo sức mạnh",
+          bottom: "Không hạt giống",
+        },
+        placementHint: {
+          top: "Các đội này được xếp trên mọi đội vượt qua vòng loại, giống như các đội mạnh vào thẳng vòng sau.",
+          power: "Các đội này được xếp hạng cùng các đội vượt qua vòng loại theo sức mạnh.",
+          bottom: "Các đội này được xếp dưới mọi đội vượt qua vòng loại.",
+        },
+        entryNote:
+          "Đây là giai đoạn khởi đầu — nó nhận các đội của chính giải đấu, nên không có đội vào thẳng.",
+        pickTitle: "Đội nào vào {phase}?",
+        pickSubtitle: "{count} đội vào thẳng",
+        notEnough: "Chỉ có {available} đội ngoài giải đấu — cần {count} đội.",
+        start: "Bắt đầu {phase}",
+      },
+      playoff: {
+        winnersTo: "Đội thắng → {phase}",
+        losersTo: "Đội thua → {phase}",
+        placesTo: "Hạng {from}-{to} → {phase}",
       },
       errors: {
         noPhases: "Thêm ít nhất một giai đoạn.",
@@ -1039,7 +1089,8 @@ export default {
         multipleEntry: "Chỉ một giai đoạn được là giai đoạn bắt đầu.",
         cycle: "Các kết nối tạo thành vòng lặp.",
         unnamed: "Hãy đặt tên cho giai đoạn này.",
-        knockoutHasOutput: "Loại trực tiếp không thể chuyển đội đi tiếp.",
+        knockoutHasOutput:
+          "Loại trực tiếp chung kết không thể chuyển đội đi tiếp — hãy dùng vòng play-off cho việc đó.",
         noFinal: "Đánh dấu một giai đoạn là chung kết.",
         multipleFinal: "Chỉ một giai đoạn được là chung kết.",
         finalNotTerminal: "Giai đoạn chung kết không thể chuyển đội đi tiếp.",
@@ -1056,10 +1107,18 @@ export default {
         configMismatch: "Cài đặt của giai đoạn này không khớp với loại của nó.",
         danglingEdge: "Một kết nối trỏ tới giai đoạn không còn tồn tại.",
         selfEdge: "Một giai đoạn không thể kết nối với chính nó.",
+        playoffIsFinal: "Vòng play-off không xác định nhà vô địch — không thể là chung kết.",
+        playoffNoOutput: "Hãy nối các đội thắng của vòng play-off này với giai đoạn tiếp theo.",
+        playoffSize: "{intake} đội không thể ghép cặp đều — số đội phải là bội số của {divisor}.",
+        entryHasEntrants:
+          "Giai đoạn khởi đầu nhận các đội của chính giải đấu — đội vào thẳng chỉ dành cho các giai đoạn sau.",
+        playoffMixedRange:
+          "Khoảng này trộn đội thắng và đội thua của vòng play-off — vị trí 1-{winners} là các đội thắng.",
       },
       advance: "Chuyển sang {phase}",
       locked: "Hoàn thành {phase} để mở khóa giai đoạn này.",
       notStarted: "Giai đoạn này chưa bắt đầu.",
+      newSeasonFailed: "Không thể tạo mùa giải mới: {reason}",
     },
     create: {
       title: "Giải đấu mới",
@@ -1671,6 +1730,8 @@ export default {
     semiFinals: "Bán kết",
     quarterFinals: "Tứ kết",
     roundOf: "Vòng {n} đội",
+    playoff: "Vòng play-off",
+    playoffRound: "Vòng play-off {n}",
   },
   notFound: {
     message: "Không tìm thấy trang",

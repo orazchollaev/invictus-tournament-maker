@@ -5,7 +5,14 @@
 // so the rules the canvas enforces and the rules a created tournament is built
 // from are the same rules, checked in one place.
 import { computed, ref, type Ref } from "vue"
-import type { PhaseConfig, PhaseEdge, PhaseKind, TournamentPhase } from "@/modules/tournament/types"
+import type {
+  PhaseConfig,
+  PhaseEdge,
+  PhaseEdgeCarries,
+  PhaseEntrants,
+  PhaseKind,
+  TournamentPhase,
+} from "@/modules/tournament/types"
 import {
   createPhase,
   createPhaseEdge,
@@ -89,6 +96,17 @@ export function useCustomPhaseGraph(teamCount: Ref<number>) {
     if (phase) phase.config = config
   }
 
+  /** Sets how many teams join a phase directly; none clears it. */
+  function setEntrants(phaseId: string, entrants?: PhaseEntrants) {
+    const phase = phases.value.find((p) => p.id === phaseId)
+    if (!phase) return
+    if (entrants && entrants.count > 0) phase.entrants = { ...entrants }
+    else {
+      delete phase.entrants
+      delete phase.entrantIds
+    }
+  }
+
   /**
    * Connects two phases, defaulting the range to the places not already
    * claimed by another edge out of the same source — so a second connection
@@ -117,6 +135,21 @@ export function useCustomPhaseGraph(teamCount: Ref<number>) {
       .filter((e) => e.fromPhaseId === fromPhaseId)
       .reduce((max, e) => Math.max(max, e.toRank), 0)
     const from = claimed + 1
+
+    // A play-off sends on its winners, then — on a second connection — its
+    // losers. Those are the two sets it produces, so they are the defaults, and
+    // they are recorded as sets rather than place numbers: the play-off's own
+    // intake may not even be wired yet, and numbers taken now would go stale.
+    if (source?.kind === "playoff") {
+      const hasWinners = edges.value.some(
+        (e) => e.fromPhaseId === fromPhaseId && e.carries === "winners"
+      )
+      const edge = createPhaseEdge(fromPhaseId, toPhaseId, 1, 1)
+      edge.carries = hasWinners ? "losers" : "winners"
+      edges.value.push(edge)
+      return edge
+    }
+
     const to = Math.max(from, Math.min(from + 1, available || from + 1))
 
     const edge = createPhaseEdge(fromPhaseId, toPhaseId, from, to)
@@ -128,16 +161,27 @@ export function useCustomPhaseGraph(teamCount: Ref<number>) {
     edges.value = edges.value.filter((e) => e.id !== edgeId)
   }
 
-  function setRange(edgeId: string, fromRank: number, toRank: number) {
+  /**
+   * Sets which places an edge carries. `carries` marks a play-off edge as its
+   * winners or losers — places that then follow the play-off's size — and
+   * leaving it out makes the range a fixed one the user typed.
+   */
+  function setRange(edgeId: string, fromRank: number, toRank: number, carries?: PhaseEdgeCarries) {
     const edge = edges.value.find((e) => e.id === edgeId)
     if (!edge) return
     edge.fromRank = Math.max(1, Math.round(fromRank))
     edge.toRank = Math.max(edge.fromRank, Math.round(toRank))
+    if (carries) edge.carries = carries
+    else delete edge.carries
   }
 
   /** Replaces the whole draft — used when reopening the modal on an existing one. */
   function load(draft: PhaseGraphDraft) {
-    phases.value = draft.phases.map((p) => ({ ...p, pos: { ...p.pos } }))
+    phases.value = draft.phases.map((p) => ({
+      ...p,
+      pos: { ...p.pos },
+      ...(p.entrants ? { entrants: { ...p.entrants } } : {}),
+    }))
     edges.value = draft.phaseEdges.map((e) => ({ ...e }))
   }
 
@@ -147,6 +191,8 @@ export function useCustomPhaseGraph(teamCount: Ref<number>) {
         ...p,
         pos: { ...p.pos },
         config: JSON.parse(JSON.stringify(p.config)) as PhaseConfig,
+        ...(p.entrants ? { entrants: { ...p.entrants } } : {}),
+        ...(p.entrantIds ? { entrantIds: [...p.entrantIds] } : {}),
         teamIds: [],
         status: "pending" as const,
       })),
@@ -172,6 +218,7 @@ export function useCustomPhaseGraph(teamCount: Ref<number>) {
     setFinal,
     movePhase,
     setConfig,
+    setEntrants,
     connect,
     disconnect,
     setRange,

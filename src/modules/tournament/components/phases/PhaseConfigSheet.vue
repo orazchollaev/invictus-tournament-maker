@@ -15,14 +15,22 @@ import { computed, ref, watch } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppSheet, AppButton, AppStepper, AppButtonGroup, AppToggle } from "@/components/ui"
 import type {
+  EntrantPlacement,
   KnockoutStage,
   LegMode,
   PhaseConfig,
+  PhaseEntrants,
   PhaseSeedMode,
   Tiebreaker,
   TournamentPhase,
 } from "@/modules/tournament/types"
-import { clampSwissOpponentCount, legModeToCount, PHASE_MIN_TEAMS } from "@/engine"
+import {
+  clampSwissOpponentCount,
+  legModeToCount,
+  phaseEntrantCount,
+  PHASE_MIN_TEAMS,
+} from "@/engine"
+import PhaseEntrantsFields from "./PhaseEntrantsFields.vue"
 import { useLegOptions } from "@/modules/tournament/composables/useLegOptions"
 import { useGroupSizeHint } from "@/modules/tournament/composables/useGroupSizeHint"
 import {
@@ -37,9 +45,11 @@ const props = defineProps<{
   intake: number
   /** View-only: opened from a locked (already-drawn) tournament's settings. No Save. */
   readonly?: boolean
+  /** The starting phase takes the tournament's own field: no direct entrants there. */
+  isEntry?: boolean
 }>()
 
-const emit = defineEmits<{ save: [PhaseConfig]; close: [] }>()
+const emit = defineEmits<{ save: [PhaseConfig, PhaseEntrants | undefined]; close: [] }>()
 
 const STAGE_LABEL_KEYS: Record<KnockoutStage, string> = {
   r64: "tournament.settingsPage.legsPerMatch.r64",
@@ -50,7 +60,7 @@ const STAGE_LABEL_KEYS: Record<KnockoutStage, string> = {
 }
 
 const { t } = useI18n()
-const { multiLegOptions, leagueLegOptions } = useLegOptions()
+const { legOptions, multiLegOptions, leagueLegOptions } = useLegOptions()
 const sheetRef = ref<InstanceType<typeof AppSheet>>()
 
 // Local draft, one flat set of refs across all four kinds — only the fields of
@@ -135,7 +145,32 @@ const roundLegModes = ref<Record<KnockoutStage, LegMode>>(
   ) as Record<KnockoutStage, LegMode>
 )
 
-const teamCount = computed(() => Math.max(props.intake, PHASE_MIN_TEAMS[props.phase.kind]))
+const playoffRounds = ref(cfg.kind === "playoff" ? cfg.playoff.roundCount : 1)
+const playoffSeedMode = ref<PhaseSeedMode>(cfg.kind === "playoff" ? cfg.playoff.seedMode : "seeded")
+const playoffLegMode = ref<LegMode>(cfg.kind === "playoff" ? cfg.playoff.legMode : "double")
+
+const entrantCount = ref(phaseEntrantCount(props.phase))
+const entrantPlacement = ref<EntrantPlacement>(props.phase.entrants?.placement ?? "top")
+
+/**
+ * The intake as it will be once this draft is saved. The prop counts the
+ * phase's saved entrants, so a change to that number here has to be reflected
+ * straight away — every limit below is measured against it.
+ */
+const draftIntake = computed(
+  () => props.intake - phaseEntrantCount(props.phase) + (props.isEntry ? 0 : entrantCount.value)
+)
+
+const teamCount = computed(() => Math.max(draftIntake.value, PHASE_MIN_TEAMS[props.phase.kind]))
+
+/** Each round halves the field, so the rounds it can hold are its whole halvings. */
+const maxPlayoffRounds = computed(() => Math.max(1, Math.floor(Math.log2(teamCount.value))))
+watch(maxPlayoffRounds, (max) => {
+  playoffRounds.value = Math.min(playoffRounds.value, max)
+})
+const playoffDivisor = computed(() => 2 ** playoffRounds.value)
+const playoffFits = computed(() => draftIntake.value % playoffDivisor.value === 0)
+const playoffWinners = computed(() => Math.floor(draftIntake.value / playoffDivisor.value))
 
 /** Round rows shown for a knockout phase, same rule the create-time modal
  *  uses: derived from how many teams actually reach the bracket. */
@@ -251,6 +286,16 @@ function build(): PhaseConfig {
       },
     }
   }
+  if (props.phase.kind === "playoff") {
+    return {
+      kind: "playoff",
+      playoff: {
+        roundCount: Math.max(1, Math.min(playoffRounds.value, maxPlayoffRounds.value)),
+        seedMode: playoffSeedMode.value,
+        legMode: playoffLegMode.value,
+      },
+    }
+  }
   return {
     kind: "knockout",
     knockout: {
@@ -266,8 +311,13 @@ function build(): PhaseConfig {
   }
 }
 
+function buildEntrants(): PhaseEntrants | undefined {
+  if (props.isEntry || entrantCount.value <= 0) return undefined
+  return { count: entrantCount.value, placement: entrantPlacement.value }
+}
+
 function handleSave() {
-  emit("save", build())
+  emit("save", build(), buildEntrants())
   sheetRef.value?.close()
 }
 </script>
@@ -278,7 +328,7 @@ function handleSave() {
   <AppSheet
     ref="sheetRef"
     :title="phase.name"
-    :subtitle="t('tournament.phases.config.intake', { count: intake })"
+    :subtitle="t('tournament.phases.config.intake', { count: draftIntake })"
     max-height="min(86vh, 720px)"
     max-height-mobile="86vh"
     @close="emit('close')"
@@ -390,6 +440,55 @@ function handleSave() {
         </div>
       </template>
 
+      <template v-else-if="phase.kind === 'playoff'">
+        <div class="form-card">
+          <div class="form-section-title">{{ t("tournament.phases.config.shape") }}</div>
+          <div class="form-rows">
+            <AppStepper
+              v-model="playoffRounds"
+              :label="t('tournament.phases.config.rounds')"
+              :hint="t('tournament.phases.config.roundsHint')"
+              :min="1"
+              :max="maxPlayoffRounds"
+            />
+            <div class="form-row">
+              <span class="form-label form-label--md">
+                {{ t("tournament.phases.config.seedMode") }}
+              </span>
+              <AppButtonGroup v-model="playoffSeedMode" :options="seedModeOptions" />
+            </div>
+            <div class="form-row">
+              <span class="form-label form-label--md">
+                {{ t("tournament.phases.config.legs") }}
+              </span>
+              <AppButtonGroup v-model="playoffLegMode" :options="legOptions" />
+            </div>
+          </div>
+          <p class="phase-config-note">
+            {{
+              playoffFits
+                ? t("tournament.phases.config.playoffAdvancing", {
+                    count: playoffWinners,
+                    losers: draftIntake - playoffWinners,
+                  })
+                : t("tournament.phases.errors.playoffSize", {
+                    intake: draftIntake,
+                    divisor: playoffDivisor,
+                  })
+            }}
+          </p>
+          <p class="phase-config-note">
+            {{
+              t(
+                playoffSeedMode === "seeded"
+                  ? "tournament.phases.config.playoffSeeded"
+                  : "tournament.phases.config.playoffRandom"
+              )
+            }}
+          </p>
+        </div>
+      </template>
+
       <template v-else>
         <div class="form-card">
           <div class="form-section-title">{{ t("tournament.phases.config.shape") }}</div>
@@ -450,7 +549,8 @@ function handleSave() {
         </div>
       </template>
 
-      <template v-if="phase.kind !== 'knockout'">
+      <!-- Ties are settled on the pitch in a knockout or a play-off: no table, no points. -->
+      <template v-if="phase.kind !== 'knockout' && phase.kind !== 'playoff'">
         <TiebreakerField v-model="tiebreaker" />
         <ScoringFields
           v-model:win-points="winPoints"
@@ -458,6 +558,13 @@ function handleSave() {
           v-model:loss-points="lossPoints"
         />
       </template>
+
+      <PhaseEntrantsFields
+        v-if="!isEntry"
+        v-model:count="entrantCount"
+        v-model:placement="entrantPlacement"
+      />
+      <p v-else class="phase-config-note">{{ t("tournament.phases.entrants.entryNote") }}</p>
     </div>
 
     <template v-if="!readonly" #footer>

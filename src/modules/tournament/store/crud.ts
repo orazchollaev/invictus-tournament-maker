@@ -21,6 +21,7 @@ import {
   isCustomFormat,
   createCustomTournament,
   clonePhaseGraph,
+  entryFieldIds,
   entryPhases,
   resetPhase,
   clearPhaseResults,
@@ -191,7 +192,10 @@ export function useCrudActions(
     const t = tournaments.value.find((t) => t.id === id)
     if (!t || !t.winnerId) return
     const allTeams = getTeams()
-    const effectiveTeamIds = overrideTeamIds ?? t.teamIds
+    // A custom tournament's list also holds the teams that joined a later phase
+    // directly. They are not part of next season's starting field — their phase
+    // asks for its entrants again when it starts — so only the field carries on.
+    const effectiveTeamIds = overrideTeamIds ?? (isCustomFormat(t) ? entryFieldIds(t) : t.teamIds)
     const selected = allTeams.filter((tm) => effectiveTeamIds.includes(tm.id))
     const season =
       tournaments.value
@@ -441,7 +445,9 @@ export function useCrudActions(
       const entry = entryPhases(t.phases ?? [], t.phaseEdges ?? [])[0]
       for (const phase of t.phases ?? []) {
         if (phase === entry) continue
-        resetPhase(phase)
+        // Passing the tournament takes the phase's direct entrants back out of
+        // its field: they joined when the phase started, which is now undone.
+        resetPhase(phase, t)
       }
       // The entry phase keeps the draw it was given and only loses its results —
       // rebuilding it would redraw the groups, which resetting results in every

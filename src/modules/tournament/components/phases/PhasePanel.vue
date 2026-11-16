@@ -15,7 +15,7 @@ import { useI18n } from "vue-i18n"
 import type { Team } from "@/modules/teams/types"
 import type { Tournament, TournamentPhase } from "@/modules/tournament/types"
 import { AppSubTabBar } from "@/components/ui"
-import { phaseDestinations } from "@/engine"
+import { phaseDestinations, playoffWinnerCount } from "@/engine"
 import { phaseTournamentView } from "@/modules/tournament/utils/phaseView"
 import { BracketPanel } from "@/modules/tournament/components/bracket"
 import { GroupStage, WildcardRankings } from "@/modules/tournament/components/group"
@@ -61,6 +61,29 @@ const bands = computed(() => {
   }))
 })
 
+/**
+ * Where a play-off sends its two sets of teams. A bracket has no table to tint,
+ * so this is said in a line above it instead.
+ */
+const playoffRoutes = computed(() => {
+  const p = phase.value
+  if (!p || p.kind !== "playoff") return []
+  const winners = playoffWinnerCount(p, p.teamIds.length)
+  return phaseDestinations(props.tournament, p.id).map((d) => {
+    const key =
+      d.fromRank === 1 && d.toRank === winners
+        ? "winnersTo"
+        : d.fromRank === winners + 1 && d.toRank === p.teamIds.length
+          ? "losersTo"
+          : "placesTo"
+    return t(`tournament.phases.playoff.${key}`, {
+      phase: d.target.name,
+      from: d.fromRank,
+      to: d.toRank,
+    })
+  })
+})
+
 /** The bottom places this league phase drops out of the tournament. */
 const relegationCount = computed(() => {
   const cfg = phase.value?.config
@@ -98,13 +121,21 @@ const groupView = ref<"groups" | "wildcards">("groups")
       </div>
     </template>
 
-    <BracketPanel
-      v-else-if="phase.kind === 'knockout'"
-      :tournament="view"
-      :teams="teams"
-      :phase-id="phase.id"
-      :title="phase.name"
-    />
+    <template v-else-if="phase.kind === 'knockout' || phase.kind === 'playoff'">
+      <p v-if="playoffRoutes.length" class="playoff-routes">
+        <span v-for="(route, i) in playoffRoutes" :key="i">{{ route }}</span>
+      </p>
+      <!-- A play-off is a bracket cut short: the classic layout, which shows its
+           rounds left to right and never draws a champion at the end. -->
+      <BracketPanel
+        class="phase-bracket"
+        :tournament="view"
+        :teams="teams"
+        :phase-id="phase.id"
+        :title="phase.name"
+        :classic-only="phase.kind === 'playoff'"
+      />
+    </template>
 
     <LeagueView
       v-else
@@ -137,6 +168,21 @@ const groupView = ref<"groups" | "wildcards">("groups")
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+/* Takes what the routes line leaves, rather than a full 100% on top of it. */
+.phase-bracket {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.playoff-routes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-3);
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
 }
 
 .locked-panel {

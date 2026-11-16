@@ -20,7 +20,7 @@ import type {
 } from "../modules/tournament/types"
 import { randomSeed, uid } from "./utils"
 import { clampSwissOpponentCount } from "./swiss"
-import { buildPhase, entryPhases, isPhaseGraphValid } from "./customPhases"
+import { buildPhase, entryPhases, inferPlayoffEdgeSets, isPhaseGraphValid } from "./customPhases"
 
 export interface PhaseScoringDefaults {
   tiebreaker?: Tiebreaker
@@ -82,6 +82,10 @@ export function defaultPhaseConfig(
         lossPoints,
       },
     }
+  }
+  if (kind === "playoff") {
+    // One round of two-legged ties is what a play-off round almost always is.
+    return { kind: "playoff", playoff: { roundCount: 1, seedMode: "seeded", legMode: "double" } }
   }
   return {
     kind: "knockout",
@@ -198,8 +202,16 @@ export function clonePhaseGraph(t: Tournament): {
     // config is plain numbers, strings and records, so the round trip is both
     // safe and total.
     config: JSON.parse(JSON.stringify(p.config)),
+    ...(p.entrants ? { entrants: { ...p.entrants } } : {}),
+    // Last season's direct entrants come back as the picker's suggestion, not
+    // as a decision: the new season's phase still asks before it starts.
+    ...(p.entrantIds?.length ? { entrantIds: [...p.entrantIds] } : {}),
     teamIds: [],
     status: "pending" as const,
   }))
-  return { phases, phaseEdges: (t.phaseEdges ?? []).map((e) => ({ ...e })) }
+  const phaseEdges = (t.phaseEdges ?? []).map((e) => ({ ...e }))
+  // A graph drawn before play-off edges named their set would no longer pass
+  // validation, and the new season would silently not be built.
+  inferPlayoffEdgeSets(phases, phaseEdges)
+  return { phases, phaseEdges }
 }

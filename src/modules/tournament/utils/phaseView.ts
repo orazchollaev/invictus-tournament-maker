@@ -38,7 +38,7 @@ export function phaseTournamentView(t: Tournament, phase: TournamentPhase): Tour
         ? "swiss"
         : phase.kind === "group"
           ? "group+bracket"
-          : phase.kind === "knockout"
+          : phase.kind === "knockout" || phase.kind === "playoff"
             ? "bracket"
             : "league",
 

@@ -975,24 +975,37 @@ export default {
         group: "Grupos",
         league: "Liga",
         swiss: "Suíço",
-        knockout: "Eliminatória",
+        knockout: "Eliminatória final",
+        playoff: "Barragem",
+      },
+      kindHints: {
+        group: "Divisão em grupos; os primeiros classificados avançam",
+        league: "Uma tabela — todos jogam contra todos",
+        swiss: "Uma tabela — cada equipa defronta só alguns adversários",
+        playoff: "Confrontos a eliminar; os vencedores seguem em frente",
+        knockout: "Um quadro disputado até ao campeão; o ramo termina aqui",
       },
       node: {
         name: "Nome da fase",
         teams: "{count} equipas",
+        entrants: "+{count} entram diretamente",
         config: "Definições",
         final: "Final",
         remove: "Remover fase",
       },
       guide: {
         lead: "Construa o torneio a partir de fases e ligue-as entre si.",
-        add: "Adicione uma fase com os botões acima — uma fase de grupos, uma tabela, uma ronda suíça ou uma eliminatória.",
+        add: "Adicione uma fase com os botões acima — uma fase de grupos, uma tabela, uma ronda suíça, uma barragem ou uma eliminatória final.",
         connect:
           "Arraste da porta direita de uma fase até à porta esquerda da seguinte. Num ecrã tátil, toque numa porta e depois na outra.",
         configure:
           "Abra as Definições de uma fase para definir o seu formato, e a sua ligação para escolher que lugares avançam.",
         final:
-          "Marque como Final a fase que decide o vencedor. Uma eliminatória não tem porta de saída — é aí que um ramo termina.",
+          "Marque como Final a fase que decide o vencedor. Uma eliminatória final não tem porta de saída — é aí que um ramo termina.",
+        playoff:
+          "Uma barragem disputa uma ou mais rondas a eliminar e envia os vencedores em frente — e, com uma segunda ligação, os vencidos para outro lado.",
+        entrants:
+          "Uma fase posterior pode receber equipas diretamente: defina quantas nas Definições dela e escolha-as quando a fase começar.",
         example:
           "Uma estrutura comum: Grupos → Liga → Taça. Os grupos enviam os apurados para a liga, os quatro primeiros da liga vão para a taça, e a taça é a final.",
         dismiss: "Entendi",
@@ -1007,6 +1020,8 @@ export default {
         single: "Lugar {rank}",
         range: "Lugares {from}-{to}",
         teams: "{count} equipas",
+        winners: "{count} vencedores",
+        losers: "{count} vencidos",
       },
       range: {
         title: "Quem avança",
@@ -1017,6 +1032,8 @@ export default {
         disconnect: "Desligar",
         groupNote:
           "{from} decide quem avança nas suas próprias definições — apurados por grupo, mais os repescados.",
+        winners: "Vencedores",
+        losers: "Vencidos",
       },
       config: {
         intake: "{count} equipas chegam a esta fase",
@@ -1036,6 +1053,39 @@ export default {
         wildcards: "Repescados",
         wildcardsHint: "As melhores equipas que terminam um lugar abaixo",
         advancing: "{count} equipas avançam",
+        rounds: "Rondas",
+        roundsHint: "Cada ronda reduz as equipas para metade",
+        playoffAdvancing: "{count} vencedores avançam, {losers} são eliminados",
+        playoffSeeded:
+          "Cabeças de série: os melhores defrontam os piores — 1.º contra o último, 2.º contra o penúltimo.",
+        playoffRandom: "Aleatório: sorteio livre, qualquer equipa pode defrontar qualquer outra.",
+      },
+      entrants: {
+        title: "Entradas diretas",
+        count: "Equipas que entram aqui",
+        countHint: "Escolhidas quando esta fase começa",
+        placement: "No sorteio",
+        placements: {
+          top: "Cabeças de série",
+          power: "Por força",
+          bottom: "Sem cabeça de série",
+        },
+        placementHint: {
+          top: "Ficam acima de todos os apurados, como os grandes que entram numa ronda mais adiantada.",
+          power: "São ordenadas com os apurados pela força da equipa.",
+          bottom: "Ficam abaixo de todos os apurados.",
+        },
+        entryNote:
+          "Esta é a fase inicial — recebe as equipas do próprio torneio, por isso não tem entradas diretas.",
+        pickTitle: "Quem entra em {phase}?",
+        pickSubtitle: "{count} equipas entram diretamente",
+        notEnough: "Apenas {available} equipas fora do torneio — são precisas {count}.",
+        start: "Iniciar {phase}",
+      },
+      playoff: {
+        winnersTo: "Vencedores → {phase}",
+        losersTo: "Vencidos → {phase}",
+        placesTo: "Lugares {from}-{to} → {phase}",
       },
       errors: {
         noPhases: "Adicione pelo menos uma fase.",
@@ -1043,7 +1093,8 @@ export default {
         multipleEntry: "Só uma fase pode ser a fase inicial.",
         cycle: "As ligações formam um ciclo.",
         unnamed: "Dê um nome a esta fase.",
-        knockoutHasOutput: "Uma eliminatória não pode enviar equipas para a frente.",
+        knockoutHasOutput:
+          "Uma eliminatória final não pode enviar equipas para a frente — use uma barragem para isso.",
         noFinal: "Marque uma fase como final.",
         multipleFinal: "Só uma fase pode ser a final.",
         finalNotTerminal: "A fase final não pode enviar equipas para a frente.",
@@ -1060,10 +1111,19 @@ export default {
         configMismatch: "As definições desta fase não correspondem ao seu tipo.",
         danglingEdge: "Uma ligação aponta para uma fase que já não existe.",
         selfEdge: "Uma fase não pode ligar-se a si própria.",
+        playoffIsFinal: "Uma barragem não consagra ninguém — não pode ser a final.",
+        playoffNoOutput: "Ligue os vencedores desta barragem à fase seguinte.",
+        playoffSize:
+          "{intake} equipas não podem ser emparelhadas de forma igual — o total tem de ser múltiplo de {divisor}.",
+        entryHasEntrants:
+          "A fase inicial recebe as equipas do próprio torneio — as entradas diretas são para fases posteriores.",
+        playoffMixedRange:
+          "Este intervalo mistura vencedores e derrotados da barragem — os lugares 1-{winners} são os vencedores.",
       },
       advance: "Avançar para {phase}",
       locked: "Termine {phase} para desbloquear esta etapa.",
       notStarted: "Esta fase ainda não começou.",
+      newSeasonFailed: "Não foi possível criar a nova época: {reason}",
     },
     create: {
       title: "Novo torneio",
@@ -1677,6 +1737,8 @@ export default {
     semiFinals: "Meias-finais",
     quarterFinals: "Quartos de final",
     roundOf: "Fase de {n}",
+    playoff: "Barragem",
+    playoffRound: "Barragem, ronda {n}",
   },
   notFound: {
     message: "Página não encontrada",

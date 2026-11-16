@@ -977,24 +977,37 @@ export default {
         group: "Gironi",
         league: "Campionato",
         swiss: "Svizzero",
-        knockout: "Eliminazione diretta",
+        knockout: "Fase finale",
+        playoff: "Spareggi",
+      },
+      kindHints: {
+        group: "Divisione in gironi; passano i primi posti",
+        league: "Una classifica: tutti contro tutti",
+        swiss: "Una classifica: ogni squadra affronta solo alcuni avversari",
+        playoff: "Sfide a eliminazione; le vincenti vanno avanti",
+        knockout: "Un tabellone fino al titolo; il ramo finisce qui",
       },
       node: {
         name: "Nome della fase",
         teams: "{count} squadre",
+        entrants: "+{count} entrano direttamente",
         config: "Impostazioni",
         final: "Finale",
         remove: "Rimuovi fase",
       },
       guide: {
         lead: "Costruisci il torneo con le fasi e collegale tra loro.",
-        add: "Aggiungi una fase dai pulsanti qui sopra: una fase a gironi, una classifica, un turno svizzero o un’eliminazione diretta.",
+        add: "Aggiungi una fase dai pulsanti qui sopra: una fase a gironi, una classifica, un turno svizzero, degli spareggi o una fase finale.",
         connect:
           "Trascina dalla porta destra di una fase alla porta sinistra della successiva. Su uno schermo touch, tocca prima una porta e poi l’altra.",
         configure:
           "Apri le Impostazioni di una fase per definirne la forma, e la sua connessione per scegliere quali posizioni avanzano.",
         final:
-          "Contrassegna come Finale la fase che decide il vincitore. Un’eliminazione diretta non ha porta di uscita: è lì che un ramo finisce.",
+          "Contrassegna come Finale la fase che decide il vincitore. Una fase finale non ha porta di uscita: è lì che un ramo finisce.",
+        playoff:
+          "Gli spareggi si giocano su uno o più turni a eliminazione diretta e mandano avanti le vincenti; con una seconda connessione, mandano altrove anche le perdenti.",
+        entrants:
+          "Una fase successiva può accogliere squadre direttamente: imposta quante nelle sue Impostazioni e scegli quali all’inizio della fase.",
         example:
           "Una struttura comune: Gironi → Campionato → Coppa. I gironi mandano le qualificate al campionato, le prime quattro del campionato vanno in coppa, e la coppa è la finale.",
         dismiss: "Ho capito",
@@ -1009,6 +1022,8 @@ export default {
         single: "Posizione {rank}",
         range: "Posizioni {from}-{to}",
         teams: "{count} squadre",
+        winners: "{count} vincenti",
+        losers: "{count} perdenti",
       },
       range: {
         title: "Chi avanza",
@@ -1019,6 +1034,8 @@ export default {
         disconnect: "Disconnetti",
         groupNote:
           "{from} decide chi avanza nelle proprie impostazioni: qualificate per girone, più i ripescaggi.",
+        winners: "Vincenti",
+        losers: "Perdenti",
       },
       config: {
         intake: "{count} squadre raggiungono questa fase",
@@ -1038,6 +1055,39 @@ export default {
         wildcards: "Ripescaggi",
         wildcardsHint: "Le migliori squadre che chiudono una posizione più sotto",
         advancing: "{count} squadre avanzano",
+        rounds: "Turni",
+        roundsHint: "Ogni turno dimezza il tabellone",
+        playoffAdvancing: "{count} vincenti avanzano, {losers} vengono eliminate",
+        playoffSeeded:
+          "Teste di serie: le migliori sfidano le peggiori, 1ª contro ultima, 2ª contro penultima.",
+        playoffRandom: "Casuale: sorteggio libero, chiunque può affrontare chiunque.",
+      },
+      entrants: {
+        title: "Ingressi diretti",
+        count: "Squadre che entrano qui",
+        countHint: "Scelte all’inizio di questa fase",
+        placement: "Nel sorteggio",
+        placements: {
+          top: "Teste di serie",
+          power: "Per forza",
+          bottom: "Non teste di serie",
+        },
+        placementHint: {
+          top: "Sono teste di serie sopra ogni qualificata, come le big che entrano in un turno successivo.",
+          power: "Sono ordinate insieme alle qualificate in base alla forza della squadra.",
+          bottom: "Sono collocate sotto ogni qualificata.",
+        },
+        entryNote:
+          "Questa è la fase iniziale: accoglie le squadre del torneo, quindi non ha ingressi diretti.",
+        pickTitle: "Chi entra in {phase}?",
+        pickSubtitle: "{count} squadre entrano direttamente",
+        notEnough: "Solo {available} squadre fuori dal torneo: ne servono {count}.",
+        start: "Avvia {phase}",
+      },
+      playoff: {
+        winnersTo: "Vincenti → {phase}",
+        losersTo: "Perdenti → {phase}",
+        placesTo: "Posizioni {from}-{to} → {phase}",
       },
       errors: {
         noPhases: "Aggiungi almeno una fase.",
@@ -1045,7 +1095,8 @@ export default {
         multipleEntry: "Solo una fase può essere quella iniziale.",
         cycle: "Le connessioni formano un anello.",
         unnamed: "Dai un nome a questa fase.",
-        knockoutHasOutput: "Un’eliminazione diretta non può mandare avanti altre squadre.",
+        knockoutHasOutput:
+          "Una fase finale non può mandare avanti altre squadre: per questo usa gli spareggi.",
         noFinal: "Contrassegna una fase come finale.",
         multipleFinal: "Solo una fase può essere la finale.",
         finalNotTerminal: "La fase finale non può mandare avanti altre squadre.",
@@ -1062,10 +1113,19 @@ export default {
         configMismatch: "Le impostazioni di questa fase non corrispondono al suo tipo.",
         danglingEdge: "Una connessione punta a una fase che non esiste più.",
         selfEdge: "Una fase non può collegarsi a sé stessa.",
+        playoffIsFinal: "Gli spareggi non incoronano nessuno: non possono essere la finale.",
+        playoffNoOutput: "Collega le vincenti di questi spareggi alla fase successiva.",
+        playoffSize:
+          "{intake} squadre non si possono accoppiare in modo uniforme: il numero deve essere un multiplo di {divisor}.",
+        entryHasEntrants:
+          "La fase iniziale accoglie le squadre del torneo: gli ingressi diretti sono per le fasi successive.",
+        playoffMixedRange:
+          "Questo intervallo mescola vincitori e sconfitti degli spareggi: i posti 1-{winners} sono i vincitori.",
       },
       advance: "Avanza a {phase}",
       locked: "Completa {phase} per sbloccare questa fase.",
       notStarted: "Questa fase non è ancora iniziata.",
+      newSeasonFailed: "Impossibile creare la nuova stagione: {reason}",
     },
     create: {
       title: "Nuovo Torneo",
@@ -1682,6 +1742,8 @@ export default {
     semiFinals: "Semifinali",
     quarterFinals: "Quarti di Finale",
     roundOf: "Turno da {n}",
+    playoff: "Spareggi",
+    playoffRound: "Spareggi, turno {n}",
   },
   notFound: {
     message: "Pagina non trovata",

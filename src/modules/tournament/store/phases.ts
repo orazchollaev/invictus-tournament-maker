@@ -26,9 +26,11 @@ import {
   isPhaseComplete,
   knockoutHostOf,
   leagueHostOf,
+  phaseEntrantCount,
   recalcPhase,
   refreshPhaseStatuses,
   seedPhaseFrom,
+  setPhaseEntrants as setPhaseEntrantsInEngine,
   setGroupMatchResult,
   setKnockoutLeg2,
   setLeagueMatchResult,
@@ -472,6 +474,15 @@ export function usePhasesActions(tournaments: Ref<Tournament[]>, getTeams: () =>
   }
 
   /**
+   * Picks the teams that join a phase directly. Done right before the phase is
+   * advanced into, so the draw that follows already has them in its pots.
+   */
+  function setPhaseEntrants(tournamentId: string, phaseId: string, teamIds: string[]): boolean {
+    const t = getT(tournamentId)
+    return t ? setPhaseEntrantsInEngine(t, phaseId, teamIds) : false
+  }
+
+  /**
    * The same step, taking the order a draw ceremony produced rather than the
    * phase's configured seeding — the counterpart of advanceToBracketManual.
    */
@@ -530,6 +541,9 @@ export function usePhasesActions(tournaments: Ref<Tournament[]>, getTeams: () =>
       let progressed = false
       for (const phase of order) {
         if (phase.status === "pending") {
+          // Who joins a phase directly is the user's call, made when it starts —
+          // so the run stops in front of it rather than reusing an old pick.
+          if (phaseEntrantCount(phase) > 0) continue
           if (advancePhase(tournamentId, phase.id)) progressed = true
           else continue
         }
@@ -579,6 +593,7 @@ export function usePhasesActions(tournaments: Ref<Tournament[]>, getTeams: () =>
     simPhaseThirdPlaceLeg2,
     advancePhase,
     advancePhaseManual,
+    setPhaseEntrants,
     simulateCustomTournament,
   }
 }

@@ -977,24 +977,37 @@ export default {
         group: "Groepen",
         league: "Competitie",
         swiss: "Zwitsers",
-        knockout: "Knock-out",
+        knockout: "Finale knock-out",
+        playoff: "Play-offronde",
+      },
+      kindHints: {
+        group: "Verdeeld in groepen; de bovenste plaatsen gaan door",
+        league: "Eén stand — iedereen speelt tegen iedereen",
+        swiss: "Eén stand — elk team treft maar een deel van de tegenstanders",
+        playoff: "Afvalduels; de winnaars gaan door",
+        knockout: "Een schema tot aan de kampioen; hier eindigt de tak",
       },
       node: {
         name: "Naam van fase",
         teams: "{count} teams",
+        entrants: "+{count} stromen direct in",
         config: "Instellingen",
         final: "Finale",
         remove: "Fase verwijderen",
       },
       guide: {
         lead: "Bouw het toernooi op uit fasen en verbind ze met elkaar.",
-        add: "Voeg een fase toe met de knoppen hierboven — een groepsfase, een competitie, een Zwitserse ronde of een knock-out.",
+        add: "Voeg een fase toe met de knoppen hierboven — een groepsfase, een competitie, een Zwitserse ronde, een play-offronde of een finale knock-out.",
         connect:
           "Sleep van de rechterpoort van een fase naar de linkerpoort van de volgende. Op een touchscreen tik je op de ene poort en dan op de andere.",
         configure:
           "Open de Instellingen van een fase om de opzet te bepalen, en de verbinding om te kiezen welke plaatsen doorgaan.",
         final:
-          "Markeer de fase die de winnaar bepaalt als Finale. Een knock-out heeft geen uitgaande poort — daar eindigt een tak.",
+          "Markeer de fase die de winnaar bepaalt als Finale. Een finale knock-out heeft geen uitgaande poort — daar eindigt een tak.",
+        playoff:
+          "Een play-offronde speelt een of meer afvalrondes en stuurt de winnaars door — en met een tweede verbinding de verliezers ergens anders heen.",
+        entrants:
+          "Een latere fase kan teams direct opnemen: stel het aantal in bij de Instellingen en kies ze wanneer de fase begint.",
         example:
           "Een gangbare opzet: Groepen → Competitie → Beker. De groepen sturen hun gekwalificeerde teams naar de competitie, de beste vier daarvan gaan naar de beker, en de beker is de finale.",
         dismiss: "Begrepen",
@@ -1009,6 +1022,8 @@ export default {
         single: "Plaats {rank}",
         range: "Plaatsen {from}-{to}",
         teams: "{count} teams",
+        winners: "{count} winnaars",
+        losers: "{count} verliezers",
       },
       range: {
         title: "Wie gaat door",
@@ -1019,6 +1034,8 @@ export default {
         disconnect: "Loskoppelen",
         groupNote:
           "{from} bepaalt in zijn eigen instellingen wie doorgaat — gekwalificeerden per groep, plus wildcards.",
+        winners: "Winnaars",
+        losers: "Verliezers",
       },
       config: {
         intake: "{count} teams bereiken deze fase",
@@ -1038,6 +1055,39 @@ export default {
         wildcards: "Wildcards",
         wildcardsHint: "Beste teams van de plaats daaronder",
         advancing: "{count} teams gaan door",
+        rounds: "Rondes",
+        roundsHint: "Elke ronde halveert het deelnemersveld",
+        playoffAdvancing: "{count} winnaars gaan door, {losers} liggen eruit",
+        playoffSeeded:
+          "Geplaatst: de besten treffen de zwaksten — 1e tegen laatste, 2e tegen voorlaatste.",
+        playoffRandom: "Willekeurig: open loting, iedereen kan iedereen treffen.",
+      },
+      entrants: {
+        title: "Directe instromers",
+        count: "Teams die hier instromen",
+        countHint: "Gekozen wanneer deze fase begint",
+        placement: "Bij de loting",
+        placements: {
+          top: "Geplaatst",
+          power: "Op sterkte",
+          bottom: "Ongeplaatst",
+        },
+        placementHint: {
+          top: "Ze worden boven alle gekwalificeerden geplaatst, zoals topteams die pas in een latere ronde instromen.",
+          power: "Ze worden samen met de gekwalificeerden op teamsterkte gerangschikt.",
+          bottom: "Ze worden onder alle gekwalificeerden geplaatst.",
+        },
+        entryNote:
+          "Dit is de startfase — die neemt de eigen teams van het toernooi op en heeft dus geen directe instromers.",
+        pickTitle: "Wie stroomt in bij {phase}?",
+        pickSubtitle: "{count} teams stromen direct in",
+        notEnough: "Slechts {available} teams buiten het toernooi — er zijn er {count} nodig.",
+        start: "{phase} starten",
+      },
+      playoff: {
+        winnersTo: "Winnaars → {phase}",
+        losersTo: "Verliezers → {phase}",
+        placesTo: "Plaatsen {from}-{to} → {phase}",
       },
       errors: {
         noPhases: "Voeg minstens één fase toe.",
@@ -1045,7 +1095,8 @@ export default {
         multipleEntry: "Slechts één fase kan de startfase zijn.",
         cycle: "De verbindingen vormen een lus.",
         unnamed: "Geef deze fase een naam.",
-        knockoutHasOutput: "Een knock-out kan geen teams doorsturen.",
+        knockoutHasOutput:
+          "Een finale knock-out kan geen teams doorsturen — gebruik daarvoor een play-offronde.",
         noFinal: "Markeer één fase als finale.",
         multipleFinal: "Slechts één fase kan de finale zijn.",
         finalNotTerminal: "De finalefase kan geen teams doorsturen.",
@@ -1062,10 +1113,19 @@ export default {
         configMismatch: "De instellingen van deze fase passen niet bij het type.",
         danglingEdge: "Een verbinding wijst naar een fase die niet meer bestaat.",
         selfEdge: "Een fase kan niet met zichzelf verbonden zijn.",
+        playoffIsFinal: "Een play-offronde levert geen kampioen op — het kan niet de finale zijn.",
+        playoffNoOutput: "Verbind de winnaars van deze play-offronde met de volgende fase.",
+        playoffSize:
+          "{intake} teams kunnen niet gelijk worden gekoppeld — het aantal moet een veelvoud van {divisor} zijn.",
+        entryHasEntrants:
+          "De startfase neemt de eigen teams van het toernooi op — directe instromers zijn voor latere fases.",
+        playoffMixedRange:
+          "Dit bereik mengt winnaars en verliezers van de play-offronde — plaatsen 1-{winners} zijn de winnaars.",
       },
       advance: "Door naar {phase}",
       locked: "Rond {phase} af om deze fase te ontgrendelen.",
       notStarted: "Deze fase is nog niet begonnen.",
+      newSeasonFailed: "Het nieuwe seizoen kon niet worden aangemaakt: {reason}",
     },
     create: {
       title: "Nieuw toernooi",
@@ -1686,6 +1746,8 @@ export default {
     semiFinals: "Halve finales",
     quarterFinals: "Kwartfinales",
     roundOf: "Laatste {n}",
+    playoff: "Play-offronde",
+    playoffRound: "Play-offronde {n}",
   },
   notFound: {
     message: "Pagina niet gevonden",

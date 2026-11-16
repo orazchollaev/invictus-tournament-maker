@@ -974,24 +974,37 @@ export default {
         group: "Grupos",
         league: "Liga",
         swiss: "Suizo",
-        knockout: "Eliminatoria",
+        knockout: "Eliminatoria final",
+        playoff: "Ronda de playoff",
+      },
+      kindHints: {
+        group: "Se divide en grupos; pasan los mejores puestos",
+        league: "Una tabla: todos contra todos",
+        swiss: "Una tabla: cada equipo se enfrenta solo a algunos rivales",
+        playoff: "Cruces a eliminación; los ganadores avanzan",
+        knockout: "Un cuadro jugado hasta el campeón; la rama termina aquí",
       },
       node: {
         name: "Nombre de la fase",
         teams: "{count} equipos",
+        entrants: "+{count} entran directamente",
         config: "Ajustes",
         final: "Final",
         remove: "Eliminar fase",
       },
       guide: {
         lead: "Construye el torneo con fases y conéctalas entre sí.",
-        add: "Añade una fase con los botones de arriba: una fase de grupos, una tabla, una ronda suiza o una eliminatoria.",
+        add: "Añade una fase con los botones de arriba: una fase de grupos, una tabla, una ronda suiza, una ronda de playoff o una eliminatoria final.",
         connect:
           "Arrastra desde el puerto derecho de una fase hasta el puerto izquierdo de la siguiente. En una pantalla táctil, toca un puerto y luego el otro.",
         configure:
           "Abre los Ajustes de una fase para definir su formato, y su conexión para elegir qué puestos avanzan.",
         final:
-          "Marca como Final la fase que decide el campeón. Una eliminatoria no tiene puerto de salida: ahí termina una rama.",
+          "Marca como Final la fase que decide el campeón. Una eliminatoria final no tiene puerto de salida: ahí termina una rama.",
+        playoff:
+          "Una ronda de playoff juega una o más rondas eliminatorias y envía a sus ganadores a la siguiente fase; con una segunda conexión, también envía a sus perdedores a otra.",
+        entrants:
+          "Una fase posterior puede recibir equipos directamente: define cuántos en sus Ajustes y elígelos cuando empiece la fase.",
         example:
           "Una estructura habitual: Grupos → Liga → Copa. Los grupos envían sus clasificados a la liga, los cuatro primeros de la liga pasan a la copa, y la copa es la final.",
         dismiss: "Entendido",
@@ -1006,6 +1019,8 @@ export default {
         single: "Puesto {rank}",
         range: "Puestos {from}-{to}",
         teams: "{count} equipos",
+        winners: "{count} ganadores",
+        losers: "{count} perdedores",
       },
       range: {
         title: "Quién avanza",
@@ -1016,6 +1031,8 @@ export default {
         disconnect: "Desconectar",
         groupNote:
           "{from} decide quién avanza en sus propios ajustes: clasificados por grupo, más los comodines.",
+        winners: "Ganadores",
+        losers: "Perdedores",
       },
       config: {
         intake: "{count} equipos llegan a esta fase",
@@ -1035,6 +1052,39 @@ export default {
         wildcards: "Comodines",
         wildcardsHint: "Los mejores equipos que terminan un puesto por debajo",
         advancing: "{count} equipos avanzan",
+        rounds: "Rondas",
+        roundsHint: "Cada ronda reduce el cuadro a la mitad",
+        playoffAdvancing: "{count} ganadores avanzan, {losers} quedan eliminados",
+        playoffSeeded:
+          "Con cabezas de serie: los mejores se miden con los peores (1.º contra el último, 2.º contra el penúltimo).",
+        playoffRandom: "Aleatorio: sorteo libre, cualquiera puede enfrentarse a cualquiera.",
+      },
+      entrants: {
+        title: "Entradas directas",
+        count: "Equipos que entran aquí",
+        countHint: "Se eligen cuando empieza esta fase",
+        placement: "En el sorteo",
+        placements: {
+          top: "Cabezas de serie",
+          power: "Por fuerza",
+          bottom: "Sin cabeza de serie",
+        },
+        placementHint: {
+          top: "Se colocan por encima de todos los clasificados, como los grandes equipos que entran en una ronda posterior.",
+          power: "Se ordenan junto con los clasificados según la fuerza del equipo.",
+          bottom: "Se colocan por debajo de todos los clasificados.",
+        },
+        entryNote:
+          "Esta es la fase inicial: recibe los equipos del propio torneo, así que no tiene entradas directas.",
+        pickTitle: "¿Quién entra en {phase}?",
+        pickSubtitle: "{count} equipos entran directamente",
+        notEnough: "Solo hay {available} equipos fuera del torneo y se necesitan {count}.",
+        start: "Empezar {phase}",
+      },
+      playoff: {
+        winnersTo: "Ganadores → {phase}",
+        losersTo: "Perdedores → {phase}",
+        placesTo: "Puestos {from}-{to} → {phase}",
       },
       errors: {
         noPhases: "Añade al menos una fase.",
@@ -1042,7 +1092,8 @@ export default {
         multipleEntry: "Solo una fase puede ser la fase inicial.",
         cycle: "Las conexiones forman un bucle.",
         unnamed: "Dale un nombre a esta fase.",
-        knockoutHasOutput: "Una eliminatoria no puede enviar equipos más adelante.",
+        knockoutHasOutput:
+          "Una eliminatoria final no puede enviar equipos más adelante: usa una ronda de playoff para eso.",
         noFinal: "Marca una fase como final.",
         multipleFinal: "Solo una fase puede ser la final.",
         finalNotTerminal: "La fase final no puede enviar equipos más adelante.",
@@ -1059,10 +1110,19 @@ export default {
         configMismatch: "Los ajustes de esta fase no coinciden con su tipo.",
         danglingEdge: "Una conexión apunta a una fase que ya no existe.",
         selfEdge: "Una fase no puede conectarse consigo misma.",
+        playoffIsFinal: "Una ronda de playoff no corona a nadie: no puede ser la final.",
+        playoffNoOutput: "Conecta a los ganadores de esta ronda de playoff con la siguiente fase.",
+        playoffSize:
+          "{intake} equipos no se pueden emparejar de forma equitativa: el total debe ser múltiplo de {divisor}.",
+        entryHasEntrants:
+          "La fase inicial recibe los equipos del propio torneo: las entradas directas son para fases posteriores.",
+        playoffMixedRange:
+          "Este rango mezcla ganadores y perdedores de la ronda de playoff: los puestos 1-{winners} son los ganadores.",
       },
       advance: "Avanzar a {phase}",
       locked: "Termina {phase} para desbloquear esta etapa.",
       notStarted: "Esta fase aún no ha comenzado.",
+      newSeasonFailed: "No se pudo crear la nueva temporada: {reason}",
     },
     create: {
       title: "Nuevo torneo",
@@ -1677,6 +1737,8 @@ export default {
     semiFinals: "Semifinales",
     quarterFinals: "Cuartos de final",
     roundOf: "Ronda de {n}",
+    playoff: "Ronda de playoff",
+    playoffRound: "Ronda de playoff {n}",
   },
   notFound: {
     message: "Página no encontrada",

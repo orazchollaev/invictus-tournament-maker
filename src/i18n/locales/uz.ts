@@ -977,24 +977,37 @@ export default {
         group: "Guruhlar",
         league: "Liga",
         swiss: "Shveytsariya",
-        knockout: "Pley-off",
+        knockout: "Final pley-off",
+        playoff: "O'tish o'yinlari",
+      },
+      kindHints: {
+        group: "Guruhlarga bo'linadi; yuqori o'rinlar keyingi bosqichga chiqadi",
+        league: "Bitta jadval — hamma hamma bilan o'ynaydi",
+        swiss: "Bitta jadval — har bir jamoa raqiblarning faqat bir qismi bilan o'ynaydi",
+        playoff: "Yutqazgan chiqib ketadigan o'yinlar; g'oliblar keyingi bosqichga o'tadi",
+        knockout: "Chempion aniqlanguncha o'ynaladi; tarmoq shu yerda tugaydi",
       },
       node: {
         name: "Bosqich nomi",
         teams: "{count} ta jamoa",
+        entrants: "+{count} ta to'g'ridan-to'g'ri qo'shiladi",
         config: "Sozlamalar",
         final: "Final",
         remove: "Bosqichni olib tashlash",
       },
       guide: {
         lead: "Turnirni bosqichlardan quring va ularni o'zaro bog'lang.",
-        add: "Yuqoridagi tugmalar orqali bosqich qo'shing — guruh bosqichi, jadval, Shveytsariya turi yoki pley-off.",
+        add: "Yuqoridagi tugmalar orqali bosqich qo'shing — guruh bosqichi, jadval, Shveytsariya turi, o'tish o'yinlari yoki final pley-off.",
         connect:
           "Bosqichning o'ng portidan keyingi bosqichning chap portiga suring. Sensorli ekranda avval bitta portni, so'ng ikkinchisini bosing.",
         configure:
           "Bosqich shaklini belgilash uchun uning Sozlamalarini, qaysi o'rinlar o'tishini tanlash uchun esa ulanishini oching.",
         final:
-          "G'olibni aniqlaydigan bosqichni Final deb belgilang. Pley-off chiqish portiga ega emas — tarmoq shu yerda tugaydi.",
+          "G'olibni aniqlaydigan bosqichni Final deb belgilang. Final pley-off chiqish portiga ega emas — tarmoq shu yerda tugaydi.",
+        playoff:
+          "O'tish o'yinlari — yutqazgan chiqib ketadigan bir yoki bir necha raund. G'oliblar keyingi bosqichga o'tadi, ikkinchi ulanish bilan esa mag'lublar boshqa bosqichga yuboriladi.",
+        entrants:
+          "Keyingi bosqich jamoalarni to'g'ridan-to'g'ri qabul qilishi mumkin: sonini uning sozlamalarida belgilang, jamoalarni esa bosqich boshlanganda tanlang.",
         example:
           "Keng tarqalgan tuzilma: Guruhlar → Liga → Kubok. Guruhlar o'tgan jamoalarni ligaga yuboradi, liganing kuchli to'rtligi kubokka o'tadi, kubok esa final hisoblanadi.",
         dismiss: "Tushunarli",
@@ -1009,6 +1022,8 @@ export default {
         single: "{rank}-o'rin",
         range: "{from}-{to} o'rinlar",
         teams: "{count} ta jamoa",
+        winners: "{count} ta g'olib",
+        losers: "{count} ta mag'lub",
       },
       range: {
         title: "Kim o'tadi",
@@ -1019,6 +1034,8 @@ export default {
         disconnect: "Uzish",
         groupNote:
           "{from} kim o'tishini o'z sozlamalarida hal qiladi — har guruhdan o'tuvchilar va uaylkartlar.",
+        winners: "G'oliblar",
+        losers: "Mag'lublar",
       },
       config: {
         intake: "{count} ta jamoa bu bosqichga yetadi",
@@ -1038,6 +1055,39 @@ export default {
         wildcards: "Uaylkartlar",
         wildcardsHint: "Bir pog'ona pastda tugatgan jamoalarning eng yaxshilari",
         advancing: "{count} ta jamoa o'tadi",
+        rounds: "Raundlar",
+        roundsHint: "Har bir raund ishtirokchilar sonini ikki baravar kamaytiradi",
+        playoffAdvancing: "{count} ta g'olib o'tadi, {losers} ta jamoa chiqib ketadi",
+        playoffSeeded:
+          "Saralangan: eng kuchlilar eng zaiflar bilan — birinchi oxirgi bilan, ikkinchi oxiridan ikkinchi bilan.",
+        playoffRandom: "Tasodifiy: ochiq qur'a, har kim har kim bilan uchrashishi mumkin.",
+      },
+      entrants: {
+        title: "To'g'ridan-to'g'ri ishtirokchilar",
+        count: "Shu yerda qo'shiladigan jamoalar",
+        countHint: "Bu bosqich boshlanganda tanlanadi",
+        placement: "Qur'ada",
+        placements: {
+          top: "Saralangan",
+          power: "Kuchi bo'yicha",
+          bottom: "Saralanmagan",
+        },
+        placementHint: {
+          top: "Ular barcha saralashdan o'tganlardan yuqori qo'yiladi — kuchli jamoalar keyingi raunddan qo'shilgani kabi.",
+          power: "Ular saralashdan o'tganlar bilan birga jamoa kuchi bo'yicha tartiblanadi.",
+          bottom: "Ular barcha saralashdan o'tganlardan pastga qo'yiladi.",
+        },
+        entryNote:
+          "Bu boshlang'ich bosqich — u turnirning o'z jamoalarini qabul qiladi, shuning uchun to'g'ridan-to'g'ri ishtirokchilari yo'q.",
+        pickTitle: "{phase} bosqichiga kim qo'shiladi?",
+        pickSubtitle: "{count} ta jamoa to'g'ridan-to'g'ri qo'shiladi",
+        notEnough: "Turnirdan tashqarida faqat {available} ta jamoa bor — {count} ta kerak.",
+        start: "{phase} bosqichini boshlash",
+      },
+      playoff: {
+        winnersTo: "G'oliblar → {phase}",
+        losersTo: "Mag'lublar → {phase}",
+        placesTo: "{from}-{to} o'rinlar → {phase}",
       },
       errors: {
         noPhases: "Kamida bitta bosqich qo'shing.",
@@ -1046,7 +1096,8 @@ export default {
         multipleEntry: "Faqat bitta bosqich boshlang'ich bo'lishi mumkin.",
         cycle: "Ulanishlar halqa hosil qilmoqda.",
         unnamed: "Bu bosqichga nom bering.",
-        knockoutHasOutput: "Pley-off jamoalarni keyingi bosqichga yubora olmaydi.",
+        knockoutHasOutput:
+          "Final pley-off jamoalarni keyingi bosqichga yubora olmaydi — buning uchun o'tish o'yinlaridan foydalaning.",
         noFinal: "Bitta bosqichni final deb belgilang.",
         multipleFinal: "Faqat bitta bosqich final bo'lishi mumkin.",
         finalNotTerminal: "Final bosqichi jamoalarni keyingi bosqichga yubora olmaydi.",
@@ -1064,10 +1115,19 @@ export default {
         configMismatch: "Bu bosqich sozlamalari uning turiga mos emas.",
         danglingEdge: "Ulanish mavjud bo'lmagan bosqichga ishora qilmoqda.",
         selfEdge: "Bosqich o'ziga ulana olmaydi.",
+        playoffIsFinal: "O'tish o'yinlari chempionni aniqlamaydi — final bo'la olmaydi.",
+        playoffNoOutput: "Bu o'tish o'yinlari g'oliblarini keyingi bosqichga ulang.",
+        playoffSize:
+          "{intake} ta jamoani teng juftlab bo'lmaydi — ishtirokchilar soni {divisor} soniga karrali bo'lishi kerak.",
+        entryHasEntrants:
+          "Boshlang'ich bosqich turnirning o'z jamoalarini qabul qiladi — to'g'ridan-to'g'ri ishtirokchilar keyingi bosqichlar uchun.",
+        playoffMixedRange:
+          "Bu oraliq o'tish o'yinlari g'oliblari va mag'lublarini aralashtiradi — 1-{winners} o'rinlar g'oliblar.",
       },
       advance: "{phase} bosqichiga o'tish",
       locked: "Bu bosqichni ochish uchun {phase} bosqichini tugating.",
       notStarted: "Bu bosqich hali boshlanmagan.",
+      newSeasonFailed: "Yangi mavsumni yaratib bo'lmadi: {reason}",
     },
     create: {
       title: "Yangi turnir",
@@ -1680,6 +1740,8 @@ export default {
     semiFinals: "Yarim final",
     quarterFinals: "Chorak final",
     roundOf: "{n} tadan bosqich",
+    playoff: "O'tish o'yinlari",
+    playoffRound: "O'tish o'yinlari, raund {n}",
   },
   notFound: {
     message: "Sahifa topilmadi",

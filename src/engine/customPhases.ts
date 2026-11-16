@@ -8,8 +8,11 @@
 //
 // Two rules shape the whole design:
 //
-//   1. Exactly one phase has no incoming edge. All of the tournament's teams
-//      enter there, which is what makes the rest of the graph resolvable.
+//   1. Exactly one phase has no incoming edge. The tournament's own field
+//      enters there, which is what makes the rest of the graph resolvable.
+//      A later phase may also take a fixed number of *direct entrants* —
+//      teams that join there without qualifying — but how many is part of the
+//      graph, so every size is still known before a ball is kicked.
 //   2. What advances is a *rank range* on the edge, not a count on the phase.
 //      One table can therefore split two ways -- 1-2 into the cup, 3-4 into a
 //      secondary bracket -- and a group phase needs no separate wildcard rule.
@@ -21,6 +24,7 @@ import type {
   Match,
   PhaseEdge,
   PhaseKind,
+  PhaseSeedMode,
   Round,
   Tournament,
   TournamentPhase,
@@ -31,6 +35,7 @@ import { buildLeagueMatchdays, recalcLeagueStandings, allLeagueDone } from "./le
 import { buildSwissLeague, SWISS_MIN_TEAMS } from "./swiss"
 import {
   applyThirdPlaceLegMode,
+  bracketOrder,
   buildBracketRounds,
   getLoserId,
   getWinnerId,
@@ -43,6 +48,7 @@ import { resolvePower } from "./power"
 import { legModeToCount } from "./legs"
 import type { GroupHost, KnockoutHost, LeagueHost, ScoringHost, VenueHost } from "./hosts"
 import { phaseVenue } from "./venue"
+import type { DrawPlan, Pot } from "./drawCeremony"
 
 /** The fewest teams each kind of phase can be run with. */
 export const PHASE_MIN_TEAMS: Record<PhaseKind, number> = {
@@ -50,6 +56,36 @@ export const PHASE_MIN_TEAMS: Record<PhaseKind, number> = {
   league: 2,
   swiss: SWISS_MIN_TEAMS,
   knockout: 2,
+  playoff: 2,
+}
+
+/** How a phase arranges its field, for the kinds that have a choice. */
+export function phaseSeedMode(phase: TournamentPhase): PhaseSeedMode | undefined {
+  const cfg = phase.config
+  if (cfg.kind === "group") return cfg.group.seedMode
+  if (cfg.kind === "knockout") return cfg.knockout.seedMode
+  if (cfg.kind === "playoff") return cfg.playoff.seedMode
+  return undefined
+}
+
+/** How many teams join a phase directly, as the graph says. */
+export function phaseEntrantCount(phase: TournamentPhase): number {
+  return Math.max(0, Math.floor(phase.entrants?.count ?? 0))
+}
+
+/** How many elimination rounds a play-off phase plays. Zero for any other kind. */
+export function playoffRoundCount(phase: TournamentPhase): number {
+  if (phase.config.kind !== "playoff") return 0
+  return Math.max(1, Math.floor(phase.config.playoff.roundCount || 1))
+}
+
+/**
+ * How many of a play-off's field survive it. They head its standing, so an
+ * edge naming places 1 to this number carries exactly the winners.
+ */
+export function playoffWinnerCount(phase: TournamentPhase, intake: number): number {
+  if (phase.config.kind !== "playoff") return intake
+  return Math.floor(intake / 2 ** playoffRoundCount(phase))
 }
 
 function zeroStandings(teamIds: string[]): GroupStanding[] {
@@ -142,14 +178,63 @@ export function groupOutputCount(phase: TournamentPhase, intake: number): number
   return Math.min(intake, groupCount * perGroup + wildcards)
 }
 
+/**
+ * The finishing places an edge actually carries, measured against the source's
+ * current field.
+ *
+ * A group phase's places come from its own config. A play-off edge marked as
+ * carrying its winners or its losers follows that set wherever the field size
+ * puts it — stored rank numbers would go stale the moment the play-off's
+ * intake changed, and quietly start carrying eliminated sides as if they had
+ * won. Every other edge is its own stored range.
+ */
+export function edgeRange(
+  edge: PhaseEdge,
+  source: TournamentPhase | undefined,
+  sourceIntake: number
+): { fromRank: number; toRank: number } {
+  if (source?.kind === "group") {
+    return { fromRank: 1, toRank: groupOutputCount(source, sourceIntake) }
+  }
+  if (source?.kind === "playoff" && edge.carries) {
+    const winners = playoffWinnerCount(source, sourceIntake)
+    return edge.carries === "winners"
+      ? { fromRank: 1, toRank: winners }
+      : { fromRank: winners + 1, toRank: sourceIntake }
+  }
+  return { fromRank: edge.fromRank, toRank: edge.toRank }
+}
+
+/**
+ * Marks every play-off edge that names no set as its winners or its losers.
+ *
+ * The first build of the play-off stored plain place numbers, measured when
+ * the edge was drawn — often before the play-off's own intake was wired, so
+ * "1-12" could stand for winners that are really 1-8. Those graphs now fail
+ * validation (the range mixes the two sets) and a new season of them silently
+ * could not be built. An edge out of a play-off can only ever have meant one
+ * of its two sets: from the top it is the winners, from further down the
+ * losers. Mutates the edges; returns how many it repaired.
+ */
+export function inferPlayoffEdgeSets(phases: TournamentPhase[], edges: PhaseEdge[]): number {
+  const playoffs = new Set(phases.filter((p) => p.kind === "playoff").map((p) => p.id))
+  let repaired = 0
+  for (const edge of edges) {
+    if (edge.carries || !playoffs.has(edge.fromPhaseId)) continue
+    edge.carries = edge.fromRank <= 1 ? "winners" : "losers"
+    repaired++
+  }
+  return repaired
+}
+
 /** How many teams one edge carries, which the source phase's kind decides. */
 export function edgeIntake(
   edge: PhaseEdge,
   source: TournamentPhase | undefined,
   sourceIntake: number
 ): number {
-  if (source?.kind === "group") return groupOutputCount(source, sourceIntake)
-  return edgeSize(edge)
+  const { fromRank, toRank } = edgeRange(edge, source, sourceIntake)
+  return Math.max(0, toRank - fromRank + 1)
 }
 
 /** The highest finishing place an edge out of this phase can name. */
@@ -160,7 +245,8 @@ export function phaseOutputCount(phase: TournamentPhase, intake: number): number
 /**
  * How many teams reach each phase, given the tournament's own field size.
  * Entry phases get the whole field; every other phase gets the sum of its
- * incoming edges. Returns null when the graph cannot be ordered.
+ * incoming edges plus its direct entrants. Returns null when the graph cannot
+ * be ordered.
  */
 export function phaseIntakeSizes(
   phases: TournamentPhase[],
@@ -183,7 +269,7 @@ export function phaseIntakeSizes(
       incoming.reduce((sum, e) => {
         const source = byId.get(e.fromPhaseId)
         return sum + edgeIntake(e, source, sizes.get(e.fromPhaseId) ?? 0)
-      }, 0)
+      }, phaseEntrantCount(phase))
     )
   }
   return sizes
@@ -231,6 +317,11 @@ export function validatePhaseGraph(
   if (entries.length > 1) {
     for (const p of entries) errors.push({ code: "multipleEntry", phaseId: p.id })
   }
+  // The entry phase *is* the tournament's field: a team joining it directly is
+  // simply a team picked for the tournament, so there is nothing to configure.
+  if (entries.length === 1 && phaseEntrantCount(entries[0]) > 0) {
+    errors.push({ code: "entryHasEntrants", phaseId: entries[0].id })
+  }
 
   if (!topoOrder(phases, edges)) {
     errors.push({ code: "cycle" })
@@ -244,6 +335,14 @@ export function validatePhaseGraph(
     // branch of the graph ends, by design.
     if (phase.kind === "knockout" && outgoingEdges(edges, phase.id).length > 0) {
       errors.push({ code: "knockoutHasOutput", phaseId: phase.id })
+    }
+    // A play-off is the opposite: it crowns nobody, so its survivors have to go
+    // somewhere — and it can never be the phase that decides the tournament.
+    if (phase.kind === "playoff") {
+      if (phase.isFinal) errors.push({ code: "playoffIsFinal", phaseId: phase.id })
+      else if (outgoingEdges(edges, phase.id).length === 0) {
+        errors.push({ code: "playoffNoOutput", phaseId: phase.id })
+      }
     }
   }
 
@@ -267,12 +366,20 @@ export function validatePhaseGraph(
     // A group phase's edge has no range — its config decides who advances.
     if (from.kind === "group") continue
     const available = sizes.get(from.id) ?? 0
-    if (edge.fromRank < 1 || edge.toRank < edge.fromRank || edge.toRank > available) {
+    const range = edgeRange(edge, from, available)
+    if (range.fromRank < 1 || range.toRank < range.fromRank || range.toRank > available) {
       errors.push({
         code: "edgeRankRange",
         edgeId: edge.id,
-        params: { from: edge.fromRank, to: edge.toRank, available },
+        params: { from: range.fromRank, to: range.toRank, available },
       })
+    } else if (from.kind === "playoff" && !edge.carries) {
+      // A hand-typed range out of a play-off must not straddle the line
+      // between those who won through and those who were knocked out.
+      const winners = playoffWinnerCount(from, available)
+      if (range.fromRank <= winners && range.toRank > winners) {
+        errors.push({ code: "playoffMixedRange", edgeId: edge.id, params: { winners } })
+      }
     }
   }
 
@@ -288,12 +395,14 @@ export function validatePhaseGraph(
       continue
     }
     // Two edges out of the same table must not claim the same finishing place.
+    const intake = sizes.get(phase.id) ?? 0
+    const ranges = out.map((e) => edgeRange(e, phase, intake))
     for (let i = 0; i < out.length; i++) {
       for (let j = i + 1; j < out.length; j++) {
-        const a = out[i]
-        const b = out[j]
+        const a = ranges[i]
+        const b = ranges[j]
         if (a.fromRank <= b.toRank && b.fromRank <= a.toRank) {
-          errors.push({ code: "rangeOverlap", phaseId: phase.id, edgeId: b.id })
+          errors.push({ code: "rangeOverlap", phaseId: phase.id, edgeId: out[j].id })
         }
       }
     }
@@ -332,6 +441,14 @@ export function validatePhaseGraph(
           phaseId: phase.id,
           params: { wildcards: cfg.wildcardCount, max: groupCount },
         })
+      }
+    }
+    if (phase.config.kind === "playoff") {
+      // Every round halves the field, so it has to divide cleanly: a play-off
+      // has no byes — a team given a free pass would not have played its way on.
+      const divisor = 2 ** playoffRoundCount(phase)
+      if (intake % divisor !== 0 || intake < divisor) {
+        errors.push({ code: "playoffSize", phaseId: phase.id, params: { intake, divisor } })
       }
     }
     if (phase.config.kind === "swiss") {
@@ -564,6 +681,132 @@ function buildKnockoutPhase(
 }
 
 /**
+ * A seeded play-off's first-round order, as consecutive home/away pairs.
+ *
+ * The field splits into one *path* per survivor, each of 2^rounds teams. Seeds
+ * are dealt into the paths in pots, snaking so no path is stacked — path one
+ * gets the best and the worst, path two the second best and second worst, and
+ * so on. Inside a path the usual bracket order applies, so its two strongest
+ * sides can only meet in its last round. With a single round this is plainly
+ * 1 v N, 2 v N-1.
+ */
+export function playoffSlotOrder(ids: string[], rounds: number): string[] {
+  const pathSize = 2 ** Math.max(1, rounds)
+  const paths = Math.floor(ids.length / pathSize)
+  if (paths < 1) return [...ids]
+  const seedsOf: string[][] = Array.from({ length: paths }, () => [])
+  for (let pot = 0; pot < pathSize; pot++) {
+    const members = ids.slice(pot * paths, (pot + 1) * paths)
+    for (let k = 0; k < paths; k++) {
+      const pick = pot % 2 === 0 ? members[k] : members[paths - 1 - k]
+      if (pick) seedsOf[k].push(pick)
+    }
+  }
+  const order = bracketOrder(pathSize)
+  return seedsOf.flatMap((seeds) => order.map((i) => seeds[i]).filter((id): id is string => !!id))
+}
+
+function byPowerOf(ids: string[], teams: Team[]): string[] {
+  const power = new Map(teams.map((tm) => [tm.id, resolvePower(tm)]))
+  return [...ids].sort((a, b) => (power.get(b) ?? 0) - (power.get(a) ?? 0))
+}
+
+/**
+ * The draw ceremony for a play-off phase: the pots it shows and the pairing it
+ * reveals.
+ *
+ * The ceremony's own bracket plan pads the field to a power of two with byes,
+ * and a play-off has none — so the pairing is worked out here, by the phase's
+ * own rule, and the ceremony only reveals it. `ranked` as in buildPhase: false
+ * for an entry phase, whose field has to be ordered by strength first.
+ */
+export function playoffPhaseDraw(
+  phase: TournamentPhase,
+  fieldIds: string[],
+  teams: Team[],
+  ranked = true
+): { pots: Pot[]; plan: DrawPlan } {
+  const random = phase.config.kind === "playoff" && phase.config.playoff.seedMode === "random"
+  const ordered = ranked ? [...fieldIds] : byPowerOf(fieldIds, teams)
+  const half = Math.ceil(ordered.length / 2)
+  const pots: Pot[] = random
+    ? [{ label: "Pot", teamIds: shuffle([...ordered]) }]
+    : [
+        { label: "Pot 1", teamIds: ordered.slice(0, half) },
+        { label: "Pot 2", teamIds: ordered.slice(half) },
+      ]
+  const slots = random
+    ? shuffle([...ordered])
+    : playoffSlotOrder(ranked ? ordered : seededBands(fieldIds, teams, 2), playoffRoundCount(phase))
+  const potOf = new Map(pots.flatMap((p, i) => p.teamIds.map((id) => [id, i] as const)))
+  const sequence = slots.map((teamId, i) => ({
+    teamId,
+    potIdx: potOf.get(teamId) ?? 0,
+    targetLabel: `Match ${Math.floor(i / 2) + 1}`,
+  }))
+  return { pots, plan: { sequence, orderedIds: slots } }
+}
+
+function playoffRoundName(ri: number, rounds: number): string {
+  return rounds === 1 ? "Play-off" : `Play-off Round ${ri + 1}`
+}
+
+function buildPlayoffPhase(
+  phase: TournamentPhase,
+  ids: string[],
+  teams: Team[],
+  orderedIds?: string[],
+  ranked = true
+) {
+  if (phase.config.kind !== "playoff") return
+  const cfg = phase.config.playoff
+  const rounds = playoffRoundCount(phase)
+
+  // A drawn order is already the pairing — home, away, home, away — exactly as
+  // the ceremony revealed it. Otherwise seeded pairs best with worst; random
+  // shuffles and pairs in turn.
+  const drawn = orderedIds?.filter((id) => ids.includes(id))
+  // The seeding order is what the standing ranks survivors by, so it is the
+  // field order the phase keeps — the arriving order when it means something,
+  // strength otherwise.
+  phase.teamIds = ranked ? [...ids] : byPowerOf(ids, teams)
+  let slots: string[]
+  if (drawn && drawn.length === ids.length) {
+    slots = drawn
+  } else if (cfg.seedMode === "random") {
+    slots = shuffle([...ids])
+  } else {
+    slots = playoffSlotOrder(ranked ? [...ids] : seededBands(ids, teams, 2), rounds)
+  }
+
+  const double = cfg.legMode === "double"
+  const match = (homeId: string | null, awayId: string | null): Match => ({
+    id: uid(),
+    homeId,
+    awayId,
+    result: null,
+    ...(double ? { leg2Result: null } : {}),
+  })
+
+  const built: Round[] = []
+  let ties = Math.floor(slots.length / 2)
+  for (let ri = 0; ri < rounds && ties >= 1; ri++) {
+    const matches =
+      ri === 0
+        ? Array.from({ length: ties }, (_, i) =>
+            match(slots[i * 2] ?? null, slots[i * 2 + 1] ?? null)
+          )
+        : Array.from({ length: ties }, () => match(null, null))
+    built.push({ name: playoffRoundName(ri, rounds), matches })
+    ties = Math.floor(ties / 2)
+  }
+  phase.rounds = built
+  phase.groups = undefined
+  phase.league = undefined
+  phase.thirdPlaceMatch = undefined
+}
+
+/**
  * Fills a phase's fixture from the teams that reached it. Mutates the phase in
  * place — the container arrays it writes are the ones every helper and the UI
  * then read.
@@ -586,6 +829,7 @@ export function buildPhase(
   if (phase.kind === "group") buildGroupPhase(phase, ids, teams, orderedIds, ranked)
   else if (phase.kind === "league") buildLeaguePhase(phase, ids)
   else if (phase.kind === "swiss") buildSwissPhase(phase, ids, teams)
+  else if (phase.kind === "playoff") buildPlayoffPhase(phase, ids, teams, orderedIds, ranked)
   else buildKnockoutPhase(phase, ids, teams, orderedIds, ranked)
   phase.status = "active"
 }
@@ -657,8 +901,18 @@ export function clearPhaseResults(phase: TournamentPhase) {
   phase.status = "active"
 }
 
-/** Empties a phase back to waiting for its sources. */
-export function resetPhase(phase: TournamentPhase) {
+/**
+ * Empties a phase back to waiting for its sources.
+ *
+ * With the tournament passed in, a started phase's direct entrants leave the
+ * tournament's field as well — they were only in it because the phase began.
+ * The pick itself stays on the phase, as the picker's suggestion next time.
+ */
+export function resetPhase(phase: TournamentPhase, t?: Tournament) {
+  if (t && phase.status !== "pending" && phase.entrantIds?.length) {
+    const leaving = new Set(phase.entrantIds)
+    t.teamIds = t.teamIds.filter((id) => !leaving.has(id))
+  }
   phase.teamIds = []
   phase.groups = undefined
   phase.league = undefined
@@ -727,10 +981,32 @@ function knockoutPhaseOrder(rounds: Round[]): string[] {
   return out
 }
 
+/**
+ * A play-off's field ranked for what it decides: every survivor first, then
+ * the sides beaten in its last round, then earlier ones. Within each band the
+ * order is the seeding the phase was drawn from, so a survivor keeps its own
+ * rank rather than inheriting the one of the side it beat — which is what the
+ * next phase seeds from.
+ */
+function playoffPhaseOrder(phase: TournamentPhase): string[] {
+  const rounds = phase.rounds ?? []
+  const seedIdx = new Map(phase.teamIds.map((id, i) => [id, i]))
+  const bySeed = (a: string, b: string) =>
+    (seedIdx.get(a) ?? Number.MAX_SAFE_INTEGER) - (seedIdx.get(b) ?? Number.MAX_SAFE_INTEGER)
+  const present = (id: string | null): id is string => !!id
+  const last = rounds[rounds.length - 1]
+  const out = (last?.matches ?? []).map(getWinnerId).filter(present).sort(bySeed)
+  for (let r = rounds.length - 1; r >= 0; r--) {
+    out.push(...rounds[r].matches.map(getLoserId).filter(present).sort(bySeed))
+  }
+  return out
+}
+
 /** A phase's field in finishing order, best first. */
 export function phaseStandingIds(phase: TournamentPhase): string[] {
   if (phase.groups) return groupPhaseOrder(phase.groups)
   if (phase.league) return phase.league.standings.map((s) => s.teamId)
+  if (phase.rounds && phase.kind === "playoff") return playoffPhaseOrder(phase)
   if (phase.rounds) {
     return phase.config.kind === "knockout" && phase.config.knockout.doubleElim
       ? doubleElimPlacements(phase.rounds)
@@ -791,11 +1067,14 @@ export function groupQualifierIds(phase: TournamentPhase): string[] {
  * The teams an edge carries onward.
  *
  * A group phase hands over its qualifiers, decided by its own config; every
- * other kind hands over the named slice of its table.
+ * other kind hands over the slice of its table the edge names — for a play-off
+ * marked winners or losers, measured against the field it was actually built
+ * with.
  */
 export function resolvePhaseQualifiers(phase: TournamentPhase, edge: PhaseEdge): string[] {
   if (phase.kind === "group") return groupQualifierIds(phase)
-  return phaseStandingIds(phase).slice(Math.max(0, edge.fromRank - 1), edge.toRank)
+  const { fromRank, toRank } = edgeRange(edge, phase, phase.teamIds.length)
+  return phaseStandingIds(phase).slice(Math.max(0, fromRank - 1), toRank)
 }
 
 // ─── Progressing the graph ───────────────────────────────────────
@@ -834,8 +1113,7 @@ export function phaseDestinations(
       if (!target) return []
       // A group phase has no range of its own: its qualifiers are the top
       // places of the combined ranking, so the band covers exactly them.
-      const fromRank = phase.kind === "group" ? 1 : edge.fromRank
-      const toRank = phase.kind === "group" ? groupOutputCount(phase, intake) : edge.toRank
+      const { fromRank, toRank } = edgeRange(edge, phase, intake)
       // A phase that has not been seeded yet has no field to measure, which
       // would give a group source an empty band rather than a wrong one.
       if (toRank < fromRank) return []
@@ -876,6 +1154,82 @@ export function incomingQualifierIds(t: Tournament, phaseId: string): string[] {
   return ids
 }
 
+// ─── Direct entrants ─────────────────────────────────────────────
+
+/**
+ * The tournament's own field: the teams that start in the entry phase.
+ *
+ * `t.teamIds` also holds every direct entrant of a phase that has started —
+ * they are participants, and stats, history and the participants table all
+ * read that list — so the field is that list minus them.
+ */
+export function entryFieldIds(t: Tournament): string[] {
+  const joined = new Set(
+    (t.phases ?? []).flatMap((p) => (p.status === "pending" ? [] : (p.entrantIds ?? [])))
+  )
+  return t.teamIds.filter((id) => !joined.has(id))
+}
+
+/**
+ * True when a phase's direct-entrant places are filled with teams that can
+ * still take them: the right number, no repeats, none already playing.
+ */
+export function phaseEntrantsReady(t: Tournament, phase: TournamentPhase): boolean {
+  const count = phaseEntrantCount(phase)
+  if (!count) return true
+  const ids = phase.entrantIds ?? []
+  if (ids.length !== count || new Set(ids).size !== count) return false
+  const inside = new Set(t.teamIds)
+  return ids.every((id) => !inside.has(id))
+}
+
+/** Records who joins a pending phase directly. False when the pick does not fit. */
+export function setPhaseEntrants(t: Tournament, phaseId: string, ids: string[]): boolean {
+  const phase = findPhase(t, phaseId)
+  if (!phase || phase.status !== "pending") return false
+  const unique = [...new Set(ids)]
+  const inside = new Set(t.teamIds)
+  if (unique.length !== phaseEntrantCount(phase) || unique.some((id) => inside.has(id))) {
+    return false
+  }
+  phase.entrantIds = unique
+  return true
+}
+
+/**
+ * Merges a phase's direct entrants into the qualifiers, where its placement
+ * says. Entrants come in no finishing order of their own, so among themselves
+ * they are ranked by strength.
+ */
+function placeEntrants(qualifiers: string[], phase: TournamentPhase, teams: Team[]): string[] {
+  const entrants = (phase.entrantIds ?? []).filter((id) => !qualifiers.includes(id))
+  if (!entrants.length || !phaseEntrantCount(phase)) return qualifiers
+  const power = new Map(teams.map((tm) => [tm.id, resolvePower(tm)]))
+  const byPower = (a: string, b: string) => (power.get(b) ?? 0) - (power.get(a) ?? 0)
+  const ranked = [...entrants].sort(byPower)
+  const placement = phase.entrants?.placement ?? "top"
+  if (placement === "bottom") return [...qualifiers, ...ranked]
+  if (placement === "power") return [...qualifiers, ...ranked].sort(byPower)
+  return [...ranked, ...qualifiers]
+}
+
+/**
+ * Everyone a phase will be drawn from, in seeding order: the qualifiers its
+ * sources produced, with its direct entrants placed among them. What the draw
+ * ceremony puts in the pots, and what the phase is built from.
+ */
+export function phaseFieldIds(t: Tournament, phaseId: string, teams: Team[]): string[] {
+  const phase = findPhase(t, phaseId)
+  const qualifiers = incomingQualifierIds(t, phaseId)
+  return phase ? placeEntrants(qualifiers, phase, teams) : qualifiers
+}
+
+/** A phase that is ready to start except that its direct entrants are not picked yet. */
+export function phaseAwaitsEntrants(t: Tournament, phaseId: string): boolean {
+  const phase = findPhase(t, phaseId)
+  return !!phase && canAdvanceTo(t, phaseId) && !phaseEntrantsReady(t, phase)
+}
+
 export function seedPhaseFrom(
   t: Tournament,
   phaseId: string,
@@ -885,10 +1239,18 @@ export function seedPhaseFrom(
   if (!canAdvanceTo(t, phaseId)) return false
   const phase = findPhase(t, phaseId)
   if (!phase) return false
+  // A phase with direct-entrant places starts only once they are filled, and
+  // only with teams that still exist.
+  if (!phaseEntrantsReady(t, phase)) return false
+  const known = new Set(teams.map((tm) => tm.id))
+  if (phaseEntrantCount(phase) && phase.entrantIds?.some((id) => !known.has(id))) return false
   const edges = incomingEdges(t.phaseEdges ?? [], phaseId)
-  const ids = incomingQualifierIds(t, phaseId)
+  const ids = phaseFieldIds(t, phaseId, teams)
   if (!ids.length) return false
   buildPhase(phase, ids, teams, orderedIds)
+  if (phaseEntrantCount(phase)) {
+    for (const id of phase.entrantIds ?? []) if (!t.teamIds.includes(id)) t.teamIds.push(id)
+  }
   for (const edge of edges) {
     const src = findPhase(t, edge.fromPhaseId)
     if (src && isPhaseComplete(src)) src.status = "done"

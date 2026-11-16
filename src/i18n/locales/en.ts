@@ -977,24 +977,37 @@
         group: "Groups",
         league: "League",
         swiss: "Swiss",
-        knockout: "Knockout",
+        knockout: "Final Knockout",
+        playoff: "Play-off Round",
+      },
+      kindHints: {
+        group: "Split into groups; the top places go through",
+        league: "One table — everyone plays everyone",
+        swiss: "One table — each team meets only some opponents",
+        playoff: "Elimination ties; the winners move on",
+        knockout: "A bracket played to a champion; the branch ends here",
       },
       node: {
         name: "Phase name",
         teams: "{count} teams",
+        entrants: "+{count} join directly",
         config: "Settings",
         final: "Final",
         remove: "Remove phase",
       },
       guide: {
         lead: "Build the tournament out of phases and wire them together.",
-        add: "Add a phase from the buttons above — a group stage, a table, a Swiss round or a knockout.",
+        add: "Add a phase from the buttons above — a group stage, a table, a Swiss round, a play-off round or a final knockout.",
         connect:
           "Drag from a phase’s right-hand port to the next phase’s left-hand port. On a touch screen, tap one port and then the other.",
         configure:
           "Open a phase’s Settings to set its shape, and its connection to choose which places advance.",
         final:
-          "Mark the phase that decides the winner as Final. A knockout has no output port — it is where a branch ends.",
+          "Mark the phase that decides the winner as Final. A final knockout has no output port — it is where a branch ends.",
+        playoff:
+          "A play-off round plays one or more elimination rounds and sends its winners on — and, with a second connection, its losers somewhere else.",
+        entrants:
+          "A later phase can take teams directly: set how many in its Settings, and pick them when the phase starts.",
         example:
           "A common shape: Groups → League → Cup. The groups send their qualifiers to the league, the league’s top four go to the cup, and the cup is the final.",
         dismiss: "Got it",
@@ -1009,6 +1022,8 @@
         single: "Place {rank}",
         range: "Places {from}-{to}",
         teams: "{count} teams",
+        winners: "{count} winners",
+        losers: "{count} losers",
       },
       range: {
         title: "Who advances",
@@ -1019,6 +1034,8 @@
         disconnect: "Disconnect",
         groupNote:
           "{from} decides who advances in its own settings — qualifiers per group, plus wildcards.",
+        winners: "Winners",
+        losers: "Losers",
       },
       config: {
         intake: "{count} teams reach this phase",
@@ -1040,6 +1057,38 @@
         relegation: "Relegated at season end",
         relegationHint: "Bottom teams leave; you pick who replaces them in the new season",
         advancing: "{count} teams advance",
+        rounds: "Rounds",
+        roundsHint: "Each round halves the field",
+        playoffAdvancing: "{count} winners advance, {losers} are knocked out",
+        playoffSeeded: "Seeded: the best meet the worst — 1st v last, 2nd v second-to-last.",
+        playoffRandom: "Random: an open draw, anyone can meet anyone.",
+      },
+      entrants: {
+        title: "Direct entrants",
+        count: "Teams joining here",
+        countHint: "Chosen when this phase starts",
+        placement: "In the draw",
+        placements: {
+          top: "Seeded",
+          power: "By strength",
+          bottom: "Unseeded",
+        },
+        placementHint: {
+          top: "They are seeded above every qualifier, the way top sides enter a later round.",
+          power: "They are ranked together with the qualifiers by team strength.",
+          bottom: "They are placed below every qualifier.",
+        },
+        entryNote:
+          "This is the starting phase — it takes the tournament’s own teams, so it has no direct entrants.",
+        pickTitle: "Who joins {phase}?",
+        pickSubtitle: "{count} teams enter directly",
+        notEnough: "Only {available} teams outside the tournament — {count} are needed.",
+        start: "Start {phase}",
+      },
+      playoff: {
+        winnersTo: "Winners → {phase}",
+        losersTo: "Losers → {phase}",
+        placesTo: "Places {from}-{to} → {phase}",
       },
       errors: {
         noPhases: "Add at least one phase.",
@@ -1047,7 +1096,8 @@
         multipleEntry: "Only one phase can be the starting phase.",
         cycle: "The connections form a loop.",
         unnamed: "Give this phase a name.",
-        knockoutHasOutput: "A knockout cannot send teams onward.",
+        knockoutHasOutput:
+          "A final knockout cannot send teams onward — use a play-off round for that.",
         noFinal: "Mark one phase as the final.",
         multipleFinal: "Only one phase can be the final.",
         finalNotTerminal: "The final phase cannot send teams onward.",
@@ -1064,10 +1114,19 @@
         configMismatch: "This phase's settings do not match its type.",
         danglingEdge: "A connection points at a phase that is gone.",
         selfEdge: "A phase cannot connect to itself.",
+        playoffIsFinal: "A play-off round crowns no one — it cannot be the final.",
+        playoffNoOutput: "Connect this play-off round’s winners to the next phase.",
+        playoffSize:
+          "{intake} teams cannot be paired off evenly — the field must be a multiple of {divisor}.",
+        entryHasEntrants:
+          "The starting phase takes the tournament’s own teams — direct entrants are for later phases.",
+        playoffMixedRange:
+          "This range mixes the play-off’s winners with its losers — places 1-{winners} are the winners.",
       },
       advance: "Advance to {phase}",
       locked: "Finish {phase} to unlock this stage.",
       notStarted: "This phase has not started yet.",
+      newSeasonFailed: "The new season could not be created: {reason}",
     },
     create: {
       title: "New Tournament",
@@ -1680,6 +1739,8 @@
     semiFinals: "Semi-Finals",
     quarterFinals: "Quarter-Finals",
     roundOf: "Round of {n}",
+    playoff: "Play-off Round",
+    playoffRound: "Play-off Round {n}",
   },
   notFound: {
     message: "Page not found",

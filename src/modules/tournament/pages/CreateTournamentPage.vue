@@ -7,7 +7,7 @@ import { TeamSelectorButton, TeamSelectorFullscreenModal } from "../components/s
 import { DrawCeremony } from "../components/draw-ceremony"
 import { Shuffle, House, LayoutGrid, Trophy, List, Workflow } from "@lucide/vue"
 import { randomTournamentName } from "@/composables/useRandomNames"
-import type { CeremonyContext, DrawMode } from "@/engine"
+import type { CeremonyContext, DrawMode, DrawPlan, Pot } from "@/engine"
 import {
   CreateFormatSelector,
   CreateKnockoutConfigModal,
@@ -19,7 +19,7 @@ import { GroupConfigModal, SwissConfigModal, VenueConfigModal } from "../compone
 const PhaseGraphModal = defineAsyncComponent(
   () => import("../components/phases/PhaseGraphModal.vue")
 )
-import { entryPhases, randomSeed } from "@/engine"
+import { entryPhases, phaseSeedMode, playoffPhaseDraw, randomSeed } from "@/engine"
 import { useCreateTournamentDraft } from "../composables/useCreateTournamentDraft"
 import { useCreateTournamentSubmit } from "../composables/useCreateTournamentSubmit"
 import { SettingsTeamAdjustments } from "../components/settings"
@@ -95,6 +95,8 @@ const showTeamsFullscreen = ref(false)
 const showManualDraw = ref(false)
 const showCeremony = ref(false)
 const ceremonyContext = ref<CeremonyContext | null>(null)
+/** A pairing worked out ahead of the ceremony, which then only reveals it. */
+const ceremonyDraw = ref<{ pots: Pot[]; plan: DrawPlan }>()
 const { t } = useI18n()
 
 // Phase configuration modals — opened from the AppConfigButton rows below the
@@ -151,15 +153,21 @@ function openCeremony() {
     const phase = entryPhase.value
     if (!phase) return
     const cfg = phase.config
+    // A play-off pairs without byes, which the ceremony's bracket draw cannot
+    // do — so the phase works out its own pairing and the ceremony reveals it.
+    ceremonyDraw.value =
+      phase.kind === "playoff"
+        ? playoffPhaseDraw(
+            phase,
+            selectedTeams.value.map((tm) => tm.id),
+            selectedTeams.value,
+            false
+          )
+        : undefined
     ceremonyContext.value = {
       kind: phase.kind === "group" ? "group" : phase.kind === "swiss" ? "swiss" : "bracket",
       teams: selectedTeams.value,
-      drawMode:
-        cfg.kind === "group"
-          ? cfg.group.seedMode
-          : cfg.kind === "knockout"
-            ? cfg.knockout.seedMode
-            : "seeded",
+      drawMode: phaseSeedMode(phase) ?? "seeded",
       groupCount: cfg.kind === "group" ? cfg.group.groupCount : undefined,
       swiss:
         cfg.kind === "swiss"
@@ -174,6 +182,7 @@ function openCeremony() {
     showCeremony.value = true
     return
   }
+  ceremonyDraw.value = undefined
   if (format.value === "swiss") {
     pendingSwissSeed.value = randomSeed()
     ceremonyContext.value = {
@@ -446,6 +455,8 @@ function onCeremonyComplete(orderedIds: string[]) {
       :title="$t('drawCeremony.title')"
       :context="ceremonyContext"
       :teams="selectedTeams"
+      :initial-pots="ceremonyDraw?.pots"
+      :fixed-plan="ceremonyDraw?.plan"
       @complete="onCeremonyComplete"
       @cancel="showCeremony = false"
     />

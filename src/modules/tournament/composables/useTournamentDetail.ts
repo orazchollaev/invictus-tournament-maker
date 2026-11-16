@@ -6,6 +6,8 @@ import { useTournamentStore } from "@/modules/tournament/store"
 import type { PlayoffSeedMode } from "@/modules/tournament/types"
 import { useSettingsStore } from "@/modules/settings/store"
 import { useHaptic } from "@/composables/useHaptic"
+import { showAlert } from "@/composables/useDialog"
+import { clonePhaseGraph, entryFieldIds, isCustomFormat, validatePhaseGraph } from "@/engine"
 
 export function useTournamentDetail() {
   const { t } = useI18n()
@@ -57,7 +59,7 @@ export function useTournamentDetail() {
       playoffSeedMode,
       overrideTeamIds
     )
-    if (id) router.push(`/tournaments/${id}`)
+    openSeasonOrExplain(id, overrideTeamIds)
   }
 
   function startNewLeagueSeason(newTeamIds: string[]) {
@@ -70,7 +72,27 @@ export function useTournamentDetail() {
       undefined,
       newTeamIds
     )
-    if (id) router.push(`/tournaments/${id}`)
+    openSeasonOrExplain(id, newTeamIds)
+  }
+
+  /**
+   * Goes to the new season, or says why there is none. The store returns
+   * nothing when it cannot build one — for a custom tournament that means its
+   * phase graph no longer validates for the field it would start with — and
+   * doing nothing at all on a tap reads as a broken button.
+   */
+  function openSeasonOrExplain(id: string | undefined, teamIds?: string[]) {
+    if (id) {
+      router.push(`/tournaments/${id}`)
+      return
+    }
+    const tr = tournament.value
+    if (!tr || !isCustomFormat(tr)) return
+    const graph = clonePhaseGraph(tr)
+    const fieldSize = (teamIds ?? entryFieldIds(tr)).length
+    const [first] = validatePhaseGraph(graph.phases, graph.phaseEdges, fieldSize)
+    const reason = first ? t(`tournament.phases.errors.${first.code}`, first.params ?? {}) : ""
+    void showAlert(t("tournament.phases.newSeasonFailed", { reason }))
   }
 
   const tournamentId = computed(() => route.params.id as string)

@@ -12,7 +12,7 @@ import type { Tournament } from "@/modules/tournament/types"
 import type { Team } from "@/modules/teams/types"
 import { TeamBadge } from "@/modules/teams/components"
 import { TeamSelect } from "@/modules/players/components"
-import { customRelegatedIds, shuffle, suggestReplacements } from "@/engine"
+import { customRelegatedIds, entryFieldIds, shuffle, suggestReplacements } from "@/engine"
 
 const props = defineProps<{
   tournament: Tournament
@@ -65,7 +65,9 @@ const complete = computed(
 function confirm() {
   if (!complete.value) return
   const leaving = new Set(relegated.value)
-  const next = [...props.tournament.teamIds.filter((id) => !leaving.has(id)), ...picks.value]
+  // The starting field only: teams that joined a later phase directly are
+  // picked again by that phase when it starts.
+  const next = [...entryFieldIds(props.tournament).filter((id) => !leaving.has(id)), ...picks.value]
   modal.value?.close(() => emit("confirm", next))
 }
 </script>

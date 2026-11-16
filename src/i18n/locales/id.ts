@@ -975,24 +975,37 @@ export default {
         group: "Grup",
         league: "Liga",
         swiss: "Swiss",
-        knockout: "Sistem Gugur",
+        knockout: "Sistem Gugur Final",
+        playoff: "Babak Playoff",
+      },
+      kindHints: {
+        group: "Dibagi ke grup; peringkat teratas lolos",
+        league: "Satu klasemen — semua tim saling bertemu",
+        swiss: "Satu klasemen — tiap tim hanya bertemu sebagian lawan",
+        playoff: "Laga gugur; pemenangnya melaju ke fase berikutnya",
+        knockout: "Bagan dimainkan hingga juara; cabang berakhir di sini",
       },
       node: {
         name: "Nama fase",
         teams: "{count} tim",
+        entrants: "+{count} masuk langsung",
         config: "Pengaturan",
         final: "Final",
         remove: "Hapus fase",
       },
       guide: {
         lead: "Susun turnamen dari beberapa fase dan hubungkan satu sama lain.",
-        add: "Tambahkan fase dari tombol di atas — fase grup, klasemen, ronde Swiss, atau sistem gugur.",
+        add: "Tambahkan fase dari tombol di atas — fase grup, klasemen, ronde Swiss, babak playoff, atau sistem gugur final.",
         connect:
           "Tarik dari port kanan sebuah fase ke port kiri fase berikutnya. Di layar sentuh, ketuk satu port lalu port lainnya.",
         configure:
           "Buka Pengaturan fase untuk mengatur bentuknya, dan koneksinya untuk memilih peringkat mana yang lolos.",
         final:
-          "Tandai fase yang menentukan juara sebagai Final. Sistem gugur tidak punya port keluar — di situlah cabang berakhir.",
+          "Tandai fase yang menentukan juara sebagai Final. Sistem gugur final tidak punya port keluar — di situlah cabang berakhir.",
+        playoff:
+          "Babak playoff memainkan satu atau beberapa babak gugur dan meneruskan pemenangnya — serta, dengan koneksi kedua, mengirim tim yang kalah ke tempat lain.",
+        entrants:
+          "Fase berikutnya dapat menerima tim secara langsung: atur jumlahnya di Pengaturan fase itu, lalu pilih timnya saat fase dimulai.",
         example:
           "Bentuk umum: Grup → Liga → Piala. Grup mengirim tim yang lolos ke liga, empat besar liga masuk ke piala, dan piala adalah final.",
         dismiss: "Mengerti",
@@ -1007,6 +1020,8 @@ export default {
         single: "Peringkat {rank}",
         range: "Peringkat {from}-{to}",
         teams: "{count} tim",
+        winners: "{count} pemenang",
+        losers: "{count} tim kalah",
       },
       range: {
         title: "Siapa yang lolos",
@@ -1017,6 +1032,8 @@ export default {
         disconnect: "Putuskan",
         groupNote:
           "{from} menentukan siapa yang lolos di pengaturannya sendiri — tim lolos per grup, ditambah wildcard.",
+        winners: "Pemenang",
+        losers: "Tim kalah",
       },
       config: {
         intake: "{count} tim mencapai fase ini",
@@ -1036,6 +1053,39 @@ export default {
         wildcards: "Wildcard",
         wildcardsHint: "Terbaik dari tim yang finis satu peringkat di bawahnya",
         advancing: "{count} tim lolos",
+        rounds: "Babak",
+        roundsHint: "Setiap babak membagi dua jumlah tim",
+        playoffAdvancing: "{count} pemenang lolos, {losers} tersingkir",
+        playoffSeeded:
+          "Unggulan: tim terbaik bertemu tim terlemah — peringkat 1 vs terakhir, 2 vs kedua terakhir.",
+        playoffRandom: "Acak: undian bebas, siapa pun bisa bertemu siapa pun.",
+      },
+      entrants: {
+        title: "Peserta langsung",
+        count: "Tim yang masuk di sini",
+        countHint: "Dipilih saat fase ini dimulai",
+        placement: "Dalam undian",
+        placements: {
+          top: "Unggulan",
+          power: "Berdasarkan kekuatan",
+          bottom: "Non-unggulan",
+        },
+        placementHint: {
+          top: "Mereka ditempatkan di atas semua tim yang lolos, seperti tim besar yang baru masuk di babak berikutnya.",
+          power: "Mereka diurutkan bersama tim yang lolos berdasarkan kekuatan tim.",
+          bottom: "Mereka ditempatkan di bawah semua tim yang lolos.",
+        },
+        entryNote:
+          "Ini fase awal — fase ini menerima tim-tim turnamen sendiri, jadi tidak ada peserta langsung.",
+        pickTitle: "Siapa yang masuk ke {phase}?",
+        pickSubtitle: "{count} tim masuk langsung",
+        notEnough: "Hanya ada {available} tim di luar turnamen — dibutuhkan {count}.",
+        start: "Mulai {phase}",
+      },
+      playoff: {
+        winnersTo: "Pemenang → {phase}",
+        losersTo: "Tim kalah → {phase}",
+        placesTo: "Peringkat {from}-{to} → {phase}",
       },
       errors: {
         noPhases: "Tambahkan setidaknya satu fase.",
@@ -1043,7 +1093,8 @@ export default {
         multipleEntry: "Hanya satu fase yang boleh menjadi fase awal.",
         cycle: "Koneksi membentuk putaran.",
         unnamed: "Beri nama fase ini.",
-        knockoutHasOutput: "Sistem gugur tidak dapat meneruskan tim.",
+        knockoutHasOutput:
+          "Sistem gugur final tidak dapat meneruskan tim — gunakan babak playoff untuk itu.",
         noFinal: "Tandai satu fase sebagai final.",
         multipleFinal: "Hanya satu fase yang boleh menjadi final.",
         finalNotTerminal: "Fase final tidak dapat meneruskan tim.",
@@ -1060,10 +1111,19 @@ export default {
         configMismatch: "Pengaturan fase ini tidak cocok dengan jenisnya.",
         danglingEdge: "Sebuah koneksi menunjuk ke fase yang sudah tidak ada.",
         selfEdge: "Fase tidak dapat terhubung ke dirinya sendiri.",
+        playoffIsFinal: "Babak playoff tidak menentukan juara — tidak bisa menjadi final.",
+        playoffNoOutput: "Hubungkan pemenang babak playoff ini ke fase berikutnya.",
+        playoffSize:
+          "{intake} tim tidak bisa dipasangkan secara merata — jumlahnya harus kelipatan {divisor}.",
+        entryHasEntrants:
+          "Fase awal menerima tim-tim turnamen sendiri — peserta langsung hanya untuk fase berikutnya.",
+        playoffMixedRange:
+          "Rentang ini mencampur pemenang dan yang kalah di babak playoff — posisi 1-{winners} adalah pemenang.",
       },
       advance: "Lanjut ke {phase}",
       locked: "Selesaikan {phase} untuk membuka tahap ini.",
       notStarted: "Fase ini belum dimulai.",
+      newSeasonFailed: "Musim baru tidak dapat dibuat: {reason}",
     },
     create: {
       title: "Turnamen Baru",
@@ -1676,6 +1736,8 @@ export default {
     semiFinals: "Semifinal",
     quarterFinals: "Perempat Final",
     roundOf: "Babak {n} Besar",
+    playoff: "Babak Playoff",
+    playoffRound: "Babak Playoff {n}",
   },
   notFound: {
     message: "Halaman tidak ditemukan",

@@ -980,24 +980,37 @@ export default {
         group: "Groupes",
         league: "Championnat",
         swiss: "Suisse",
-        knockout: "Élimination directe",
+        knockout: "Phase finale",
+        playoff: "Barrages",
+      },
+      kindHints: {
+        group: "Répartition en groupes — les premiers se qualifient",
+        league: "Un classement — tout le monde affronte tout le monde",
+        swiss: "Un classement — chaque équipe n’affronte qu’une partie des adversaires",
+        playoff: "Duels à élimination — les vainqueurs avancent",
+        knockout: "Un tableau joué jusqu’au titre — la branche s’arrête ici",
       },
       node: {
         name: "Nom de la phase",
         teams: "{count} équipes",
+        entrants: "+{count} entrent directement",
         config: "Paramètres",
         final: "Finale",
         remove: "Supprimer la phase",
       },
       guide: {
         lead: "Construisez le tournoi à partir de phases et reliez-les entre elles.",
-        add: "Ajoutez une phase avec les boutons ci-dessus — une phase de groupes, un classement, une ronde suisse ou une phase à élimination directe.",
+        add: "Ajoutez une phase avec les boutons ci-dessus — une phase de groupes, un classement, une ronde suisse, des barrages ou une phase finale.",
         connect:
           "Faites glisser du port droit d’une phase vers le port gauche de la suivante. Sur un écran tactile, touchez un port puis l’autre.",
         configure:
           "Ouvrez les Paramètres d’une phase pour définir sa forme, et sa connexion pour choisir quelles places se qualifient.",
         final:
-          "Marquez comme Finale la phase qui désigne le vainqueur. Une phase à élimination directe n’a pas de port de sortie — c’est là qu’une branche s’arrête.",
+          "Marquez comme Finale la phase qui désigne le vainqueur. Une phase finale n’a pas de port de sortie — c’est là qu’une branche s’arrête.",
+        playoff:
+          "Des barrages se jouent sur un ou plusieurs tours à élimination directe et envoient les vainqueurs plus loin — et, avec une seconde connexion, les perdants ailleurs.",
+        entrants:
+          "Une phase ultérieure peut accueillir des équipes directement : choisissez leur nombre dans ses Paramètres, puis désignez-les au début de la phase.",
         example:
           "Une structure courante : Groupes → Championnat → Coupe. Les groupes envoient leurs qualifiés au championnat, les quatre premiers du championnat vont en coupe, et la coupe est la finale.",
         dismiss: "J’ai compris",
@@ -1012,6 +1025,8 @@ export default {
         single: "Place {rank}",
         range: "Places {from}-{to}",
         teams: "{count} équipes",
+        winners: "{count} vainqueurs",
+        losers: "{count} perdants",
       },
       range: {
         title: "Qui se qualifie",
@@ -1022,6 +1037,8 @@ export default {
         disconnect: "Déconnecter",
         groupNote:
           "{from} décide des qualifiés dans ses propres paramètres — qualifiés par groupe, plus les repêchés.",
+        winners: "Vainqueurs",
+        losers: "Perdants",
       },
       config: {
         intake: "{count} équipes atteignent cette phase",
@@ -1041,6 +1058,39 @@ export default {
         wildcards: "Repêchés",
         wildcardsHint: "Les meilleures équipes terminant une place en dessous",
         advancing: "{count} équipes se qualifient",
+        rounds: "Tours",
+        roundsHint: "Chaque tour divise le tableau par deux",
+        playoffAdvancing: "{count} vainqueurs se qualifient, {losers} sont éliminés",
+        playoffSeeded:
+          "Têtes de série : les meilleurs affrontent les moins bons — 1er contre dernier, 2e contre avant-dernier.",
+        playoffRandom: "Aléatoire : tirage intégral, tout le monde peut affronter tout le monde.",
+      },
+      entrants: {
+        title: "Entrées directes",
+        count: "Équipes qui entrent ici",
+        countHint: "Choisies au début de cette phase",
+        placement: "Au tirage",
+        placements: {
+          top: "Têtes de série",
+          power: "Selon la force",
+          bottom: "Non têtes de série",
+        },
+        placementHint: {
+          top: "Elles sont placées devant tous les qualifiés, comme les grosses équipes qui entrent à un tour plus avancé.",
+          power: "Elles sont classées avec les qualifiés selon la force de l’équipe.",
+          bottom: "Elles sont placées derrière tous les qualifiés.",
+        },
+        entryNote:
+          "C’est la phase de départ — elle reçoit les équipes du tournoi, elle n’a donc pas d’entrées directes.",
+        pickTitle: "Qui entre dans {phase} ?",
+        pickSubtitle: "{count} équipes entrent directement",
+        notEnough: "Seulement {available} équipes hors du tournoi — il en faut {count}.",
+        start: "Lancer {phase}",
+      },
+      playoff: {
+        winnersTo: "Vainqueurs → {phase}",
+        losersTo: "Perdants → {phase}",
+        placesTo: "Places {from}-{to} → {phase}",
       },
       errors: {
         noPhases: "Ajoutez au moins une phase.",
@@ -1050,7 +1100,7 @@ export default {
         cycle: "Les connexions forment une boucle.",
         unnamed: "Donnez un nom à cette phase.",
         knockoutHasOutput:
-          "Une phase à élimination directe ne peut pas envoyer d’équipes plus loin.",
+          "Une phase finale ne peut pas envoyer d’équipes plus loin — utilisez des barrages pour cela.",
         noFinal: "Marquez une phase comme finale.",
         multipleFinal: "Une seule phase peut être la finale.",
         finalNotTerminal: "La phase finale ne peut pas envoyer d’équipes plus loin.",
@@ -1068,10 +1118,19 @@ export default {
         configMismatch: "Les paramètres de cette phase ne correspondent pas à son type.",
         danglingEdge: "Une connexion pointe vers une phase qui n’existe plus.",
         selfEdge: "Une phase ne peut pas se connecter à elle-même.",
+        playoffIsFinal: "Des barrages ne sacrent personne — ils ne peuvent pas être la finale.",
+        playoffNoOutput: "Reliez les vainqueurs de ces barrages à la phase suivante.",
+        playoffSize:
+          "{intake} équipes ne peuvent pas être appariées équitablement — l’effectif doit être un multiple de {divisor}.",
+        entryHasEntrants:
+          "La phase de départ reçoit les équipes du tournoi — les entrées directes sont réservées aux phases suivantes.",
+        playoffMixedRange:
+          "Cette plage mélange les vainqueurs et les perdants des barrages — les places 1-{winners} sont les vainqueurs.",
       },
       advance: "Passer à {phase}",
       locked: "Terminez {phase} pour débloquer cette étape.",
       notStarted: "Cette phase n’a pas encore commencé.",
+      newSeasonFailed: "Impossible de créer la nouvelle saison : {reason}",
     },
     create: {
       title: "Nouveau tournoi",
@@ -1690,6 +1749,8 @@ export default {
     semiFinals: "Demi-finales",
     quarterFinals: "Quarts de finale",
     roundOf: "Tour des {n}",
+    playoff: "Barrages",
+    playoffRound: "Barrages, tour {n}",
   },
   notFound: {
     message: "Page introuvable",
