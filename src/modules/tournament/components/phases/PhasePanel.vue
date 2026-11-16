@@ -127,14 +127,18 @@ const groupView = ref<"groups" | "wildcards">("groups")
       </p>
       <!-- A play-off is a bracket cut short: the classic layout, which shows its
            rounds left to right and never draws a champion at the end. -->
-      <BracketPanel
-        class="phase-bracket"
-        :tournament="view"
-        :teams="teams"
-        :phase-id="phase.id"
-        :title="phase.name"
-        :classic-only="phase.kind === 'playoff'"
-      />
+      <!-- Wrapped rather than given the class directly: BracketPanel renders
+           two roots (the panel and its fullscreen modal), so a class passed to
+           it has nowhere to land. -->
+      <div class="phase-bracket">
+        <BracketPanel
+          :tournament="view"
+          :teams="teams"
+          :phase-id="phase.id"
+          :title="phase.name"
+          :classic-only="phase.kind === 'playoff'"
+        />
+      </div>
     </template>
 
     <LeagueView
@@ -170,8 +174,12 @@ const groupView = ref<"groups" | "wildcards">("groups")
   justify-content: space-between;
 }
 
-/* Takes what the routes line leaves, rather than a full 100% on top of it. */
+/* Takes what the routes line leaves, rather than a full 100% on top of it.
+   A zero flex basis makes its height definite, so the bracket's own
+   `height: 100%` resolves against it. */
 .phase-bracket {
+  display: flex;
+  flex-direction: column;
   flex: 1 1 0;
   min-height: 0;
 }
