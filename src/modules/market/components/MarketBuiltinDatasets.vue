@@ -6,14 +6,15 @@
  */
 import { computed, nextTick, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { ChevronRight, Download, UsersRound } from "@lucide/vue"
+import { ChevronRight, Download } from "@lucide/vue"
 import { AppEmptyState, AppIcon, AppSearchInput } from "@/components/ui"
 import {
   SAMPLE_DATASETS,
   useDataManagement,
 } from "@/modules/settings/composables/useDataManagement"
 import { FlagCircle } from "@/modules/teams/components"
-import { PLAYER_PACKS } from "@/modules/players/utils/playerPacks"
+import { PLAYER_PACKS, type PlayerPack } from "@/modules/players/utils/playerPacks"
+import { PlayerAvatar } from "@/modules/players/components"
 
 const { t } = useI18n()
 const { loadDataset, loadPlayerPack } = useDataManagement()
@@ -111,6 +112,13 @@ const visiblePacks = computed(() => {
   )
 })
 
+// A pack has no crests, so its row leads with its three biggest names
+// instead, stacked the same way a dataset stacks its first three crests.
+const PACK_COLORS = ["var(--accent)", "var(--gold)", "var(--success)"]
+function starsOf(pack: PlayerPack) {
+  return [...pack.players].sort((a, b) => b.power - a.power).slice(0, PREVIEW_CRESTS)
+}
+
 function rowsOf(group: { items: Dataset[] }) {
   return browsing.value ? group.items.slice(0, PREVIEW_ROWS) : group.items
 }
@@ -155,8 +163,8 @@ function metaOf(ds: Dataset) {
         <li v-for="pack in visiblePacks" :key="pack.id">
           <button type="button" class="dataset-row" @click="loadPlayerPack(pack)">
             <span class="dataset-crests" aria-hidden="true">
-              <span class="dataset-crest pack-icon">
-                <AppIcon :icon="UsersRound" size="sm" />
+              <span v-for="(star, i) in starsOf(pack)" :key="star.name" class="dataset-crest">
+                <PlayerAvatar :name="star.name" :color="PACK_COLORS[i]" :size="24" />
               </span>
             </span>
             <span class="dataset-main">
@@ -353,10 +361,6 @@ function metaOf(ds: Dataset) {
 }
 .dataset-crest + .dataset-crest {
   margin-inline-start: -10px;
-}
-.pack-icon {
-  background: var(--accent-subtle);
-  color: var(--accent);
 }
 .dataset-crest-dot {
   width: 22px;
