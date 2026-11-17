@@ -6,7 +6,7 @@
  */
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { AppSheet, AppButton, AppStepper } from "@/components/ui"
+import { AppSheet, AppButton, AppCard, AppStepper } from "@/components/ui"
 import type { PhaseEdge, PhaseEdgeCarries } from "@/modules/tournament/types"
 
 const props = defineProps<{
@@ -112,7 +112,7 @@ function handleRemove() {
     @close="emit('close')"
   >
     <div class="phase-sheet-body">
-      <div class="form-card">
+      <AppCard variant="outlined" padding="md">
         <template v-if="derived">
           <p class="phase-config-note phase-config-note--lead">
             {{ t("tournament.phases.range.groupNote", { from: sourceName }) }}
@@ -151,7 +151,7 @@ function handleRemove() {
             {{ t("tournament.phases.range.hint", { count, to: targetName }) }}
           </p>
         </template>
-      </div>
+      </AppCard>
     </div>
 
     <template #footer>

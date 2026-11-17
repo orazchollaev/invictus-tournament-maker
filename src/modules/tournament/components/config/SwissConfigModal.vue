@@ -76,19 +76,21 @@ function handleSave() {
     width="420px"
     @close="emit('close')"
   >
-    <SwissConfigFields
-      v-model:opponent-count="opponentCount"
-      v-model:pot-count="potCount"
-      v-model:leg-mode="legMode"
-      v-model:balance-home-away="balanceHomeAway"
-      v-model:draw-type="drawType"
-      v-model:tiebreaker="tiebreaker"
-      v-model:win-points="winPoints"
-      v-model:draw-points="drawPoints"
-      v-model:loss-points="lossPoints"
-      :team-count="teamCount"
-      :locked="hasAnyResults"
-    />
+    <div class="form-stack">
+      <SwissConfigFields
+        v-model:opponent-count="opponentCount"
+        v-model:pot-count="potCount"
+        v-model:leg-mode="legMode"
+        v-model:balance-home-away="balanceHomeAway"
+        v-model:draw-type="drawType"
+        v-model:tiebreaker="tiebreaker"
+        v-model:win-points="winPoints"
+        v-model:draw-points="drawPoints"
+        v-model:loss-points="lossPoints"
+        :team-count="teamCount"
+        :locked="hasAnyResults"
+      />
+    </div>
 
     <template #footer>
       <AppButton variant="filled" block :disabled="errors.length > 0" @click="handleSave">

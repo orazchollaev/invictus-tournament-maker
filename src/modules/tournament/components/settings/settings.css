@@ -1,5 +1,5 @@
 /* Tournament Settings page — component-specific styles.
-   Shared form primitives (form-card, stepper, toggle-row, hint-box…)
+   Shared form primitives (form-option, form-stack, stepper, hint-box…)
    live in src/assets/style/forms.css */
 
 .tsp-lock-tag {

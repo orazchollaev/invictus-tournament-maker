@@ -5,7 +5,7 @@
 // fixture cannot be redrawn, so those cards collapse to a lock banner.
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
-import { AppStepper, AppButtonGroup, AppToggle } from "@/components/ui"
+import { AppCard, AppStepper, AppButtonGroup, AppToggle } from "@/components/ui"
 import type { DrawType, LegMode, Tiebreaker } from "@/modules/tournament/types"
 import { legModeToCount, validateSwissConfig } from "@/engine"
 import { useLegOptions } from "@/modules/tournament/composables/useLegOptions"
@@ -70,8 +70,8 @@ defineExpose({ errors })
         <AppButtonGroup v-model="legMode" :options="multiLegOptions" />
       </div>
 
-      <div class="form-row">
-        <span class="form-label form-label--md">
+      <div class="form-option">
+        <span class="form-option-label">
           {{ t("tournament.create.swissConfig.homeAwayBalance") }}
         </span>
         <AppToggle
@@ -127,7 +127,7 @@ defineExpose({ errors })
     :locked="locked"
   />
 
-  <div v-if="!locked" class="form-card swiss-preview">
+  <AppCard v-if="!locked" variant="outlined" padding="md">
     <div v-if="errors.length" class="swiss-errors">
       <p v-for="key in errors" :key="key" class="swiss-error">
         {{ t(`tournament.create.swissConfig.errors.${key}`, { teams: teamCount }) }}
@@ -142,14 +142,10 @@ defineExpose({ errors })
         })
       }}
     </p>
-  </div>
+  </AppCard>
 </template>
 
 <style scoped>
-.swiss-preview {
-  padding: var(--sp-2) var(--sp-3);
-}
-
 .swiss-summary {
   margin: 0;
   font-size: var(--fs-sm);

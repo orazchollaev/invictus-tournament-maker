@@ -84,38 +84,40 @@ function handleSave() {
     width="420px"
     @close="emit('close')"
   >
-    <GroupConfigFields
-      v-model:draw-type="drawType"
-      v-model:group-count="groupCount"
-      v-model:qualifiers-per-group="qualifiersPerGroup"
-      v-model:wildcard-count="wildcardCount"
-      v-model:group-leg-mode="groupLegMode"
-      v-model:tiebreaker="tiebreaker"
-      v-model:win-points="winPoints"
-      v-model:draw-points="drawPoints"
-      v-model:loss-points="lossPoints"
-      :team-count="teamCount"
-      :locked="hasAnyResults"
-      :qualification-locked="groupsDone"
-    >
-      <template v-if="tournamentId" #draw-action>
-        <button @click="handleRedraw">
-          {{ t("tournament.settingsPage.drawMethod.regenerate") }}
-        </button>
-      </template>
+    <div class="form-stack">
+      <GroupConfigFields
+        v-model:draw-type="drawType"
+        v-model:group-count="groupCount"
+        v-model:qualifiers-per-group="qualifiersPerGroup"
+        v-model:wildcard-count="wildcardCount"
+        v-model:group-leg-mode="groupLegMode"
+        v-model:tiebreaker="tiebreaker"
+        v-model:win-points="winPoints"
+        v-model:draw-points="drawPoints"
+        v-model:loss-points="lossPoints"
+        :team-count="teamCount"
+        :locked="hasAnyResults"
+        :qualification-locked="groupsDone"
+      >
+        <template v-if="tournamentId" #draw-action>
+          <AppButton @click="handleRedraw">
+            {{ t("tournament.settingsPage.drawMethod.regenerate") }}
+          </AppButton>
+        </template>
 
-      <template v-else #draw-hint>
-        <div class="hint-box hint-box--bottom">
-          {{
-            t("tournament.create.drawHint", {
-              random: t("common.random"),
-              seeded: t("common.seeded"),
-              manual: t("common.manual"),
-            })
-          }}
-        </div>
-      </template>
-    </GroupConfigFields>
+        <template v-else #draw-hint>
+          <div class="hint-box hint-box--bottom">
+            {{
+              t("tournament.create.drawHint", {
+                random: t("common.random"),
+                seeded: t("common.seeded"),
+                manual: t("common.manual"),
+              })
+            }}
+          </div>
+        </template>
+      </GroupConfigFields>
+    </div>
 
     <template #footer>
       <AppButton variant="filled" block @click="handleSave">{{ t("common.save") }}</AppButton>

@@ -9,7 +9,7 @@
  */
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { AppButton, AppSheet } from "@/components/ui"
+import { AppButton, AppCard, AppSheet } from "@/components/ui"
 import type { Team } from "@/modules/teams/types"
 import type { Tournament, TournamentPhase } from "@/modules/tournament/types"
 import { TeamSelect } from "@/modules/players/components"
@@ -93,18 +93,15 @@ function confirm() {
     @close="emit('close')"
   >
     <div class="phase-sheet-body">
-      <div class="form-card">
-        <div class="phase-entrants-head">
-          <span class="form-section-title">{{ t("tournament.phases.entrants.title") }}</span>
-          <div class="phase-entrants-fill">
-            <AppButton size="xs" variant="text" @click="fillStrongest">
-              {{ t("promotion.strongest") }}
-            </AppButton>
-            <AppButton size="xs" variant="text" @click="fillRandom">
-              {{ t("promotion.random") }}
-            </AppButton>
-          </div>
-        </div>
+      <AppCard variant="outlined" padding="md" :title="t('tournament.phases.entrants.title')">
+        <template #actions>
+          <AppButton size="xs" variant="text" @click="fillStrongest">
+            {{ t("promotion.strongest") }}
+          </AppButton>
+          <AppButton size="xs" variant="text" @click="fillRandom">
+            {{ t("promotion.random") }}
+          </AppButton>
+        </template>
         <div class="phase-entrants-picks">
           <TeamSelect
             v-for="slot in count"
@@ -120,7 +117,7 @@ function confirm() {
         <p class="phase-config-note">
           {{ t(`tournament.phases.entrants.placementHint.${placement}`) }}
         </p>
-      </div>
+      </AppCard>
     </div>
 
     <template #footer>

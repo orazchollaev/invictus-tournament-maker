@@ -25,6 +25,62 @@
   margin-bottom: 0;
 }
 
+/* ── Config stacks ───────────────────────────────────────────────
+   A config modal's sections are `AppCard variant="outlined"` cards; the
+   drawer body has no gap of its own, so the modal wraps them in this. */
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+/* ── Option rows ─────────────────────────────────────────────────
+   The settings-page row: label (and an optional hint under it) on the
+   left, the control — usually an AppToggle — pushed to the right, with a
+   hairline between consecutive rows. Replaces `.toggle-row`, which put
+   the toggle first and the hint inline after the label. */
+.form-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--border-light);
+}
+.form-option:first-child {
+  padding-top: 0;
+}
+.form-option:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+/* Inside a `.form-rows` stack the stack's gap already spaces the rows. */
+.form-rows > .form-option {
+  padding: 0;
+  border-bottom: none;
+}
+.form-option--clickable {
+  cursor: pointer;
+  user-select: none;
+}
+.form-option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.form-option-label {
+  font-size: var(--fs-base);
+  color: var(--text);
+}
+.form-option-hint {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
 /* ── Rows & labels ───────────────────────────────────────────── */
 .form-rows {
   display: flex;
@@ -107,23 +163,6 @@
   font-family: var(--font-ui);
 }
 
-/* ── Toggle ──────────────────────────────────────────────────── */
-.toggle-row {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  cursor: pointer;
-  user-select: none;
-}
-.toggle-label {
-  font-size: var(--fs-base);
-  font-weight: 600;
-}
-.toggle-hint {
-  font-size: var(--fs-sm);
-  color: var(--text-muted);
-}
-
 @media (max-width: 600px) {
   .form-card {
     padding: var(--sp-3);
@@ -136,10 +175,6 @@
   }
   .form-row {
     row-gap: var(--sp-2);
-  }
-  .toggle-label {
-    font-size: var(--fs-sm);
-    white-space: nowrap;
   }
 }
 

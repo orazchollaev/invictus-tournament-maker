@@ -7,7 +7,7 @@
  */
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
-import { AppButtonGroup, AppStepper } from "@/components/ui"
+import { AppButtonGroup, AppCard, AppStepper } from "@/components/ui"
 import type { EntrantPlacement } from "@/modules/tournament/types"
 
 /** Plenty for any real format; the stepper needs a ceiling. */
@@ -26,8 +26,7 @@ const placementOptions = computed(() => [
 </script>
 
 <template>
-  <div class="form-card">
-    <div class="form-section-title">{{ t("tournament.phases.entrants.title") }}</div>
+  <AppCard variant="outlined" padding="md" :title="t('tournament.phases.entrants.title')">
     <div class="form-rows">
       <AppStepper
         v-model="count"
@@ -46,7 +45,7 @@ const placementOptions = computed(() => [
     <p v-if="count > 0" class="phase-config-note">
       {{ t(`tournament.phases.entrants.placementHint.${placement}`) }}
     </p>
-  </div>
+  </AppCard>
 </template>
 
 <style scoped src="./phases.css"></style>

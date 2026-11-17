@@ -7,7 +7,7 @@
  */
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { AppButton, AppModal, AppStepper, AppToggle } from "@/components/ui"
+import { AppButton, AppCard, AppModal, AppStepper, AppToggle } from "@/components/ui"
 import { useSettingsStore } from "@/modules/settings/store"
 import type { VenueConfigPayload } from "./types"
 
@@ -51,29 +51,47 @@ function handleSave() {
     width="420px"
     @close="emit('close')"
   >
-    <div class="form-card">
-      <div class="form-section-title">{{ t("tournament.venue.homeAdvantage") }}</div>
-      <div class="toggle-row" @click="custom = !custom">
-        <AppToggle v-model="custom" @click.stop />
-        <span class="toggle-label">{{ t("tournament.venue.customHomeAdvantage") }}</span>
-        <span class="toggle-hint">{{ appDefaultHint }}</span>
-      </div>
-      <AppStepper
-        v-if="custom"
-        v-model="value"
-        :label="t('tournament.venue.homeAdvantage')"
-        :min="0"
-        :max="20"
-        :hint="t('tournament.venue.homeAdvantageHint')"
-      />
-    </div>
+    <div class="form-stack">
+      <AppCard variant="outlined" padding="md" :title="t('tournament.venue.homeAdvantage')">
+        <div class="form-option form-option--clickable" @click="custom = !custom">
+          <div class="form-option-text">
+            <span class="form-option-label">{{ t("tournament.venue.customHomeAdvantage") }}</span>
+            <span class="form-option-hint">{{ appDefaultHint }}</span>
+          </div>
+          <AppToggle
+            v-model="custom"
+            :aria-label="t('tournament.venue.customHomeAdvantage')"
+            @click.stop
+          />
+        </div>
+        <AppStepper
+          v-if="custom"
+          v-model="value"
+          :label="t('tournament.venue.homeAdvantage')"
+          :min="0"
+          :max="20"
+          :hint="t('tournament.venue.homeAdvantageHint')"
+        />
+      </AppCard>
 
-    <div v-if="showNeutralFinal" class="form-card">
-      <div class="toggle-row" @click="neutralFinal = !neutralFinal">
-        <AppToggle v-model="neutralFinal" @click.stop />
-        <span class="toggle-label">{{ t("tournament.venue.neutralFinal") }}</span>
-        <span class="toggle-hint">{{ t("tournament.venue.neutralFinalHint") }}</span>
-      </div>
+      <AppCard
+        v-if="showNeutralFinal"
+        variant="outlined"
+        padding="md"
+        :title="t('tournament.settingsPage.legsPerMatch.final')"
+      >
+        <div class="form-option form-option--clickable" @click="neutralFinal = !neutralFinal">
+          <div class="form-option-text">
+            <span class="form-option-label">{{ t("tournament.venue.neutralFinal") }}</span>
+            <span class="form-option-hint">{{ t("tournament.venue.neutralFinalHint") }}</span>
+          </div>
+          <AppToggle
+            v-model="neutralFinal"
+            :aria-label="t('tournament.venue.neutralFinal')"
+            @click.stop
+          />
+        </div>
+      </AppCard>
     </div>
 
     <template #footer>

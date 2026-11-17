@@ -370,19 +370,6 @@
   color: var(--text-muted);
 }
 
-.phase-entrants-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-2);
-  margin-bottom: var(--sp-2);
-}
-
-.phase-entrants-fill {
-  display: flex;
-  gap: var(--sp-1);
-}
-
 .phase-entrants-picks {
   display: flex;
   flex-direction: column;

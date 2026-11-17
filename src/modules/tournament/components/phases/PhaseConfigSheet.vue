@@ -13,7 +13,14 @@
  */
 import { computed, ref, watch } from "vue"
 import { useI18n } from "vue-i18n"
-import { AppSheet, AppButton, AppStepper, AppButtonGroup, AppToggle } from "@/components/ui"
+import {
+  AppSheet,
+  AppButton,
+  AppCard,
+  AppStepper,
+  AppButtonGroup,
+  AppToggle,
+} from "@/components/ui"
 import type {
   EntrantPlacement,
   KnockoutStage,
@@ -335,8 +342,7 @@ function handleSave() {
   >
     <div class="phase-config" :class="{ 'phase-config--readonly': readonly }">
       <template v-if="phase.kind === 'group'">
-        <div class="form-card">
-          <div class="form-section-title">{{ t("tournament.phases.config.shape") }}</div>
+        <AppCard variant="outlined" padding="md" :title="t('tournament.phases.config.shape')">
           <div class="form-rows">
             <AppStepper
               v-model="groupCount"
@@ -358,10 +364,13 @@ function handleSave() {
               <AppButtonGroup v-model="legMode" :options="legOptionsForKind" />
             </div>
           </div>
-        </div>
+        </AppCard>
 
-        <div class="form-card">
-          <div class="form-section-title">{{ t("tournament.phases.config.qualification") }}</div>
+        <AppCard
+          variant="outlined"
+          padding="md"
+          :title="t('tournament.phases.config.qualification')"
+        >
           <div class="form-rows">
             <AppStepper
               v-model="qualifiersPerGroup"
@@ -381,12 +390,11 @@ function handleSave() {
           <p class="phase-config-note">
             {{ t("tournament.phases.config.advancing", { count: groupAdvancing }) }}
           </p>
-        </div>
+        </AppCard>
       </template>
 
       <template v-else-if="phase.kind === 'league'">
-        <div class="form-card">
-          <div class="form-section-title">{{ t("tournament.phases.config.shape") }}</div>
+        <AppCard variant="outlined" padding="md" :title="t('tournament.phases.config.shape')">
           <div class="form-rows">
             <div class="form-row">
               <span class="form-label form-label--md">
@@ -402,12 +410,11 @@ function handleSave() {
               :hint="t('tournament.phases.config.relegationHint')"
             />
           </div>
-        </div>
+        </AppCard>
       </template>
 
       <template v-else-if="phase.kind === 'swiss'">
-        <div class="form-card">
-          <div class="form-section-title">{{ t("tournament.phases.config.shape") }}</div>
+        <AppCard variant="outlined" padding="md" :title="t('tournament.phases.config.shape')">
           <div class="form-rows">
             <AppStepper
               v-model="opponentCount"
@@ -427,22 +434,24 @@ function handleSave() {
               </span>
               <AppButtonGroup v-model="legMode" :options="legOptionsForKind" />
             </div>
-            <div class="form-row">
-              <span class="form-label form-label--md">
+            <div class="form-option">
+              <span class="form-option-label">
                 {{ t("tournament.phases.config.balance") }}
               </span>
-              <AppToggle v-model="balanceHomeAway" />
+              <AppToggle
+                v-model="balanceHomeAway"
+                :aria-label="t('tournament.phases.config.balance')"
+              />
             </div>
           </div>
           <p class="phase-config-note">
             {{ t("tournament.phases.config.swissSize", { matchdays: swissMatchdays }) }}
           </p>
-        </div>
+        </AppCard>
       </template>
 
       <template v-else-if="phase.kind === 'playoff'">
-        <div class="form-card">
-          <div class="form-section-title">{{ t("tournament.phases.config.shape") }}</div>
+        <AppCard variant="outlined" padding="md" :title="t('tournament.phases.config.shape')">
           <div class="form-rows">
             <AppStepper
               v-model="playoffRounds"
@@ -486,12 +495,11 @@ function handleSave() {
               )
             }}
           </p>
-        </div>
+        </AppCard>
       </template>
 
       <template v-else>
-        <div class="form-card">
-          <div class="form-section-title">{{ t("tournament.phases.config.shape") }}</div>
+        <AppCard variant="outlined" padding="md" :title="t('tournament.phases.config.shape')">
           <div class="form-rows">
             <div class="form-row">
               <span class="form-label form-label--md">
@@ -505,31 +513,35 @@ function handleSave() {
               </span>
               <AppButtonGroup v-model="knockoutLegMode" :options="multiLegOptions" />
             </div>
-            <div class="form-row">
-              <span class="form-label form-label--md">
+            <div class="form-option">
+              <span class="form-option-label">
                 {{ t("tournament.create.doubleElim") }}
               </span>
-              <AppToggle v-model="doubleElim" />
+              <AppToggle v-model="doubleElim" :aria-label="t('tournament.create.doubleElim')" />
             </div>
-            <div v-if="!doubleElim" class="form-row">
-              <span class="form-label form-label--md">
+            <div v-if="!doubleElim" class="form-option">
+              <span class="form-option-label">
                 {{ t("tournament.phases.config.thirdPlace") }}
               </span>
-              <AppToggle v-model="hasThirdPlace" />
+              <AppToggle
+                v-model="hasThirdPlace"
+                :aria-label="t('tournament.phases.config.thirdPlace')"
+              />
             </div>
-            <div class="form-row">
-              <span class="form-label form-label--md">
+            <div class="form-option">
+              <span class="form-option-label">
                 {{ t("tournament.venue.neutralFinal") }}
               </span>
-              <AppToggle v-model="neutralFinal" />
+              <AppToggle v-model="neutralFinal" :aria-label="t('tournament.venue.neutralFinal')" />
             </div>
           </div>
-        </div>
+        </AppCard>
 
-        <div class="form-card">
-          <div class="form-section-title">
-            {{ t("tournament.settingsPage.legsPerMatch.title") }}
-          </div>
+        <AppCard
+          variant="outlined"
+          padding="md"
+          :title="t('tournament.settingsPage.legsPerMatch.title')"
+        >
           <div class="form-rows">
             <div v-for="stage in visibleKnockoutStages" :key="stage" class="form-row">
               <span class="form-label">{{ t(STAGE_LABEL_KEYS[stage]) }}</span>
@@ -546,7 +558,7 @@ function handleSave() {
               <AppButtonGroup v-model="thirdPlaceLegMode" :options="multiLegOptions" />
             </div>
           </div>
-        </div>
+        </AppCard>
       </template>
 
       <!-- Ties are settled on the pitch in a knockout or a play-off: no table, no points. -->

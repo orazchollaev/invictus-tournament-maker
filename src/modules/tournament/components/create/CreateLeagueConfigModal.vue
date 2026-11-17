@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue"
 import { useI18n } from "vue-i18n"
-import { AppModal, AppButton, AppStepper, AppButtonGroup } from "@/components/ui"
+import { AppModal, AppButton, AppCard, AppStepper, AppButtonGroup } from "@/components/ui"
 import type { LegMode, Tiebreaker } from "@/modules/tournament/types"
 import type { Team } from "@/modules/teams/types"
 import { useLegOptions } from "@/modules/tournament/composables/useLegOptions"
@@ -129,84 +129,84 @@ function handleSave() {
     width="420px"
     @close="emit('close')"
   >
-    <div class="form-card">
-      <div class="form-section-title">{{ t("tournament.create.roundFormat") }}</div>
-      <div class="form-row">
-        <span class="form-label">{{ t("tournament.create.schedule") }}</span>
-        <AppButtonGroup v-model="leagueLegMode" :options="leagueLegOptions" />
-      </div>
-    </div>
+    <div class="form-stack">
+      <AppCard variant="outlined" padding="md" :title="t('tournament.create.roundFormat')">
+        <div class="form-row">
+          <span class="form-label">{{ t("tournament.create.schedule") }}</span>
+          <AppButtonGroup v-model="leagueLegMode" :options="leagueLegOptions" />
+        </div>
+      </AppCard>
 
-    <div class="form-card">
-      <div class="form-section-title">{{ t("tournament.create.tiers") }}</div>
-      <AppStepper
-        v-model="tierCount"
-        :label="t('tournament.create.numberOfTiers')"
-        :min="1"
-        :max="Math.min(MAX_TIER_COUNT, Math.floor(selectedTeams.length / 2))"
-        :hint="
-          tierCount === 1
-            ? t('tournament.create.singleDivision')
-            : t('tournament.create.divisions', { n: tierCount })
-        "
-      />
-
-      <template v-if="tierCount > 1">
+      <AppCard variant="outlined" padding="md" :title="t('tournament.create.tiers')">
         <AppStepper
-          v-model="promotionCount"
-          :label="t('tournament.create.promotionRelegation')"
-          :min="0"
-          :max="maxPromotionCount"
-          :hint="t('tournament.create.teamsSwap')"
+          v-model="tierCount"
+          :label="t('tournament.create.numberOfTiers')"
+          :min="1"
+          :max="Math.min(MAX_TIER_COUNT, Math.floor(selectedTeams.length / 2))"
+          :hint="
+            tierCount === 1
+              ? t('tournament.create.singleDivision')
+              : t('tournament.create.divisions', { n: tierCount })
+          "
         />
 
-        <PromotionPlayoffField v-model="promotionPlayoffSize" :max="maxPlayoffSize" />
+        <template v-if="tierCount > 1">
+          <AppStepper
+            v-model="promotionCount"
+            :label="t('tournament.create.promotionRelegation')"
+            :min="0"
+            :max="maxPromotionCount"
+            :hint="t('tournament.create.teamsSwap')"
+          />
 
-        <div class="ctp-tier-blocks">
-          <div v-for="(ids, ti) in teamsPerTier" :key="ti" class="ctp-tier-block">
-            <div class="ctp-tier-label">{{ tierNames[ti] }} ({{ ids.length }})</div>
+          <PromotionPlayoffField v-model="promotionPlayoffSize" :max="maxPlayoffSize" />
 
-            <div class="ctp-tier-chips">
-              <div v-for="teamId in ids" :key="teamId" class="ctp-tier-chip">
-                <TeamBadge
-                  :team="allTeams.find((t) => t.id === teamId)"
-                  :size="12"
-                  class="ctp-tier-chip-name"
-                />
+          <div class="ctp-tier-blocks">
+            <div v-for="(ids, ti) in teamsPerTier" :key="ti" class="ctp-tier-block">
+              <div class="ctp-tier-label">{{ tierNames[ti] }} ({{ ids.length }})</div>
 
-                <div class="ctp-tier-move">
-                  <button
-                    v-if="ti > 0"
-                    class="ctp-tier-mv-btn"
-                    :title="t('common.moveUp')"
-                    @click="tierAssignments[teamId] = ti - 1"
-                  >
-                    ↑
-                  </button>
+              <div class="ctp-tier-chips">
+                <div v-for="teamId in ids" :key="teamId" class="ctp-tier-chip">
+                  <TeamBadge
+                    :team="allTeams.find((t) => t.id === teamId)"
+                    :size="12"
+                    class="ctp-tier-chip-name"
+                  />
 
-                  <button
-                    v-if="ti < tierCount - 1"
-                    class="ctp-tier-mv-btn"
-                    :title="t('common.moveDown')"
-                    @click="tierAssignments[teamId] = ti + 1"
-                  >
-                    ↓
-                  </button>
+                  <div class="ctp-tier-move">
+                    <button
+                      v-if="ti > 0"
+                      class="ctp-tier-mv-btn"
+                      :title="t('common.moveUp')"
+                      @click="tierAssignments[teamId] = ti - 1"
+                    >
+                      ↑
+                    </button>
+
+                    <button
+                      v-if="ti < tierCount - 1"
+                      class="ctp-tier-mv-btn"
+                      :title="t('common.moveDown')"
+                      @click="tierAssignments[teamId] = ti + 1"
+                    >
+                      ↓
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </template>
+        </template>
+      </AppCard>
+
+      <TiebreakerField v-model="tiebreaker" />
+
+      <ScoringFields
+        v-model:win-points="winPoints"
+        v-model:draw-points="drawPoints"
+        v-model:loss-points="lossPoints"
+      />
     </div>
-
-    <TiebreakerField v-model="tiebreaker" />
-
-    <ScoringFields
-      v-model:win-points="winPoints"
-      v-model:draw-points="drawPoints"
-      v-model:loss-points="lossPoints"
-    />
 
     <template #footer>
       <AppButton variant="filled" block @click="handleSave">{{ t("common.save") }}</AppButton>

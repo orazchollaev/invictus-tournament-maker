@@ -1,7 +1,14 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { AppModal, AppButton, AppStepper, AppButtonGroup, AppToggle } from "@/components/ui"
+import {
+  AppModal,
+  AppButton,
+  AppCard,
+  AppStepper,
+  AppButtonGroup,
+  AppToggle,
+} from "@/components/ui"
 import type {
   KnockoutStage,
   LegMode,
@@ -117,119 +124,165 @@ function handleSave() {
     width="420px"
     @close="emit('close')"
   >
-    <template v-if="props.variant === 'bracket'">
-      <div v-if="!props.isGroupFormat" class="form-card">
-        <div class="form-section-title">{{ t("tournament.create.drawMethod") }}</div>
-        <AppButtonGroup v-model="drawType" :options="drawOptions" />
-        <div class="hint-box hint-box--bottom">
-          {{
-            t("tournament.create.drawHint", {
-              random: t("common.random"),
-              seeded: t("common.seeded"),
-              manual: t("common.manual"),
-            })
-          }}
-        </div>
-      </div>
-
-      <div v-else class="form-card">
-        <div class="form-section-title">
-          {{ t("tournament.settingsPage.playoffSeeding.title") }}
-        </div>
-        <AppButtonGroup v-model="groupPlayoffSeedMode" :options="groupPlayoffSeedOptions" />
-        <div class="hint-box hint-box--bottom">
-          {{
-            t("tournament.create.playoffHint", {
-              cross: t("tournament.create.cross"),
-              noRematch: t("tournament.create.noRematch"),
-              random: t("common.random"),
-            })
-          }}
-        </div>
-      </div>
-
-      <div class="form-card">
-        <div class="form-section-title">{{ t("tournament.create.options") }}</div>
-        <div
-          v-if="props.selectedCount >= DOUBLE_ELIM_MIN_TEAMS"
-          class="toggle-row"
-          @click="doubleElim = !doubleElim"
+    <div class="form-stack">
+      <template v-if="props.variant === 'bracket'">
+        <AppCard
+          v-if="!props.isGroupFormat"
+          variant="outlined"
+          padding="md"
+          :title="t('tournament.create.drawMethod')"
         >
-          <AppToggle v-model="doubleElim" @click.stop />
-          <span class="toggle-label">{{ t("tournament.create.doubleElim") }}</span>
-          <span class="toggle-hint">{{ t("tournament.create.doubleElimHint") }}</span>
-        </div>
-        <div
-          v-if="props.selectedCount >= 4 && !doubleElim"
-          class="toggle-row"
-          @click="hasThirdPlace = !hasThirdPlace"
+          <AppButtonGroup v-model="drawType" :options="drawOptions" />
+          <div class="hint-box hint-box--bottom">
+            {{
+              t("tournament.create.drawHint", {
+                random: t("common.random"),
+                seeded: t("common.seeded"),
+                manual: t("common.manual"),
+              })
+            }}
+          </div>
+        </AppCard>
+
+        <AppCard
+          v-else
+          variant="outlined"
+          padding="md"
+          :title="t('tournament.settingsPage.playoffSeeding.title')"
         >
-          <AppToggle v-model="hasThirdPlace" @click.stop />
-          <span class="toggle-label">{{ t("tournament.create.thirdPlace") }}</span>
-          <span class="toggle-hint">{{ t("tournament.create.thirdPlaceHint") }}</span>
-        </div>
-      </div>
-
-      <div class="form-card">
-        <div class="form-section-title">{{ t("tournament.settingsPage.legsPerMatch.title") }}</div>
-        <div class="form-rows">
-          <div v-for="stage in visibleStages" :key="stage" class="form-row">
-            <span class="form-label">{{ t(STAGE_LABEL_KEYS[stage]) }}</span>
-            <AppButtonGroup v-model="roundLegModes[stage]" :options="legOptions" />
+          <AppButtonGroup v-model="groupPlayoffSeedMode" :options="groupPlayoffSeedOptions" />
+          <div class="hint-box hint-box--bottom">
+            {{
+              t("tournament.create.playoffHint", {
+                cross: t("tournament.create.cross"),
+                noRematch: t("tournament.create.noRematch"),
+                random: t("common.random"),
+              })
+            }}
           </div>
-          <div class="form-row">
-            <span class="form-label">{{ t("tournament.settingsPage.legsPerMatch.final") }}</span>
-            <AppButtonGroup v-model="finalLegMode" :options="legOptions" />
-          </div>
-          <div v-if="hasThirdPlace" class="form-row">
-            <span class="form-label">
-              {{ t("tournament.settingsPage.legsPerMatch.thirdPlace") }}
-            </span>
-            <AppButtonGroup v-model="thirdPlaceLegMode" :options="legOptions" />
-          </div>
-        </div>
-      </div>
-    </template>
+        </AppCard>
 
-    <template v-else>
-      <div class="form-card">
-        <div class="form-section-title">{{ t("tournament.create.playoff.qualifierCount") }}</div>
-        <AppStepper
-          v-model="playoffQualifierCount"
-          :label="t('tournament.create.playoff.qualifierCount')"
-          :min="2"
-          :max="props.maxPlayoffQualifiers"
-          :hint="t('tournament.create.playoff.qualifierCountHint')"
-        />
-      </div>
-
-      <div class="form-card">
-        <div class="form-section-title">{{ t("tournament.create.playoff.seedMode") }}</div>
-        <AppButtonGroup v-model="leaguePlayoffSeedMode" :options="leaguePlayoffSeedOptions" />
-      </div>
-
-      <div v-if="playoffQualifierCount >= DOUBLE_ELIM_MIN_TEAMS" class="form-card">
-        <div class="toggle-row" @click="doubleElim = !doubleElim">
-          <AppToggle v-model="doubleElim" @click.stop />
-          <span class="toggle-label">{{ t("tournament.create.doubleElim") }}</span>
-          <span class="toggle-hint">{{ t("tournament.create.doubleElimHint") }}</span>
-        </div>
-      </div>
-
-      <div class="form-card">
-        <div class="form-section-title">{{ t("tournament.settingsPage.legsPerMatch.title") }}</div>
-        <div class="form-rows">
-          <div v-for="stage in visibleStages" :key="stage" class="form-row">
-            <span class="form-label">{{ t(STAGE_LABEL_KEYS[stage]) }}</span>
-            <AppButtonGroup v-model="roundLegModes[stage]" :options="legOptions" />
+        <AppCard
+          v-if="
+            props.selectedCount >= DOUBLE_ELIM_MIN_TEAMS ||
+            (props.selectedCount >= 4 && !doubleElim)
+          "
+          variant="outlined"
+          padding="md"
+          :title="t('tournament.create.options')"
+        >
+          <div
+            v-if="props.selectedCount >= DOUBLE_ELIM_MIN_TEAMS"
+            class="form-option form-option--clickable"
+            @click="doubleElim = !doubleElim"
+          >
+            <div class="form-option-text">
+              <span class="form-option-label">{{ t("tournament.create.doubleElim") }}</span>
+              <span class="form-option-hint">{{ t("tournament.create.doubleElimHint") }}</span>
+            </div>
+            <AppToggle
+              v-model="doubleElim"
+              :aria-label="t('tournament.create.doubleElim')"
+              @click.stop
+            />
           </div>
-          <div class="form-row">
-            <span class="form-label">{{ t("tournament.settingsPage.legsPerMatch.final") }}</span>
-            <AppButtonGroup v-model="finalLegMode" :options="legOptions" />
+          <div
+            v-if="!doubleElim"
+            class="form-option form-option--clickable"
+            @click="hasThirdPlace = !hasThirdPlace"
+          >
+            <div class="form-option-text">
+              <span class="form-option-label">{{ t("tournament.create.thirdPlace") }}</span>
+              <span class="form-option-hint">{{ t("tournament.create.thirdPlaceHint") }}</span>
+            </div>
+            <AppToggle
+              v-model="hasThirdPlace"
+              :aria-label="t('tournament.create.thirdPlace')"
+              @click.stop
+            />
           </div>
-        </div>
-      </div>
-    </template>
+        </AppCard>
+
+        <AppCard
+          variant="outlined"
+          padding="md"
+          :title="t('tournament.settingsPage.legsPerMatch.title')"
+        >
+          <div class="form-rows">
+            <div v-for="stage in visibleStages" :key="stage" class="form-row">
+              <span class="form-label">{{ t(STAGE_LABEL_KEYS[stage]) }}</span>
+              <AppButtonGroup v-model="roundLegModes[stage]" :options="legOptions" />
+            </div>
+            <div class="form-row">
+              <span class="form-label">{{ t("tournament.settingsPage.legsPerMatch.final") }}</span>
+              <AppButtonGroup v-model="finalLegMode" :options="legOptions" />
+            </div>
+            <div v-if="hasThirdPlace" class="form-row">
+              <span class="form-label">
+                {{ t("tournament.settingsPage.legsPerMatch.thirdPlace") }}
+              </span>
+              <AppButtonGroup v-model="thirdPlaceLegMode" :options="legOptions" />
+            </div>
+          </div>
+        </AppCard>
+      </template>
+
+      <template v-else>
+        <AppCard
+          variant="outlined"
+          padding="md"
+          :title="t('tournament.create.playoff.qualifierCount')"
+        >
+          <AppStepper
+            v-model="playoffQualifierCount"
+            :label="t('tournament.create.playoff.qualifierCount')"
+            :min="2"
+            :max="props.maxPlayoffQualifiers"
+            :hint="t('tournament.create.playoff.qualifierCountHint')"
+          />
+        </AppCard>
+
+        <AppCard variant="outlined" padding="md" :title="t('tournament.create.playoff.seedMode')">
+          <AppButtonGroup v-model="leaguePlayoffSeedMode" :options="leaguePlayoffSeedOptions" />
+        </AppCard>
+
+        <AppCard
+          v-if="playoffQualifierCount >= DOUBLE_ELIM_MIN_TEAMS"
+          variant="outlined"
+          padding="md"
+          :title="t('tournament.create.options')"
+        >
+          <div class="form-option form-option--clickable" @click="doubleElim = !doubleElim">
+            <div class="form-option-text">
+              <span class="form-option-label">{{ t("tournament.create.doubleElim") }}</span>
+              <span class="form-option-hint">{{ t("tournament.create.doubleElimHint") }}</span>
+            </div>
+            <AppToggle
+              v-model="doubleElim"
+              :aria-label="t('tournament.create.doubleElim')"
+              @click.stop
+            />
+          </div>
+        </AppCard>
+
+        <AppCard
+          variant="outlined"
+          padding="md"
+          :title="t('tournament.settingsPage.legsPerMatch.title')"
+        >
+          <div class="form-rows">
+            <div v-for="stage in visibleStages" :key="stage" class="form-row">
+              <span class="form-label">{{ t(STAGE_LABEL_KEYS[stage]) }}</span>
+              <AppButtonGroup v-model="roundLegModes[stage]" :options="legOptions" />
+            </div>
+            <div class="form-row">
+              <span class="form-label">{{ t("tournament.settingsPage.legsPerMatch.final") }}</span>
+              <AppButtonGroup v-model="finalLegMode" :options="legOptions" />
+            </div>
+          </div>
+        </AppCard>
+      </template>
+    </div>
 
     <template #footer>
       <AppButton variant="filled" block @click="handleSave">{{ t("common.save") }}</AppButton>

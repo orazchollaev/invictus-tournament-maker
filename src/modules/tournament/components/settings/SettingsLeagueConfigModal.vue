@@ -67,49 +67,51 @@ function handleSave() {
     width="420px"
     @close="emit('close')"
   >
-    <TspLockedCard
-      :title="t('tournament.settingsPage.leagueFormat.title')"
-      :locked="hasAnyResults"
-      :locked-message="t('tournament.settingsPage.leagueFormat.lockedBanner')"
-    >
-      <div class="form-row">
-        <span class="form-label">{{ t("tournament.create.roundFormat") }}</span>
-        <AppButtonGroup v-model="leagueLegMode" :options="leagueLegOptions" />
-      </div>
-    </TspLockedCard>
-
-    <template v-if="isMultiTier">
+    <div class="form-stack">
       <TspLockedCard
-        :title="t('tournament.settingsPage.leagueFormat.divisions.title')"
+        :title="t('tournament.settingsPage.leagueFormat.title')"
         :locked="hasAnyResults"
-        :locked-message="t('tournament.settingsPage.leagueFormat.divisions.lockedBanner')"
+        :locked-message="t('tournament.settingsPage.leagueFormat.lockedBanner')"
       >
-        <AppStepper
-          v-model="tierCount"
-          :label="t('tournament.settingsPage.leagueFormat.numberOfDivisions')"
-          :min="2"
-          :max="maxTierCount"
-          :hint="t('tournament.settingsPage.leagueFormat.minTeams')"
-        />
-        <AppStepper
-          v-model="promotionCount"
-          :label="t('tournament.create.promotionRelegation')"
-          :min="0"
-          :max="maxPromotionCount"
-          :hint="t('tournament.settingsPage.leagueFormat.slotsSwapped')"
-        />
-        <PromotionPlayoffField v-model="promotionPlayoffSize" :max="maxPromotionPlayoffSize" />
+        <div class="form-row">
+          <span class="form-label">{{ t("tournament.create.roundFormat") }}</span>
+          <AppButtonGroup v-model="leagueLegMode" :options="leagueLegOptions" />
+        </div>
       </TspLockedCard>
-    </template>
 
-    <TiebreakerField v-model="tiebreaker" />
+      <template v-if="isMultiTier">
+        <TspLockedCard
+          :title="t('tournament.settingsPage.leagueFormat.divisions.title')"
+          :locked="hasAnyResults"
+          :locked-message="t('tournament.settingsPage.leagueFormat.divisions.lockedBanner')"
+        >
+          <AppStepper
+            v-model="tierCount"
+            :label="t('tournament.settingsPage.leagueFormat.numberOfDivisions')"
+            :min="2"
+            :max="maxTierCount"
+            :hint="t('tournament.settingsPage.leagueFormat.minTeams')"
+          />
+          <AppStepper
+            v-model="promotionCount"
+            :label="t('tournament.create.promotionRelegation')"
+            :min="0"
+            :max="maxPromotionCount"
+            :hint="t('tournament.settingsPage.leagueFormat.slotsSwapped')"
+          />
+          <PromotionPlayoffField v-model="promotionPlayoffSize" :max="maxPromotionPlayoffSize" />
+        </TspLockedCard>
+      </template>
 
-    <ScoringFields
-      v-model:win-points="winPoints"
-      v-model:draw-points="drawPoints"
-      v-model:loss-points="lossPoints"
-      :locked="hasAnyResults"
-    />
+      <TiebreakerField v-model="tiebreaker" />
+
+      <ScoringFields
+        v-model:win-points="winPoints"
+        v-model:draw-points="drawPoints"
+        v-model:loss-points="lossPoints"
+        :locked="hasAnyResults"
+      />
+    </div>
 
     <template #footer>
       <AppButton variant="filled" block @click="handleSave">{{ t("common.save") }}</AppButton>

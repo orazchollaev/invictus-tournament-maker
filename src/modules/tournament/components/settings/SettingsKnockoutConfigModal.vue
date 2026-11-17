@@ -135,106 +135,114 @@ function handleSave() {
     width="420px"
     @close="emit('close')"
   >
-    <template v-if="props.variant === 'bracket'">
-      <TspLockedCard
-        v-if="!props.isGroupFormat"
-        :title="t('tournament.create.drawMethod')"
-        :locked="hasAnyResults"
-        :locked-message="t('tournament.settingsPage.drawMethod.lockedBanner')"
-      >
-        <div class="form-row">
-          <AppButtonGroup v-model="drawType" :options="drawOptions" />
-          <button @click="handleRedraw">
-            {{ t("tournament.settingsPage.drawMethod.regenerate") }}
-          </button>
-        </div>
-      </TspLockedCard>
-
-      <TspLockedCard
-        v-else
-        :title="t('tournament.settingsPage.playoffSeeding.title')"
-        :locked="!!tournament.groupsDone"
-        :locked-message="t('tournament.settingsPage.playoffSeeding.lockedBanner')"
-      >
-        <AppButtonGroup v-model="groupPlayoffSeedMode" :options="groupPlayoffSeedOptions" />
-      </TspLockedCard>
-
-      <TspLockedCard
-        v-if="tournament.rounds.length >= 2"
-        :title="t('tournament.settingsPage.formatOptions.title')"
-        :locked="hasAnyResults"
-        :locked-message="t('tournament.settingsPage.formatOptions.lockedBanner')"
-      >
-        <div class="toggle-row" @click="hasThirdPlace = !hasThirdPlace">
-          <AppToggle v-model="hasThirdPlace" @click.stop />
-          <span class="toggle-label">{{ t("tournament.create.thirdPlace") }}</span>
-          <span class="form-hint">{{ t("tournament.create.thirdPlaceHint") }}</span>
-        </div>
-      </TspLockedCard>
-
-      <TspLockedCard
-        :title="t('tournament.settingsPage.legsPerMatch.title')"
-        :locked="hasAnyResults"
-        :locked-message="t('tournament.settingsPage.legsPerMatch.lockedBanner')"
-      >
-        <div class="form-rows">
-          <div v-for="stage in visibleStages" :key="stage" class="form-row">
-            <span class="form-label">{{ t(STAGE_LABEL_KEYS[stage]) }}</span>
-            <AppButtonGroup v-model="roundLegModes[stage]" :options="legOptions" />
-          </div>
+    <div class="form-stack">
+      <template v-if="props.variant === 'bracket'">
+        <TspLockedCard
+          v-if="!props.isGroupFormat"
+          :title="t('tournament.create.drawMethod')"
+          :locked="hasAnyResults"
+          :locked-message="t('tournament.settingsPage.drawMethod.lockedBanner')"
+        >
           <div class="form-row">
-            <span class="form-label">{{ t("tournament.settingsPage.legsPerMatch.final") }}</span>
-            <AppButtonGroup v-model="finalLegMode" :options="legOptions" />
+            <AppButtonGroup v-model="drawType" :options="drawOptions" />
+            <AppButton @click="handleRedraw">
+              {{ t("tournament.settingsPage.drawMethod.regenerate") }}
+            </AppButton>
           </div>
-          <div v-if="hasThirdPlace" class="form-row">
-            <span class="form-label">
-              {{ t("tournament.settingsPage.legsPerMatch.thirdPlace") }}
-            </span>
-            <AppButtonGroup v-model="thirdPlaceLegMode" :options="legOptions" />
-          </div>
-        </div>
-      </TspLockedCard>
-    </template>
+        </TspLockedCard>
 
-    <template v-else>
-      <TspLockedCard
-        :title="t('tournament.settingsPage.leagueFormat.playoff.title')"
-        :locked="leaguePlayoffStarted"
-        :locked-message="t('tournament.settingsPage.leagueFormat.playoff.lockedBanner')"
-      >
-        <template v-if="playoffEnabled">
-          <AppStepper
-            v-model="playoffQualifierCount"
-            :label="t('tournament.create.playoff.qualifierCount')"
-            :min="2"
-            :max="teamCount"
-            :hint="t('tournament.create.playoff.qualifierCountHint')"
-          />
-          <div class="form-row">
-            <span class="form-label">{{ t("tournament.create.playoff.seedMode") }}</span>
-            <AppButtonGroup v-model="playoffSeedMode" :options="leaguePlayoffSeedOptions" />
-          </div>
-        </template>
-      </TspLockedCard>
+        <TspLockedCard
+          v-else
+          :title="t('tournament.settingsPage.playoffSeeding.title')"
+          :locked="!!tournament.groupsDone"
+          :locked-message="t('tournament.settingsPage.playoffSeeding.lockedBanner')"
+        >
+          <AppButtonGroup v-model="groupPlayoffSeedMode" :options="groupPlayoffSeedOptions" />
+        </TspLockedCard>
 
-      <TspLockedCard
-        v-if="playoffEnabled"
-        :title="t('tournament.settingsPage.legsPerMatch.title')"
-        :locked="leaguePlayoffStarted"
-        :locked-message="t('tournament.settingsPage.legsPerMatch.lockedBanner')"
-      >
-        <div class="form-rows">
-          <div v-for="stage in visibleStages" :key="stage" class="form-row">
-            <span class="form-label">{{ t(STAGE_LABEL_KEYS[stage]) }}</span>
-            <AppButtonGroup v-model="roundLegModes[stage]" :options="legOptions" />
+        <TspLockedCard
+          v-if="tournament.rounds.length >= 2"
+          :title="t('tournament.settingsPage.formatOptions.title')"
+          :locked="hasAnyResults"
+          :locked-message="t('tournament.settingsPage.formatOptions.lockedBanner')"
+        >
+          <div class="form-option form-option--clickable" @click="hasThirdPlace = !hasThirdPlace">
+            <div class="form-option-text">
+              <span class="form-option-label">{{ t("tournament.create.thirdPlace") }}</span>
+              <span class="form-option-hint">{{ t("tournament.create.thirdPlaceHint") }}</span>
+            </div>
+            <AppToggle
+              v-model="hasThirdPlace"
+              :aria-label="t('tournament.create.thirdPlace')"
+              @click.stop
+            />
           </div>
-          <div class="form-row">
-            <span class="form-label">{{ t("tournament.settingsPage.legsPerMatch.final") }}</span>
-            <AppButtonGroup v-model="finalLegMode" :options="legOptions" />
+        </TspLockedCard>
+
+        <TspLockedCard
+          :title="t('tournament.settingsPage.legsPerMatch.title')"
+          :locked="hasAnyResults"
+          :locked-message="t('tournament.settingsPage.legsPerMatch.lockedBanner')"
+        >
+          <div class="form-rows">
+            <div v-for="stage in visibleStages" :key="stage" class="form-row">
+              <span class="form-label">{{ t(STAGE_LABEL_KEYS[stage]) }}</span>
+              <AppButtonGroup v-model="roundLegModes[stage]" :options="legOptions" />
+            </div>
+            <div class="form-row">
+              <span class="form-label">{{ t("tournament.settingsPage.legsPerMatch.final") }}</span>
+              <AppButtonGroup v-model="finalLegMode" :options="legOptions" />
+            </div>
+            <div v-if="hasThirdPlace" class="form-row">
+              <span class="form-label">
+                {{ t("tournament.settingsPage.legsPerMatch.thirdPlace") }}
+              </span>
+              <AppButtonGroup v-model="thirdPlaceLegMode" :options="legOptions" />
+            </div>
           </div>
-        </div>
-      </TspLockedCard>
-    </template>
+        </TspLockedCard>
+      </template>
+
+      <template v-else>
+        <TspLockedCard
+          :title="t('tournament.settingsPage.leagueFormat.playoff.title')"
+          :locked="leaguePlayoffStarted"
+          :locked-message="t('tournament.settingsPage.leagueFormat.playoff.lockedBanner')"
+        >
+          <template v-if="playoffEnabled">
+            <AppStepper
+              v-model="playoffQualifierCount"
+              :label="t('tournament.create.playoff.qualifierCount')"
+              :min="2"
+              :max="teamCount"
+              :hint="t('tournament.create.playoff.qualifierCountHint')"
+            />
+            <div class="form-row">
+              <span class="form-label">{{ t("tournament.create.playoff.seedMode") }}</span>
+              <AppButtonGroup v-model="playoffSeedMode" :options="leaguePlayoffSeedOptions" />
+            </div>
+          </template>
+        </TspLockedCard>
+
+        <TspLockedCard
+          v-if="playoffEnabled"
+          :title="t('tournament.settingsPage.legsPerMatch.title')"
+          :locked="leaguePlayoffStarted"
+          :locked-message="t('tournament.settingsPage.legsPerMatch.lockedBanner')"
+        >
+          <div class="form-rows">
+            <div v-for="stage in visibleStages" :key="stage" class="form-row">
+              <span class="form-label">{{ t(STAGE_LABEL_KEYS[stage]) }}</span>
+              <AppButtonGroup v-model="roundLegModes[stage]" :options="legOptions" />
+            </div>
+            <div class="form-row">
+              <span class="form-label">{{ t("tournament.settingsPage.legsPerMatch.final") }}</span>
+              <AppButtonGroup v-model="finalLegMode" :options="legOptions" />
+            </div>
+          </div>
+        </TspLockedCard>
+      </template>
+    </div>
 
     <template #footer>
       <AppButton variant="filled" block @click="handleSave">{{ t("common.save") }}</AppButton>
