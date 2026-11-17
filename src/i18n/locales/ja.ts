@@ -803,6 +803,12 @@ export default {
       topClubs: "トップクラブ",
       searchPlaceholder: "データセットやチームを検索…",
       seeAll: "すべて表示",
+      playerPacks: "選手パック",
+      packMeta: "{n}人 · チームなし",
+      packConfirm:
+        "「{name}」を読み込みますか?{n}人の選手がフリー選手として追加されます。チームのスカッドカードからスカッドに加えてください。",
+      packConfirmAd:
+        "「{name}」を読み込みますか?{n}人の選手がフリー選手として追加されます。チームのスカッドカードからスカッドに加えてください。読み込み後に短い広告が再生されます。",
     },
     dataManagement: {
       title: "データ管理",

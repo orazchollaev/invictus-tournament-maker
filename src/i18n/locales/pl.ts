@@ -803,6 +803,12 @@ export default {
       topClubs: "Najlepsze kluby",
       searchPlaceholder: "Szukaj zestawów lub drużyn…",
       seeAll: "Zobacz wszystkie",
+      playerPacks: "Pakiety zawodników",
+      packMeta: "{n} zawodników · bez drużyny",
+      packConfirm:
+        'Wczytać "{name}"? {n} zawodników zostanie dodanych jako wolni zawodnicy. Wybierz ich do kadr z karty Kadra drużyny.',
+      packConfirmAd:
+        'Wczytać "{name}"? {n} zawodników zostanie dodanych jako wolni zawodnicy. Wybierz ich do kadr z karty Kadra drużyny. Po wczytaniu wyświetli się krótka reklama.',
     },
     dataManagement: {
       title: "Zarządzanie danymi",

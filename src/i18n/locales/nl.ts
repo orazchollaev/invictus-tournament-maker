@@ -803,6 +803,12 @@ export default {
       topClubs: "Topclubs",
       searchPlaceholder: "Datasets of teams zoeken…",
       seeAll: "Alles bekijken",
+      playerPacks: "Spelerspakketten",
+      packMeta: "{n} spelers · zonder club",
+      packConfirm:
+        '"{name}" laden? {n} spelers worden als clubloze spelers toegevoegd. Kies ze voor selecties via de Selectie-kaart van een team.',
+      packConfirmAd:
+        '"{name}" laden? {n} spelers worden als clubloze spelers toegevoegd. Kies ze voor selecties via de Selectie-kaart van een team. Na het laden wordt een korte advertentie getoond.',
     },
     dataManagement: {
       title: "Gegevensbeheer",

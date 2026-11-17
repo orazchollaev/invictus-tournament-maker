@@ -806,6 +806,12 @@ export default {
       topClubs: "Melhores clubes",
       searchPlaceholder: "Pesquisar conjuntos ou equipas…",
       seeAll: "Ver tudo",
+      playerPacks: "Pacotes de jogadores",
+      packMeta: "{n} jogadores · sem equipa",
+      packConfirm:
+        'Carregar "{name}"? {n} jogadores serão adicionados como jogadores livres. Escolhe-os para os plantéis no cartão Plantel de uma equipa.',
+      packConfirmAd:
+        'Carregar "{name}"? {n} jogadores serão adicionados como jogadores livres. Escolhe-os para os plantéis no cartão Plantel de uma equipa. Um anúncio curto será exibido após o carregamento.',
     },
     dataManagement: {
       title: "Gerenciamento de dados",

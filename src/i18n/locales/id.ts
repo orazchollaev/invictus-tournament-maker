@@ -804,6 +804,12 @@ export default {
       topClubs: "Klub Teratas",
       searchPlaceholder: "Cari set data atau tim…",
       seeAll: "Lihat semua",
+      playerPacks: "Paket Pemain",
+      packMeta: "{n} pemain · tanpa tim",
+      packConfirm:
+        'Muat "{name}"? {n} pemain akan ditambahkan sebagai pemain bebas. Pilih mereka ke skuad dari kartu Skuad sebuah tim.',
+      packConfirmAd:
+        'Muat "{name}"? {n} pemain akan ditambahkan sebagai pemain bebas. Pilih mereka ke skuad dari kartu Skuad sebuah tim. Iklan singkat akan diputar setelah dimuat.',
     },
     dataManagement: {
       title: "Manajemen Data",

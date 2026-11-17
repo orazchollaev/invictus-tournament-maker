@@ -6,16 +6,17 @@
  */
 import { computed, nextTick, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { ChevronRight, Download } from "@lucide/vue"
+import { ChevronRight, Download, UsersRound } from "@lucide/vue"
 import { AppEmptyState, AppIcon, AppSearchInput } from "@/components/ui"
 import {
   SAMPLE_DATASETS,
   useDataManagement,
 } from "@/modules/settings/composables/useDataManagement"
 import { FlagCircle } from "@/modules/teams/components"
+import { PLAYER_PACKS } from "@/modules/players/utils/playerPacks"
 
 const { t } = useI18n()
-const { loadDataset } = useDataManagement()
+const { loadDataset, loadPlayerPack } = useDataManagement()
 
 type Dataset = (typeof SAMPLE_DATASETS)[number]
 
@@ -59,6 +60,7 @@ const query = ref("")
 
 const filters = computed(() => [
   { key: "all", title: t("settings.sampleData.all") },
+  { key: "packs", title: t("settings.sampleData.playerPacks") },
   ...groups.value.map((g) => ({ key: g.key, title: g.title })),
 ])
 
@@ -95,6 +97,20 @@ const visibleGroups = computed(() => {
     .filter((g) => g.items.length)
 })
 
+// Player packs bring players without teams, so they sit apart from the
+// datasets above and the search looks through player names instead of teams.
+const visiblePacks = computed(() => {
+  if (activeGroup.value !== "all" && activeGroup.value !== "packs") return []
+  const q = query.value.trim().toLocaleLowerCase()
+  return PLAYER_PACKS.filter(
+    (pack) =>
+      !q ||
+      pack.label.toLocaleLowerCase().includes(q) ||
+      pack.description.toLocaleLowerCase().includes(q) ||
+      pack.players.some((p) => p.name.toLocaleLowerCase().includes(q))
+  )
+})
+
 function rowsOf(group: { items: Dataset[] }) {
   return browsing.value ? group.items.slice(0, PREVIEW_ROWS) : group.items
 }
@@ -125,7 +141,35 @@ function metaOf(ds: Dataset) {
       </div>
     </div>
 
-    <AppEmptyState v-if="!visibleGroups.length" :description="t('common.noMatch', { query })" />
+    <AppEmptyState
+      v-if="!visibleGroups.length && !visiblePacks.length"
+      :description="t('common.noMatch', { query })"
+    />
+
+    <section v-if="visiblePacks.length" class="dataset-section">
+      <h3 class="dataset-group-title">
+        {{ t("settings.sampleData.playerPacks") }}
+        <span class="dataset-group-count">{{ visiblePacks.length }}</span>
+      </h3>
+      <ul class="dataset-list">
+        <li v-for="pack in visiblePacks" :key="pack.id">
+          <button type="button" class="dataset-row" @click="loadPlayerPack(pack)">
+            <span class="dataset-crests" aria-hidden="true">
+              <span class="dataset-crest pack-icon">
+                <AppIcon :icon="UsersRound" size="sm" />
+              </span>
+            </span>
+            <span class="dataset-main">
+              <span class="dataset-name">{{ pack.label }}</span>
+              <span class="dataset-meta">
+                {{ t("settings.sampleData.packMeta", { n: pack.players.length }) }}
+              </span>
+            </span>
+            <AppIcon :icon="Download" size="sm" class="dataset-action" />
+          </button>
+        </li>
+      </ul>
+    </section>
 
     <section v-for="group in visibleGroups" :key="group.key" class="dataset-section">
       <h3 class="dataset-group-title">
@@ -309,6 +353,10 @@ function metaOf(ds: Dataset) {
 }
 .dataset-crest + .dataset-crest {
   margin-inline-start: -10px;
+}
+.pack-icon {
+  background: var(--accent-subtle);
+  color: var(--accent);
 }
 .dataset-crest-dot {
   width: 22px;

@@ -806,6 +806,12 @@ export default {
       topClubs: "Eng yaxshi klublar",
       searchPlaceholder: "Ma'lumotlar to'plami yoki jamoa qidirish…",
       seeAll: "Hammasini ko‘rish",
+      playerPacks: "Futbolchilar paketlari",
+      packMeta: "{n} futbolchi · jamoasiz",
+      packConfirm:
+        '"{name}" yuklansinmi? {n} futbolchi erkin futbolchi sifatida qo‘shiladi. Ularni jamoaning Tarkib kartasidan tarkibga tanlang.',
+      packConfirmAd:
+        '"{name}" yuklansinmi? {n} futbolchi erkin futbolchi sifatida qo‘shiladi. Ularni jamoaning Tarkib kartasidan tarkibga tanlang. Yuklangandan so‘ng qisqa reklama ko‘rsatiladi.',
     },
     dataManagement: {
       title: "Ma'lumotlarni boshqarish",

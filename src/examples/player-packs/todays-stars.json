@@ -1,0 +1,308 @@
+{
+  "id": "todays-stars",
+  "label": "Today's Stars",
+  "description": "60 of the best players right now",
+  "order": 5,
+  "players": [
+    {
+      "name": "Thibaut Courtois",
+      "position": "GK",
+      "power": 90
+    },
+    {
+      "name": "Alisson",
+      "position": "GK",
+      "power": 90
+    },
+    {
+      "name": "Gianluigi Donnarumma",
+      "position": "GK",
+      "power": 88
+    },
+    {
+      "name": "Jan Oblak",
+      "position": "GK",
+      "power": 88
+    },
+    {
+      "name": "Mike Maignan",
+      "position": "GK",
+      "power": 87
+    },
+    {
+      "name": "Marc-André ter Stegen",
+      "position": "GK",
+      "power": 87
+    },
+    {
+      "name": "Virgil van Dijk",
+      "position": "DEF",
+      "power": 90
+    },
+    {
+      "name": "William Saliba",
+      "position": "DEF",
+      "power": 88
+    },
+    {
+      "name": "Rúben Dias",
+      "position": "DEF",
+      "power": 88
+    },
+    {
+      "name": "Achraf Hakimi",
+      "position": "DEF",
+      "power": 87
+    },
+    {
+      "name": "Antonio Rüdiger",
+      "position": "DEF",
+      "power": 87
+    },
+    {
+      "name": "Alessandro Bastoni",
+      "position": "DEF",
+      "power": 87
+    },
+    {
+      "name": "Marquinhos",
+      "position": "DEF",
+      "power": 87
+    },
+    {
+      "name": "Trent Alexander-Arnold",
+      "position": "DEF",
+      "power": 86
+    },
+    {
+      "name": "Joško Gvardiol",
+      "position": "DEF",
+      "power": 86
+    },
+    {
+      "name": "Theo Hernández",
+      "position": "DEF",
+      "power": 86
+    },
+    {
+      "name": "Kim Min-jae",
+      "position": "DEF",
+      "power": 86
+    },
+    {
+      "name": "Gabriel Magalhães",
+      "position": "DEF",
+      "power": 86
+    },
+    {
+      "name": "Kyle Walker",
+      "position": "DEF",
+      "power": 85
+    },
+    {
+      "name": "João Cancelo",
+      "position": "DEF",
+      "power": 85
+    },
+    {
+      "name": "Alphonso Davies",
+      "position": "DEF",
+      "power": 85
+    },
+    {
+      "name": "Federico Dimarco",
+      "position": "DEF",
+      "power": 85
+    },
+    {
+      "name": "Jules Koundé",
+      "position": "DEF",
+      "power": 85
+    },
+    {
+      "name": "Pau Cubarsí",
+      "position": "DEF",
+      "power": 84
+    },
+    {
+      "name": "Rodri",
+      "position": "MID",
+      "power": 91
+    },
+    {
+      "name": "Kevin De Bruyne",
+      "position": "MID",
+      "power": 90
+    },
+    {
+      "name": "Jude Bellingham",
+      "position": "MID",
+      "power": 90
+    },
+    {
+      "name": "Pedri",
+      "position": "MID",
+      "power": 88
+    },
+    {
+      "name": "Federico Valverde",
+      "position": "MID",
+      "power": 88
+    },
+    {
+      "name": "Martin Ødegaard",
+      "position": "MID",
+      "power": 88
+    },
+    {
+      "name": "Jamal Musiala",
+      "position": "MID",
+      "power": 88
+    },
+    {
+      "name": "Florian Wirtz",
+      "position": "MID",
+      "power": 88
+    },
+    {
+      "name": "Bruno Fernandes",
+      "position": "MID",
+      "power": 87
+    },
+    {
+      "name": "Declan Rice",
+      "position": "MID",
+      "power": 87
+    },
+    {
+      "name": "Bernardo Silva",
+      "position": "MID",
+      "power": 87
+    },
+    {
+      "name": "Vitinha",
+      "position": "MID",
+      "power": 87
+    },
+    {
+      "name": "Nicolò Barella",
+      "position": "MID",
+      "power": 87
+    },
+    {
+      "name": "Joshua Kimmich",
+      "position": "MID",
+      "power": 87
+    },
+    {
+      "name": "Cole Palmer",
+      "position": "MID",
+      "power": 87
+    },
+    {
+      "name": "Frenkie de Jong",
+      "position": "MID",
+      "power": 86
+    },
+    {
+      "name": "Aurélien Tchouaméni",
+      "position": "MID",
+      "power": 85
+    },
+    {
+      "name": "João Neves",
+      "position": "MID",
+      "power": 85
+    },
+    {
+      "name": "Kylian Mbappé",
+      "position": "FWD",
+      "power": 92
+    },
+    {
+      "name": "Erling Haaland",
+      "position": "FWD",
+      "power": 92
+    },
+    {
+      "name": "Harry Kane",
+      "position": "FWD",
+      "power": 91
+    },
+    {
+      "name": "Mohamed Salah",
+      "position": "FWD",
+      "power": 90
+    },
+    {
+      "name": "Vinícius Júnior",
+      "position": "FWD",
+      "power": 90
+    },
+    {
+      "name": "Lamine Yamal",
+      "position": "FWD",
+      "power": 90
+    },
+    {
+      "name": "Ousmane Dembélé",
+      "position": "FWD",
+      "power": 89
+    },
+    {
+      "name": "Lautaro Martínez",
+      "position": "FWD",
+      "power": 88
+    },
+    {
+      "name": "Raphinha",
+      "position": "FWD",
+      "power": 88
+    },
+    {
+      "name": "Bukayo Saka",
+      "position": "FWD",
+      "power": 87
+    },
+    {
+      "name": "Khvicha Kvaratskhelia",
+      "position": "FWD",
+      "power": 87
+    },
+    {
+      "name": "Phil Foden",
+      "position": "FWD",
+      "power": 87
+    },
+    {
+      "name": "Julián Álvarez",
+      "position": "FWD",
+      "power": 87
+    },
+    {
+      "name": "Alexander Isak",
+      "position": "FWD",
+      "power": 87
+    },
+    {
+      "name": "Victor Osimhen",
+      "position": "FWD",
+      "power": 86
+    },
+    {
+      "name": "Son Heung-min",
+      "position": "FWD",
+      "power": 86
+    },
+    {
+      "name": "Rafael Leão",
+      "position": "FWD",
+      "power": 86
+    },
+    {
+      "name": "Viktor Gyökeres",
+      "position": "FWD",
+      "power": 86
+    }
+  ]
+}

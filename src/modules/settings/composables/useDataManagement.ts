@@ -17,6 +17,7 @@ import { uid } from "@/engine"
 import { remapDatasetIds } from "@/modules/teams/utils/remapDataset"
 import { useSampleDataAd } from "@/composables/useSampleDataAd"
 import { logEvent } from "@/composables/useAnalytics"
+import type { PlayerPack } from "@/modules/players/utils/playerPacks"
 
 interface Dataset {
   label: string
@@ -134,6 +135,23 @@ export function useDataManagement() {
     tournamentStore.tournaments.push(...newTournaments)
 
     // Every Nth dataset picked shows an interstitial — best effort.
+    void onSampleDataSelected()
+  }
+
+  /** Adds a player pack as free agents — no teams, no tournaments. */
+  async function loadPlayerPack(pack: PlayerPack) {
+    const willShowAd = nextSelectionShowsAd()
+    const params = { name: pack.label, n: pack.players.length }
+    const ok = await showConfirm(
+      willShowAd
+        ? t("settings.sampleData.packConfirmAd", params)
+        : t("settings.sampleData.packConfirm", params),
+      { confirmLabel: t("settings.sampleData.loadLabel") }
+    )
+    if (!ok) return
+
+    void logEvent("select_player_pack", { pack: pack.id })
+    playersStore.addFreeAgents(pack.players)
     void onSampleDataSelected()
   }
 
@@ -309,5 +327,5 @@ export function useDataManagement() {
     input.click()
   }
 
-  return { loadDataset, clearData, exportData, importData }
+  return { loadDataset, loadPlayerPack, clearData, exportData, importData }
 }

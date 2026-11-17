@@ -811,6 +811,12 @@
       topClubs: "En İyi Kulüpler",
       searchPlaceholder: "Veri seti veya takım ara…",
       seeAll: "Tümünü gör",
+      playerPacks: "Oyuncu Paketleri",
+      packMeta: "{n} oyuncu · takımsız",
+      packConfirm:
+        '"{name}" yüklensin mi? {n} oyuncu takımsız olarak eklenecek. Onları bir takımın Kadro kartından kadroya seçebilirsin.',
+      packConfirmAd:
+        '"{name}" yüklensin mi? {n} oyuncu takımsız olarak eklenecek. Onları bir takımın Kadro kartından kadroya seçebilirsin. Yüklendikten sonra kısa bir reklam oynatılacak.',
     },
     dataManagement: {
       title: "Veri Yönetimi",

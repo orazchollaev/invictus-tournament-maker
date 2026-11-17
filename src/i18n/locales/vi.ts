@@ -803,6 +803,12 @@ export default {
       topClubs: "CLB hàng đầu",
       searchPlaceholder: "Tìm bộ dữ liệu hoặc đội…",
       seeAll: "Xem tất cả",
+      playerPacks: "Gói cầu thủ",
+      packMeta: "{n} cầu thủ · không đội",
+      packConfirm:
+        'Tải "{name}"? {n} cầu thủ sẽ được thêm dưới dạng cầu thủ tự do. Chọn họ vào đội hình từ thẻ Đội hình của một đội.',
+      packConfirmAd:
+        'Tải "{name}"? {n} cầu thủ sẽ được thêm dưới dạng cầu thủ tự do. Chọn họ vào đội hình từ thẻ Đội hình của một đội. Một quảng cáo ngắn sẽ phát sau khi tải.',
     },
     dataManagement: {
       title: "Quản lý dữ liệu",

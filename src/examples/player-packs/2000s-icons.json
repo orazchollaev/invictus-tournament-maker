@@ -1,0 +1,308 @@
+{
+  "id": "2000s-icons",
+  "label": "2000s Icons",
+  "description": "60 stars of the 2000s",
+  "order": 3,
+  "players": [
+    {
+      "name": "Gianluigi Buffon",
+      "position": "GK",
+      "power": 94
+    },
+    {
+      "name": "Oliver Kahn",
+      "position": "GK",
+      "power": 92
+    },
+    {
+      "name": "Iker Casillas",
+      "position": "GK",
+      "power": 92
+    },
+    {
+      "name": "Petr Čech",
+      "position": "GK",
+      "power": 90
+    },
+    {
+      "name": "Edwin van der Sar",
+      "position": "GK",
+      "power": 89
+    },
+    {
+      "name": "Dida",
+      "position": "GK",
+      "power": 87
+    },
+    {
+      "name": "Fabio Cannavaro",
+      "position": "DEF",
+      "power": 93
+    },
+    {
+      "name": "Alessandro Nesta",
+      "position": "DEF",
+      "power": 92
+    },
+    {
+      "name": "John Terry",
+      "position": "DEF",
+      "power": 90
+    },
+    {
+      "name": "Carles Puyol",
+      "position": "DEF",
+      "power": 90
+    },
+    {
+      "name": "Rio Ferdinand",
+      "position": "DEF",
+      "power": 89
+    },
+    {
+      "name": "Javier Zanetti",
+      "position": "DEF",
+      "power": 89
+    },
+    {
+      "name": "Jaap Stam",
+      "position": "DEF",
+      "power": 89
+    },
+    {
+      "name": "Ashley Cole",
+      "position": "DEF",
+      "power": 88
+    },
+    {
+      "name": "Lúcio",
+      "position": "DEF",
+      "power": 88
+    },
+    {
+      "name": "Gianluca Zambrotta",
+      "position": "DEF",
+      "power": 87
+    },
+    {
+      "name": "Ricardo Carvalho",
+      "position": "DEF",
+      "power": 87
+    },
+    {
+      "name": "Walter Samuel",
+      "position": "DEF",
+      "power": 87
+    },
+    {
+      "name": "Roberto Ayala",
+      "position": "DEF",
+      "power": 87
+    },
+    {
+      "name": "Sol Campbell",
+      "position": "DEF",
+      "power": 87
+    },
+    {
+      "name": "Sami Hyypiä",
+      "position": "DEF",
+      "power": 86
+    },
+    {
+      "name": "Gary Neville",
+      "position": "DEF",
+      "power": 86
+    },
+    {
+      "name": "Patrice Evra",
+      "position": "DEF",
+      "power": 86
+    },
+    {
+      "name": "Marco Materazzi",
+      "position": "DEF",
+      "power": 85
+    },
+    {
+      "name": "Kaká",
+      "position": "MID",
+      "power": 93
+    },
+    {
+      "name": "Pavel Nedvěd",
+      "position": "MID",
+      "power": 92
+    },
+    {
+      "name": "Luís Figo",
+      "position": "MID",
+      "power": 92
+    },
+    {
+      "name": "Andrea Pirlo",
+      "position": "MID",
+      "power": 91
+    },
+    {
+      "name": "Frank Lampard",
+      "position": "MID",
+      "power": 90
+    },
+    {
+      "name": "Steven Gerrard",
+      "position": "MID",
+      "power": 90
+    },
+    {
+      "name": "Patrick Vieira",
+      "position": "MID",
+      "power": 90
+    },
+    {
+      "name": "Paul Scholes",
+      "position": "MID",
+      "power": 89
+    },
+    {
+      "name": "Michael Ballack",
+      "position": "MID",
+      "power": 89
+    },
+    {
+      "name": "Juan Román Riquelme",
+      "position": "MID",
+      "power": 89
+    },
+    {
+      "name": "Claude Makélélé",
+      "position": "MID",
+      "power": 88
+    },
+    {
+      "name": "Clarence Seedorf",
+      "position": "MID",
+      "power": 88
+    },
+    {
+      "name": "Deco",
+      "position": "MID",
+      "power": 88
+    },
+    {
+      "name": "David Beckham",
+      "position": "MID",
+      "power": 88
+    },
+    {
+      "name": "Gennaro Gattuso",
+      "position": "MID",
+      "power": 87
+    },
+    {
+      "name": "Juan Sebastián Verón",
+      "position": "MID",
+      "power": 87
+    },
+    {
+      "name": "Michael Essien",
+      "position": "MID",
+      "power": 87
+    },
+    {
+      "name": "Robert Pirès",
+      "position": "MID",
+      "power": 87
+    },
+    {
+      "name": "Ronaldinho",
+      "position": "FWD",
+      "power": 95
+    },
+    {
+      "name": "Thierry Henry",
+      "position": "FWD",
+      "power": 94
+    },
+    {
+      "name": "Andriy Shevchenko",
+      "position": "FWD",
+      "power": 93
+    },
+    {
+      "name": "Samuel Eto'o",
+      "position": "FWD",
+      "power": 91
+    },
+    {
+      "name": "Francesco Totti",
+      "position": "FWD",
+      "power": 91
+    },
+    {
+      "name": "Raúl",
+      "position": "FWD",
+      "power": 91
+    },
+    {
+      "name": "Alessandro Del Piero",
+      "position": "FWD",
+      "power": 91
+    },
+    {
+      "name": "Ruud van Nistelrooy",
+      "position": "FWD",
+      "power": 90
+    },
+    {
+      "name": "Didier Drogba",
+      "position": "FWD",
+      "power": 90
+    },
+    {
+      "name": "Michael Owen",
+      "position": "FWD",
+      "power": 89
+    },
+    {
+      "name": "David Villa",
+      "position": "FWD",
+      "power": 89
+    },
+    {
+      "name": "Wayne Rooney",
+      "position": "FWD",
+      "power": 89
+    },
+    {
+      "name": "Christian Vieri",
+      "position": "FWD",
+      "power": 89
+    },
+    {
+      "name": "Hernán Crespo",
+      "position": "FWD",
+      "power": 88
+    },
+    {
+      "name": "Fernando Torres",
+      "position": "FWD",
+      "power": 88
+    },
+    {
+      "name": "Miroslav Klose",
+      "position": "FWD",
+      "power": 88
+    },
+    {
+      "name": "Filippo Inzaghi",
+      "position": "FWD",
+      "power": 87
+    },
+    {
+      "name": "Adriano",
+      "position": "FWD",
+      "power": 87
+    }
+  ]
+}

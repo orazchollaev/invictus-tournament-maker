@@ -1,0 +1,308 @@
+{
+  "id": "90s-icons",
+  "label": "90s Icons",
+  "description": "60 stars of the 1990s",
+  "order": 2,
+  "players": [
+    {
+      "name": "Peter Schmeichel",
+      "position": "GK",
+      "power": 92
+    },
+    {
+      "name": "Walter Zenga",
+      "position": "GK",
+      "power": 88
+    },
+    {
+      "name": "José Luis Chilavert",
+      "position": "GK",
+      "power": 87
+    },
+    {
+      "name": "Michel Preud'homme",
+      "position": "GK",
+      "power": 87
+    },
+    {
+      "name": "Andoni Zubizarreta",
+      "position": "GK",
+      "power": 87
+    },
+    {
+      "name": "Cláudio Taffarel",
+      "position": "GK",
+      "power": 86
+    },
+    {
+      "name": "Paolo Maldini",
+      "position": "DEF",
+      "power": 95
+    },
+    {
+      "name": "Roberto Carlos",
+      "position": "DEF",
+      "power": 92
+    },
+    {
+      "name": "Cafu",
+      "position": "DEF",
+      "power": 92
+    },
+    {
+      "name": "Matthias Sammer",
+      "position": "DEF",
+      "power": 91
+    },
+    {
+      "name": "Marcel Desailly",
+      "position": "DEF",
+      "power": 90
+    },
+    {
+      "name": "Lilian Thuram",
+      "position": "DEF",
+      "power": 90
+    },
+    {
+      "name": "Fernando Hierro",
+      "position": "DEF",
+      "power": 90
+    },
+    {
+      "name": "Laurent Blanc",
+      "position": "DEF",
+      "power": 89
+    },
+    {
+      "name": "Ronald Koeman",
+      "position": "DEF",
+      "power": 89
+    },
+    {
+      "name": "Alessandro Costacurta",
+      "position": "DEF",
+      "power": 88
+    },
+    {
+      "name": "Frank de Boer",
+      "position": "DEF",
+      "power": 88
+    },
+    {
+      "name": "Jürgen Kohler",
+      "position": "DEF",
+      "power": 88
+    },
+    {
+      "name": "Andreas Brehme",
+      "position": "DEF",
+      "power": 88
+    },
+    {
+      "name": "Tony Adams",
+      "position": "DEF",
+      "power": 88
+    },
+    {
+      "name": "Bixente Lizarazu",
+      "position": "DEF",
+      "power": 88
+    },
+    {
+      "name": "Aldair",
+      "position": "DEF",
+      "power": 87
+    },
+    {
+      "name": "Ciro Ferrara",
+      "position": "DEF",
+      "power": 87
+    },
+    {
+      "name": "Mauro Tassotti",
+      "position": "DEF",
+      "power": 86
+    },
+    {
+      "name": "Zinedine Zidane",
+      "position": "MID",
+      "power": 95
+    },
+    {
+      "name": "Lothar Matthäus",
+      "position": "MID",
+      "power": 93
+    },
+    {
+      "name": "Michael Laudrup",
+      "position": "MID",
+      "power": 90
+    },
+    {
+      "name": "Gheorghe Hagi",
+      "position": "MID",
+      "power": 90
+    },
+    {
+      "name": "Roy Keane",
+      "position": "MID",
+      "power": 89
+    },
+    {
+      "name": "Fernando Redondo",
+      "position": "MID",
+      "power": 89
+    },
+    {
+      "name": "Paul Gascoigne",
+      "position": "MID",
+      "power": 88
+    },
+    {
+      "name": "Rui Costa",
+      "position": "MID",
+      "power": 88
+    },
+    {
+      "name": "Zvonimir Boban",
+      "position": "MID",
+      "power": 88
+    },
+    {
+      "name": "Dejan Savićević",
+      "position": "MID",
+      "power": 88
+    },
+    {
+      "name": "Ryan Giggs",
+      "position": "MID",
+      "power": 88
+    },
+    {
+      "name": "Edgar Davids",
+      "position": "MID",
+      "power": 88
+    },
+    {
+      "name": "Dunga",
+      "position": "MID",
+      "power": 87
+    },
+    {
+      "name": "Didier Deschamps",
+      "position": "MID",
+      "power": 87
+    },
+    {
+      "name": "Pep Guardiola",
+      "position": "MID",
+      "power": 87
+    },
+    {
+      "name": "Demetrio Albertini",
+      "position": "MID",
+      "power": 87
+    },
+    {
+      "name": "Andreas Möller",
+      "position": "MID",
+      "power": 87
+    },
+    {
+      "name": "Jay-Jay Okocha",
+      "position": "MID",
+      "power": 87
+    },
+    {
+      "name": "Ronaldo Nazário",
+      "position": "FWD",
+      "power": 96
+    },
+    {
+      "name": "Romário",
+      "position": "FWD",
+      "power": 93
+    },
+    {
+      "name": "Roberto Baggio",
+      "position": "FWD",
+      "power": 93
+    },
+    {
+      "name": "Rivaldo",
+      "position": "FWD",
+      "power": 92
+    },
+    {
+      "name": "George Weah",
+      "position": "FWD",
+      "power": 91
+    },
+    {
+      "name": "Gabriel Batistuta",
+      "position": "FWD",
+      "power": 91
+    },
+    {
+      "name": "Hristo Stoichkov",
+      "position": "FWD",
+      "power": 91
+    },
+    {
+      "name": "Dennis Bergkamp",
+      "position": "FWD",
+      "power": 91
+    },
+    {
+      "name": "Eric Cantona",
+      "position": "FWD",
+      "power": 90
+    },
+    {
+      "name": "Jean-Pierre Papin",
+      "position": "FWD",
+      "power": 90
+    },
+    {
+      "name": "Alan Shearer",
+      "position": "FWD",
+      "power": 90
+    },
+    {
+      "name": "Jürgen Klinsmann",
+      "position": "FWD",
+      "power": 89
+    },
+    {
+      "name": "Davor Šuker",
+      "position": "FWD",
+      "power": 89
+    },
+    {
+      "name": "Bebeto",
+      "position": "FWD",
+      "power": 88
+    },
+    {
+      "name": "Iván Zamorano",
+      "position": "FWD",
+      "power": 87
+    },
+    {
+      "name": "Marcelo Salas",
+      "position": "FWD",
+      "power": 87
+    },
+    {
+      "name": "Patrick Kluivert",
+      "position": "FWD",
+      "power": 87
+    },
+    {
+      "name": "Gianfranco Zola",
+      "position": "FWD",
+      "power": 87
+    }
+  ]
+}

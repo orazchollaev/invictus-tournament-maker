@@ -807,6 +807,12 @@
       topClubs: "Top Clubs",
       searchPlaceholder: "Search datasets or teams…",
       seeAll: "See all",
+      playerPacks: "Player Packs",
+      packMeta: "{n} players · no team",
+      packConfirm:
+        'Load "{name}"? {n} players will be added as free agents. Pick them into squads from a team\'s Squad card.',
+      packConfirmAd:
+        'Load "{name}"? {n} players will be added as free agents. Pick them into squads from a team\'s Squad card. A short ad will play after it loads.',
     },
     dataManagement: {
       title: "Data Management",

@@ -807,6 +807,12 @@ export default {
       topClubs: "Meilleurs clubs",
       searchPlaceholder: "Rechercher un jeu de données ou une équipe…",
       seeAll: "Tout voir",
+      playerPacks: "Packs de joueurs",
+      packMeta: "{n} joueurs · sans équipe",
+      packConfirm:
+        "Charger « {name} » ? {n} joueurs seront ajoutés comme joueurs libres. Choisis-les pour tes effectifs depuis la carte Effectif d'une équipe.",
+      packConfirmAd:
+        "Charger « {name} » ? {n} joueurs seront ajoutés comme joueurs libres. Choisis-les pour tes effectifs depuis la carte Effectif d'une équipe. Une courte publicité sera diffusée après le chargement.",
     },
     dataManagement: {
       title: "Gestion des données",

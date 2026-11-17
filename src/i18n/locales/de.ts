@@ -807,6 +807,12 @@ export default {
       topClubs: "Top-Vereine",
       searchPlaceholder: "Datensätze oder Teams suchen…",
       seeAll: "Alle anzeigen",
+      playerPacks: "Spielerpakete",
+      packMeta: "{n} Spieler · vereinslos",
+      packConfirm:
+        '"{name}" laden? {n} Spieler werden als Vereinslose hinzugefügt. Wähle sie über die Kader-Karte eines Teams in den Kader.',
+      packConfirmAd:
+        '"{name}" laden? {n} Spieler werden als Vereinslose hinzugefügt. Wähle sie über die Kader-Karte eines Teams in den Kader. Nach dem Laden wird kurz Werbung abgespielt.',
     },
     dataManagement: {
       title: "Datenverwaltung",

@@ -805,6 +805,12 @@ export default {
       topClubs: "Melhores clubes",
       searchPlaceholder: "Buscar conjuntos ou times…",
       seeAll: "Ver tudo",
+      playerPacks: "Pacotes de jogadores",
+      packMeta: "{n} jogadores · sem time",
+      packConfirm:
+        'Carregar "{name}"? {n} jogadores serão adicionados como jogadores livres. Escolha-os para os elencos no cartão Elenco de um time.',
+      packConfirmAd:
+        'Carregar "{name}"? {n} jogadores serão adicionados como jogadores livres. Escolha-os para os elencos no cartão Elenco de um time. Um anúncio curto será exibido após o carregamento.',
     },
     dataManagement: {
       title: "Gerenciamento de Dados",

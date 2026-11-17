@@ -805,6 +805,12 @@ export default {
       topClubs: "Mejores clubes",
       searchPlaceholder: "Buscar conjuntos o equipos…",
       seeAll: "Ver todo",
+      playerPacks: "Packs de jugadores",
+      packMeta: "{n} jugadores · sin equipo",
+      packConfirm:
+        '¿Cargar "{name}"? Se añadirán {n} jugadores como agentes libres. Elígelos para las plantillas desde la tarjeta Plantilla de un equipo.',
+      packConfirmAd:
+        '¿Cargar "{name}"? Se añadirán {n} jugadores como agentes libres. Elígelos para las plantillas desde la tarjeta Plantilla de un equipo. Se mostrará un anuncio breve después de cargar.',
     },
     dataManagement: {
       title: "Gestión de datos",

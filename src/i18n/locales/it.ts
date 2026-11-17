@@ -807,6 +807,12 @@ export default {
       topClubs: "Migliori club",
       searchPlaceholder: "Cerca dataset o squadre…",
       seeAll: "Vedi tutti",
+      playerPacks: "Pacchetti giocatori",
+      packMeta: "{n} giocatori · senza squadra",
+      packConfirm:
+        'Caricare "{name}"? {n} giocatori verranno aggiunti come svincolati. Sceglili per le rose dalla scheda Rosa di una squadra.',
+      packConfirmAd:
+        'Caricare "{name}"? {n} giocatori verranno aggiunti come svincolati. Sceglili per le rose dalla scheda Rosa di una squadra. Dopo il caricamento verrà mostrata una breve pubblicità.',
     },
     dataManagement: {
       title: "Gestione Dati",

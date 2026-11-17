@@ -1,0 +1,308 @@
+{
+  "id": "legends",
+  "label": "All-Time Legends",
+  "description": "60 icons from the 1950s to the 1980s",
+  "order": 1,
+  "players": [
+    {
+      "name": "Lev Yashin",
+      "position": "GK",
+      "power": 95
+    },
+    {
+      "name": "Dino Zoff",
+      "position": "GK",
+      "power": 92
+    },
+    {
+      "name": "Gordon Banks",
+      "position": "GK",
+      "power": 91
+    },
+    {
+      "name": "Sepp Maier",
+      "position": "GK",
+      "power": 90
+    },
+    {
+      "name": "Peter Shilton",
+      "position": "GK",
+      "power": 88
+    },
+    {
+      "name": "Ladislao Mazurkiewicz",
+      "position": "GK",
+      "power": 86
+    },
+    {
+      "name": "Franz Beckenbauer",
+      "position": "DEF",
+      "power": 97
+    },
+    {
+      "name": "Bobby Moore",
+      "position": "DEF",
+      "power": 93
+    },
+    {
+      "name": "Franco Baresi",
+      "position": "DEF",
+      "power": 93
+    },
+    {
+      "name": "Giacinto Facchetti",
+      "position": "DEF",
+      "power": 91
+    },
+    {
+      "name": "Carlos Alberto",
+      "position": "DEF",
+      "power": 91
+    },
+    {
+      "name": "Gaetano Scirea",
+      "position": "DEF",
+      "power": 91
+    },
+    {
+      "name": "Nílton Santos",
+      "position": "DEF",
+      "power": 90
+    },
+    {
+      "name": "Daniel Passarella",
+      "position": "DEF",
+      "power": 90
+    },
+    {
+      "name": "Djalma Santos",
+      "position": "DEF",
+      "power": 89
+    },
+    {
+      "name": "Paul Breitner",
+      "position": "DEF",
+      "power": 89
+    },
+    {
+      "name": "Ruud Krol",
+      "position": "DEF",
+      "power": 89
+    },
+    {
+      "name": "Elías Figueroa",
+      "position": "DEF",
+      "power": 89
+    },
+    {
+      "name": "Claudio Gentile",
+      "position": "DEF",
+      "power": 88
+    },
+    {
+      "name": "Berti Vogts",
+      "position": "DEF",
+      "power": 87
+    },
+    {
+      "name": "Tarcisio Burgnich",
+      "position": "DEF",
+      "power": 87
+    },
+    {
+      "name": "José Santamaría",
+      "position": "DEF",
+      "power": 87
+    },
+    {
+      "name": "Manfred Kaltz",
+      "position": "DEF",
+      "power": 86
+    },
+    {
+      "name": "Billy McNeill",
+      "position": "DEF",
+      "power": 85
+    },
+    {
+      "name": "Michel Platini",
+      "position": "MID",
+      "power": 96
+    },
+    {
+      "name": "Zico",
+      "position": "MID",
+      "power": 95
+    },
+    {
+      "name": "Bobby Charlton",
+      "position": "MID",
+      "power": 94
+    },
+    {
+      "name": "Didi",
+      "position": "MID",
+      "power": 91
+    },
+    {
+      "name": "Rivellino",
+      "position": "MID",
+      "power": 91
+    },
+    {
+      "name": "Sócrates",
+      "position": "MID",
+      "power": 91
+    },
+    {
+      "name": "Gianni Rivera",
+      "position": "MID",
+      "power": 91
+    },
+    {
+      "name": "Gérson",
+      "position": "MID",
+      "power": 90
+    },
+    {
+      "name": "Johan Neeskens",
+      "position": "MID",
+      "power": 90
+    },
+    {
+      "name": "Luis Suárez Miramontes",
+      "position": "MID",
+      "power": 90
+    },
+    {
+      "name": "Raymond Kopa",
+      "position": "MID",
+      "power": 90
+    },
+    {
+      "name": "Günter Netzer",
+      "position": "MID",
+      "power": 89
+    },
+    {
+      "name": "Falcão",
+      "position": "MID",
+      "power": 89
+    },
+    {
+      "name": "Wolfgang Overath",
+      "position": "MID",
+      "power": 88
+    },
+    {
+      "name": "Josef Masopust",
+      "position": "MID",
+      "power": 88
+    },
+    {
+      "name": "Mário Coluna",
+      "position": "MID",
+      "power": 88
+    },
+    {
+      "name": "Kazimierz Deyna",
+      "position": "MID",
+      "power": 87
+    },
+    {
+      "name": "Bryan Robson",
+      "position": "MID",
+      "power": 87
+    },
+    {
+      "name": "Pelé",
+      "position": "FWD",
+      "power": 98
+    },
+    {
+      "name": "Diego Maradona",
+      "position": "FWD",
+      "power": 98
+    },
+    {
+      "name": "Johan Cruyff",
+      "position": "FWD",
+      "power": 97
+    },
+    {
+      "name": "Alfredo Di Stéfano",
+      "position": "FWD",
+      "power": 97
+    },
+    {
+      "name": "Ferenc Puskás",
+      "position": "FWD",
+      "power": 96
+    },
+    {
+      "name": "Eusébio",
+      "position": "FWD",
+      "power": 95
+    },
+    {
+      "name": "Gerd Müller",
+      "position": "FWD",
+      "power": 95
+    },
+    {
+      "name": "Marco van Basten",
+      "position": "FWD",
+      "power": 95
+    },
+    {
+      "name": "Garrincha",
+      "position": "FWD",
+      "power": 94
+    },
+    {
+      "name": "George Best",
+      "position": "FWD",
+      "power": 93
+    },
+    {
+      "name": "Karl-Heinz Rummenigge",
+      "position": "FWD",
+      "power": 91
+    },
+    {
+      "name": "Jairzinho",
+      "position": "FWD",
+      "power": 91
+    },
+    {
+      "name": "Sándor Kocsis",
+      "position": "FWD",
+      "power": 91
+    },
+    {
+      "name": "Paolo Rossi",
+      "position": "FWD",
+      "power": 90
+    },
+    {
+      "name": "Kenny Dalglish",
+      "position": "FWD",
+      "power": 90
+    },
+    {
+      "name": "Just Fontaine",
+      "position": "FWD",
+      "power": 89
+    },
+    {
+      "name": "Hugo Sánchez",
+      "position": "FWD",
+      "power": 89
+    },
+    {
+      "name": "Kevin Keegan",
+      "position": "FWD",
+      "power": 89
+    }
+  ]
+}

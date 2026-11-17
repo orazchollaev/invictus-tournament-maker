@@ -801,6 +801,12 @@ export default {
       topClubs: "최고의 클럽",
       searchPlaceholder: "데이터셋 또는 팀 검색…",
       seeAll: "모두 보기",
+      playerPacks: "선수 팩",
+      packMeta: "선수 {n}명 · 팀 없음",
+      packConfirm:
+        '"{name}"을(를) 불러올까요? 선수 {n}명이 자유 계약 선수로 추가됩니다. 팀의 스쿼드 카드에서 스쿼드로 선택하세요.',
+      packConfirmAd:
+        '"{name}"을(를) 불러올까요? 선수 {n}명이 자유 계약 선수로 추가됩니다. 팀의 스쿼드 카드에서 스쿼드로 선택하세요. 불러온 후 짧은 광고가 재생됩니다.',
     },
     dataManagement: {
       title: "데이터 관리",
