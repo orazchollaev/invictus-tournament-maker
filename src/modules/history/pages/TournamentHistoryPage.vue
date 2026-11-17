@@ -6,6 +6,7 @@ import { isLeagueLike } from "@/engine"
 import { Trophy, Medal, BarChart3, Table2, Users, Goal } from "@lucide/vue"
 import { useI18n } from "vue-i18n"
 import {
+  AppCard,
   AppEmptyState,
   AppIcon,
   AppPageHeader,
@@ -71,7 +72,9 @@ const tabValue = computed({
       @back="router.push('/history')"
     />
 
-    <AppEmptyState v-if="!completedSeasons.length" :description="t('history.noCompletedSeasons')" />
+    <AppCard v-if="!completedSeasons.length" padding="md">
+      <AppEmptyState :description="t('history.noCompletedSeasons')" />
+    </AppCard>
 
     <template v-else>
       <AppTabs v-model="tabValue">
@@ -132,7 +135,6 @@ const tabValue = computed({
   border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
   background: var(--surface);
-  box-shadow: var(--elev-1);
   overflow: hidden;
 }
 

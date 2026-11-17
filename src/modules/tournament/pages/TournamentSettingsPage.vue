@@ -111,13 +111,15 @@ function onLeaveClosed() {
 
 <template>
   <div class="page">
-    <AppEmptyState v-if="!tournament" :description="t('tournament.settingsPage.notFound')">
-      <template #action>
-        <AppButton @click="router.push('/tournaments')">
-          {{ t("tournament.settingsPage.backToTournaments") }}
-        </AppButton>
-      </template>
-    </AppEmptyState>
+    <AppCard v-if="!tournament" padding="md">
+      <AppEmptyState :description="t('tournament.settingsPage.notFound')">
+        <template #action>
+          <AppButton @click="router.push('/tournaments')">
+            {{ t("tournament.settingsPage.backToTournaments") }}
+          </AppButton>
+        </template>
+      </AppEmptyState>
+    </AppCard>
 
     <template v-else>
       <AppPageHeader
