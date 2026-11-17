@@ -18,7 +18,7 @@ import {
   useLeagueProgress,
   type ProgressMode,
 } from "@/modules/tournament/composables/useLeagueProgress"
-import { AppCard } from "@/components/ui"
+import { AppButtonGroup, AppCard } from "@/components/ui"
 
 const props = defineProps<{
   league: League
@@ -39,6 +39,12 @@ Chart.register(
 )
 
 const mode = ref<ProgressMode>("position")
+
+const modeOptions = computed(() => [
+  { value: "position", label: t("progressChart.position") },
+  { value: "points", label: t("progressChart.points") },
+])
+
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 let chart: Chart | null = null
 
@@ -214,16 +220,9 @@ watch([labels, datasets, mode], () => {
 
 <template>
   <AppCard v-if="hasData" variant="outlined" :title="title ?? t('progressChart.title')">
-    <div class="chart-header">
-      <div class="mode-toggle">
-        <button :class="{ active: mode === 'position' }" @click="mode = 'position'">
-          {{ t("progressChart.position") }}
-        </button>
-        <button :class="{ active: mode === 'points' }" @click="mode = 'points'">
-          {{ t("progressChart.points") }}
-        </button>
-      </div>
-    </div>
+    <template #actions>
+      <AppButtonGroup v-model="mode" :options="modeOptions" size="xs" />
+    </template>
     <div class="canvas-wrap">
       <canvas ref="canvasRef" />
     </div>
@@ -231,56 +230,15 @@ watch([labels, datasets, mode], () => {
 </template>
 
 <style scoped>
-.chart-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: var(--sp-1) var(--sp-2);
-  background: var(--bg);
-}
-
-.chart-title {
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.mode-toggle {
-  display: flex;
-  gap: 2px;
-}
-
-.mode-toggle button {
-  font-size: 10px;
-  padding: 2px 8px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border-light);
-  background: transparent;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition:
-    color 0.15s,
-    background-color 0.15s,
-    border-color 0.15s;
-}
-
-.mode-toggle button.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
-}
-
 .canvas-wrap {
-  padding: 12px;
+  padding: var(--sp-3);
   height: 320px;
 }
 
 @media (max-width: 600px) {
   .canvas-wrap {
     height: 260px;
-    padding: 8px;
+    padding: var(--sp-2);
   }
 }
 </style>

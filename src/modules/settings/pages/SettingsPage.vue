@@ -6,7 +6,7 @@ import { useSettingsStore } from "@/modules/settings/store"
 import { logEvent } from "@/composables/useAnalytics"
 import { openSupport } from "@/composables/useSupport"
 import { isMarketAvailable } from "@/modules/market/services/authService"
-import { AppButton, AppMenu } from "@/components/ui"
+import { AppButton, AppCard, AppMenu } from "@/components/ui"
 import type { AppMenuItem } from "@/components/ui"
 import {
   Palette,
@@ -216,16 +216,18 @@ function selectCategory(id: Category) {
       </nav>
 
       <div class="settings-panel">
-        <div class="support-card">
-          <Heart :size="18" class="support-card-icon" />
-          <div class="support-card-text">
-            <strong>{{ t("settings.support.title") }}</strong>
-            <span>{{ t("settings.support.bannerText") }}</span>
+        <AppCard padding="sm" class="support-card">
+          <div class="support-card-row">
+            <Heart :size="18" class="support-card-icon" />
+            <div class="support-card-text">
+              <strong>{{ t("settings.support.title") }}</strong>
+              <span>{{ t("settings.support.bannerText") }}</span>
+            </div>
+            <AppButton variant="tonal" size="sm" @click="openSupport('settings')">
+              {{ t("settings.support.button") }}
+            </AppButton>
           </div>
-          <AppButton variant="tonal" size="sm" @click="openSupport('settings')">
-            {{ t("settings.support.button") }}
-          </AppButton>
-        </div>
+        </AppCard>
 
         <Transition :name="transitionName" mode="out-in">
           <div :key="activeCategory" class="category-group">
@@ -260,9 +262,9 @@ function selectCategory(id: Category) {
             </svg>
             {{ t("settings.tutorials") }}
           </a>
-          <div class="changelog-btn" @click="aboutOpen = true">
+          <button type="button" class="changelog-btn" @click="aboutOpen = true">
             {{ t("settings.about") }}
-          </div>
+          </button>
         </div>
       </div>
     </div>
@@ -335,14 +337,12 @@ function selectCategory(id: Category) {
    A quiet strip, not a banner: neutral surface, one line of text, small button
    that stays beside the text on phones instead of stretching across a new row. */
 .support-card {
+  margin-bottom: var(--sp-4);
+}
+.support-card-row {
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  margin-bottom: var(--sp-4);
-  padding: var(--sp-2) var(--sp-3);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
 }
 .support-card-icon {
   flex-shrink: 0;
@@ -435,8 +435,10 @@ function selectCategory(id: Category) {
 .changelog-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--sp-1);
+  font-family: var(--font-ui);
   font-size: var(--fs-xs);
+  font-weight: inherit;
   padding: 2px var(--sp-2);
   border-radius: var(--radius);
   border: 1px solid var(--border-light);
@@ -450,7 +452,16 @@ function selectCategory(id: Category) {
 }
 .changelog-btn:hover {
   border-color: var(--accent);
+  background: none;
   color: var(--accent);
+  box-shadow: none;
+}
+.changelog-btn:active {
+  transform: none;
+}
+.changelog-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 .tutorials-icon {
   flex-shrink: 0;

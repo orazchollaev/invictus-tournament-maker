@@ -7,7 +7,14 @@
 import { computed, nextTick, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { ChevronRight, Download } from "@lucide/vue"
-import { AppEmptyState, AppIcon, AppSearchInput } from "@/components/ui"
+import {
+  AppCard,
+  AppChip,
+  AppEmptyState,
+  AppIcon,
+  AppSearchInput,
+  AppSubTabBar,
+} from "@/components/ui"
 import {
   SAMPLE_DATASETS,
   useDataManagement,
@@ -60,9 +67,9 @@ const activeGroup = ref("all")
 const query = ref("")
 
 const filters = computed(() => [
-  { key: "all", title: t("settings.sampleData.all") },
-  { key: "packs", title: t("settings.sampleData.playerPacks") },
-  ...groups.value.map((g) => ({ key: g.key, title: g.title })),
+  { value: "all", label: t("settings.sampleData.all") },
+  { value: "packs", label: t("settings.sampleData.playerPacks") },
+  ...groups.value.map((g) => ({ value: g.key, label: g.title })),
 ])
 
 // On the unfiltered "All" view each category shows only a few rows, so the page
@@ -78,7 +85,7 @@ async function showGroup(key: string) {
   activeGroup.value = key
   await nextTick()
   // Centre the chip first: a second scrollIntoView would cancel a smooth one.
-  toolbar.value?.querySelector(".dataset-filter.active")?.scrollIntoView({
+  toolbar.value?.querySelector(".dataset-filters button.active")?.scrollIntoView({
     block: "nearest",
     inline: "center",
   })
@@ -133,19 +140,8 @@ function metaOf(ds: Dataset) {
   <div class="builtin">
     <div ref="toolbar" class="dataset-toolbar">
       <AppSearchInput v-model="query" :placeholder="t('settings.sampleData.searchPlaceholder')" />
-      <div class="dataset-filters" role="tablist">
-        <button
-          v-for="f in filters"
-          :key="f.key"
-          type="button"
-          role="tab"
-          class="dataset-filter"
-          :class="{ active: activeGroup === f.key }"
-          :aria-selected="activeGroup === f.key"
-          @click="activeGroup = f.key"
-        >
-          {{ f.title }}
-        </button>
+      <div class="dataset-filters">
+        <AppSubTabBar v-model="activeGroup" :options="filters" size="sm" />
       </div>
     </div>
 
@@ -154,11 +150,14 @@ function metaOf(ds: Dataset) {
       :description="t('common.noMatch', { query })"
     />
 
-    <section v-if="visiblePacks.length" class="dataset-section">
-      <h3 class="dataset-group-title">
-        {{ t("settings.sampleData.playerPacks") }}
-        <span class="dataset-group-count">{{ visiblePacks.length }}</span>
-      </h3>
+    <AppCard
+      v-if="visiblePacks.length"
+      :title="t('settings.sampleData.playerPacks')"
+      class="dataset-section"
+    >
+      <template #actions>
+        <AppChip>{{ visiblePacks.length }}</AppChip>
+      </template>
       <ul class="dataset-list">
         <li v-for="pack in visiblePacks" :key="pack.id">
           <button type="button" class="dataset-row" @click="loadPlayerPack(pack)">
@@ -177,14 +176,17 @@ function metaOf(ds: Dataset) {
           </button>
         </li>
       </ul>
-    </section>
+    </AppCard>
 
-    <section v-for="group in visibleGroups" :key="group.key" class="dataset-section">
-      <h3 class="dataset-group-title">
-        {{ group.title }}
-        <span class="dataset-group-count">{{ group.items.length }}</span>
-      </h3>
-
+    <AppCard
+      v-for="group in visibleGroups"
+      :key="group.key"
+      :title="group.title"
+      class="dataset-section"
+    >
+      <template #actions>
+        <AppChip>{{ group.items.length }}</AppChip>
+      </template>
       <ul class="dataset-list">
         <li v-for="ds in rowsOf(group)" :key="ds.label">
           <button type="button" class="dataset-row" @click="loadDataset(ds)">
@@ -212,7 +214,7 @@ function metaOf(ds: Dataset) {
           </button>
         </li>
       </ul>
-    </section>
+    </AppCard>
   </div>
 </template>
 
@@ -227,75 +229,28 @@ function metaOf(ds: Dataset) {
   scroll-margin-top: calc(var(--sticky-top) + var(--sp-4));
 }
 
+/* Eight categories do not fit a phone: the segmented control scrolls
+   sideways on one line instead of wrapping into a block of segments. */
 .dataset-filters {
-  display: flex;
-  gap: var(--sp-1);
   overflow-x: auto;
   scrollbar-width: none;
 }
 .dataset-filters::-webkit-scrollbar {
   display: none;
 }
-
-/* Filled chips, like every other control: grey until picked, accent once picked. */
-.dataset-filter {
-  flex-shrink: 0;
-  padding: 6px var(--sp-3);
-  border: none;
-  border-radius: var(--radius-pill);
-  background: var(--fill-1);
-  color: var(--text);
-  font-family: var(--font-ui);
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background var(--dur-fast) var(--ease),
-    color var(--dur-fast) var(--ease);
-}
-.dataset-filter:hover {
-  background: var(--fill-2);
-  border-color: transparent;
-  color: var(--text);
-  box-shadow: none;
-}
-.dataset-filter.active,
-.dataset-filter.active:hover {
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 600;
+.dataset-filters :deep(.btn-group) {
+  flex-wrap: nowrap;
 }
 
-/* ── Category title ── */
+/* ── One grouped card per category ── */
 .dataset-section + .dataset-section {
-  margin-top: var(--sp-5);
+  margin-top: var(--sp-4);
 }
 
-.dataset-group-title {
-  display: flex;
-  align-items: baseline;
-  gap: var(--sp-2);
-  margin: 0 0 var(--sp-2) var(--sp-1);
-  color: var(--text-muted);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.dataset-group-count {
-  opacity: 0.7;
-}
-
-/* ── One grouped list per category, like a card ── */
 .dataset-list {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  overflow: hidden;
 }
 
 /* Hairlines start at the text, not the edge, as a grouped list does. */
@@ -308,7 +263,7 @@ function metaOf(ds: Dataset) {
   top: 0;
   inset-inline-start: calc(var(--sp-3) + 64px);
   inset-inline-end: 0;
-  border-top: 0.5px solid var(--border);
+  border-top: 1px solid var(--border-light);
 }
 
 .dataset-row,
@@ -326,11 +281,12 @@ function metaOf(ds: Dataset) {
   font-family: var(--font-ui);
   text-align: start;
   cursor: pointer;
+  transition: background var(--dur-fast) var(--ease);
 }
 
 .dataset-row:hover,
 .dataset-more:hover {
-  background: none;
+  background: var(--bg-hover);
   border-color: transparent;
   color: var(--text);
   box-shadow: none;
@@ -340,6 +296,12 @@ function metaOf(ds: Dataset) {
 .dataset-more:active {
   background: var(--bg-hover);
   transform: none;
+}
+
+.dataset-row:focus-visible,
+.dataset-more:focus-visible {
+  outline: none;
+  box-shadow: inset var(--focus-ring);
 }
 
 /* ── Crest preview ── */
@@ -408,5 +370,12 @@ function metaOf(ds: Dataset) {
 
 [dir="rtl"] .dataset-more :deep(svg) {
   transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dataset-row,
+  .dataset-more {
+    transition: none;
+  }
 }
 </style>

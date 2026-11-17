@@ -2,7 +2,7 @@
 import { useRouter } from "vue-router"
 import { Users, UserRound, Trophy, Play, BarChart3, History, Settings } from "@lucide/vue"
 import { useI18n } from "vue-i18n"
-import { AppPageHeader } from "@/components/ui"
+import { AppCard, AppPageHeader } from "@/components/ui"
 
 const { t } = useI18n()
 const router = useRouter()
@@ -22,47 +22,49 @@ const STEPS = [
   <div class="page">
     <AppPageHeader :title="t('guide.title')" @back="router.back()" />
 
-    <p class="intro">{{ t("guide.intro") }}</p>
+    <AppCard>
+      <p class="intro">{{ t("guide.intro") }}</p>
 
-    <ol class="steps">
-      <li v-for="(step, i) in STEPS" :key="step.key" class="step">
-        <div class="step-num">{{ i + 1 }}</div>
-        <div class="step-body">
-          <div class="step-title">
-            <component :is="step.icon" :size="16" class="step-icon" />
-            {{ t(`guide.steps.${step.key}.title`) }}
+      <ol class="steps">
+        <li v-for="(step, i) in STEPS" :key="step.key" class="step">
+          <div class="step-num">{{ i + 1 }}</div>
+          <div class="step-body">
+            <div class="step-title">
+              <component :is="step.icon" :size="16" class="step-icon" />
+              {{ t(`guide.steps.${step.key}.title`) }}
+            </div>
+            <p class="step-desc">{{ t(`guide.steps.${step.key}.desc`) }}</p>
           </div>
-          <p class="step-desc">{{ t(`guide.steps.${step.key}.desc`) }}</p>
-        </div>
-      </li>
-    </ol>
+        </li>
+      </ol>
 
-    <p class="outro">{{ t("guide.outro") }}</p>
+      <template #footer>
+        <p class="outro">{{ t("guide.outro") }}</p>
+      </template>
+    </AppCard>
   </div>
 </template>
 
 <style scoped>
 .intro {
+  margin: 0;
+  padding: var(--sp-4);
   color: var(--text-muted);
   font-size: var(--fs-base);
-  margin: 0 0 20px;
+  line-height: 1.55;
 }
 
+/* One grouped list: steps are rows split by hairlines, not separate cards. */
 .steps {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
 }
 .step {
   display: flex;
-  gap: 14px;
-  background: var(--surface);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius);
-  padding: 16px;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-top: 1px solid var(--border-light);
 }
 .step-num {
   flex-shrink: 0;
@@ -71,10 +73,10 @@ const STEPS = [
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
   color: var(--accent);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 700;
 }
 .step-body {
@@ -83,11 +85,11 @@ const STEPS = [
 .step-title {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--sp-2);
   font-size: var(--fs-md);
   font-weight: 600;
   color: var(--text);
-  margin-bottom: 4px;
+  margin-bottom: var(--sp-1);
 }
 .step-icon {
   flex-shrink: 0;
@@ -95,14 +97,21 @@ const STEPS = [
 }
 .step-desc {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   line-height: 1.55;
   color: var(--text-muted);
 }
 
 .outro {
-  margin: 20px 0 0;
-  font-size: 13px;
+  margin: 0;
+  font-size: var(--fs-sm);
   color: var(--text-muted);
+}
+
+@media (max-width: 600px) {
+  .intro,
+  .step {
+    padding-inline: var(--sp-3);
+  }
 }
 </style>

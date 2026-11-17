@@ -10,11 +10,13 @@ import { Check } from "@lucide/vue"
 import {
   AppButton,
   AppButtonGroup,
+  AppCard,
   AppChip,
   AppIcon,
   AppModal,
   AppPagination,
   AppSearchInput,
+  AppSubTabBar,
 } from "@/components/ui"
 import { useModal } from "@/composables/useModal"
 import { useTeamsStore } from "@/modules/teams/store"
@@ -45,8 +47,8 @@ const scopeOptions = computed(() => [
 ])
 
 const positionFilters = computed(() => [
-  { key: "all" as const, label: t("settings.sampleData.all") },
-  ...PLAYER_POSITIONS.map((p) => ({ key: p, label: p })),
+  { value: "all", label: t("settings.sampleData.all") },
+  ...PLAYER_POSITIONS.map((p) => ({ value: p, label: p })),
 ])
 
 const teamsById = computed(() => new Map(teamsStore.teams.map((tm) => [tm.id, tm])))
@@ -90,58 +92,47 @@ function add() {
     <div class="picker">
       <AppButtonGroup v-model="scope" :options="scopeOptions" block />
       <AppSearchInput v-model="query" :placeholder="t('players.searchPlaceholder')" />
-      <div class="positions" role="tablist">
-        <button
-          v-for="f in positionFilters"
-          :key="f.key"
-          type="button"
-          role="tab"
-          class="position-filter"
-          :class="{ active: position === f.key }"
-          :aria-selected="position === f.key"
-          @click="position = f.key"
-        >
-          {{ f.label }}
-        </button>
-      </div>
+      <AppSubTabBar v-model="position" :options="positionFilters" size="sm" class="positions" />
 
       <p v-if="!candidates.length" class="empty">
         {{ scope === "free" ? t("players.pick.emptyFree") : t("players.noMatch") }}
       </p>
 
-      <ul v-else class="rows">
-        <li v-for="p in paged" :key="p.id">
-          <button
-            type="button"
-            class="row"
-            :class="{ picked: selected.has(p.id) }"
-            :aria-pressed="selected.has(p.id)"
-            @click="toggle(p.id)"
-          >
-            <span class="tick" aria-hidden="true">
-              <AppIcon v-if="selected.has(p.id)" :icon="Check" size="xs" />
-            </span>
-            <PlayerAvatar
-              :name="p.name"
-              :color="teamsById.get(p.teamId)?.color ?? '#999'"
-              :number="p.number"
-              :image="p.image"
-              :face="p.face"
-              :size="28"
-            />
-            <span class="main">
-              <span class="name">{{ p.name }}</span>
-              <span class="team">
-                {{ teamsById.get(p.teamId)?.name ?? t("players.freeAgent") }}
+      <AppCard v-else variant="outlined">
+        <ul class="rows">
+          <li v-for="p in paged" :key="p.id">
+            <button
+              type="button"
+              class="row"
+              :class="{ picked: selected.has(p.id) }"
+              :aria-pressed="selected.has(p.id)"
+              @click="toggle(p.id)"
+            >
+              <span class="tick" aria-hidden="true">
+                <AppIcon v-if="selected.has(p.id)" :icon="Check" size="xs" />
               </span>
-            </span>
-            <AppChip square size="xs" class="pos" :title="t(`players.positions.${p.position}`)">
-              {{ p.position }}
-            </AppChip>
-            <AppChip square size="xs" class="power">{{ p.power }}</AppChip>
-          </button>
-        </li>
-      </ul>
+              <PlayerAvatar
+                :name="p.name"
+                :color="teamsById.get(p.teamId)?.color ?? '#999'"
+                :number="p.number"
+                :image="p.image"
+                :face="p.face"
+                :size="28"
+              />
+              <span class="main">
+                <span class="name">{{ p.name }}</span>
+                <span class="team">
+                  {{ teamsById.get(p.teamId)?.name ?? t("players.freeAgent") }}
+                </span>
+              </span>
+              <AppChip square size="xs" class="pos" :title="t(`players.positions.${p.position}`)">
+                {{ p.position }}
+              </AppChip>
+              <AppChip square size="xs" class="power">{{ p.power }}</AppChip>
+            </button>
+          </li>
+        </ul>
+      </AppCard>
 
       <AppPagination v-model="page" :total-items="candidates.length" :page-size="PAGE_SIZE" />
     </div>
@@ -164,35 +155,7 @@ function add() {
 }
 
 .positions {
-  display: flex;
-  gap: var(--sp-1);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.position-filter {
-  flex-shrink: 0;
-  padding: 4px var(--sp-3);
-  border: none;
-  border-radius: var(--radius-pill);
-  background: var(--fill-1);
-  color: var(--text);
-  font-family: var(--font-ui);
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  cursor: pointer;
-}
-.position-filter:hover {
-  background: var(--fill-2);
-  border-color: transparent;
-  color: var(--text);
-  box-shadow: none;
-}
-.position-filter.active,
-.position-filter.active:hover {
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 600;
+  align-self: flex-start;
 }
 
 .empty {
@@ -202,16 +165,14 @@ function add() {
   font-size: var(--fs-sm);
 }
 
+/* Rows sit inside one grouped card, split by hairlines. */
 .rows {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  overflow: hidden;
 }
 .rows > li + li {
-  border-top: 0.5px solid var(--border);
+  border-top: 1px solid var(--border-light);
 }
 
 .row {

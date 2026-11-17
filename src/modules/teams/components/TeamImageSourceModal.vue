@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue"
-import { AppModal, AppIcon } from "@/components/ui"
+import { AppCard, AppModal, AppIcon } from "@/components/ui"
 import { Flag, Link2, ImagePlus, Shield, Smile } from "@lucide/vue"
 import { useI18n } from "vue-i18n"
 
@@ -35,7 +35,7 @@ function choose(
     :z-index="210"
     @close="emit('close')"
   >
-    <div class="source-list">
+    <AppCard variant="outlined" class="source-list">
       <button v-if="showFace" type="button" class="source-btn" @click="choose('select-face')">
         <AppIcon :icon="Smile" size="md" />
         <span>{{ t("players.form.faceSource") }}</span>
@@ -56,15 +56,15 @@ function choose(
         <AppIcon :icon="ImagePlus" size="md" />
         <span>{{ t("teams.form.imageSourceGallery") }}</span>
       </button>
-    </div>
+    </AppCard>
   </AppModal>
 </template>
 
 <style scoped>
-.source-list {
+/* One grouped list: the options are rows split by hairlines, not five boxes. */
+.source-list :deep(.card-body) {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-2);
 }
 
 .source-btn {
@@ -72,23 +72,44 @@ function choose(
   align-items: center;
   gap: var(--sp-3);
   width: 100%;
-  padding: var(--sp-3);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  min-height: 52px;
+  padding: var(--sp-3) var(--sp-4);
+  background: none;
+  border: none;
+  border-radius: 0;
   color: var(--text);
   font-family: var(--font-ui);
   font-size: var(--fs-md);
   font-weight: 600;
   text-align: start;
   cursor: pointer;
-  transition:
-    background var(--dur-fast) var(--ease),
-    border-color var(--dur-fast) var(--ease);
+  transition: background var(--dur-fast) var(--ease);
+}
+.source-btn + .source-btn {
+  border-top: 1px solid var(--border-light);
+}
+.source-btn :deep(svg) {
+  flex-shrink: 0;
+  color: var(--accent);
 }
 .source-btn:hover {
-  background: var(--accent-subtle);
-  border-color: var(--accent);
-  color: var(--accent);
+  background: var(--bg-hover);
+  border-color: var(--border-light);
+  color: var(--text);
+  box-shadow: none;
+}
+.source-btn:active {
+  background: var(--bg-hover);
+  transform: none;
+}
+.source-btn:focus-visible {
+  outline: none;
+  box-shadow: inset var(--focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .source-btn {
+    transition: none;
+  }
 }
 </style>

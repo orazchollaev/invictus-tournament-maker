@@ -12,7 +12,7 @@ import { ManualDraw, PlayoffManualDraw } from "@/modules/tournament/components/d
 import { TournamentStats } from "@/modules/tournament/components/stats"
 import { DrawCeremony } from "@/modules/tournament/components/draw-ceremony"
 import { NewSeasonRelegationModal } from "@/modules/tournament/components/new-season"
-import { AppModal, AppSubTabBar, AppSwipeView } from "@/components/ui"
+import { AppCard, AppModal, AppSubTabBar, AppSwipeView } from "@/components/ui"
 import {
   DetailHeader,
   DetailPhaseTabs,
@@ -340,8 +340,11 @@ const showStartPlayoffButton = computed(
                     />
                     <!-- The division's promotion play-off: drawn automatically
                          once its table is final, played like any knockout. -->
-                    <section v-if="activeTierPlayoffRange" class="tier-playoff">
-                      <h3 class="tier-playoff-title">{{ trns("promotion.playoffTitle") }}</h3>
+                    <AppCard
+                      v-if="activeTierPlayoffRange"
+                      variant="outlined"
+                      :title="trns('promotion.playoffTitle')"
+                    >
                       <!-- The bracket fills its parent's height, so it needs one. -->
                       <div v-if="activeTierPlayoff" class="tier-playoff-bracket">
                         <PhasePanel
@@ -350,15 +353,15 @@ const showStartPlayoffButton = computed(
                           :teams="allTeams"
                         />
                       </div>
-                      <div v-else class="locked-panel">
+                      <p v-else class="tier-playoff-pending">
                         {{
                           trns("promotion.playoffPending", {
                             from: activeTierPlayoffRange.fromRank,
                             to: activeTierPlayoffRange.toRank,
                           })
                         }}
-                      </div>
-                    </section>
+                      </p>
+                    </AppCard>
                   </div>
                 </Transition>
               </template>
@@ -582,7 +585,6 @@ const showStartPlayoffButton = computed(
   border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
   background: var(--surface);
-  box-shadow: var(--elev-1);
   overflow: hidden;
 }
 
@@ -617,33 +619,16 @@ const showStartPlayoffButton = computed(
   gap: var(--sp-4);
 }
 
-.tier-playoff {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
-  padding-top: var(--sp-3);
-  border-top: 1px solid var(--border-light);
-}
-
-.tier-playoff-title {
-  margin: 0;
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--accent-2);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
 .tier-playoff-bracket {
   height: min(60vh, 460px);
 }
 
-.tier-playoff .locked-panel {
-  min-height: 0;
-  height: auto;
-  padding: var(--sp-3);
-  border: 1px dashed var(--border-light);
-  border-radius: var(--radius);
+.tier-playoff-pending {
+  margin: 0;
+  padding: var(--sp-2) var(--sp-4) var(--sp-4);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
 }
 
 .locked-panel {
