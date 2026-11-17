@@ -10,7 +10,7 @@ export interface PlayerPack {
   label: string
   description: string
   order: number
-  players: { name: string; position: PlayerPosition; power: number }[]
+  players: { name: string; position: PlayerPosition; power: number; number: number }[]
 }
 
 const globbed = import.meta.glob<PlayerPack>("@/examples/player-packs/*.json", {

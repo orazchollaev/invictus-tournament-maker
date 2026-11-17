@@ -7,302 +7,362 @@
     {
       "name": "Thibaut Courtois",
       "position": "GK",
-      "power": 90
+      "power": 90,
+      "number": 1
     },
     {
       "name": "Alisson",
       "position": "GK",
-      "power": 90
+      "power": 90,
+      "number": 1
     },
     {
       "name": "Gianluigi Donnarumma",
       "position": "GK",
-      "power": 88
+      "power": 88,
+      "number": 1
     },
     {
       "name": "Jan Oblak",
       "position": "GK",
-      "power": 88
+      "power": 88,
+      "number": 13
     },
     {
       "name": "Mike Maignan",
       "position": "GK",
-      "power": 87
+      "power": 87,
+      "number": 16
     },
     {
       "name": "Marc-André ter Stegen",
       "position": "GK",
-      "power": 87
+      "power": 87,
+      "number": 1
     },
     {
       "name": "Virgil van Dijk",
       "position": "DEF",
-      "power": 90
+      "power": 90,
+      "number": 4
     },
     {
       "name": "William Saliba",
       "position": "DEF",
-      "power": 88
+      "power": 88,
+      "number": 2
     },
     {
       "name": "Rúben Dias",
       "position": "DEF",
-      "power": 88
+      "power": 88,
+      "number": 3
     },
     {
       "name": "Achraf Hakimi",
       "position": "DEF",
-      "power": 87
+      "power": 87,
+      "number": 2
     },
     {
       "name": "Antonio Rüdiger",
       "position": "DEF",
-      "power": 87
+      "power": 87,
+      "number": 22
     },
     {
       "name": "Alessandro Bastoni",
       "position": "DEF",
-      "power": 87
+      "power": 87,
+      "number": 95
     },
     {
       "name": "Marquinhos",
       "position": "DEF",
-      "power": 87
+      "power": 87,
+      "number": 5
     },
     {
       "name": "Trent Alexander-Arnold",
       "position": "DEF",
-      "power": 86
+      "power": 86,
+      "number": 66
     },
     {
       "name": "Joško Gvardiol",
       "position": "DEF",
-      "power": 86
+      "power": 86,
+      "number": 24
     },
     {
       "name": "Theo Hernández",
       "position": "DEF",
-      "power": 86
+      "power": 86,
+      "number": 19
     },
     {
       "name": "Kim Min-jae",
       "position": "DEF",
-      "power": 86
+      "power": 86,
+      "number": 3
     },
     {
       "name": "Gabriel Magalhães",
       "position": "DEF",
-      "power": 86
+      "power": 86,
+      "number": 6
     },
     {
       "name": "Kyle Walker",
       "position": "DEF",
-      "power": 85
+      "power": 85,
+      "number": 2
     },
     {
       "name": "João Cancelo",
       "position": "DEF",
-      "power": 85
+      "power": 85,
+      "number": 20
     },
     {
       "name": "Alphonso Davies",
       "position": "DEF",
-      "power": 85
+      "power": 85,
+      "number": 19
     },
     {
       "name": "Federico Dimarco",
       "position": "DEF",
-      "power": 85
+      "power": 85,
+      "number": 32
     },
     {
       "name": "Jules Koundé",
       "position": "DEF",
-      "power": 85
+      "power": 85,
+      "number": 23
     },
     {
       "name": "Pau Cubarsí",
       "position": "DEF",
-      "power": 84
+      "power": 84,
+      "number": 2
     },
     {
       "name": "Rodri",
       "position": "MID",
-      "power": 91
+      "power": 91,
+      "number": 16
     },
     {
       "name": "Kevin De Bruyne",
       "position": "MID",
-      "power": 90
+      "power": 90,
+      "number": 17
     },
     {
       "name": "Jude Bellingham",
       "position": "MID",
-      "power": 90
+      "power": 90,
+      "number": 5
     },
     {
       "name": "Pedri",
       "position": "MID",
-      "power": 88
+      "power": 88,
+      "number": 8
     },
     {
       "name": "Federico Valverde",
       "position": "MID",
-      "power": 88
+      "power": 88,
+      "number": 8
     },
     {
       "name": "Martin Ødegaard",
       "position": "MID",
-      "power": 88
+      "power": 88,
+      "number": 8
     },
     {
       "name": "Jamal Musiala",
       "position": "MID",
-      "power": 88
+      "power": 88,
+      "number": 10
     },
     {
       "name": "Florian Wirtz",
       "position": "MID",
-      "power": 88
+      "power": 88,
+      "number": 10
     },
     {
       "name": "Bruno Fernandes",
       "position": "MID",
-      "power": 87
+      "power": 87,
+      "number": 8
     },
     {
       "name": "Declan Rice",
       "position": "MID",
-      "power": 87
+      "power": 87,
+      "number": 41
     },
     {
       "name": "Bernardo Silva",
       "position": "MID",
-      "power": 87
+      "power": 87,
+      "number": 20
     },
     {
       "name": "Vitinha",
       "position": "MID",
-      "power": 87
+      "power": 87,
+      "number": 17
     },
     {
       "name": "Nicolò Barella",
       "position": "MID",
-      "power": 87
+      "power": 87,
+      "number": 23
     },
     {
       "name": "Joshua Kimmich",
       "position": "MID",
-      "power": 87
+      "power": 87,
+      "number": 6
     },
     {
       "name": "Cole Palmer",
       "position": "MID",
-      "power": 87
+      "power": 87,
+      "number": 10
     },
     {
       "name": "Frenkie de Jong",
       "position": "MID",
-      "power": 86
+      "power": 86,
+      "number": 21
     },
     {
       "name": "Aurélien Tchouaméni",
       "position": "MID",
-      "power": 85
+      "power": 85,
+      "number": 14
     },
     {
       "name": "João Neves",
       "position": "MID",
-      "power": 85
+      "power": 85,
+      "number": 87
     },
     {
       "name": "Kylian Mbappé",
       "position": "FWD",
-      "power": 92
+      "power": 92,
+      "number": 10
     },
     {
       "name": "Erling Haaland",
       "position": "FWD",
-      "power": 92
+      "power": 92,
+      "number": 9
     },
     {
       "name": "Harry Kane",
       "position": "FWD",
-      "power": 91
+      "power": 91,
+      "number": 9
     },
     {
       "name": "Mohamed Salah",
       "position": "FWD",
-      "power": 90
+      "power": 90,
+      "number": 11
     },
     {
       "name": "Vinícius Júnior",
       "position": "FWD",
-      "power": 90
+      "power": 90,
+      "number": 7
     },
     {
       "name": "Lamine Yamal",
       "position": "FWD",
-      "power": 90
+      "power": 90,
+      "number": 10
     },
     {
       "name": "Ousmane Dembélé",
       "position": "FWD",
-      "power": 89
+      "power": 89,
+      "number": 10
     },
     {
       "name": "Lautaro Martínez",
       "position": "FWD",
-      "power": 88
+      "power": 88,
+      "number": 10
     },
     {
       "name": "Raphinha",
       "position": "FWD",
-      "power": 88
+      "power": 88,
+      "number": 11
     },
     {
       "name": "Bukayo Saka",
       "position": "FWD",
-      "power": 87
+      "power": 87,
+      "number": 7
     },
     {
       "name": "Khvicha Kvaratskhelia",
       "position": "FWD",
-      "power": 87
+      "power": 87,
+      "number": 7
     },
     {
       "name": "Phil Foden",
       "position": "FWD",
-      "power": 87
+      "power": 87,
+      "number": 47
     },
     {
       "name": "Julián Álvarez",
       "position": "FWD",
-      "power": 87
+      "power": 87,
+      "number": 19
     },
     {
       "name": "Alexander Isak",
       "position": "FWD",
-      "power": 87
+      "power": 87,
+      "number": 14
     },
     {
       "name": "Victor Osimhen",
       "position": "FWD",
-      "power": 86
+      "power": 86,
+      "number": 9
     },
     {
       "name": "Son Heung-min",
       "position": "FWD",
-      "power": 86
+      "power": 86,
+      "number": 7
     },
     {
       "name": "Rafael Leão",
       "position": "FWD",
-      "power": 86
+      "power": 86,
+      "number": 10
     },
     {
       "name": "Viktor Gyökeres",
       "position": "FWD",
-      "power": 86
+      "power": 86,
+      "number": 14
     }
   ]
 }

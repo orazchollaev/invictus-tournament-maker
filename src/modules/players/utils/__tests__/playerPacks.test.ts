@@ -16,6 +16,7 @@ describe("PLAYER_PACKS", () => {
         expect(p.power).toBeGreaterThanOrEqual(1)
         expect(p.power).toBeLessThanOrEqual(99)
         expect(p.name.trim()).toBe(p.name)
+        expect(Number.isInteger(p.number) && p.number >= 1 && p.number <= 99).toBe(true)
       }
     }
   })
