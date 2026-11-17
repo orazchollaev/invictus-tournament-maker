@@ -370,6 +370,16 @@ export default {
     noMatch: "フィルターに一致する選手がいません。",
     deleteAllConfirm: "すべての選手を削除しますか?",
     freeAgent: "フリー",
+    pick: {
+      title: "選手リストから追加",
+      scopeFree: "フリー選手",
+      scopeAll: "すべての選手",
+      emptyFree:
+        "フリー選手がいません。マーケットで選手パックを読み込むか、「すべての選手」に切り替えてください。",
+      addSelected: "追加 ({n})",
+      squadSize: "スカッド: {n}",
+      release: "チームから放出",
+    },
     sortDefault: "デフォルト",
     positions: {
       GK: "ゴールキーパー",

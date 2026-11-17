@@ -370,6 +370,16 @@ export default {
     noMatch: "هیچ بازیکنی با فیلترها مطابقت ندارد.",
     deleteAllConfirm: "همه بازیکنان حذف شوند؟",
     freeAgent: "بازیکن آزاد",
+    pick: {
+      title: "افزودن از فهرست بازیکنان",
+      scopeFree: "بازیکنان آزاد",
+      scopeAll: "همه بازیکنان",
+      emptyFree:
+        "بازیکن آزادی نیست. یک بسته بازیکن از بازار بارگذاری کنید یا به همه بازیکنان بروید.",
+      addSelected: "افزودن ({n})",
+      squadSize: "ترکیب: {n}",
+      release: "جدا کردن از تیم",
+    },
     sortDefault: "پیش‌فرض",
     positions: {
       GK: "دروازه‌بان",

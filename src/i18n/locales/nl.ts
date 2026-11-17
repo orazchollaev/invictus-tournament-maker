@@ -371,6 +371,15 @@ export default {
     noMatch: "Geen spelers voldoen aan de filters.",
     deleteAllConfirm: "Alle spelers verwijderen?",
     freeAgent: "Clubloos",
+    pick: {
+      title: "Toevoegen uit spelerslijst",
+      scopeFree: "Clubloze spelers",
+      scopeAll: "Alle spelers",
+      emptyFree: "Geen clubloze spelers. Laad een spelerspakket uit de Markt of kies Alle spelers.",
+      addSelected: "Toevoegen ({n})",
+      squadSize: "Selectie: {n}",
+      release: "Uit het team zetten",
+    },
     sortDefault: "Standaard",
     positions: {
       GK: "Keeper",

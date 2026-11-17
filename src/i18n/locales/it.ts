@@ -373,6 +373,16 @@ export default {
     noMatch: "Nessun giocatore corrisponde ai filtri.",
     deleteAllConfirm: "Eliminare tutti i giocatori?",
     freeAgent: "Svincolato",
+    pick: {
+      title: "Aggiungi dalla lista giocatori",
+      scopeFree: "Svincolati",
+      scopeAll: "Tutti i giocatori",
+      emptyFree:
+        "Nessuno svincolato. Carica un pacchetto giocatori dal Mercato o passa a Tutti i giocatori.",
+      addSelected: "Aggiungi ({n})",
+      squadSize: "Rosa: {n}",
+      release: "Svincola dalla squadra",
+    },
     sortDefault: "Predefinito",
     positions: {
       GK: "Portiere",

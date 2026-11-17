@@ -386,6 +386,15 @@
     noMatch: "No players match the filters.",
     deleteAllConfirm: "Delete all players?",
     freeAgent: "Free agent",
+    pick: {
+      title: "Add from player list",
+      scopeFree: "Free agents",
+      scopeAll: "All players",
+      emptyFree: "No free agents. Load a player pack from the Market, or switch to All players.",
+      addSelected: "Add ({n})",
+      squadSize: "Squad: {n}",
+      release: "Release to free agents",
+    },
     sortDefault: "Default",
     positions: {
       GK: "Goalkeeper",

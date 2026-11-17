@@ -371,6 +371,15 @@ export default {
     noMatch: "Tidak ada pemain yang cocok dengan filter.",
     deleteAllConfirm: "Hapus semua pemain?",
     freeAgent: "Pemain bebas",
+    pick: {
+      title: "Tambah dari daftar pemain",
+      scopeFree: "Pemain bebas",
+      scopeAll: "Semua pemain",
+      emptyFree: "Tidak ada pemain bebas. Muat paket pemain dari Market, atau pilih Semua pemain.",
+      addSelected: "Tambah ({n})",
+      squadSize: "Skuad: {n}",
+      release: "Lepas dari tim",
+    },
     sortDefault: "Default",
     positions: {
       GK: "Kiper",

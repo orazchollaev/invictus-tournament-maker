@@ -372,6 +372,16 @@ export default {
     noMatch: "Nenhum jogador corresponde aos filtros.",
     deleteAllConfirm: "Excluir todos os jogadores?",
     freeAgent: "Jogador livre",
+    pick: {
+      title: "Adicionar da lista de jogadores",
+      scopeFree: "Jogadores livres",
+      scopeAll: "Todos os jogadores",
+      emptyFree:
+        "Não há jogadores livres. Carrega um pacote de jogadores no Mercado ou muda para Todos os jogadores.",
+      addSelected: "Adicionar ({n})",
+      squadSize: "Plantel: {n}",
+      release: "Dispensar da equipa",
+    },
     sortDefault: "Padrão",
     positions: {
       GK: "Goleiro",

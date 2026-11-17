@@ -369,6 +369,15 @@ export default {
     noMatch: "لا يوجد لاعبون مطابقون للفلاتر.",
     deleteAllConfirm: "هل تريد حذف جميع اللاعبين؟",
     freeAgent: "لاعب حر",
+    pick: {
+      title: "إضافة من قائمة اللاعبين",
+      scopeFree: "لاعبون أحرار",
+      scopeAll: "كل اللاعبين",
+      emptyFree: "لا يوجد لاعبون أحرار. حمّل حزمة لاعبين من السوق أو انتقل إلى كل اللاعبين.",
+      addSelected: "إضافة ({n})",
+      squadSize: "التشكيلة: {n}",
+      release: "تسريح من الفريق",
+    },
     sortDefault: "افتراضي",
     positions: {
       GK: "حارس مرمى",

@@ -387,6 +387,16 @@
     noMatch: "Filtrelere uyan oyuncu yok.",
     deleteAllConfirm: "Tüm oyuncular silinsin mi?",
     freeAgent: "Takımsız",
+    pick: {
+      title: "Oyuncu listesinden ekle",
+      scopeFree: "Takımsızlar",
+      scopeAll: "Tüm oyuncular",
+      emptyFree:
+        "Takımsız oyuncu yok. Market'ten bir oyuncu paketi yükle veya Tüm oyuncular'a geç.",
+      addSelected: "Ekle ({n})",
+      squadSize: "Kadro: {n}",
+      release: "Takımdan çıkar",
+    },
     sortDefault: "Varsayılan",
     positions: {
       GK: "Kaleci",

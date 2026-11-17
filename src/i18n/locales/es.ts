@@ -372,6 +372,16 @@ export default {
     noMatch: "Ningún jugador coincide con los filtros.",
     deleteAllConfirm: "¿Eliminar todos los jugadores?",
     freeAgent: "Agente libre",
+    pick: {
+      title: "Añadir desde la lista de jugadores",
+      scopeFree: "Agentes libres",
+      scopeAll: "Todos los jugadores",
+      emptyFree:
+        "No hay agentes libres. Carga un pack de jugadores desde el Mercado o cambia a Todos los jugadores.",
+      addSelected: "Añadir ({n})",
+      squadSize: "Plantilla: {n}",
+      release: "Liberar del equipo",
+    },
     sortDefault: "Predeterminado",
     positions: {
       GK: "Portero",

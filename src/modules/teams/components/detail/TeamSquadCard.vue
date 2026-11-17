@@ -1,12 +1,19 @@
 <script setup lang="ts">
 /** Compact roster card for TeamDetailPage — lists this team's players with
- * inline add/edit/remove, reusing the players module's own store/modal. */
+ * inline add/edit/remove, reusing the players module's own store/modal.
+ * Players can also be picked in bulk from the player list (free agents from a
+ * player pack, or other squads), and released back to it. */
 import { ref, computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppButton, AppChip, AppIcon, AppSectionHeader } from "@/components/ui"
-import { Pencil, Plus, Sparkles, X } from "@lucide/vue"
+import { Pencil, Plus, Sparkles, UserMinus, UserPlus, X } from "@lucide/vue"
 import { usePlayersStore } from "@/modules/players/store"
-import { GeneratePlayersModal, PlayerAvatar, PlayerFormModal } from "@/modules/players/components"
+import {
+  GeneratePlayersModal,
+  PlayerAvatar,
+  PlayerFormModal,
+  SquadPickerModal,
+} from "@/modules/players/components"
 import type { Player } from "@/modules/players/types"
 
 const props = defineProps<{ teamId: string; teamColor: string }>()
@@ -18,6 +25,7 @@ const squad = computed(() => playersStore.byTeam(props.teamId))
 
 const showAddModal = ref(false)
 const showGenerateModal = ref(false)
+const showPickModal = ref(false)
 const editingPlayer = ref<Player | null>(null)
 </script>
 
@@ -34,6 +42,15 @@ const editingPlayer = ref<Player | null>(null)
           @click="showGenerateModal = true"
         >
           <AppIcon :icon="Sparkles" size="xs" />
+        </AppButton>
+        <AppButton
+          variant="text"
+          icon-only
+          size="xs"
+          :title="t('players.pick.title')"
+          @click="showPickModal = true"
+        >
+          <AppIcon :icon="UserPlus" size="xs" />
         </AppButton>
         <AppButton variant="text" size="xs" @click="showAddModal = true">
           <AppIcon :icon="Plus" size="xs" />
@@ -73,6 +90,15 @@ const editingPlayer = ref<Player | null>(null)
             <AppIcon :icon="Pencil" size="xs" />
           </AppButton>
           <AppButton
+            variant="text"
+            icon-only
+            size="xs"
+            :title="t('players.pick.release')"
+            @click="playersStore.release(p.id)"
+          >
+            <AppIcon :icon="UserMinus" size="xs" />
+          </AppButton>
+          <AppButton
             variant="danger"
             icon-only
             size="xs"
@@ -88,6 +114,7 @@ const editingPlayer = ref<Player | null>(null)
 
     <PlayerFormModal v-if="showAddModal" :team-id="teamId" @close="showAddModal = false" />
     <PlayerFormModal v-if="editingPlayer" :player="editingPlayer" @close="editingPlayer = null" />
+    <SquadPickerModal v-if="showPickModal" :team-id="teamId" @close="showPickModal = false" />
     <GeneratePlayersModal
       v-if="showGenerateModal"
       :team-id="teamId"

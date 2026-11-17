@@ -373,6 +373,16 @@ export default {
     noMatch: "Keine Spieler entsprechen den Filtern.",
     deleteAllConfirm: "Alle Spieler löschen?",
     freeAgent: "Vereinslos",
+    pick: {
+      title: "Aus Spielerliste hinzufügen",
+      scopeFree: "Vereinslose",
+      scopeAll: "Alle Spieler",
+      emptyFree:
+        "Keine vereinslosen Spieler. Lade ein Spielerpaket aus dem Markt oder wechsle zu Alle Spieler.",
+      addSelected: "Hinzufügen ({n})",
+      squadSize: "Kader: {n}",
+      release: "Aus dem Team entlassen",
+    },
     sortDefault: "Standard",
     positions: {
       GK: "Torwart",

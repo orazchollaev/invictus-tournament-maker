@@ -370,6 +370,16 @@ export default {
     noMatch: "Không có cầu thủ phù hợp với bộ lọc.",
     deleteAllConfirm: "Xóa tất cả cầu thủ?",
     freeAgent: "Cầu thủ tự do",
+    pick: {
+      title: "Thêm từ danh sách cầu thủ",
+      scopeFree: "Cầu thủ tự do",
+      scopeAll: "Tất cả cầu thủ",
+      emptyFree:
+        "Không có cầu thủ tự do. Hãy tải một gói cầu thủ từ Chợ hoặc chuyển sang Tất cả cầu thủ.",
+      addSelected: "Thêm ({n})",
+      squadSize: "Đội hình: {n}",
+      release: "Giải phóng khỏi đội",
+    },
     sortDefault: "Mặc định",
     positions: {
       GK: "Thủ môn",

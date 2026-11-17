@@ -372,6 +372,16 @@ export default {
     noMatch: "Filtrlarga mos o'yinchi yo'q.",
     deleteAllConfirm: "Barcha o'yinchilar o'chirilsinmi?",
     freeAgent: "Erkin futbolchi",
+    pick: {
+      title: "Futbolchilar ro‘yxatidan qo‘shish",
+      scopeFree: "Erkin futbolchilar",
+      scopeAll: "Barcha futbolchilar",
+      emptyFree:
+        "Erkin futbolchi yo‘q. Bozordan futbolchilar paketini yuklang yoki Barcha futbolchilarga o‘ting.",
+      addSelected: "Qo‘shish ({n})",
+      squadSize: "Tarkib: {n}",
+      release: "Jamoadan chiqarish",
+    },
     sortDefault: "Standart",
     positions: {
       GK: "Darvozabon",

@@ -369,6 +369,16 @@ export default {
     noMatch: "Brak zawodników pasujących do filtrów.",
     deleteAllConfirm: "Usunąć wszystkich zawodników?",
     freeAgent: "Wolny zawodnik",
+    pick: {
+      title: "Dodaj z listy zawodników",
+      scopeFree: "Wolni zawodnicy",
+      scopeAll: "Wszyscy zawodnicy",
+      emptyFree:
+        "Brak wolnych zawodników. Wczytaj pakiet zawodników z Rynku lub przełącz na Wszyscy zawodnicy.",
+      addSelected: "Dodaj ({n})",
+      squadSize: "Kadra: {n}",
+      release: "Zwolnij z drużyny",
+    },
     sortDefault: "Domyślnie",
     positions: {
       GK: "Bramkarz",

@@ -369,6 +369,15 @@ export default {
     noMatch: "फ़िल्टर से कोई खिलाड़ी मेल नहीं खाता।",
     deleteAllConfirm: "क्या सभी खिलाड़ियों को हटाना है?",
     freeAgent: "फ्री एजेंट",
+    pick: {
+      title: "खिलाड़ी सूची से जोड़ें",
+      scopeFree: "फ्री एजेंट",
+      scopeAll: "सभी खिलाड़ी",
+      emptyFree: "कोई फ्री एजेंट नहीं। मार्केट से खिलाड़ी पैक लोड करें, या सभी खिलाड़ी पर जाएं।",
+      addSelected: "जोड़ें ({n})",
+      squadSize: "स्क्वाड: {n}",
+      release: "टीम से रिलीज़ करें",
+    },
     sortDefault: "Default",
     positions: {
       GK: "गोलकीपर",

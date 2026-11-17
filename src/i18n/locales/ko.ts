@@ -369,6 +369,15 @@ export default {
     noMatch: "필터와 일치하는 선수가 없습니다.",
     deleteAllConfirm: "모든 선수를 삭제하시겠습니까?",
     freeAgent: "자유 계약",
+    pick: {
+      title: "선수 목록에서 추가",
+      scopeFree: "자유 계약 선수",
+      scopeAll: "모든 선수",
+      emptyFree: "자유 계약 선수가 없습니다. 마켓에서 선수 팩을 불러오거나 모든 선수로 전환하세요.",
+      addSelected: "추가 ({n})",
+      squadSize: "스쿼드: {n}",
+      release: "팀에서 방출",
+    },
     sortDefault: "기본",
     positions: {
       GK: "골키퍼",
