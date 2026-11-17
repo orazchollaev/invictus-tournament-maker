@@ -111,7 +111,7 @@ const tabValue = computed({
               <ChampionsTab
                 v-if="tab === 'champions'"
                 :champions="champions"
-                :finals-label="isLeagueSeries ? 'Runner-up' : undefined"
+                :finals-label="isLeagueSeries ? t('history.table.runnerUp') : undefined"
               />
               <LeagueSeasonsTab
                 v-else-if="tab === 'finals' && isLeagueSeries"
