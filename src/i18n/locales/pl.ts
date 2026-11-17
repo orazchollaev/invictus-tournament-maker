@@ -1091,8 +1091,6 @@ export default {
           power: "Są klasyfikowane razem z awansującymi według siły drużyny.",
           bottom: "Są umieszczane niżej niż wszyscy awansujący.",
         },
-        entryNote:
-          "To faza startowa — przyjmuje własne drużyny turnieju, więc nie ma bezpośredniego wejścia.",
         pickTitle: "Kto wchodzi do fazy {phase}?",
         pickSubtitle: "Drużyny wchodzące bezpośrednio: {count}",
         notEnough: "Drużyny spoza turnieju: {available} — potrzeba: {count}.",

@@ -1093,8 +1093,6 @@ export default {
           power: "Ze worden samen met de gekwalificeerden op teamsterkte gerangschikt.",
           bottom: "Ze worden onder alle gekwalificeerden geplaatst.",
         },
-        entryNote:
-          "Dit is de startfase — die neemt de eigen teams van het toernooi op en heeft dus geen directe instromers.",
         pickTitle: "Wie stroomt in bij {phase}?",
         pickSubtitle: "{count} teams stromen direct in",
         notEnough: "Slechts {available} teams buiten het toernooi — er zijn er {count} nodig.",

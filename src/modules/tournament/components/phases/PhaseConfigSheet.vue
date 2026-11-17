@@ -571,12 +571,13 @@ function handleSave() {
         />
       </template>
 
+      <!-- The starting phase takes the tournament's own field, so it simply has
+           no direct-entrant settings; a note saying so was only noise. -->
       <PhaseEntrantsFields
         v-if="!isEntry"
         v-model:count="entrantCount"
         v-model:placement="entrantPlacement"
       />
-      <p v-else class="phase-config-note">{{ t("tournament.phases.entrants.entryNote") }}</p>
     </div>
 
     <template v-if="!readonly" #footer>

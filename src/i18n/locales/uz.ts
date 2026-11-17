@@ -1094,8 +1094,6 @@ export default {
           power: "Ular saralashdan o'tganlar bilan birga jamoa kuchi bo'yicha tartiblanadi.",
           bottom: "Ular barcha saralashdan o'tganlardan pastga qo'yiladi.",
         },
-        entryNote:
-          "Bu boshlang'ich bosqich — u turnirning o'z jamoalarini qabul qiladi, shuning uchun to'g'ridan-to'g'ri ishtirokchilari yo'q.",
         pickTitle: "{phase} bosqichiga kim qo'shiladi?",
         pickSubtitle: "{count} ta jamoa to'g'ridan-to'g'ri qo'shiladi",
         notEnough: "Turnirdan tashqarida faqat {available} ta jamoa bor — {count} ta kerak.",

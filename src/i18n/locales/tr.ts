@@ -1100,8 +1100,6 @@
           power: "Yükselenlerle birlikte takım gücüne göre sıralanırlar.",
           bottom: "Yükselen her takımın altına yerleşirler.",
         },
-        entryNote:
-          "Bu başlangıç aşaması — turnuvanın kendi takımlarını alır, bu yüzden doğrudan katılan olmaz.",
         pickTitle: "{phase} aşamasına kimler katılıyor?",
         pickSubtitle: "{count} takım doğrudan katılır",
         notEnough: "Turnuva dışında yalnızca {available} takım var — {count} gerekiyor.",

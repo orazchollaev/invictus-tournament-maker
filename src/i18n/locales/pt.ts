@@ -1092,8 +1092,6 @@ export default {
           power: "São ordenadas com os apurados pela força da equipa.",
           bottom: "Ficam abaixo de todos os apurados.",
         },
-        entryNote:
-          "Esta é a fase inicial — recebe as equipas do próprio torneio, por isso não tem entradas diretas.",
         pickTitle: "Quem entra em {phase}?",
         pickSubtitle: "{count} equipas entram diretamente",
         notEnough: "Apenas {available} equipas fora do torneio — são precisas {count}.",

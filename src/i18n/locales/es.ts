@@ -1091,8 +1091,6 @@ export default {
           power: "Se ordenan junto con los clasificados según la fuerza del equipo.",
           bottom: "Se colocan por debajo de todos los clasificados.",
         },
-        entryNote:
-          "Esta es la fase inicial: recibe los equipos del propio torneo, así que no tiene entradas directas.",
         pickTitle: "¿Quién entra en {phase}?",
         pickSubtitle: "{count} equipos entran directamente",
         notEnough: "Solo hay {available} equipos fuera del torneo y se necesitan {count}.",

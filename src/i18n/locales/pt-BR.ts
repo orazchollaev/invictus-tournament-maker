@@ -1091,8 +1091,6 @@ export default {
           power: "São ranqueados junto com os classificados pela força do time.",
           bottom: "Ficam abaixo de todos os classificados.",
         },
-        entryNote:
-          "Esta é a fase inicial — ela recebe os times do próprio torneio, por isso não tem entradas diretas.",
         pickTitle: "Quem entra em {phase}?",
         pickSubtitle: "{count} times entram direto",
         notEnough: "Só {available} times fora do torneio — são necessários {count}.",

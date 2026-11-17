@@ -1088,8 +1088,6 @@ export default {
           power: "Các đội này được xếp hạng cùng các đội vượt qua vòng loại theo sức mạnh.",
           bottom: "Các đội này được xếp dưới mọi đội vượt qua vòng loại.",
         },
-        entryNote:
-          "Đây là giai đoạn khởi đầu — nó nhận các đội của chính giải đấu, nên không có đội vào thẳng.",
         pickTitle: "Đội nào vào {phase}?",
         pickSubtitle: "{count} đội vào thẳng",
         notEnough: "Chỉ có {available} đội ngoài giải đấu — cần {count} đội.",

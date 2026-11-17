@@ -1097,8 +1097,6 @@ export default {
           power: "Sie werden zusammen mit den Qualifizierten nach Teamstärke eingeordnet.",
           bottom: "Sie werden hinter allen Qualifizierten eingeordnet.",
         },
-        entryNote:
-          "Dies ist die Startphase – sie nimmt die eigenen Teams des Turniers auf und hat daher keine Direkteinsteiger.",
         pickTitle: "Wer steigt in {phase} ein?",
         pickSubtitle: "{count} Teams steigen direkt ein",
         notEnough: "Nur {available} Teams außerhalb des Turniers – {count} werden benötigt.",

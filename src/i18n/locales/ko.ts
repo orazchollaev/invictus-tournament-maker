@@ -1084,7 +1084,6 @@ export default {
           power: "진출팀과 함께 팀 전력에 따라 순위가 매겨집니다.",
           bottom: "모든 진출팀보다 아래에 배치됩니다.",
         },
-        entryNote: "시작 단계입니다 — 대회의 팀을 그대로 받으므로 직행 팀이 없습니다.",
         pickTitle: "{phase}에 합류할 팀은?",
         pickSubtitle: "{count}팀 직행",
         notEnough: "대회 밖의 팀은 {available}팀뿐입니다 — {count}팀이 필요합니다.",

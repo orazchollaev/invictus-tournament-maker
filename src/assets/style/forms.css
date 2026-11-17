@@ -34,6 +34,11 @@
   gap: var(--sp-3);
   min-width: 0;
 }
+/* AppCard clips its overflow, which lets a flex column squeeze it below its
+   content when the stack sits in a height-capped, scrolling container. */
+.form-stack > * {
+  flex-shrink: 0;
+}
 
 /* ── Option rows ─────────────────────────────────────────────────
    The settings-page row: label (and an optional hint under it) on the

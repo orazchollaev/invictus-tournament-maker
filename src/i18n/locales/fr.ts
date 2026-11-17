@@ -1097,8 +1097,6 @@ export default {
           power: "Elles sont classées avec les qualifiés selon la force de l’équipe.",
           bottom: "Elles sont placées derrière tous les qualifiés.",
         },
-        entryNote:
-          "C’est la phase de départ — elle reçoit les équipes du tournoi, elle n’a donc pas d’entrées directes.",
         pickTitle: "Qui entre dans {phase} ?",
         pickSubtitle: "{count} équipes entrent directement",
         notEnough: "Seulement {available} équipes hors du tournoi — il en faut {count}.",

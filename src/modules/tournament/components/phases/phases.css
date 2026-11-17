@@ -344,6 +344,14 @@
   overflow-y: auto;
 }
 
+/* The body scrolls, so its cards must keep their full height. AppCard clips
+   its overflow, which drops a flex item's automatic minimum height to zero —
+   without this the cards were squeezed to fit and cut their content off. */
+.phase-config > *,
+.phase-sheet-body > * {
+  flex-shrink: 0;
+}
+
 .phase-config--readonly {
   pointer-events: none;
   opacity: 0.85;

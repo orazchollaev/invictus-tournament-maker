@@ -1094,8 +1094,6 @@
           power: "They are ranked together with the qualifiers by team strength.",
           bottom: "They are placed below every qualifier.",
         },
-        entryNote:
-          "This is the starting phase — it takes the tournament’s own teams, so it has no direct entrants.",
         pickTitle: "Who joins {phase}?",
         pickSubtitle: "{count} teams enter directly",
         notEnough: "Only {available} teams outside the tournament — {count} are needed.",

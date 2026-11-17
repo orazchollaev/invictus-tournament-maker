@@ -1091,8 +1091,6 @@ export default {
           power: "Mereka diurutkan bersama tim yang lolos berdasarkan kekuatan tim.",
           bottom: "Mereka ditempatkan di bawah semua tim yang lolos.",
         },
-        entryNote:
-          "Ini fase awal — fase ini menerima tim-tim turnamen sendiri, jadi tidak ada peserta langsung.",
         pickTitle: "Siapa yang masuk ke {phase}?",
         pickSubtitle: "{count} tim masuk langsung",
         notEnough: "Hanya ada {available} tim di luar turnamen — dibutuhkan {count}.",

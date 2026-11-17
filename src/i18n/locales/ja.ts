@@ -1087,8 +1087,6 @@ export default {
           power: "突破チームと一緒に、チームの実力で順位付けされます。",
           bottom: "すべての突破チームの下に置かれます。",
         },
-        entryNote:
-          "これは開始フェーズです — 大会のチームがそのまま入るため、直接参加はありません。",
         pickTitle: "{phase}に参加するチームは？",
         pickSubtitle: "{count}チームが直接参加",
         notEnough: "大会外のチームは{available}チームのみです — {count}チーム必要です。",
