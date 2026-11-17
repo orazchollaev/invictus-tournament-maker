@@ -11,6 +11,7 @@ import {
 } from "@lucide/vue"
 import type { TournamentFormat } from "@/modules/tournament/types"
 import { DOUBLE_ELIM_MIN_TEAMS, SWISS_MIN_TEAMS } from "@/engine"
+import { AppCard, AppIcon } from "@/components/ui"
 
 const props = defineProps<{ selectedCount: number }>()
 
@@ -106,10 +107,11 @@ function setLeague(withPlayoff: boolean) {
 </script>
 
 <template>
-  <div class="form-card">
-    <div class="form-section-title">
+  <AppCard padding="md">
+    <template #title>
+      <AppIcon :icon="Trophy" size="md" />
       {{ $t("tournament.create.format") }}
-    </div>
+    </template>
 
     <div class="ctp-format-row" role="radiogroup" :aria-label="$t('tournament.create.format')">
       <button
@@ -124,7 +126,7 @@ function setLeague(withPlayoff: boolean) {
         @click="opt.select()"
       >
         <span class="ctp-format-icon">
-          <component :is="opt.icon" :size="20" />
+          <AppIcon :icon="opt.icon" size="lg" />
         </span>
 
         <span class="ctp-format-title">
@@ -136,7 +138,13 @@ function setLeague(withPlayoff: boolean) {
         </span>
       </button>
     </div>
-  </div>
+
+    <!-- The chosen format's configuration rows sit in the same card, as on
+         the settings page. -->
+    <div v-if="$slots.default" class="ctp-format-config">
+      <slot />
+    </div>
+  </AppCard>
 </template>
 
 <style src="./create.css"></style>

@@ -12,7 +12,7 @@
 import { computed, onMounted, ref, watch, nextTick } from "vue"
 import { useI18n } from "vue-i18n"
 import { ClipboardList, Pause, Play, RefreshCw, SkipForward } from "@lucide/vue"
-import { AppButtonGroup, AppModal, AppSubTabBar } from "@/components/ui"
+import { AppButton, AppButtonGroup, AppModal, AppSubTabBar } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"
 import MatchTimeline from "../match-stats/MatchTimeline.vue"
 import MatchTeamCompare from "../match-stats/MatchTeamCompare.vue"
@@ -333,14 +333,15 @@ onMounted(match.start)
     </div>
 
     <template #footer>
-      <button
+      <AppButton
         v-if="!match.finished.value"
-        class="mm-ghost"
+        icon-only
         :aria-label="match.paused.value ? t('liveMatch.resume') : t('liveMatch.pause')"
+        :title="match.paused.value ? t('liveMatch.resume') : t('liveMatch.pause')"
         @click="match.toggle"
       >
         <component :is="match.paused.value ? Play : Pause" :size="14" />
-      </button>
+      </AppButton>
       <AppButtonGroup
         v-if="!match.finished.value"
         class="mm-speed"
@@ -351,25 +352,35 @@ onMounted(match.start)
       />
       <div class="mm-spacer" />
       <template v-if="!match.finished.value">
-        <button class="mm-ghost" :title="t('manager.tactics.title')" @click="openTactics">
+        <AppButton
+          icon-only
+          :title="t('manager.tactics.title')"
+          :aria-label="t('manager.tactics.title')"
+          @click="openTactics"
+        >
           <ClipboardList :size="14" />
-        </button>
-        <button
-          class="mm-ghost"
+        </AppButton>
+        <AppButton
           :title="t('manager.sub.title')"
+          :aria-label="t('manager.sub.title')"
           :disabled="match.subsLeft.value <= 0"
           @click="openSub"
         >
           <RefreshCw :size="14" />
           <span class="mm-subs-left">{{ match.subsLeft.value }}</span>
-        </button>
-        <button class="mm-ghost" @click="match.skip">
+        </AppButton>
+        <AppButton
+          icon-only
+          :title="t('liveMatch.skip')"
+          :aria-label="t('liveMatch.skip')"
+          @click="match.skip"
+        >
           <SkipForward :size="14" />
-        </button>
+        </AppButton>
       </template>
-      <button v-else class="primary" @click="close(true)">
+      <AppButton v-else variant="filled" size="md" @click="close(true)">
         {{ t("liveMatch.useResult") }}
-      </button>
+      </AppButton>
     </template>
   </AppModal>
 
@@ -452,7 +463,7 @@ onMounted(match.start)
   font-variant-numeric: tabular-nums;
 }
 .mm-goals {
-  font-size: 1.75rem;
+  font-size: var(--fs-2xl);
   font-weight: 700;
   line-height: 1;
 }
@@ -576,26 +587,6 @@ onMounted(match.start)
 .mm-spacer {
   flex: 1;
 }
-.mm-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-1);
-  padding: var(--sp-2);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius);
-  background: transparent;
-  color: var(--text-muted);
-  font-size: var(--fs-sm);
-  cursor: pointer;
-}
-.mm-ghost:hover:not(:disabled) {
-  color: var(--text);
-  border-color: var(--border);
-}
-.mm-ghost:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
 .mm-subs-left {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
@@ -612,25 +603,21 @@ onMounted(match.start)
 
 @media (max-width: 380px) {
   .mm-title {
-    font-size: 10px;
+    font-size: var(--fs-xs);
     gap: var(--sp-1);
   }
   .mm-subtitle {
-    font-size: 10px;
+    font-size: var(--fs-xs);
   }
   .mm-goals {
-    font-size: 1.4rem;
+    font-size: var(--fs-xl);
   }
   .mm-clock {
     font-size: var(--fs-xs);
   }
   .mm-tag {
-    font-size: 10px;
-    padding: 1px var(--sp-1);
-  }
-  .mm-ghost {
-    padding: var(--sp-1) var(--sp-2);
     font-size: var(--fs-xs);
+    padding: 1px var(--sp-1);
   }
 }
 

@@ -5,7 +5,7 @@ import { ManualDraw } from "../components/draw"
 import { GroupDraw } from "../components/group"
 import { TeamSelectorButton, TeamSelectorFullscreenModal } from "../components/shared"
 import { DrawCeremony } from "../components/draw-ceremony"
-import { Shuffle, House, LayoutGrid, Trophy, List, Workflow } from "@lucide/vue"
+import { House, Info, LayoutGrid, List, Shuffle, Trophy, Users, Workflow } from "@lucide/vue"
 import { randomTournamentName } from "@/composables/useRandomNames"
 import type { CeremonyContext, DrawMode, DrawPlan, Pot } from "@/engine"
 import {
@@ -23,7 +23,16 @@ import { entryPhases, phaseSeedMode, playoffPhaseDraw, randomSeed } from "@/engi
 import { useCreateTournamentDraft } from "../composables/useCreateTournamentDraft"
 import { useCreateTournamentSubmit } from "../composables/useCreateTournamentSubmit"
 import { SettingsTeamAdjustments } from "../components/settings"
-import { AppCollapsible, AppConfigButton, AppPageHeader } from "@/components/ui"
+import {
+  AppButton,
+  AppCard,
+  AppChip,
+  AppCollapsible,
+  AppConfigButton,
+  AppField,
+  AppIcon,
+  AppPageHeader,
+} from "@/components/ui"
 import { useI18n } from "vue-i18n"
 import { useRouter } from "vue-router"
 
@@ -219,53 +228,63 @@ function onCeremonyComplete(orderedIds: string[]) {
     <AppPageHeader :title="$t('tournaments.newBtn')" @back="router.push('/tournaments')" />
 
     <!-- Manual draw overlay -->
-    <template v-if="showManualDraw">
-      <div class="form-card">
-        <GroupDraw
-          v-if="format === 'group+bracket'"
-          :teams="selectedTeams"
-          :group-count="groupCount"
-          @confirm="(ids) => doCreate(ids)"
-          @cancel="showManualDraw = false"
-        />
-        <ManualDraw
-          v-else
-          :teams="selectedTeams"
-          @confirm="(ids) => doCreate(ids)"
-          @cancel="showManualDraw = false"
-        />
-      </div>
-    </template>
+    <AppCard v-if="showManualDraw" padding="md">
+      <GroupDraw
+        v-if="format === 'group+bracket'"
+        :teams="selectedTeams"
+        :group-count="groupCount"
+        @confirm="(ids) => doCreate(ids)"
+        @cancel="showManualDraw = false"
+      />
+      <ManualDraw
+        v-else
+        :teams="selectedTeams"
+        @confirm="(ids) => doCreate(ids)"
+        @cancel="showManualDraw = false"
+      />
+    </AppCard>
 
-    <template v-else>
-      <!-- Name -->
-      <div class="form-card">
-        <div class="form-section-title">{{ $t("tournament.create.name") }}</div>
-        <div class="ctp-name-wrap">
-          <input
-            v-model="name"
-            class="ctp-name-input"
-            placeholder="e.g. Spring Championship 2025"
-            @keyup.enter="handleCreate"
-          />
-          <button
-            class="btn-random"
-            :title="t('tournament.create.randomName')"
-            @click="name = randomTournamentName()"
-          >
-            <Shuffle :size="14" />
-          </button>
-        </div>
-      </div>
+    <div v-else class="stack">
+      <AppCard padding="md">
+        <template #title>
+          <AppIcon :icon="Info" size="md" />
+          {{ t("tournament.create.name") }}
+        </template>
 
-      <!-- Teams -->
-      <div class="form-card">
+        <AppField layout="stack">
+          <div class="name-row">
+            <input
+              v-model="name"
+              class="name-input"
+              type="text"
+              :placeholder="t('tournament.create.namePlaceholder')"
+              :aria-label="t('tournament.create.name')"
+              @keyup.enter="handleCreate"
+            />
+            <AppButton
+              icon-only
+              size="md"
+              :title="t('tournament.create.randomName')"
+              :aria-label="t('tournament.create.randomName')"
+              @click="name = randomTournamentName()"
+            >
+              <AppIcon :icon="Shuffle" size="sm" />
+            </AppButton>
+          </div>
+        </AppField>
+      </AppCard>
+
+      <AppCard padding="md">
+        <template #title>
+          <AppIcon :icon="Users" size="md" />
+          {{ t("tournament.create.teams") }}
+        </template>
         <TeamSelectorButton
           :teams="allTeams"
           :selected="selected"
           @click="showTeamsFullscreen = true"
         />
-      </div>
+      </AppCard>
 
       <TeamSelectorFullscreenModal
         v-model:open="showTeamsFullscreen"
@@ -281,63 +300,63 @@ function onCeremonyComplete(orderedIds: string[]) {
         v-model:group-count="groupCount"
         v-model:qualifiers-per-group="qualifiersPerGroup"
         :selected-count="selected.length"
-      />
-
-      <div class="form-card config-button-stack">
-        <AppConfigButton
-          v-if="format === 'custom'"
-          :icon="Workflow"
-          :label="t('tournament.phases.button')"
-          :summary="phasesSummary"
-          @click="showPhasesModal = true"
-        />
-        <p
-          v-for="err in phaseGraphErrors"
-          :key="err.code + (err.phaseId ?? err.edgeId ?? '')"
-          class="ctp-swiss-error"
-        >
-          {{ t(`tournament.phases.errors.${err.code}`, err.params ?? {}) }}
-        </p>
-        <AppConfigButton
-          v-if="format === 'group+bracket'"
-          :icon="LayoutGrid"
-          :label="t('tournament.create.config.group')"
-          :summary="groupConfigSummary"
-          @click="showGroupModal = true"
-        />
-        <AppConfigButton
-          v-if="format === 'league'"
-          :icon="List"
-          :label="t('tournament.create.config.league')"
-          :summary="leagueConfigSummary"
-          @click="showLeagueModal = true"
-        />
-        <AppConfigButton
-          v-if="format === 'swiss'"
-          :icon="Shuffle"
-          :label="t('tournament.create.config.swiss')"
-          :summary="swissConfigSummary"
-          @click="showSwissModal = true"
-        />
-        <p v-for="key in swissErrors" :key="key" class="ctp-swiss-error">
-          {{ t(`tournament.create.swissConfig.errors.${key}`, { teams: selected.length }) }}
-        </p>
-        <AppConfigButton
-          v-if="
-            (format !== 'league' && format !== 'swiss' && format !== 'custom') || playoffEnabled
-          "
-          :icon="Trophy"
-          :label="t('tournament.create.config.knockout')"
-          :summary="knockoutConfigSummary"
-          @click="showKnockoutModal = true"
-        />
-        <AppConfigButton
-          :icon="House"
-          :label="t('tournament.venue.title')"
-          :summary="venueConfigSummary"
-          @click="showVenueModal = true"
-        />
-      </div>
+      >
+        <div class="config-button-stack">
+          <AppConfigButton
+            v-if="format === 'custom'"
+            :icon="Workflow"
+            :label="t('tournament.phases.button')"
+            :summary="phasesSummary"
+            @click="showPhasesModal = true"
+          />
+          <p
+            v-for="err in phaseGraphErrors"
+            :key="err.code + (err.phaseId ?? err.edgeId ?? '')"
+            class="ctp-swiss-error"
+          >
+            {{ t(`tournament.phases.errors.${err.code}`, err.params ?? {}) }}
+          </p>
+          <AppConfigButton
+            v-if="format === 'group+bracket'"
+            :icon="LayoutGrid"
+            :label="t('tournament.create.config.group')"
+            :summary="groupConfigSummary"
+            @click="showGroupModal = true"
+          />
+          <AppConfigButton
+            v-if="format === 'league'"
+            :icon="List"
+            :label="t('tournament.create.config.league')"
+            :summary="leagueConfigSummary"
+            @click="showLeagueModal = true"
+          />
+          <AppConfigButton
+            v-if="format === 'swiss'"
+            :icon="Shuffle"
+            :label="t('tournament.create.config.swiss')"
+            :summary="swissConfigSummary"
+            @click="showSwissModal = true"
+          />
+          <p v-for="key in swissErrors" :key="key" class="ctp-swiss-error">
+            {{ t(`tournament.create.swissConfig.errors.${key}`, { teams: selected.length }) }}
+          </p>
+          <AppConfigButton
+            v-if="
+              (format !== 'league' && format !== 'swiss' && format !== 'custom') || playoffEnabled
+            "
+            :icon="Trophy"
+            :label="t('tournament.create.config.knockout')"
+            :summary="knockoutConfigSummary"
+            @click="showKnockoutModal = true"
+          />
+          <AppConfigButton
+            :icon="House"
+            :label="t('tournament.venue.title')"
+            :summary="venueConfigSummary"
+            @click="showVenueModal = true"
+          />
+        </div>
+      </CreateFormatSelector>
 
       <VenueConfigModal
         v-if="showVenueModal"
@@ -438,17 +457,24 @@ function onCeremonyComplete(orderedIds: string[]) {
         </AppCollapsible>
       </template>
 
-      <!-- Footer actions -->
-      <div class="ctp-footer">
-        <button class="primary ctp-create-btn" :disabled="!canCreate" @click="handleCreate">
-          {{ $t("tournament.create.createBtn") }}
-          <span v-if="selected.length >= 2" class="ctp-badge">
-            {{ $t("common.teams", { n: selected.length }) }}
-          </span>
-        </button>
-        <RouterLink to="/tournaments" class="ctp-cancel-link">{{ $t("common.cancel") }}</RouterLink>
+      <!-- Same floating action bar as the settings page, always shown here. -->
+      <div class="action-bar">
+        <AppButton @click="router.push('/tournaments')">
+          {{ t("common.cancel") }}
+        </AppButton>
+        <AppButton
+          variant="filled"
+          class="action-bar-create"
+          :disabled="!canCreate"
+          @click="handleCreate"
+        >
+          {{ t("tournament.create.createBtn") }}
+          <AppChip v-if="selected.length >= 2" variant="solid">
+            {{ t("common.teams", { n: selected.length }) }}
+          </AppChip>
+        </AppButton>
       </div>
-    </template>
+    </div>
 
     <DrawCeremony
       v-if="showCeremony && ceremonyContext"
@@ -471,112 +497,43 @@ function onCeremonyComplete(orderedIds: string[]) {
   color: var(--danger);
 }
 
-.ctp-name-wrap {
-  position: relative;
+.name-row {
   display: flex;
   align-items: center;
+  gap: var(--sp-2);
 }
 
-.ctp-name-input {
-  width: 100%;
-  box-sizing: border-box;
-  font-size: var(--fs-md);
-  padding: 8px 36px 8px 10px;
-}
-
-.btn-random {
-  position: absolute;
-  right: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  background: transparent;
-  border: none;
-  border-radius: var(--radius);
-  cursor: pointer;
-  color: var(--text-muted);
-  transition:
-    color 0.15s,
-    background 0.15s;
-}
-.btn-random:hover {
-  color: var(--text);
-  background: var(--bg-hover);
-}
-
-/* Step indicator */
-.ctp-steps {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 14px;
-  background: var(--surface);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius);
-  margin-bottom: 4px;
-  flex-wrap: wrap;
-}
-
-.ctp-step {
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  font-family: var(--font-ui);
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-
-.ctp-step--active {
-  color: var(--accent);
-}
-
-.ctp-step-sep {
+/* Same field as the settings page's name input. */
+.name-input {
   flex: 1;
-  height: 1px;
-  background: var(--border-light);
-  min-width: 12px;
-}
-
-.ctp-footer {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 20px 0 8px;
-  border-top: 1px solid var(--border-light);
-  margin-top: 4px;
-}
-
-.ctp-create-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: var(--fs-base);
-  padding: 8px 20px;
-}
-
-.ctp-badge {
-  display: inline-block;
-  background: rgba(255, 255, 255, 0.25);
+  min-width: 0;
+  box-sizing: border-box;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 0 8px;
-  font-size: var(--fs-sm);
-}
-
-.ctp-cancel-link {
-  font-size: 13px;
-  color: var(--text-muted);
-  text-decoration: none;
-  padding: 6px 12px;
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius);
-  transition:
-    color 0.15s,
-    border-color 0.15s;
-}
-.ctp-cancel-link:hover {
+  background: var(--bg);
   color: var(--text);
-  border-color: var(--border);
+  font-size: var(--fs-base);
+  font-weight: 600;
+}
+
+/* Floats over the bottom of the page, like the settings page's save bar. */
+.action-bar {
+  position: sticky;
+  bottom: calc(var(--sp-3) + var(--safe-bottom));
+  z-index: var(--z-sticky);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+  margin-top: var(--sp-1);
+  padding: var(--sp-2);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--elev-3);
+}
+.action-bar-create {
+  flex: 1;
+  justify-content: center;
 }
 </style>
