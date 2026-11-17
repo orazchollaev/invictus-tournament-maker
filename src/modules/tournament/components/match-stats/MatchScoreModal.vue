@@ -3,7 +3,7 @@ import { computed, nextTick, ref, watch } from "vue"
 
 import { useI18n } from "vue-i18n"
 import { ChartColumn, ClipboardList, PencilLine, PlayCircle, Shuffle, Trash2 } from "@lucide/vue"
-import { AppNumberInput, AppSheet } from "@/components/ui"
+import { AppButton, AppNumberInput, AppSheet } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"
 import MatchEventEditor from "./MatchEventEditor.vue"
 import MatchStatsModal from "./MatchStatsModal.vue"
@@ -541,10 +541,10 @@ const canShowStats = computed(() => !!props.result?.stats)
         <span class="ms-mp-vs">{{ t("common.vs") }}</span>
         <TeamBadge :team="awayTeam" :size="24" />
       </div>
-      <button class="ms-mp-manage" @click="manage">
+      <AppButton variant="tonal" size="md" @click="manage">
         <ClipboardList :size="16" />
         {{ t("manager.match.manage") }}
-      </button>
+      </AppButton>
     </div>
 
     <div v-else class="ms-body">
@@ -605,56 +605,65 @@ const canShowStats = computed(() => !!props.result?.stats)
     </div>
 
     <div class="ms-footer">
-      <button
+      <AppButton
         v-if="canShowStats"
-        class="ms-ghost ms-ghost--stats"
+        class="ms-act"
         :title="t('matchStats.title')"
+        :aria-label="t('matchStats.buttonLabel')"
         @click="showStats = true"
       >
         <ChartColumn :size="14" />
-        <span>{{ t("matchStats.buttonLabel") }}</span>
-      </button>
-      <button
+      </AppButton>
+      <AppButton
         v-if="(canWatch || canReplay) && !canManage"
-        class="ms-ghost ms-ghost--live"
+        variant="tonal"
+        class="ms-act"
         :title="canReplay ? t('liveMatch.replay') : t('liveMatch.watch')"
+        :aria-label="canReplay ? t('liveMatch.replay') : t('liveMatch.watch')"
         @click="canReplay ? replay() : watchLive()"
       >
         <PlayCircle :size="14" />
-        <span>{{ canReplay ? t("liveMatch.replay") : t("liveMatch.watch") }}</span>
-      </button>
-      <button
+      </AppButton>
+      <AppButton
         v-if="canEdit && !canManage"
-        class="ms-ghost"
+        class="ms-act"
         :title="t('matchEditor.open')"
+        :aria-label="t('matchEditor.open')"
         @click="openEditor"
       >
         <PencilLine :size="14" />
-        <span>{{ t("matchEditor.open") }}</span>
-      </button>
-      <button
+      </AppButton>
+      <AppButton
         v-if="canSimulate && !canManage"
-        class="ms-ghost"
+        class="ms-act"
         :title="t('matchScore.simulate')"
+        :aria-label="t('matchScore.simulate')"
         @click="simulate"
       >
         <Shuffle :size="14" />
-        <span>{{ t("matchScore.simulate") }}</span>
-      </button>
-      <button
+      </AppButton>
+      <AppButton
         v-if="result"
-        class="ms-ghost ms-ghost--danger"
+        variant="danger"
+        class="ms-act"
         :title="t('matchScore.clear')"
+        :aria-label="t('matchScore.clear')"
         @click="clear"
       >
         <Trash2 :size="14" />
-        <span>{{ t("matchScore.clear") }}</span>
-      </button>
+      </AppButton>
       <div class="ms-spacer" />
-      <button @click="close">{{ t("common.cancel") }}</button>
-      <button v-if="!canManage" class="primary" :disabled="saveDisabled" @click="save">
+      <AppButton size="md" class="ms-main" @click="close">{{ t("common.cancel") }}</AppButton>
+      <AppButton
+        v-if="!canManage"
+        variant="filled"
+        size="md"
+        class="ms-main"
+        :disabled="saveDisabled"
+        @click="save"
+      >
         {{ t("common.save") }}
-      </button>
+      </AppButton>
     </div>
   </AppSheet>
 
@@ -756,23 +765,6 @@ const canShowStats = computed(() => !!props.result?.stats)
   font-size: var(--fs-xs);
   color: var(--text-muted);
 }
-.ms-mp-manage {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-  padding: var(--sp-3) var(--sp-5);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius);
-  background: var(--accent-subtle);
-  color: var(--accent);
-  font-size: var(--fs-base);
-  font-weight: 600;
-  cursor: pointer;
-}
-.ms-mp-manage:hover {
-  background: color-mix(in srgb, var(--accent) 18%, transparent);
-}
-
 .ms-side {
   position: relative;
   display: flex;
@@ -852,47 +844,13 @@ const canShowStats = computed(() => !!props.result?.stats)
   height: 0;
   order: 1;
 }
-.ms-ghost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--sp-1);
+.ms-act {
   flex: 1;
   min-width: 0;
-  padding: var(--sp-2);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius);
-  background: transparent;
-  color: var(--text-muted);
-  font-size: var(--fs-sm);
-  cursor: pointer;
 }
-.ms-ghost span {
-  display: none;
-}
-.ms-footer > button:not(.ms-ghost) {
+.ms-main {
   flex: 1;
   order: 2;
-}
-.ms-ghost:hover {
-  color: var(--text);
-  border-color: var(--border);
-}
-.ms-ghost--danger:hover {
-  color: var(--danger);
-  border-color: color-mix(in srgb, var(--danger) 40%, var(--border-light));
-}
-
-/* Watching the match happen is the headline action here, so it is the one
-   footer button that carries colour before it is hovered. */
-.ms-ghost--live {
-  color: var(--accent);
-  border-color: color-mix(in srgb, var(--accent) 35%, var(--border-light));
-  background: var(--accent-subtle);
-}
-.ms-ghost--live:hover {
-  color: var(--accent);
-  border-color: var(--accent);
 }
 
 @media (max-width: 600px) {

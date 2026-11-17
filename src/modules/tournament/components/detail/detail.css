@@ -35,53 +35,39 @@
   text-overflow: ellipsis;
 }
 
-/* ── Multi-tier modal ────────────────────────────────────────── */
+/* ── Season-transition modals ────────────────────────────────────
+   One outlined AppCard per tier/block; rows are hairline-separated
+   lines inside it, not a stack of bordered pills. Shared by
+   DetailMultiTierModal and NewSeasonRelegationModal. */
 .mt-modal-body {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 4px 0;
-}
-.mt-tier-block {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-.mt-tier-title {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 2px;
+  gap: var(--sp-3);
 }
 .mt-tier-rows {
   display: flex;
   flex-direction: column;
-  gap: 1px;
 }
 .mt-tier-row {
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 3px 8px;
-  border-radius: var(--radius);
+  gap: var(--sp-2);
+  min-height: 36px;
+  padding: var(--sp-1) var(--sp-4);
   font-size: var(--fs-sm);
-  background: var(--bg);
-  border: 1px solid var(--border-light);
+  border-top: 1px solid var(--border-light);
 }
 .mt-row--promoted {
-  border-color: color-mix(in srgb, var(--success) 35%, transparent);
-  background: color-mix(in srgb, var(--success) 4%, var(--surface));
+  background: color-mix(in srgb, var(--success) 6%, var(--surface));
 }
 .mt-row--relegated {
-  border-color: color-mix(in srgb, var(--danger) 35%, transparent);
-  background: color-mix(in srgb, var(--danger) 4%, var(--surface));
+  background: color-mix(in srgb, var(--danger) 6%, var(--surface));
 }
 .mt-rank {
   width: 18px;
   text-align: center;
   font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
   color: var(--text-muted);
   flex-shrink: 0;
 }
@@ -94,21 +80,23 @@
 }
 .mt-pts {
   font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
   color: var(--text-muted);
   flex-shrink: 0;
 }
-.mt-badge {
-  font-size: 10px;
-  font-weight: 700;
-  padding: 1px 5px;
-  border-radius: var(--radius);
-  flex-shrink: 0;
+/* Padded body for blocks that hold controls rather than rows. */
+.mt-card-pad {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-4) var(--sp-3);
 }
-.mt-badge--up {
-  color: var(--success);
-  background: color-mix(in srgb, var(--success) 12%, transparent);
-}
-.mt-badge--down {
-  color: var(--danger);
-  background: color-mix(in srgb, var(--danger) 12%, transparent);
+
+@media (max-width: 600px) {
+  .mt-tier-row {
+    padding: var(--sp-1) var(--sp-3);
+  }
+  .mt-card-pad {
+    padding: 0 var(--sp-3) var(--sp-3);
+  }
 }

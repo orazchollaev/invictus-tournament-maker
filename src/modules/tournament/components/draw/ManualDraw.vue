@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from "vue"
 import { useI18n } from "vue-i18n"
+import { AppButton } from "@/components/ui"
 import type { Team } from "@/modules/teams/types"
 import { useTeamLookup } from "@/composables/useTeamLookup"
 import DrawList from "./DrawList.vue"
@@ -183,10 +184,10 @@ function confirm() {
       <span class="md-progress">
         {{ t("manualDraw.progress", { done: assignedCount, total: teams.length }) }}
       </span>
-      <button class="primary" :disabled="!complete" @click="confirm">
+      <AppButton variant="filled" size="md" :disabled="!complete" @click="confirm">
         {{ t("manualDraw.confirmDraw") }}
-      </button>
-      <button @click="emit('cancel')">{{ t("common.cancel") }}</button>
+      </AppButton>
+      <AppButton @click="emit('cancel')">{{ t("common.cancel") }}</AppButton>
     </div>
   </div>
 </template>

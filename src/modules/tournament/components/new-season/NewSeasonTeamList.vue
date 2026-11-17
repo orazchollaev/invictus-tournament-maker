@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Minus, Plus } from "@lucide/vue"
-import { AppChip, AppIcon } from "@/components/ui"
+import { AppButton, AppCard, AppChip, AppIcon } from "@/components/ui"
+import { TeamBadge } from "@/modules/teams/components"
 import type { Team } from "@/modules/teams/types"
 
 withDefaults(
@@ -21,61 +22,39 @@ defineEmits<{ act: [teamId: string] }>()
 </script>
 
 <template>
-  <div class="section">
-    <div class="section-header">
-      <span class="section-title">{{ title }}</span>
+  <AppCard variant="outlined" :title="title">
+    <template #actions>
       <AppChip>{{ teams.length }}</AppChip>
-    </div>
+    </template>
 
-    <div class="team-list">
-      <TransitionGroup name="team-item" tag="div" class="team-list-inner">
-        <div
-          v-for="tm in teams"
-          :key="tm.id"
-          class="team-row"
-          :class="{ 'team-row--pool': action === 'add' }"
+    <TransitionGroup name="team-item" tag="div" class="team-list">
+      <div
+        v-for="tm in teams"
+        :key="tm.id"
+        class="team-row"
+        :class="{ 'team-row--pool': action === 'add' }"
+      >
+        <TeamBadge :team="tm" :size="16" class="team-name" />
+        <AppButton
+          icon-only
+          size="xs"
+          class="action-btn"
+          :class="`action-btn--${action}`"
+          :disabled="actionDisabled"
+          :title="actionTitle"
+          :aria-label="actionTitle"
+          @click="$emit('act', tm.id)"
         >
-          <span class="dot" :style="{ background: tm.color }" />
-          <span class="team-name">{{ tm.name }}</span>
-          <button
-            class="action-btn"
-            :class="`action-btn--${action}`"
-            :disabled="actionDisabled"
-            :title="actionTitle"
-            @click="$emit('act', tm.id)"
-          >
-            <AppIcon :icon="action === 'add' ? Plus : Minus" size="sm" />
-          </button>
-        </div>
-        <div v-if="teams.length === 0" key="__empty" class="empty-inline">{{ emptyText }}</div>
-      </TransitionGroup>
-    </div>
-  </div>
+          <AppIcon :icon="action === 'add' ? Plus : Minus" size="sm" />
+        </AppButton>
+      </div>
+      <div v-if="teams.length === 0" key="__empty" class="empty-inline">{{ emptyText }}</div>
+    </TransitionGroup>
+  </AppCard>
 </template>
 
 <style scoped>
-.section-header {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  margin-bottom: var(--sp-2);
-}
-
-.section-title {
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
 .team-list {
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
-.team-list-inner {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -85,65 +64,29 @@ defineEmits<{ act: [teamId: string] }>()
   display: flex;
   align-items: center;
   gap: var(--sp-2);
-  padding: var(--sp-2) var(--sp-3);
-  background: var(--bg);
-  border-bottom: 1px solid var(--border-light);
-}
-.team-row:last-child {
-  border-bottom: none;
+  padding: var(--sp-2) var(--sp-4);
+  border-top: 1px solid var(--border-light);
 }
 .team-row--pool {
   background: color-mix(in srgb, var(--surface) 60%, var(--bg));
 }
 
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
 .team-name {
   flex: 1;
-  font-size: var(--fs-base);
-  color: var(--text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  min-width: 0;
 }
 
-.action-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  padding: 0;
-  border-radius: var(--radius);
-  border: 1px solid var(--border-light);
-  background: transparent;
-  color: var(--text-muted);
-  cursor: pointer;
-  flex-shrink: 0;
-  transition:
-    background var(--dur-fast) var(--ease),
-    border-color var(--dur-fast) var(--ease),
-    color var(--dur-fast) var(--ease),
-    opacity var(--dur-fast) var(--ease);
-}
-.action-btn--remove:hover:not(:disabled) {
+/* Hover tints by intent: removal reads as danger, adding as accent. */
+.team-row .action-btn--remove:hover:not(:disabled) {
   background: color-mix(in srgb, var(--danger) 12%, transparent);
   border-color: var(--danger);
   color: var(--danger);
 }
-.action-btn--add:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  border-color: var(--accent);
-  color: var(--accent);
-}
-.action-btn:disabled {
-  opacity: 0.25;
-  cursor: not-allowed;
+
+@media (max-width: 600px) {
+  .team-row {
+    padding: var(--sp-2) var(--sp-3);
+  }
 }
 
 /* ── Row enter/leave/move ── */

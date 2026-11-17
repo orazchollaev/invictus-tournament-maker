@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from "vue"
 import { useI18n } from "vue-i18n"
+import { AppButton } from "@/components/ui"
 import type { Team } from "@/modules/teams/types"
 import { useTeamLookup } from "@/composables/useTeamLookup"
 import { DrawList, type DrawItem } from "../draw"
@@ -142,16 +143,16 @@ function confirm() {
       <span class="gd-progress">
         {{ t("manualDraw.progress", { done: assignedCount, total: teams.length }) }}
       </span>
-      <button class="primary" :disabled="!complete" @click="confirm">
+      <AppButton variant="filled" size="md" :disabled="!complete" @click="confirm">
         {{ t("manualDraw.confirmDraw") }}
-      </button>
-      <button @click="emit('cancel')">{{ t("common.cancel") }}</button>
+      </AppButton>
+      <AppButton @click="emit('cancel')">{{ t("common.cancel") }}</AppButton>
     </div>
 
     <div class="quick-draw-row">
-      <span class="quick-draw-label">or:</span>
-      <button @click="emit('quick-draw', true)">{{ t("common.seeded") }}</button>
-      <button @click="emit('quick-draw', false)">{{ t("common.random") }}</button>
+      <span class="quick-draw-label">{{ t("common.or") }}:</span>
+      <AppButton @click="emit('quick-draw', true)">{{ t("common.seeded") }}</AppButton>
+      <AppButton @click="emit('quick-draw', false)">{{ t("common.random") }}</AppButton>
     </div>
   </div>
 </template>

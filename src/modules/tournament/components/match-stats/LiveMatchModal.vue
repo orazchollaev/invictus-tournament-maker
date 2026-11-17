@@ -8,7 +8,7 @@
 import { computed, nextTick, onMounted, ref, watch } from "vue"
 import { useI18n } from "vue-i18n"
 import { Pause, Play, SkipForward } from "@lucide/vue"
-import { AppButtonGroup, AppModal } from "@/components/ui"
+import { AppButton, AppButtonGroup, AppModal } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"
 import MatchTimeline from "./MatchTimeline.vue"
 import MatchShootout from "./MatchShootout.vue"
@@ -191,14 +191,15 @@ onMounted(live.start)
     </div>
 
     <template #footer>
-      <button
+      <AppButton
         v-if="!live.finished.value"
-        class="lm-ghost"
+        icon-only
         :aria-label="live.paused.value ? t('liveMatch.resume') : t('liveMatch.pause')"
+        :title="live.paused.value ? t('liveMatch.resume') : t('liveMatch.pause')"
         @click="live.toggle"
       >
         <component :is="live.paused.value ? Play : Pause" :size="14" />
-      </button>
+      </AppButton>
       <AppButtonGroup
         v-if="!live.finished.value"
         :model-value="String(speed)"
@@ -207,13 +208,13 @@ onMounted(live.start)
         @update:model-value="(v) => (speed = Number(v) as LiveSpeed)"
       />
       <div class="lm-spacer" />
-      <button v-if="!live.finished.value" class="lm-ghost" @click="skip">
+      <AppButton v-if="!live.finished.value" @click="skip">
         <SkipForward :size="14" />
         <span>{{ t("liveMatch.skip") }}</span>
-      </button>
-      <button v-else class="primary" @click="done">
+      </AppButton>
+      <AppButton v-else variant="filled" size="md" @click="done">
         {{ replay ? t("common.close") : (doneLabel ?? t("liveMatch.useResult")) }}
-      </button>
+      </AppButton>
     </template>
   </AppModal>
 </template>
@@ -282,7 +283,7 @@ onMounted(live.start)
   font-variant-numeric: tabular-nums;
 }
 .lm-goals {
-  font-size: 1.75rem;
+  font-size: var(--fs-2xl);
   font-weight: 700;
   line-height: 1;
 }
@@ -348,47 +349,27 @@ onMounted(live.start)
 .lm-spacer {
   flex: 1;
 }
-.lm-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-1);
-  padding: var(--sp-2);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius);
-  background: transparent;
-  color: var(--text-muted);
-  font-size: var(--fs-sm);
-  cursor: pointer;
-}
-.lm-ghost:hover {
-  color: var(--text);
-  border-color: var(--border);
-}
 
 @media (max-width: 380px) {
   .lm-title {
-    font-size: 10px;
+    font-size: var(--fs-xs);
     gap: var(--sp-1);
   }
   .lm-subtitle {
-    font-size: 10px;
+    font-size: var(--fs-xs);
   }
   .lm-goals {
-    font-size: 1.4rem;
+    font-size: var(--fs-xl);
   }
   .lm-clock {
     font-size: var(--fs-xs);
   }
   .lm-tag {
-    font-size: 10px;
+    font-size: var(--fs-xs);
     padding: 1px var(--sp-1);
   }
-  .lm-ghost {
-    padding: var(--sp-1) var(--sp-2);
-    font-size: var(--fs-xs);
-  }
   .lm-pens-title {
-    font-size: 10px;
+    font-size: var(--fs-xs);
   }
 }
 

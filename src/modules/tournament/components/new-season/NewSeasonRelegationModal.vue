@@ -7,7 +7,7 @@
  */
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { AppButton, AppModal } from "@/components/ui"
+import { AppButton, AppCard, AppChip, AppModal } from "@/components/ui"
 import type { Tournament } from "@/modules/tournament/types"
 import type { Team } from "@/modules/teams/types"
 import { TeamBadge } from "@/modules/teams/components"
@@ -80,29 +80,25 @@ function confirm() {
     @close="emit('close')"
   >
     <div class="mt-modal-body">
-      <div class="mt-tier-block">
-        <div class="mt-tier-title">{{ t("promotion.relegated") }}</div>
+      <AppCard variant="outlined" :title="t('promotion.relegated')">
         <div class="mt-tier-rows">
           <div v-for="id in relegated" :key="id" class="mt-tier-row mt-row--relegated">
-            <TeamBadge :team="teamById.get(id)" :size="14" :fallback="id" class="mt-name" />
-            <span class="mt-badge mt-badge--down">↓ {{ t("promotion.down") }}</span>
+            <TeamBadge :team="teamById.get(id)" :size="16" :fallback="id" class="mt-name" />
+            <AppChip variant="danger">↓ {{ t("promotion.down") }}</AppChip>
           </div>
         </div>
-      </div>
+      </AppCard>
 
-      <div class="mt-tier-block">
-        <div class="nsr-head">
-          <div class="mt-tier-title">{{ t("promotion.comingUp") }}</div>
-          <div class="nsr-fill">
-            <AppButton size="xs" variant="text" @click="fillStrongest">
-              {{ t("promotion.strongest") }}
-            </AppButton>
-            <AppButton size="xs" variant="text" @click="fillRandom">
-              {{ t("promotion.random") }}
-            </AppButton>
-          </div>
-        </div>
-        <div class="nsr-picks">
+      <AppCard variant="outlined" :title="t('promotion.comingUp')">
+        <template #actions>
+          <AppButton size="xs" variant="text" @click="fillStrongest">
+            {{ t("promotion.strongest") }}
+          </AppButton>
+          <AppButton size="xs" variant="text" @click="fillRandom">
+            {{ t("promotion.random") }}
+          </AppButton>
+        </template>
+        <div class="mt-card-pad">
           <TeamSelect
             v-for="(_, slot) in relegated"
             :key="slot"
@@ -110,37 +106,19 @@ function confirm() {
             :teams="optionsFor(slot)"
             :placeholder="t('promotion.pickTeam')"
           />
+          <p v-if="pool.length < relegated.length" class="form-hint">
+            {{ t("promotion.notEnoughTeams") }}
+          </p>
         </div>
-        <p v-if="pool.length < relegated.length" class="form-hint">
-          {{ t("promotion.notEnoughTeams") }}
-        </p>
-      </div>
+      </AppCard>
     </div>
     <template #footer>
-      <button class="primary" :disabled="!complete" @click="confirm">
+      <AppButton variant="filled" size="md" :disabled="!complete" @click="confirm">
         {{ t("tournament.newSeason") }} →
-      </button>
-      <button @click="modal?.close()">{{ t("common.cancel") }}</button>
+      </AppButton>
+      <AppButton @click="modal?.close()">{{ t("common.cancel") }}</AppButton>
     </template>
   </AppModal>
 </template>
 
 <style src="../detail/detail.css"></style>
-<style scoped>
-.nsr-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.nsr-fill {
-  display: flex;
-  gap: var(--sp-1);
-}
-
-.nsr-picks {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
-}
-</style>

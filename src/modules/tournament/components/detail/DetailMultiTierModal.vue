@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
-import { AppModal } from "@/components/ui"
+import { AppButton, AppCard, AppChip, AppModal } from "@/components/ui"
 import type { Tournament } from "@/modules/tournament/types"
 import type { Team } from "@/modules/teams/types"
 import { TeamBadge } from "@/modules/teams/components"
@@ -40,8 +40,12 @@ function moveOf(teamId: string): "up" | "playoffUp" | "down" | null {
     @close="emit('close')"
   >
     <div class="mt-modal-body">
-      <div v-for="(tier, ti) in tournament.tiers" :key="ti" class="mt-tier-block">
-        <div class="mt-tier-title">{{ tier.name }}</div>
+      <AppCard
+        v-for="(tier, ti) in tournament.tiers"
+        :key="ti"
+        variant="outlined"
+        :title="tier.name"
+      >
         <div class="mt-tier-rows">
           <div
             v-for="(row, rank) in tier.league.standings"
@@ -55,29 +59,29 @@ function moveOf(teamId: string): "up" | "playoffUp" | "down" | null {
             <span class="mt-rank">{{ rank + 1 }}</span>
             <TeamBadge
               :team="allTeams.find((t) => t.id === row.teamId)"
-              :size="14"
+              :size="16"
               :fallback="row.teamId"
               class="mt-name"
             />
-            <span class="mt-pts">{{ row.pts }} pts</span>
-            <span v-if="moveOf(row.teamId) === 'up'" class="mt-badge mt-badge--up">
+            <span class="mt-pts">{{ row.pts }} {{ t("progressChart.pts") }}</span>
+            <AppChip v-if="moveOf(row.teamId) === 'up'" variant="success">
               ↑ {{ t("promotion.up") }}
-            </span>
-            <span v-else-if="moveOf(row.teamId) === 'playoffUp'" class="mt-badge mt-badge--up">
+            </AppChip>
+            <AppChip v-else-if="moveOf(row.teamId) === 'playoffUp'" variant="success">
               ↑ {{ t("promotion.playoffShort") }}
-            </span>
-            <span v-else-if="moveOf(row.teamId) === 'down'" class="mt-badge mt-badge--down">
+            </AppChip>
+            <AppChip v-else-if="moveOf(row.teamId) === 'down'" variant="danger">
               ↓ {{ t("promotion.down") }}
-            </span>
+            </AppChip>
           </div>
         </div>
-      </div>
+      </AppCard>
     </div>
     <template #footer>
-      <button class="primary" @click="modal?.close(() => emit('confirm'))">
+      <AppButton variant="filled" size="md" @click="modal?.close(() => emit('confirm'))">
         {{ t("tournament.newSeason") }} →
-      </button>
-      <button @click="modal?.close()">{{ t("common.cancel") }}</button>
+      </AppButton>
+      <AppButton @click="modal?.close()">{{ t("common.cancel") }}</AppButton>
     </template>
   </AppModal>
 </template>
