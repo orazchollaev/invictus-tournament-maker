@@ -989,6 +989,7 @@ export default {
     },
     phases: {
       title: "Phasen",
+      addPhase: "Phase hinzufügen",
       help: "Ziehe den rechten Port einer Phase auf den linken Port der nächsten Phase.",
       summary: "{count} Phasen",
       summaryEmpty: "Noch keine Phasen",

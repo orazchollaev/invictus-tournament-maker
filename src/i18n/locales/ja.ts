@@ -981,6 +981,7 @@ export default {
     },
     phases: {
       title: "フェーズ",
+      addPhase: "フェーズを追加",
       help: "フェーズの右ポートを次のフェーズの左ポートへドラッグします。",
       summary: "{count}フェーズ",
       summaryEmpty: "フェーズはまだありません",

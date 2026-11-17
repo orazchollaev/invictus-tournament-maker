@@ -973,6 +973,7 @@ export default {
     },
     phases: {
       title: "المراحل",
+      addPhase: "إضافة مرحلة",
       help: "اسحب المنفذ الأيمن لمرحلة إلى المنفذ الأيسر للمرحلة التالية.",
       summary: "{count} مراحل",
       summaryEmpty: "لا توجد مراحل بعد",

@@ -983,6 +983,7 @@ export default {
     },
     phases: {
       title: "Fazy",
+      addPhase: "Dodaj fazę",
       help: "Przeciągnij prawy port fazy do lewego portu następnej fazy.",
       summary: "Fazy: {count}",
       summaryEmpty: "Brak faz",

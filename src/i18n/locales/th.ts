@@ -976,6 +976,7 @@ export default {
     },
     phases: {
       title: "เฟส",
+      addPhase: "เพิ่มเฟส",
       help: "ลากพอร์ตด้านขวาของเฟสไปยังพอร์ตด้านซ้ายของเฟสถัดไป",
       summary: "{count} เฟส",
       summaryEmpty: "ยังไม่มีเฟส",

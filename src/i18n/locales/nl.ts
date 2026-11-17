@@ -985,6 +985,7 @@ export default {
     },
     phases: {
       title: "Fasen",
+      addPhase: "Fase toevoegen",
       help: "Sleep de rechterpoort van een fase naar de linkerpoort van de volgende fase.",
       summary: "{count} fasen",
       summaryEmpty: "Nog geen fasen",

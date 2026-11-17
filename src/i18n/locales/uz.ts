@@ -986,6 +986,7 @@ export default {
     },
     phases: {
       title: "Bosqichlar",
+      addPhase: "Bosqich qo‘shish",
       help: "Bosqichning o'ng portini keyingi bosqichning chap portiga suring.",
       summary: "{count} ta bosqich",
       summaryEmpty: "Hali bosqichlar yo'q",

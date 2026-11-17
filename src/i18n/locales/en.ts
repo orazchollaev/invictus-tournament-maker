@@ -985,6 +985,7 @@
     },
     phases: {
       title: "Phases",
+      addPhase: "Add phase",
       help: "Drag a phase’s right port to the next phase’s left port.",
       summary: "{count} phases",
       summaryEmpty: "No phases yet",
@@ -1013,7 +1014,7 @@
       },
       guide: {
         lead: "Build the tournament out of phases and wire them together.",
-        add: "Add a phase from the buttons above — a group stage, a table, a Swiss round, a play-off round or a final knockout.",
+        add: "Pick a kind from the “Add phase” button — a group stage, a table, a Swiss round, a play-off round or a final knockout.",
         connect:
           "Drag from a phase’s right-hand port to the next phase’s left-hand port. On a touch screen, tap one port and then the other.",
         configure:

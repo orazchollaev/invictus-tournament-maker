@@ -978,6 +978,7 @@ export default {
     },
     phases: {
       title: "단계",
+      addPhase: "단계 추가",
       help: "단계의 오른쪽 포트를 다음 단계의 왼쪽 포트로 드래그하세요.",
       summary: "{count}개 단계",
       summaryEmpty: "아직 단계가 없습니다",

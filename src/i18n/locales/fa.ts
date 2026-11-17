@@ -981,6 +981,7 @@ export default {
     },
     phases: {
       title: "مراحل",
+      addPhase: "افزودن مرحله",
       help: "درگاه راست یک مرحله را به درگاه چپ مرحله بعد بکشید.",
       summary: "{count} مرحله",
       summaryEmpty: "هنوز مرحله‌ای نیست",

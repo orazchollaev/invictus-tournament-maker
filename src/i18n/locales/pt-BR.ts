@@ -983,6 +983,7 @@ export default {
     },
     phases: {
       title: "Fases",
+      addPhase: "Adicionar fase",
       help: "Arraste a porta direita de uma fase até a porta esquerda da fase seguinte.",
       summary: "{count} fases",
       summaryEmpty: "Ainda sem fases",

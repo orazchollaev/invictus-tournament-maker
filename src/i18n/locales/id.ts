@@ -983,6 +983,7 @@ export default {
     },
     phases: {
       title: "Fase",
+      addPhase: "Tambah fase",
       help: "Tarik port kanan sebuah fase ke port kiri fase berikutnya.",
       summary: "{count} fase",
       summaryEmpty: "Belum ada fase",

@@ -25,6 +25,8 @@ export interface AppMenuItem<Key extends string = string> {
   key: Key
   label: string
   icon?: Component
+  /** A short second line under the label: what picking this item does. */
+  hint?: string
   disabled?: boolean
   /** Destructive (delete): drawn in the danger colour. */
   danger?: boolean
@@ -70,7 +72,11 @@ const emit = defineEmits<{ select: [key: K] }>()
           @select="emit('select', item.key)"
         >
           <AppIcon v-if="item.icon" :icon="item.icon" size="sm" class="app-menu-icon" />
-          {{ item.label }}
+          <span v-if="item.hint" class="app-menu-text">
+            <span>{{ item.label }}</span>
+            <span class="app-menu-hint">{{ item.hint }}</span>
+          </span>
+          <template v-else>{{ item.label }}</template>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenuPortal>
@@ -135,6 +141,28 @@ const emit = defineEmits<{ select: [key: K] }>()
 .app-menu-icon {
   color: var(--text-muted);
   flex-shrink: 0;
+}
+
+/* An item with a hint: label over a muted explanation, icon aligned to the label. */
+.app-menu-item:has(.app-menu-text) {
+  align-items: flex-start;
+}
+.app-menu-item:has(.app-menu-text) .app-menu-icon {
+  margin-top: 3px;
+}
+.app-menu-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-weight: 600;
+}
+.app-menu-hint {
+  max-width: 260px;
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--text-muted);
 }
 
 .app-menu[data-state="open"] {

@@ -986,6 +986,7 @@ export default {
     },
     phases: {
       title: "Fasi",
+      addPhase: "Aggiungi fase",
       help: "Trascina la porta destra di una fase sulla porta sinistra della fase successiva.",
       summary: "{count} fasi",
       summaryEmpty: "Ancora nessuna fase",

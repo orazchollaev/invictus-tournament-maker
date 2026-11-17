@@ -980,6 +980,7 @@ export default {
     },
     phases: {
       title: "Giai đoạn",
+      addPhase: "Thêm giai đoạn",
       help: "Kéo cổng phải của một giai đoạn tới cổng trái của giai đoạn tiếp theo.",
       summary: "{count} giai đoạn",
       summaryEmpty: "Chưa có giai đoạn",

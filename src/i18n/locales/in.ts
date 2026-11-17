@@ -982,6 +982,7 @@ export default {
     },
     phases: {
       title: "चरण",
+      addPhase: "चरण जोड़ें",
       help: "किसी चरण का दायाँ पोर्ट अगले चरण के बाएँ पोर्ट तक खींचें।",
       summary: "{count} चरण",
       summaryEmpty: "अभी कोई चरण नहीं",

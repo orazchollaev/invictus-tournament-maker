@@ -10,8 +10,18 @@
  */
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { ArrowRight, LayoutGrid, List, Settings2, Shuffle, Swords, Trophy, X } from "@lucide/vue"
-import { AppModal, AppButton } from "@/components/ui"
+import {
+  ArrowRight,
+  LayoutGrid,
+  List,
+  Plus,
+  Settings2,
+  Shuffle,
+  Swords,
+  Trophy,
+  X,
+} from "@lucide/vue"
+import { AppModal, AppButton, AppIcon, AppMenu, type AppMenuItem } from "@/components/ui"
 import { useSettingsStore } from "@/modules/settings/store"
 import type {
   PhaseConfig,
@@ -84,6 +94,20 @@ const PALETTE: { kind: PhaseKind; icon: typeof Trophy }[] = [
   { kind: "playoff", icon: Swords },
   { kind: "knockout", icon: Trophy },
 ]
+
+/**
+ * The kinds, as one "Add phase" menu rather than a grid of buttons: the grid
+ * took a third of a phone screen away from the canvas. Each entry still says
+ * what the kind does, which is what tells the two elimination kinds apart.
+ */
+const addItems = computed<AppMenuItem<PhaseKind>[]>(() =>
+  PALETTE.map((item) => ({
+    key: item.kind,
+    icon: item.icon,
+    label: t(`tournament.phases.kinds.${item.kind}`),
+    hint: t(`tournament.phases.kindHints.${item.kind}`),
+  }))
+)
 
 /** Every connection with the names and count the list needs to describe it. */
 const connectionRows = computed(() =>
@@ -159,26 +183,20 @@ function handleSave() {
     @close="emit('close')"
   >
     <div class="phase-editor">
-      <!-- Each kind says what it does, not only what it is called: the two
-           elimination kinds differ in exactly one way (the play-off round sends
-           its winners on, the final knockout crowns a champion), and a name
-           alone was not enough to tell them apart. -->
       <div class="phase-palette">
-        <AppButton
-          v-for="item in PALETTE"
-          :key="item.kind"
-          size="xs"
-          class="phase-palette-item"
-          @click="addPhase(item.kind)"
+        <AppMenu
+          :items="addItems"
+          :label="t('tournament.phases.addPhase')"
+          block
+          @select="addPhase"
         >
-          <component :is="item.icon" :size="15" class="phase-palette-icon" />
-          <span class="phase-palette-text">
-            <span class="phase-palette-name">{{ t(`tournament.phases.kinds.${item.kind}`) }}</span>
-            <span class="phase-palette-hint">
-              {{ t(`tournament.phases.kindHints.${item.kind}`) }}
-            </span>
-          </span>
-        </AppButton>
+          <template #trigger>
+            <AppButton variant="tonal" block>
+              <AppIcon :icon="Plus" size="sm" />
+              {{ t("tournament.phases.addPhase") }}
+            </AppButton>
+          </template>
+        </AppMenu>
       </div>
 
       <PhaseGuide v-if="showGuide" @dismiss="dismissGuide" />

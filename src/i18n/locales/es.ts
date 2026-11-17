@@ -983,6 +983,7 @@ export default {
     },
     phases: {
       title: "Fases",
+      addPhase: "Añadir fase",
       help: "Arrastra el puerto derecho de una fase hasta el puerto izquierdo de la siguiente.",
       summary: "{count} fases",
       summaryEmpty: "Aún no hay fases",

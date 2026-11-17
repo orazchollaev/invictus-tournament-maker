@@ -984,6 +984,7 @@ export default {
     },
     phases: {
       title: "Этапы",
+      addPhase: "Добавить этап",
       help: "Перетащите правый порт этапа к левому порту следующего этапа.",
       summary: "Этапов: {count}",
       summaryEmpty: "Этапов пока нет",

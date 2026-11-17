@@ -990,6 +990,7 @@
     },
     phases: {
       title: "Aşamalar",
+      addPhase: "Aşama ekle",
       help: "Bir aşamanın sağ portunu sonraki aşamanın sol portuna sürükle.",
       summary: "{count} aşama",
       summaryEmpty: "Henüz aşama yok",
@@ -1018,7 +1019,7 @@
       },
       guide: {
         lead: "Turnuvayı aşamalardan kur ve birbirine bağla.",
-        add: "Yukarıdaki butonlardan aşama ekle — grup, lig, İsviçre turu, baraj veya final eleme.",
+        add: "“Aşama ekle” butonundan bir tür seç — grup, lig, İsviçre turu, baraj veya final eleme.",
         connect:
           "Bir aşamanın sağ portundan sonraki aşamanın sol portuna sürükle. Dokunmatik ekranda önce bir porta, sonra diğerine dokun.",
         configure:
