@@ -371,6 +371,7 @@ export default {
     needTeamFirst: "Crie um time primeiro",
     noMatch: "Nenhum jogador corresponde aos filtros.",
     deleteAllConfirm: "Excluir todos os jogadores?",
+    freeAgent: "Jogador livre",
     sortDefault: "Padrão",
     positions: {
       GK: "Goleiro",

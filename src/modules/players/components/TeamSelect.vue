@@ -8,6 +8,7 @@ import { useI18n } from "vue-i18n"
 import { AppSelect } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"
 import type { Team } from "@/modules/teams/types"
+import { NO_TEAM_OPTION } from "../constants"
 
 const props = withDefaults(
   defineProps<{
@@ -15,8 +16,10 @@ const props = withDefaults(
     placeholder?: string
     /** Prepends an "All teams" pseudo-option (sentinel value `"all"`). */
     allowAll?: boolean
+    /** Adds a "Free agent" row (sentinel value NO_TEAM_OPTION) after "All teams". */
+    allowNone?: boolean
   }>(),
-  { allowAll: false }
+  { allowAll: false, allowNone: false }
 )
 
 const model = defineModel<string>({ required: true })
@@ -25,15 +28,17 @@ const { t } = useI18n()
 interface TeamOption {
   value: string
   label: string
-  /** Null on the "All teams" row, which has no badge to draw. */
+  /** Null on the "All teams" and "Free agent" rows, which have no badge to draw. */
   team: Team | null
 }
 
 const options = computed<TeamOption[]>(() => {
   const rows = props.teams.map((tm) => ({ value: tm.id, label: tm.name, team: tm }))
-  return props.allowAll
-    ? [{ value: "all", label: t("players.filter.allTeams"), team: null }, ...rows]
-    : rows
+  const lead: TeamOption[] = []
+  if (props.allowAll) lead.push({ value: "all", label: t("players.filter.allTeams"), team: null })
+  if (props.allowNone)
+    lead.push({ value: NO_TEAM_OPTION, label: t("players.freeAgent"), team: null })
+  return [...lead, ...rows]
 })
 </script>
 

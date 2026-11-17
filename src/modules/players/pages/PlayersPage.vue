@@ -9,7 +9,8 @@ import {
   PlayerAvatar,
   PlayersFilterMenu,
 } from "@/modules/players/components"
-import type { Player } from "../types"
+import { FREE_AGENT, type Player } from "../types"
+import { NO_TEAM_OPTION } from "../constants"
 import {
   AppButton,
   AppButtonGroup,
@@ -77,7 +78,8 @@ function teamOf(player: Player) {
 const filtered = computed(() => {
   const q = debouncedQuery.value.trim().toLowerCase()
   let list = store.players.filter((p) => (q ? p.name.toLowerCase().includes(q) : true))
-  if (teamFilter.value !== "all") list = list.filter((p) => p.teamId === teamFilter.value)
+  if (teamFilter.value === NO_TEAM_OPTION) list = list.filter((p) => p.teamId === FREE_AGENT)
+  else if (teamFilter.value !== "all") list = list.filter((p) => p.teamId === teamFilter.value)
   else list = [...list]
 
   if (settings.playersSortKey === "name") {
@@ -135,12 +137,7 @@ async function handleDeleteAll() {
           <AppIcon :icon="Sparkles" size="xs" />
           {{ t("players.generate.buttonLabel") }}
         </AppButton>
-        <AppButton
-          variant="filled"
-          :disabled="!teamsStore.teams.length"
-          :title="!teamsStore.teams.length ? t('players.needTeamFirst') : ''"
-          @click="showAddModal = true"
-        >
+        <AppButton variant="filled" @click="showAddModal = true">
           <AppIcon :icon="Plus" size="xs" />
           {{ t("players.addBtn") }}
         </AppButton>
@@ -166,7 +163,7 @@ async function handleDeleteAll() {
           :key="player.id"
           :layout="isGrid ? 'grid' : 'list'"
           :title="player.name"
-          :subtitle="teamOf(player)?.name ?? '—'"
+          :subtitle="teamOf(player)?.name ?? t('players.freeAgent')"
           :menu="menuItems"
           :menu-label="t('tournament.header.more')"
           :style="{ '--i': i }"
@@ -222,7 +219,7 @@ async function handleDeleteAll() {
     <PlayerFormModal v-if="editingPlayer" :player="editingPlayer" @close="editingPlayer = null" />
     <GeneratePlayersModal
       v-if="showGenerateModal"
-      :team-id="teamFilter !== 'all' ? teamFilter : undefined"
+      :team-id="teamFilter !== 'all' && teamFilter !== NO_TEAM_OPTION ? teamFilter : undefined"
       @close="showGenerateModal = false"
     />
 

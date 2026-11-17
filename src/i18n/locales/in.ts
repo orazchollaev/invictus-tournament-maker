@@ -368,6 +368,7 @@ export default {
     needTeamFirst: "पहले एक टीम बनाएँ",
     noMatch: "फ़िल्टर से कोई खिलाड़ी मेल नहीं खाता।",
     deleteAllConfirm: "क्या सभी खिलाड़ियों को हटाना है?",
+    freeAgent: "फ्री एजेंट",
     sortDefault: "Default",
     positions: {
       GK: "गोलकीपर",

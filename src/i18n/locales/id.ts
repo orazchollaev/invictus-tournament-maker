@@ -370,6 +370,7 @@ export default {
     needTeamFirst: "Buat tim terlebih dahulu",
     noMatch: "Tidak ada pemain yang cocok dengan filter.",
     deleteAllConfirm: "Hapus semua pemain?",
+    freeAgent: "Pemain bebas",
     sortDefault: "Default",
     positions: {
       GK: "Kiper",

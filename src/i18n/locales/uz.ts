@@ -371,6 +371,7 @@ export default {
     needTeamFirst: "Avval jamoa yarating",
     noMatch: "Filtrlarga mos o'yinchi yo'q.",
     deleteAllConfirm: "Barcha o'yinchilar o'chirilsinmi?",
+    freeAgent: "Erkin futbolchi",
     sortDefault: "Standart",
     positions: {
       GK: "Darvozabon",

@@ -368,6 +368,7 @@ export default {
     needTeamFirst: "สร้างทีมก่อน",
     noMatch: "ไม่พบนักเตะที่ตรงกับตัวกรอง",
     deleteAllConfirm: "ลบนักเตะทั้งหมดหรือไม่?",
+    freeAgent: "ผู้เล่นอิสระ",
     sortDefault: "ค่าเริ่มต้น",
     positions: {
       GK: "ผู้รักษาประตู",

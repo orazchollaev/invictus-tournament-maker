@@ -385,6 +385,7 @@
     needTeamFirst: "Create a team first",
     noMatch: "No players match the filters.",
     deleteAllConfirm: "Delete all players?",
+    freeAgent: "Free agent",
     sortDefault: "Default",
     positions: {
       GK: "Goalkeeper",

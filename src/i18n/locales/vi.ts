@@ -369,6 +369,7 @@ export default {
     needTeamFirst: "Trước tiên hãy tạo một đội",
     noMatch: "Không có cầu thủ phù hợp với bộ lọc.",
     deleteAllConfirm: "Xóa tất cả cầu thủ?",
+    freeAgent: "Cầu thủ tự do",
     sortDefault: "Mặc định",
     positions: {
       GK: "Thủ môn",

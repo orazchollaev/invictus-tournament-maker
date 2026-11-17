@@ -386,6 +386,7 @@
     needTeamFirst: "Önce bir takım oluşturun",
     noMatch: "Filtrelere uyan oyuncu yok.",
     deleteAllConfirm: "Tüm oyuncular silinsin mi?",
+    freeAgent: "Takımsız",
     sortDefault: "Varsayılan",
     positions: {
       GK: "Kaleci",

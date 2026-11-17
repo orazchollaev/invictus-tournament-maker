@@ -369,6 +369,7 @@ export default {
     needTeamFirst: "まずチームを作成してください",
     noMatch: "フィルターに一致する選手がいません。",
     deleteAllConfirm: "すべての選手を削除しますか?",
+    freeAgent: "フリー",
     sortDefault: "デフォルト",
     positions: {
       GK: "ゴールキーパー",

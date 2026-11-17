@@ -371,6 +371,7 @@ export default {
     needTeamFirst: "Créez d'abord une équipe",
     noMatch: "Aucun joueur ne correspond aux filtres.",
     deleteAllConfirm: "Supprimer tous les joueurs ?",
+    freeAgent: "Joueur libre",
     sortDefault: "Par défaut",
     positions: {
       GK: "Gardien",

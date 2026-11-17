@@ -41,6 +41,7 @@ const sortOptions = computed(() => [
         v-model="teamFilter"
         :teams="teams"
         allow-all
+        allow-none
         :placeholder="t('players.filter.searchPlaceholder')"
       />
     </template>

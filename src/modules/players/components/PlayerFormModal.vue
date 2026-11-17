@@ -15,7 +15,8 @@ import { useModal } from "@/composables/useModal"
 import { randomPlayerName } from "@/composables/useRandomNames"
 import { randomFace, type FaceConfig } from "@/lib/faces"
 import { Pencil, Shuffle, X } from "@lucide/vue"
-import type { Player, PlayerPosition } from "../types"
+import { FREE_AGENT, type Player, type PlayerPosition } from "../types"
+import { NO_TEAM_OPTION } from "../constants"
 import { useI18n } from "vue-i18n"
 import { logEvent } from "@/composables/useAnalytics"
 
@@ -31,7 +32,11 @@ const modal = ref<InstanceType<typeof AppModal> | null>(null)
 const isEdit = !!props.player
 
 const name = ref(props.player?.name ?? "")
-const teamId = ref(props.player?.teamId ?? props.teamId ?? teamsStore.teams[0]?.id ?? "")
+// The picker cannot hold FREE_AGENT (an empty string), so "no team" travels
+// through it as NO_TEAM_OPTION and is turned back on submit.
+const initialTeam = props.player?.teamId ?? props.teamId ?? teamsStore.teams[0]?.id ?? FREE_AGENT
+const pickedTeam = ref(initialTeam === FREE_AGENT ? NO_TEAM_OPTION : initialTeam)
+const storedTeamId = () => (pickedTeam.value === NO_TEAM_OPTION ? FREE_AGENT : pickedTeam.value)
 const position = ref<PlayerPosition>(props.player?.position ?? "MID")
 const power = ref(props.player?.power ?? 70)
 const shirtNumber = ref<number | null>(props.player?.number ?? null)
@@ -82,14 +87,14 @@ const positionOptions = computed(() => [
   { value: "FWD" as const, label: t("players.positions.FWD") },
 ])
 
-const selectedTeam = computed(() => teamsStore.teams.find((tm) => tm.id === teamId.value))
+const selectedTeam = computed(() => teamsStore.teams.find((tm) => tm.id === pickedTeam.value))
 
 function submit() {
-  if (!name.value.trim() || !teamId.value) return
+  if (!name.value.trim()) return
   if (isEdit && props.player) {
     store.update(props.player.id, {
       name: name.value.trim(),
-      teamId: teamId.value,
+      teamId: storedTeamId(),
       position: position.value,
       power: power.value,
       number: shirtNumber.value ?? undefined,
@@ -98,7 +103,7 @@ function submit() {
     })
   } else {
     store.add(
-      teamId.value,
+      storedTeamId(),
       name.value.trim(),
       position.value,
       power.value,
@@ -191,8 +196,9 @@ function submit() {
 
         <AppField layout="stack" :label="t('players.form.team')">
           <TeamSelect
-            v-model="teamId"
+            v-model="pickedTeam"
             :teams="teamsStore.teams"
+            allow-none
             :placeholder="t('players.form.teamPlaceholder')"
           />
         </AppField>
@@ -231,7 +237,7 @@ function submit() {
     </div>
 
     <template #footer>
-      <AppButton variant="filled" :disabled="!name.trim() || !teamId" @click="submit">
+      <AppButton variant="filled" :disabled="!name.trim()" @click="submit">
         {{ isEdit ? t("common.save") : t("players.form.addTitle") }}
       </AppButton>
       <AppButton @click="modal?.close()">{{ t("common.cancel") }}</AppButton>

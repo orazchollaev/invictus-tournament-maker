@@ -40,6 +40,7 @@ const { t } = useI18n()
     <template #subtitle>
       <span class="pos">{{ t(`players.positions.${player.position}`) }}</span>
       <TeamBadge v-if="team" :team="team" :size="12" class="team" />
+      <span v-else class="team">{{ t("players.freeAgent") }}</span>
       <span class="sep">·</span>
       <span>
         {{ t("players.form.power") }}

@@ -1,6 +1,6 @@
 import { defineStore } from "pinia"
 import { computed, ref } from "vue"
-import type { Player, PlayerPosition } from "./types"
+import { FREE_AGENT, type Player, type PlayerPosition } from "./types"
 import { DEFAULT_FIRST_NAMES, DEFAULT_LAST_NAMES } from "./constants"
 import { uid } from "@/engine"
 import type { FaceConfig } from "@/lib/faces"
@@ -110,6 +110,25 @@ export const usePlayersStore = defineStore("players", () => {
     for (const spec of specs) add(teamId, spec.name, spec.position, spec.power, spec.number)
   }
 
+  /** Bulk-add players with no team — what a player pack loads. */
+  function addFreeAgents(
+    specs: Array<{ name: string; position: PlayerPosition; power: number; number?: number }>
+  ) {
+    addMany(FREE_AGENT, specs)
+  }
+
+  /** Moves players into a squad — from free agency or from another team. */
+  function assignToTeam(ids: string[], teamId: string) {
+    const wanted = new Set(ids)
+    for (const p of players.value) if (wanted.has(p.id)) p.teamId = teamId
+  }
+
+  /** Takes a player out of his squad and back into the free-agent pool. */
+  function release(id: string) {
+    const p = players.value.find((p) => p.id === id)
+    if (p) p.teamId = FREE_AGENT
+  }
+
   function remove(id: string) {
     players.value = players.value.filter((p) => p.id !== id)
   }
@@ -155,6 +174,10 @@ export const usePlayersStore = defineStore("players", () => {
     return index.value.teams.get(teamId)?.slice() ?? []
   }
 
+  function freeAgents() {
+    return byTeam(FREE_AGENT)
+  }
+
   function byId(id: string | null | undefined) {
     if (!id) return undefined
     return index.value.ids.get(id)
@@ -164,6 +187,10 @@ export const usePlayersStore = defineStore("players", () => {
     players,
     add,
     addMany,
+    addFreeAgents,
+    assignToTeam,
+    release,
+    freeAgents,
     remove,
     removeByTeam,
     removeAll,

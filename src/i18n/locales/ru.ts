@@ -371,6 +371,7 @@ export default {
     needTeamFirst: "Сначала создайте команду",
     noMatch: "Нет игроков, соответствующих фильтрам.",
     deleteAllConfirm: "Удалить всех игроков?",
+    freeAgent: "Свободный агент",
     sortDefault: "По умолчанию",
     positions: {
       GK: "Вратарь",

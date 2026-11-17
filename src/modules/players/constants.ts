@@ -113,3 +113,10 @@ export const SQUAD_POSITION_TARGETS: Record<PlayerPosition, number> = {
   MID: 6,
   FWD: 4,
 }
+
+/**
+ * The "no team" row in a team picker. reka-ui's Select refuses an empty
+ * value, so the picker carries this sentinel and callers turn it back into
+ * FREE_AGENT before it reaches the store.
+ */
+export const NO_TEAM_OPTION = "none"

@@ -368,6 +368,7 @@ export default {
     needTeamFirst: "أنشئ فريقًا أولاً",
     noMatch: "لا يوجد لاعبون مطابقون للفلاتر.",
     deleteAllConfirm: "هل تريد حذف جميع اللاعبين؟",
+    freeAgent: "لاعب حر",
     sortDefault: "افتراضي",
     positions: {
       GK: "حارس مرمى",

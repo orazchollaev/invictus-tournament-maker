@@ -369,6 +369,7 @@ export default {
     needTeamFirst: "ابتدا یک تیم بسازید",
     noMatch: "هیچ بازیکنی با فیلترها مطابقت ندارد.",
     deleteAllConfirm: "همه بازیکنان حذف شوند؟",
+    freeAgent: "بازیکن آزاد",
     sortDefault: "پیش‌فرض",
     positions: {
       GK: "دروازه‌بان",

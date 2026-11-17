@@ -370,6 +370,7 @@ export default {
     needTeamFirst: "Maak eerst een team",
     noMatch: "Geen spelers voldoen aan de filters.",
     deleteAllConfirm: "Alle spelers verwijderen?",
+    freeAgent: "Clubloos",
     sortDefault: "Standaard",
     positions: {
       GK: "Keeper",
