@@ -8,7 +8,7 @@
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { ChevronRight, PlayCircle, Shuffle } from "@lucide/vue"
-import { AppButton, AppCard, AppIcon, AppSectionHeader, AppToggle } from "@/components/ui"
+import { AppButton, AppCard, AppIcon, AppToggle } from "@/components/ui"
 import { usePlayersStore } from "@/modules/players/store"
 import { TeamBadge } from "@/modules/teams/components"
 import { LiveMatchModal, MatchStatsModal } from "@/modules/tournament/components/match-stats"
@@ -84,19 +84,20 @@ const subtitle = computed(() => t("teams.friendly.title"))
 </script>
 
 <template>
-  <div class="section">
-    <AppSectionHeader :title="t('teams.friendly.title')" />
-    <AppCard padding="md" class="friendly">
-      <div class="option">
-        <span class="option-label">{{ t("teams.friendly.neutral") }}</span>
-        <AppToggle v-model="neutral" :aria-label="t('teams.friendly.neutral')" />
-      </div>
-      <div class="option">
-        <div class="option-text">
-          <span class="option-label">{{ t("teams.friendly.requiresWinner") }}</span>
-          <span class="option-hint">{{ t("teams.friendly.requiresWinnerHint") }}</span>
+  <div>
+    <AppCard :title="t('teams.friendly.title')" padding="md">
+      <div class="options">
+        <div class="option">
+          <span class="option-label">{{ t("teams.friendly.neutral") }}</span>
+          <AppToggle v-model="neutral" :aria-label="t('teams.friendly.neutral')" />
         </div>
-        <AppToggle v-model="requiresWinner" :aria-label="t('teams.friendly.requiresWinner')" />
+        <div class="option">
+          <div class="option-text">
+            <span class="option-label">{{ t("teams.friendly.requiresWinner") }}</span>
+            <span class="option-hint">{{ t("teams.friendly.requiresWinnerHint") }}</span>
+          </div>
+          <AppToggle v-model="requiresWinner" :aria-label="t('teams.friendly.requiresWinner')" />
+        </div>
       </div>
 
       <div class="actions">
@@ -151,10 +152,10 @@ const subtitle = computed(() => t("teams.friendly.title"))
 </template>
 
 <style scoped>
-.friendly {
+/* Settings-style rows: one option per line, a hairline between them. */
+.options {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-3);
 }
 
 .option {
@@ -162,6 +163,11 @@ const subtitle = computed(() => t("teams.friendly.title"))
   align-items: center;
   justify-content: space-between;
   gap: var(--sp-3);
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--border-light);
+}
+.option:first-child {
+  padding-top: 0;
 }
 .option-text {
   display: flex;
@@ -181,11 +187,12 @@ const subtitle = computed(() => t("teams.friendly.title"))
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--sp-2);
+  margin-top: var(--sp-3);
 }
 
 .results {
   list-style: none;
-  margin: 0;
+  margin: var(--sp-3) 0 0;
   padding: 0;
   display: flex;
   flex-direction: column;
@@ -228,8 +235,8 @@ const subtitle = computed(() => t("teams.friendly.title"))
 }
 
 .empty {
-  margin: 0;
-  font-size: var(--fs-sm);
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-xs);
   color: var(--text-muted);
   text-align: center;
 }

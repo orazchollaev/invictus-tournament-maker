@@ -12,7 +12,6 @@ import {
   AppEmptyState,
   AppIcon,
   AppPageHeader,
-  AppSectionHeader,
   AppSelect,
 } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"
@@ -42,7 +41,7 @@ const bId = computed({
 })
 
 // Opened from a "Friendly match" entry: the friendly card leads, straight under
-// the scoreboard, instead of waiting below the stats.
+// the matchup, instead of waiting below the stats.
 const friendlyFirst = computed(() => route.query.friendly === "1")
 
 const teamA = computed(() => teamsStore.teams.find((x) => x.id === aId.value))
@@ -82,6 +81,31 @@ const split = computed(() => {
   const pct = (v: number) => (n > 0 ? (v / n) * 100 : 0)
   return { a: pct(summary.value.winsA), d: pct(summary.value.draws), b: pct(summary.value.winsB) }
 })
+
+/** The rows of the overall comparison, in reading order. */
+const statRows = computed(() => {
+  const a = teamA.value
+  const b = teamB.value
+  if (!a || !b) return []
+  return [
+    { key: "power", label: t("teams.detail.powerRating"), a: resolvePower(a), b: resolvePower(b) },
+    { key: "titles", label: t("teams.detail.titles"), a: titles(a.id), b: titles(b.id) },
+    {
+      key: "played",
+      label: t("teams.detail.played"),
+      a: statsA.value.played,
+      b: statsB.value.played,
+    },
+    {
+      key: "winRate",
+      label: t("teams.detail.winRate"),
+      a: statsA.value.winRate,
+      b: statsB.value.winRate,
+      suffix: "%",
+    },
+    { key: "gf", label: t("teams.detail.goalsFor"), a: statsA.value.gf, b: statsB.value.gf },
+  ]
+})
 </script>
 
 <template>
@@ -97,7 +121,9 @@ const split = computed(() => {
     </AppCard>
 
     <div v-else class="stack">
-      <AppCard padding="sm">
+      <!-- The matchup: who is being compared, and how their meetings went. One
+           card, so the two teams are named once rather than twice. -->
+      <AppCard padding="md">
         <div class="pickers">
           <AppSelect
             v-model="aId"
@@ -139,45 +165,40 @@ const split = computed(() => {
             </template>
           </AppSelect>
         </div>
-      </AppCard>
 
-      <AppCard v-if="!teamA || !teamB" padding="md">
-        <AppEmptyState :icon="Swords" :description="t('teams.compare.pickBoth')" />
-      </AppCard>
-
-      <template v-else>
-        <AppCard padding="md" class="hero">
-          <div class="hero-teams">
-            <TeamBadge :team="teamA" :size="28" class="hero-team" />
-            <span class="hero-vs">{{ t("teams.compare.vs") }}</span>
-            <TeamBadge :team="teamB" :size="28" reverse class="hero-team" />
-          </div>
-
-          <template v-if="summary.played">
-            <div class="hero-score">
-              <span class="hero-num" :style="{ color: colorA }">{{ summary.winsA }}</span>
-              <span class="hero-num hero-num--draw">{{ summary.draws }}</span>
-              <span class="hero-num" :style="{ color: colorB }">{{ summary.winsB }}</span>
-            </div>
-            <div class="hero-captions">
-              <span>{{ t("teams.detail.wins") }}</span>
-              <span>{{ t("teams.detail.draws") }}</span>
-              <span>{{ t("teams.detail.wins") }}</span>
+        <div class="h2h">
+          <p v-if="!teamA || !teamB" class="h2h-note">{{ t("teams.compare.pickBoth") }}</p>
+          <template v-else-if="summary.played">
+            <div class="h2h-score">
+              <div class="h2h-cell">
+                <span class="h2h-num" :style="{ color: colorA }">{{ summary.winsA }}</span>
+                <span class="h2h-caption">{{ t("teams.detail.wins") }}</span>
+              </div>
+              <div class="h2h-cell">
+                <span class="h2h-num h2h-num--draw">{{ summary.draws }}</span>
+                <span class="h2h-caption">{{ t("teams.detail.draws") }}</span>
+              </div>
+              <div class="h2h-cell">
+                <span class="h2h-num" :style="{ color: colorB }">{{ summary.winsB }}</span>
+                <span class="h2h-caption">{{ t("teams.detail.wins") }}</span>
+              </div>
             </div>
             <div class="split-bar">
               <span v-if="split.a" :style="{ width: split.a + '%', background: colorA }" />
               <span v-if="split.d" :style="{ width: split.d + '%', background: 'var(--draw)' }" />
               <span v-if="split.b" :style="{ width: split.b + '%', background: colorB }" />
             </div>
-            <p class="hero-goals">
+            <p class="h2h-note">
               {{ t("teams.compare.goals", { a: summary.goalsA, b: summary.goalsB }) }}
               ·
               {{ t("teams.detail.matchCount", { n: summary.played }) }}
             </p>
           </template>
-          <p v-else class="hero-never">{{ t("teams.compare.neverMet") }}</p>
-        </AppCard>
+          <p v-else class="h2h-note">{{ t("teams.compare.neverMet") }}</p>
+        </div>
+      </AppCard>
 
+      <template v-if="teamA && teamB">
         <CompareFriendlyCard
           v-if="friendlyFirst"
           :home-team="teamA"
@@ -185,45 +206,18 @@ const split = computed(() => {
           :teams="teamsStore.teams"
         />
 
-        <div class="section">
-          <AppSectionHeader :title="t('teams.compare.overall')" />
+        <AppCard :title="t('teams.compare.overall')">
           <CompareStatRow
-            :label="t('teams.detail.powerRating')"
-            :a="resolvePower(teamA)"
-            :b="resolvePower(teamB)"
+            v-for="row in statRows"
+            :key="row.key"
+            :label="row.label"
+            :a="row.a"
+            :b="row.b"
+            :suffix="row.suffix"
             :color-a="colorA"
             :color-b="colorB"
           />
-          <CompareStatRow
-            :label="t('teams.detail.titles')"
-            :a="titles(teamA.id)"
-            :b="titles(teamB.id)"
-            :color-a="colorA"
-            :color-b="colorB"
-          />
-          <CompareStatRow
-            :label="t('teams.detail.played')"
-            :a="statsA.played"
-            :b="statsB.played"
-            :color-a="colorA"
-            :color-b="colorB"
-          />
-          <CompareStatRow
-            :label="t('teams.detail.winRate')"
-            :a="statsA.winRate"
-            :b="statsB.winRate"
-            suffix="%"
-            :color-a="colorA"
-            :color-b="colorB"
-          />
-          <CompareStatRow
-            :label="t('teams.detail.goalsFor')"
-            :a="statsA.gf"
-            :b="statsB.gf"
-            :color-a="colorA"
-            :color-b="colorB"
-          />
-        </div>
+        </AppCard>
 
         <CompareFriendlyCard
           v-if="!friendlyFirst"
@@ -232,13 +226,14 @@ const split = computed(() => {
           :teams="teamsStore.teams"
         />
 
-        <TeamMatchList
-          v-if="meetings.length"
-          selected="all"
-          :matches="meetings"
-          :teams="teamsStore.teams"
-          :tournament-options="[]"
-        />
+        <AppCard v-if="meetings.length">
+          <TeamMatchList
+            selected="all"
+            :matches="meetings"
+            :teams="teamsStore.teams"
+            :tournament-options="[]"
+          />
+        </AppCard>
       </template>
     </div>
   </div>
@@ -247,59 +242,42 @@ const split = computed(() => {
 <style scoped>
 .pickers {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: var(--sp-2);
 }
 
-.hero {
+/* Head-to-head, under the pickers it describes. */
+.h2h {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--sp-3);
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--border-light);
 }
 
-.hero-teams {
+.h2h-score {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+}
+.h2h-cell {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: var(--sp-3);
-  width: 100%;
+  gap: 2px;
 }
-.hero-team {
-  min-width: 0;
-}
-.hero-team :deep(.name) {
-  font-size: var(--fs-base);
-}
-.hero-vs {
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.hero-score {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  width: 100%;
-  text-align: center;
-}
-.hero-num {
+.h2h-num {
   font-family: var(--font);
-  font-size: 40px;
+  font-size: var(--fs-xl);
   line-height: 1;
 }
-.hero-num--draw {
+.h2h-num--draw {
   color: var(--draw);
 }
-
-.hero-captions {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  width: 100%;
-  text-align: center;
-  margin-top: calc(var(--sp-2) * -1);
+.h2h-caption {
   font-size: var(--fs-xs);
   color: var(--text-muted);
   text-transform: uppercase;
@@ -309,16 +287,16 @@ const split = computed(() => {
 .split-bar {
   display: flex;
   width: 100%;
-  height: 8px;
+  height: 6px;
   gap: 2px;
-  border-radius: 4px;
+  border-radius: 3px;
   overflow: hidden;
 }
 
-.hero-goals,
-.hero-never {
+.h2h-note {
   margin: 0;
   font-size: var(--fs-sm);
   color: var(--text-muted);
+  text-align: center;
 }
 </style>
