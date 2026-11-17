@@ -2,7 +2,22 @@ import { defineConfig } from "vite"
 import vue from "@vitejs/plugin-vue"
 import { fileURLToPath, URL } from "node:url"
 
+/**
+ * The project folder with an upper-case drive letter on Windows.
+ *
+ * A terminal opened by VS Code starts in `c:\…`, while Node resolves files as
+ * `C:\…`. Vite takes its root from the working directory, so the two spellings
+ * met inside the root-absolute flag glob (src/modules/teams/utils/flags.ts) and
+ * produced an import path that walked up out of the drive — the dev server then
+ * failed with "Failed to resolve import …circle-flags/flags/ac.svg?raw".
+ * Pinning the root to one spelling keeps every module id consistent.
+ */
+const root = fileURLToPath(new URL(".", import.meta.url)).replace(/^[a-z]:/, (drive) =>
+  drive.toUpperCase()
+)
+
 export default defineConfig({
+  root,
   plugins: [vue()],
   resolve: {
     alias: {
