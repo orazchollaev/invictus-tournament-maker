@@ -497,8 +497,12 @@ function onCeremonyComplete(orderedIds: string[]) {
   color: var(--danger);
 }
 
+/* AppField's control slot is itself a flex row, so without `flex: 1` this row
+   shrank to its content and left the input at its narrow intrinsic width. */
 .name-row {
   display: flex;
+  flex: 1;
+  min-width: 0;
   align-items: center;
   gap: var(--sp-2);
 }
