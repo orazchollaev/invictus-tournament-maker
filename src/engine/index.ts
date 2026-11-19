@@ -144,6 +144,13 @@ export { setTableConfig, getTiebreaker } from "./tableConfig"
 export { isFinalRound, knockoutHomeAdvantage, matchHomeAdvantage, phaseVenue } from "./venue"
 export { setPowerResolver, resolvePower } from "./power"
 export {
+  planTransferWindow,
+  applyTransferDeals,
+  type TransferDeal,
+  type TransferPlayer,
+  type TransferTeam,
+} from "./transfers"
+export {
   getWinnerId,
   getLoserId,
   propagateWinners,
