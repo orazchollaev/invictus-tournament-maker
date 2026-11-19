@@ -12,85 +12,94 @@ A football tournament simulator for the browser and Android. Create your own com
 
 ## What you can do
 
-### Run four types of competitions
+### Run seven tournament formats
 
-**Knockout bracket** — teams are seeded into a single-elimination bracket. Each round the loser is out, winner advances. Matches can be single-leg or two-legged ties with aggregate scoring and penalty shootouts. There is an optional third-place match.
+**Knockout bracket**: teams go into a single-elimination bracket, and each round's loser is out. Ties can be one leg or two legs on aggregate, with extra time and penalty shootouts. A third-place match is optional.
 
-**Group stage + Knockout** — teams are split into groups, play a round-robin, and the top finishers advance to a knockout bracket. A wildcard tab shows the best runners-up when wildcard spots are used. The app handles cross-seeding automatically (1st in Group A vs 2nd in Group B, etc.) and also supports no-rematch and random seeding modes.
+**Double elimination**: a team is only out after its second defeat. Losers drop into a lower bracket that feeds back into the final.
 
-**League** — full round-robin season with a standings table (points, goal difference, goals scored), or a 0.5x format that halves the schedule. Supports up to 10 tiers with promotion and relegation between them: bottom teams go down, top teams from the lower tier come up at the start of each new season. Tiers can also be linked so both run in parallel. Optionally cap it off with a **playoff**: top league finishers cross into a knockout bracket to decide the champion.
+**Group stage + Knockout**: teams play a round-robin in groups, and the top finishers go through to a knockout bracket. The draw can cross groups (1st in Group A vs 2nd in Group B), avoid rematches, or be random. The best third-placed teams can also go through, and a wildcard tab shows them.
 
-**Swiss** — Champions League–style format. Every team plays a fixed number of rounds against opponents matched by standing (no fixed groups), then the top finishers in the table advance to a knockout bracket.
+**League**: a full round-robin with a standings table. Teams can meet once, twice or up to six times. Run up to 10 tiers with promotion and relegation between them, add promotion play-offs, or turn relegation off. Points per win, draw and loss are your choice.
+
+**League + Knockout**: the top of the table goes on to a play-off bracket that decides the champion.
+
+**Swiss system**: a Champions League–style league phase. Each team plays a set number of opponents drawn from seeding pots, and the top of the single table goes on to a knockout bracket.
+
+**Custom**: build your own competition from phases (group stage, league table, Swiss round, play-off round, final knockout) and wire them together on a canvas. You choose which places move on, and later phases can take teams directly.
+
+Every format has a **draw ceremony**, which can be random, seeded or done by hand. You can also choose venue settings: home advantage per tournament, host nations, and a neutral final.
 
 ---
 
 ### Simulate or play it out yourself
 
-Every match has a home and away score you can fill in yourself. If you prefer, hit **Simulate** on a single match, a whole matchday, or the entire tournament at once. Results are based on each team's **power rating**, but you can tune how random things get:
+Enter scores by hand, or hit **Simulate** on a single match, a matchday or the whole tournament. Results come from each team's **power rating**, and optionally from its squad and coach. You can tune:
 
-- **Surprise Factor** — 0 means the strongest team always wins; 100 is pure chaos.
-- **Home Advantage** — give the home side a power boost.
-- **Form Factor** — a team on a winning streak gets stronger; a losing streak makes them weaker.
+- **Surprise Factor**: 0 means the stronger team always wins; 100 is pure chaos.
+- **Home Advantage**: a power boost for the home side.
+- **Form, fatigue, morale, injuries and red cards**: turn each one on or off.
+
+Changed your mind? **Undo Last Simulation** takes it back.
+
+**Monte Carlo**: play the tournament out 10,000 times to see each team's odds of winning and its average stats.
 
 ### Watch it live
 
-Instead of just simulating a result, hit **Live** to play the match out minute by minute with goal events as they happen — shots, big chances, xG, offsides, substitutions, cards, and injuries all play a part. A second yellow sends a player off. Knockout ties that are tied after 90 go to real extra time, and if it's still level, a real penalty shootout — kick by kick, not just a coin flip. An in-match event filter lets you narrow the feed down to what you care about, newest first.
-
----
+Hit **Live** to play a match minute by minute. You see shots, big chances, xG, offsides, substitutions, cards and injuries as they happen, and a second yellow means a red. Knockout ties level after 90 minutes go to extra time and then to a kick-by-kick penalty shootout. You can also edit a finished match's events by hand.
 
 ### Take charge as manager
 
-Pick a team and manage its matches yourself for the season instead of simulating everything. Set up your tactics (formation, play style), pick your starting XI — or let the app auto-pick the best available lineup, respecting injuries and suspensions — and make substitutions as the match plays out live, minute by minute.
+Pick one team and manage its matches for the season. Set the formation and play style, pick your starting XI (or let the app pick the best fit side, leaving out injured and suspended players), and make substitutions live. Fatigue and morale carry from one match to the next.
 
 ---
 
-### Manage your teams
+### Teams, players and coaches
 
-Build a roster of teams, each with a name, color, and power rating, plus a coach with their own formation, play style, and rating. Generate players and coaches in bulk with an editable name pool. The team detail page shows their full match history, season-by-season stats (wins, goals, clean sheets), and a visual chart of how their standing changed over the season.
+- **Teams** have a name, abbreviation, colour, power rating and either a flag, an uploaded crest or one made in the **crest builder**. Free-form categories (e.g. Confederation: UEFA) let you filter the list.
+- **Players** have a position, power, shirt number and a drawn face or a photo. You can generate whole squads from an editable name pool, or keep players without a team as free agents.
+- **Coaches** bring a formation, play style and rating to every match.
+- **Compare** two teams head to head, and play **friendlies** between them.
+- Each team's page shows its full match history, season-by-season stats and a chart of where it finished each season. Each player's page shows their career totals.
 
----
+### Market
 
-### Set the mood with music
-
-Play background music while you run your tournament — use the built-in theme track or add your own.
+Load one of 70 built-in datasets (current leagues and cups, classic World Cups, Euros and Champions League seasons, and top-64 club rankings for every confederation) or one of 5 player packs. You can also browse datasets other people have shared, or publish your own.
 
 ---
 
 ### Run multiple seasons
 
-When a tournament ends, click **New Season** to run it again with the same teams. Each season is numbered (S1, S2, …) and everything is kept. The draw for the next season can be random, seeded (best teams kept apart), or done manually by dragging teams into position.
-
----
+When a tournament ends, tap **New Season** to run it again. Seasons are numbered (S1, S2, …), and promotion and relegation happen between them. Every past season is kept.
 
 ### Look back at history
 
-The History section keeps a record across all seasons:
+- **Champions**: titles and finals per team
+- **All Finals / All Seasons**: every result, season by season
+- **All-Time Table**: league standings added up across seasons
+- **Statistics**: total matches and goals, biggest wins, clean sheets, title streaks and top scorers
+- **Teams and Players**: all-time records per team and per player
 
-- **Champions** — who won the most titles and finals appearances
-- **All Finals / All Seasons** — every result, season by season
-- **All-Time Table** — league standings accumulated across all seasons
-- **Statistics** — total matches and goals, biggest win, most clean sheets, title streaks
-- **Teams** — per-team all-time record broken down by season
+### Share it
+
+Save a bracket as a picture and share it straight from the app. Back up all your teams, players and tournaments to a file and restore them on another device.
 
 ---
 
-### Available in 15 languages
+### Available in 20 languages
 
-English, Turkish, German, French, Arabic, Spanish, Portuguese, Russian, Japanese, Korean, Thai, Vietnamese, Polish, Indonesian, and Hindi.
+English, Turkish, Russian, Spanish, Portuguese, Brazilian Portuguese, Indonesian, Japanese, German, French, Italian, Arabic, Hindi, Vietnamese, Korean, Polish, Thai, Persian, Uzbek and Dutch. Arabic and Persian are shown right to left.
 
 ---
 
 ### Settings worth knowing
 
-- **Language** — switch between all 15 supported locales, UI and engine labels included
-- **Themes** — Light, Dark, or a World Cup 2026 theme
-- **Bracket style** — Double-Sided (teams on both sides), Classic (left-to-right), or Auto
-- **Leg modes** — set single or double legs separately for group stage, knockout rounds, and the final
-- **Tiebreaker** — head-to-head results or overall goal difference
-- **Auto-advance** — automatically move to the next stage once fixtures are complete
-- **Music** — toggle background music and swap in your own tracks, in its own settings section
-- **Sample data** — load a preset team list (Champions League, World Cup, etc.) to get started fast
-- **Export / Import** — save all your teams and tournaments to a JSON file and restore later
+- **Appearance**: light or dark theme and an accent colour of your choice
+- **Bracket style**: double-sided, classic left-to-right, or automatic
+- **Legs**: single or double legs, set separately for groups, each knockout round and the final
+- **Table rules**: head-to-head or overall goal difference as the tiebreaker
+- **Auto-advance**: move on to the next stage once every match is played
+- **Music**: background music, with the built-in track or your own
 
 ---
 
