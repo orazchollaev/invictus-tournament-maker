@@ -925,6 +925,8 @@ export default {
     simulateRound: "Simuler {round}",
     simulateThirdPlace: "Simuler le match pour la 3e place",
     undoSimulation: "Annuler la dernière simulation",
+    shareImage: "Partager en image",
+    shareImageFailed: "Impossible de créer l’image. Veuillez réessayer.",
     simulateWeek: "Simuler la journée",
     simulateGroup: "Simuler {group}",
     advanceToKnockout: "Passer à l'élimination",

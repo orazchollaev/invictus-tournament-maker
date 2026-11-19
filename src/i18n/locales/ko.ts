@@ -914,6 +914,8 @@ export default {
     simulate: "시뮬레이션",
     simulateRound: "{round} 시뮬레이션",
     undoSimulation: "마지막 시뮬레이션 취소",
+    shareImage: "이미지로 공유",
+    shareImageFailed: "이미지를 만들 수 없습니다. 다시 시도해 주세요.",
     simulateThirdPlace: "3위전 시뮬레이션",
     simulateWeek: "주차 시뮬레이션",
     simulateGroup: "{group} 시뮬레이션",

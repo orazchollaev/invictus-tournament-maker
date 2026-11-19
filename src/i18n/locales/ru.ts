@@ -922,6 +922,8 @@ export default {
     simulateRound: "Симулировать: {round}",
     simulateThirdPlace: "Симулировать матч за 3-е место",
     undoSimulation: "Отменить последнюю симуляцию",
+    shareImage: "Поделиться изображением",
+    shareImageFailed: "Не удалось создать изображение. Попробуйте ещё раз.",
     simulateWeek: "Симулировать тур",
     simulateGroup: "Симулировать {group}",
     advanceToKnockout: "Перейти к плей-офф",

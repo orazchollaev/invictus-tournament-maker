@@ -919,6 +919,8 @@ export default {
     simulateRound: "{round}をシミュレート",
     simulateThirdPlace: "3位決定戦をシミュレート",
     undoSimulation: "直前のシミュレーションを取り消す",
+    shareImage: "画像で共有",
+    shareImageFailed: "画像を作成できませんでした。もう一度お試しください。",
     simulateWeek: "節をシミュレート",
     simulateGroup: "{group}をシミュレート",
     advanceToKnockout: "ノックアウトステージへ進む",

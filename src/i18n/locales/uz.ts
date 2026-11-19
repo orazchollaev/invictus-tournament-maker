@@ -923,6 +923,8 @@ export default {
     simulateRound: "Sim {round}",
     simulateThirdPlace: "Sim 3-o'rin",
     undoSimulation: "Oxirgi simulyatsiyani bekor qilish",
+    shareImage: "Rasm sifatida ulashish",
+    shareImageFailed: "Rasmni yaratib bo‘lmadi. Qaytadan urinib ko‘ring.",
     simulateWeek: "Sim hafta",
     simulateGroup: "Sim {group}",
     advanceToKnockout: "Pley-offga o'tish",

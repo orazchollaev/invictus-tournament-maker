@@ -919,6 +919,8 @@ export default {
     simulateRound: "सिम {round}",
     simulateThirdPlace: "तीसरे स्थान को सिमुलेट करें",
     undoSimulation: "आख़िरी सिमुलेशन पूर्ववत करें",
+    shareImage: "छवि के रूप में साझा करें",
+    shareImageFailed: "छवि नहीं बन सकी। कृपया फिर से कोशिश करें।",
     simulateWeek: "सप्ताह सिमुलेट करें",
     simulateGroup: "सिम {group}",
     advanceToKnockout: "नॉकआउट में आगे बढ़ें",

@@ -914,6 +914,8 @@ export default {
     simulateRound: "จำลอง {round}",
     simulateThirdPlace: "จำลองนัดชิงอันดับ 3",
     undoSimulation: "ยกเลิกการจำลองล่าสุด",
+    shareImage: "แชร์เป็นรูปภาพ",
+    shareImageFailed: "สร้างรูปภาพไม่สำเร็จ โปรดลองอีกครั้ง",
     simulateWeek: "จำลองสัปดาห์",
     simulateGroup: "จำลอง {group}",
     advanceToKnockout: "เลื่อนขั้นสู่น็อกเอาต์",

@@ -920,6 +920,8 @@ export default {
     simulateRound: "Symuluj {round}",
     simulateThirdPlace: "Symuluj mecz o 3. miejsce",
     undoSimulation: "Cofnij ostatnią symulację",
+    shareImage: "Udostępnij jako obraz",
+    shareImageFailed: "Nie udało się utworzyć obrazu. Spróbuj ponownie.",
     simulateWeek: "Symuluj kolejkę",
     simulateGroup: "Symuluj {group}",
     advanceToKnockout: "Awansuj do fazy pucharowej",

@@ -927,6 +927,8 @@
     simulateRound: "Simüle Et: {round}",
     simulateThirdPlace: "3.'lük Maçını Simüle Et",
     undoSimulation: "Son Simülasyonu Geri Al",
+    shareImage: "Görsel Olarak Paylaş",
+    shareImageFailed: "Görsel oluşturulamadı. Lütfen tekrar deneyin.",
     simulateWeek: "Haftayı Simüle Et",
     simulateGroup: "{group} Simüle Et",
     advanceToKnockout: "Eleme Aşamasına Geç",

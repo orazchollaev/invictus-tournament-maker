@@ -31,6 +31,7 @@ import {
 import { phaseTournamentView } from "../utils/phaseView"
 import { ManagerTeamPanel, ManagerTeamPickerModal } from "../components/manager"
 import { PhaseEntrantsModal, PhasePanel } from "../components/phases"
+import { TournamentPosterExport } from "../components/poster"
 import { hasPendingManagedFixture } from "../utils/managerFixtures"
 import { useTournamentDetail } from "../composables/useTournamentDetail"
 import { useTournamentTabs } from "../composables/useTournamentTabs"
@@ -104,6 +105,7 @@ const managedTeamName = computed(() => {
 
 const showManagerPicker = ref(false)
 const showPrediction = ref(false)
+const sharingImage = ref(false)
 function onManagerConfirmed() {
   showManagerPicker.value = false
   changeTab("manager")
@@ -273,7 +275,9 @@ const showStartPlayoffButton = computed(
         :can-undo="store.canUndo(tournament.id)"
         :unsaved="unsaved"
         :saving="saving"
+        :sharing-image="sharingImage"
         @save="onSave"
+        @share-image="sharingImage = true"
         @back="router.push('/tournaments')"
         @open-new-season="openNewSeason"
         @open-manager-picker="showManagerPicker = true"
@@ -467,6 +471,13 @@ const showStartPlayoffButton = computed(
         </AppSwipeView>
       </div>
     </template>
+
+    <TournamentPosterExport
+      v-if="sharingImage && tournament"
+      :tournament="tournament"
+      :teams="allTeams"
+      @done="sharingImage = false"
+    />
 
     <MonteCarloSheet
       v-if="showPrediction && tournament"

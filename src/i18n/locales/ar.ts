@@ -911,6 +911,8 @@ export default {
     simulateRound: "محاكاة {round}",
     simulateThirdPlace: "محاكاة مباراة تحديد المركز الثالث",
     undoSimulation: "تراجع عن آخر محاكاة",
+    shareImage: "مشاركة كصورة",
+    shareImageFailed: "تعذّر إنشاء الصورة. يُرجى المحاولة مرة أخرى.",
     simulateWeek: "محاكاة الجولة",
     simulateGroup: "محاكاة {group}",
     advanceToKnockout: "الانتقال إلى مرحلة خروج المغلوب",

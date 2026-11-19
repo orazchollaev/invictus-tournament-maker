@@ -918,6 +918,8 @@ export default {
     simulateRound: "شبیه‌سازی {round}",
     simulateThirdPlace: "شبیه‌سازی رده‌بندی",
     undoSimulation: "لغو آخرین شبیه‌سازی",
+    shareImage: "اشتراک‌گذاری به‌صورت تصویر",
+    shareImageFailed: "ساخت تصویر ممکن نشد. لطفاً دوباره تلاش کنید.",
     simulateWeek: "شبیه‌سازی هفته",
     simulateGroup: "شبیه‌سازی {group}",
     advanceToKnockout: "رفتن به مرحله حذفی",

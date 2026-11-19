@@ -7,10 +7,21 @@
  * mark meaning both "saved" and "advance to the knockout". Now only a step the
  * tournament is waiting on (advance, start the playoff, a new season) gets a
  * labelled button; Save shows only while there is something to save; and the
- * rest — simulate all, undo, manager mode, settings — sit behind the ⋯ menu.
+ * rest — simulate all, undo, share as image, manager mode, settings — sit
+ * behind the ⋯ menu.
  */
 import { computed } from "vue"
-import { ArrowRight, BarChart2, RefreshCw, Save, Settings, Undo2, UserCog, Zap } from "@lucide/vue"
+import {
+  ArrowRight,
+  BarChart2,
+  ImageDown,
+  RefreshCw,
+  Save,
+  Settings,
+  Undo2,
+  UserCog,
+  Zap,
+} from "@lucide/vue"
 import {
   AppButton,
   AppIcon,
@@ -52,6 +63,8 @@ const props = defineProps<{
   /** Changes since the last save; the Save button shows only while there are some. */
   unsaved?: boolean
   saving?: boolean
+  /** The poster image is being made; its menu entry waits until it is done. */
+  sharingImage?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -64,6 +77,7 @@ const emit = defineEmits<{
   startPlayoff: []
   openManagerPicker: []
   predict: []
+  shareImage: []
   save: []
   switchSeason: [id: string]
 }>()
@@ -97,7 +111,7 @@ const nextStep = computed(() => {
   return null
 })
 
-type MenuKey = "simulateAll" | "undo" | "predict" | "manager" | "settings"
+type MenuKey = "simulateAll" | "undo" | "predict" | "shareImage" | "manager" | "settings"
 
 const menuItems = computed(() => {
   const items: AppMenuItem<MenuKey>[] = []
@@ -119,6 +133,12 @@ const menuItems = computed(() => {
       icon: BarChart2,
     })
   }
+  items.push({
+    key: "shareImage",
+    label: t("tournament.shareImage"),
+    icon: ImageDown,
+    disabled: props.sharingImage,
+  })
   if (props.canBecomeManager) {
     items.push({ key: "manager", label: t("manager.settings.title"), icon: UserCog })
   }
@@ -130,6 +150,7 @@ function onMenu(key: MenuKey) {
   if (key === "simulateAll") emit("simulateAll")
   else if (key === "undo") emit("undo")
   else if (key === "predict") emit("predict")
+  else if (key === "shareImage") emit("shareImage")
   else if (key === "manager") emit("openManagerPicker")
   else emit("openSettings")
 }

@@ -923,6 +923,8 @@ export default {
     simulateRound: "Sim {round}",
     simulateThirdPlace: "Sim 3° Posto",
     undoSimulation: "Annulla ultima simulazione",
+    shareImage: "Condividi come immagine",
+    shareImageFailed: "Impossibile creare l’immagine. Riprova.",
     simulateWeek: "Sim Settimana",
     simulateGroup: "Sim {group}",
     advanceToKnockout: "Passa all'Eliminazione",

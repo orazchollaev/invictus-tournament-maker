@@ -919,6 +919,8 @@ export default {
     simulateRound: "Simulasikan {round}",
     simulateThirdPlace: "Simulasikan Perebutan Tempat ke-3",
     undoSimulation: "Batalkan Simulasi Terakhir",
+    shareImage: "Bagikan sebagai Gambar",
+    shareImageFailed: "Gambar tidak dapat dibuat. Silakan coba lagi.",
     simulateWeek: "Simulasikan Pekan",
     simulateGroup: "Simulasikan {group}",
     advanceToKnockout: "Lanjut ke Babak Gugur",

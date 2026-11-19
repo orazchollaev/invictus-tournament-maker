@@ -922,6 +922,8 @@ export default {
     simulateRound: "Sim {round}",
     simulateThirdPlace: "Sim 3e plaats",
     undoSimulation: "Laatste simulatie ongedaan maken",
+    shareImage: "Delen als afbeelding",
+    shareImageFailed: "De afbeelding kon niet worden gemaakt. Probeer het opnieuw.",
     simulateWeek: "Sim week",
     simulateGroup: "Sim {group}",
     advanceToKnockout: "Door naar knock-out",

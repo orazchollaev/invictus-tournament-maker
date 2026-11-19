@@ -922,6 +922,8 @@
     simulateRound: "Sim {round}",
     simulateThirdPlace: "Sim 3rd Place",
     undoSimulation: "Undo Last Simulation",
+    shareImage: "Share as Image",
+    shareImageFailed: "Could not create the image. Please try again.",
     simulateWeek: "Sim Week",
     simulateGroup: "Sim {group}",
     advanceToKnockout: "Advance to Knockout",

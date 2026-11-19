@@ -920,6 +920,8 @@ export default {
     simulateRound: "Simular {round}",
     simulateThirdPlace: "Simular 3º Lugar",
     undoSimulation: "Desfazer última simulação",
+    shareImage: "Compartilhar como imagem",
+    shareImageFailed: "Não foi possível criar a imagem. Tente novamente.",
     simulateWeek: "Simular Semana",
     simulateGroup: "Simular {group}",
     advanceToKnockout: "Avançar para o Mata-Mata",

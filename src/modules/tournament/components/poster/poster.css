@@ -1,0 +1,25 @@
+/* Shared by the poster's parts. The poster is a fixed 1080px image, never a
+   responsive page, so sizes here are plain pixels rather than the app's
+   type-scale tokens: they have to read the same on every device it is made on. */
+
+.poster-subtitle {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.poster-team {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.poster-team-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
