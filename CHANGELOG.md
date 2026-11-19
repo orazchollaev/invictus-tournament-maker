@@ -1,5 +1,61 @@
 # Changelog
 
+## [4.2.0](https://github.com/orazchollaev/invictus-tournament-maker/compare/v4.1.0...v4.2.0) (2026-11-19)
+
+### 🚀 New Features
+
+- **engine:** plan a transfer window of position-for-position swaps ([4a69691](https://github.com/orazchollaev/invictus-tournament-maker/commit/4a6969116a8836a4360d6ba1eb14f00b907eb4a3))
+- **market:** add five teamless player packs to the built-in list ([25e0f68](https://github.com/orazchollaev/invictus-tournament-maker/commit/25e0f68d3920feb54b90ce6515b4476c8713d9a8))
+- **nav:** solid floating icon nav with round active indicator ([cd74ca3](https://github.com/orazchollaev/invictus-tournament-maker/commit/cd74ca3166bc9bf6f7f22bf417ac93a2cea29692))
+- **players:** allow players without a team as free agents ([03b9d3f](https://github.com/orazchollaev/invictus-tournament-maker/commit/03b9d3f21148f3510132db586ca34e86e772f56f))
+- **players:** give player pack players their shirt numbers ([8c49911](https://github.com/orazchollaev/invictus-tournament-maker/commit/8c499110efe8a743cd2553fe4369b9ee7fb8da4e))
+- **teams:** add friendly match entries to the team menu and detail header ([561b524](https://github.com/orazchollaev/invictus-tournament-maker/commit/561b5249c23fbf5de4b24ca4eb8d90622dfec134))
+- **teams:** add friendly matches to team compare page ([ad3c857](https://github.com/orazchollaev/invictus-tournament-maker/commit/ad3c8579ce69efe7e6d479ca8dbbb23479a625cd))
+- **teams:** keep friendlies until the app closes ([d9cde8c](https://github.com/orazchollaev/invictus-tournament-maker/commit/d9cde8cc9283c5525959c2ae7d0b36ede2b7d33f))
+- **teams:** pick several players from the player list into a squad ([d655072](https://github.com/orazchollaev/invictus-tournament-maker/commit/d655072599ed2441ec8a0e58e473a241fdeb2222))
+- **tournament:** add phases from one menu instead of a button grid ([496d0e0](https://github.com/orazchollaev/invictus-tournament-maker/commit/496d0e0010fd4985ee10e88af4efe5496a1a6704))
+- **tournament:** add play-off round phase and direct entrants to custom tournaments ([c9ad773](https://github.com/orazchollaev/invictus-tournament-maker/commit/c9ad773f75bd745ac60e5163605b363d2da1b149))
+- **tournament:** optional automatic transfers before each new season ([919e992](https://github.com/orazchollaev/invictus-tournament-maker/commit/919e9922b26236ab28954575adf11da5ccacef9d))
+- **tournament:** share the whole tournament as one image ([2f25866](https://github.com/orazchollaev/invictus-tournament-maker/commit/2f25866b3f44bd74b3ddb46c2a7fe77b31a4e82b))
+- **tournament:** undo the last simulation from the tournament menu ([7fc7dab](https://github.com/orazchollaev/invictus-tournament-maker/commit/7fc7dab557c6f5924ba90ec730cd9f7a65e648a6))
+
+### 🐛 Bug Fixes
+
+- **build:** pin the vite root to an upper-case drive letter on windows ([2ad274a](https://github.com/orazchollaev/invictus-tournament-maker/commit/2ad274ac1e7782bab760ff41560118f480dbcbd5))
+- **history:** translate the runner-up column header ([809e01e](https://github.com/orazchollaev/invictus-tournament-maker/commit/809e01eb868b1a6a21c8e323bc80c008cd8e8892))
+- **i18n:** translate numbered winners and losers round names ([0e0d7a4](https://github.com/orazchollaev/invictus-tournament-maker/commit/0e0d7a4e1761bf0bf634605c67de67f907e7863d))
+- **players:** fall back to a free name once random draws keep hitting taken ones ([d4792aa](https://github.com/orazchollaev/invictus-tournament-maker/commit/d4792aa0751c0a8713d30c64a839d76ae7b1f91f))
+- **settings:** confirm before restoring a backup ([a446100](https://github.com/orazchollaev/invictus-tournament-maker/commit/a446100d3dd435ef338c23c47b3528503f6ad20f))
+- **simulation:** share Monte Carlo exports through the native share sheet ([eda31ba](https://github.com/orazchollaev/invictus-tournament-maker/commit/eda31baaba4e5320286529e389bcc299ecd50571))
+- **tournament:** let the create page name input fill its row ([143d6b6](https://github.com/orazchollaev/invictus-tournament-maker/commit/143d6b692909941b92f92898e759a5abd2c4b503))
+- **tournament:** save unsaved tournaments when the app goes to the background ([b10f96e](https://github.com/orazchollaev/invictus-tournament-maker/commit/b10f96e93279fed29348bc3cada78de64b77c9c5))
+- **tournament:** stop config sheet cards from being squeezed and clipped ([4228092](https://github.com/orazchollaev/invictus-tournament-maker/commit/4228092c6eeddd9e2829358e36050c550fe883f1))
+- **tournament:** wrap phase bracket so its layout class applies ([792ab6d](https://github.com/orazchollaev/invictus-tournament-maker/commit/792ab6d4e3932a60c2068b01d3e06f960602935f))
+
+### 🔧 Maintenance
+
+- bump gradle version ([a3ddfb5](https://github.com/orazchollaev/invictus-tournament-maker/commit/a3ddfb5fa7c070edbda1a4841f40f4d445284557))
+
+### 📚 Documentation
+
+- **guide:** list all seven formats and the undo option ([8ddcdad](https://github.com/orazchollaev/invictus-tournament-maker/commit/8ddcdad0f852ab1ee831248e11675fca5648499c))
+- **readme:** describe all seven formats, 20 languages and current features ([925b3fc](https://github.com/orazchollaev/invictus-tournament-maker/commit/925b3fcacbbab6b3c6bb740e2a73716d7b338894))
+
+### 🎨 Styles
+
+- **market:** lead player pack rows with their top three players ([7d7e68a](https://github.com/orazchollaev/invictus-tournament-maker/commit/7d7e68a2b3198d71751aa7ee6394c5b185107cea))
+- **market:** make the market button solid ([04784f7](https://github.com/orazchollaev/invictus-tournament-maker/commit/04784f730fef85d90be5bc441dbdff7dafa83784))
+- move market, guide, squad picker and settings lists onto shared cards ([5b4fab9](https://github.com/orazchollaev/invictus-tournament-maker/commit/5b4fab956511dd42a9c7a26d87a877a1de975ae9))
+- **teams:** merge the compare page matchup into one card and card its sections ([5b11c22](https://github.com/orazchollaev/invictus-tournament-maker/commit/5b11c2239240c9eb65f04277c479a70ad74fb2fa))
+- **tournament:** align the create page with the settings page cards and action bar ([ed782a8](https://github.com/orazchollaev/invictus-tournament-maker/commit/ed782a894276d81d96ff7221a089b6a0170351d2))
+- **tournament:** move config modals and phase sheets onto titled cards and option rows ([7ddd0e9](https://github.com/orazchollaev/invictus-tournament-maker/commit/7ddd0e91517db2edf5e1134f5072ad5b580a1221))
+- **tournament:** rebuild simulation results and empty states on the shared cards and table ([385d643](https://github.com/orazchollaev/invictus-tournament-maker/commit/385d643242b043f0ea709ef88a2cfb85d7f08116))
+- **tournament:** use shared cards, chips and buttons in season, draw and match modals ([3c4e54b](https://github.com/orazchollaev/invictus-tournament-maker/commit/3c4e54b9c09b0833608a42fd4b38661cfe936df6))
+
+### ✅ Tests
+
+- **engine:** seed the statistical live match tests ([76e3fee](https://github.com/orazchollaev/invictus-tournament-maker/commit/76e3fee67bac86f8c016a6e5638b40a36afc2884))
+
 ## [4.1.0](https://github.com/orazchollaev/invictus-tournament-maker/compare/v4.0.1...v4.1.0) (2026-11-14)
 
 ### 🚀 New Features
