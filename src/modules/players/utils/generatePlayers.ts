@@ -80,7 +80,27 @@ export function drawGenerationSpecs(
         return combo
       }
     }
+    // Random draws keep landing on taken names once the pool is nearly used up,
+    // so walk it from a random start for one that is still free.
+    const unused = findUnusedCombo()
+    if (unused) {
+      used.add(unused)
+      return unused
+    }
     return `${pick(firstNames)} ${pick(lastNames)}`
+  }
+
+  function findUnusedCombo(): string | null {
+    const firstStart = Math.floor(rng() * firstNames.length)
+    const lastStart = Math.floor(rng() * lastNames.length)
+    for (let i = 0; i < firstNames.length; i++) {
+      const first = firstNames[(firstStart + i) % firstNames.length]
+      for (let j = 0; j < lastNames.length; j++) {
+        const combo = `${first} ${lastNames[(lastStart + j) % lastNames.length]}`
+        if (!used.has(combo)) return combo
+      }
+    }
+    return null
   }
 
   function drawPower(): number {
