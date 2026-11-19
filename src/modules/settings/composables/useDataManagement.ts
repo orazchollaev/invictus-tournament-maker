@@ -39,13 +39,31 @@ interface Dataset {
   tournaments?: any[]
 }
 
-const globbed = import.meta.glob<Dataset>("../../../examples/*.json", {
+/** What the bundled-dataset list shows and searches; see scripts/vite-dataset-summary.ts. */
+export interface SampleDataset {
+  label: string
+  description: string
+  order?: number
+  type: Dataset["type"]
+  category?: Dataset["category"]
+  teamCount: number
+  hasSquads: boolean
+  preview: { id: string; color: string; flag?: string }[]
+  teamNames: string[]
+  /** The whole file, fetched only once the dataset is picked. */
+  load: () => Promise<Dataset>
+}
+
+const summaries = import.meta.glob<Omit<SampleDataset, "load">>("../../../examples/*.json", {
   eager: true,
+  query: "?summary",
   import: "default",
 })
-export const SAMPLE_DATASETS = Object.values(globbed).sort(
-  (a, b) => (a.order ?? 999) - (b.order ?? 999)
-)
+const fullDatasets = import.meta.glob<Dataset>("../../../examples/*.json", { import: "default" })
+
+export const SAMPLE_DATASETS: SampleDataset[] = Object.entries(summaries)
+  .map(([path, summary]) => ({ ...summary, load: fullDatasets[path] }))
+  .sort((a, b) => (a.order ?? 999) - (b.order ?? 999))
 
 const DATA_KEYS = ["teams", "tournament", "players"] as const
 
@@ -92,16 +110,17 @@ export function useDataManagement() {
   const playersStore = usePlayersStore()
   const { nextSelectionShowsAd, onSampleDataSelected } = useSampleDataAd()
 
-  async function loadDataset(dataset: Dataset) {
+  async function loadDataset(sample: SampleDataset) {
     const willShowAd = nextSelectionShowsAd()
     const confirmMsg = willShowAd
-      ? t("settings.sampleData.loadConfirmAd", { name: dataset.label })
-      : t("settings.sampleData.loadConfirm", { name: dataset.label })
+      ? t("settings.sampleData.loadConfirmAd", { name: sample.label })
+      : t("settings.sampleData.loadConfirm", { name: sample.label })
     const ok = await showConfirm(confirmMsg, {
       confirmLabel: t("settings.sampleData.loadLabel"),
     })
     if (!ok) return
 
+    const dataset = await sample.load()
     void logEvent("select_sample_dataset", { dataset: dataset.label, type: dataset.type })
 
     // Datasets are added on top of whatever is already there, not swapped in

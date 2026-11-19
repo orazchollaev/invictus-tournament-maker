@@ -18,6 +18,7 @@ import {
 import {
   SAMPLE_DATASETS,
   useDataManagement,
+  type SampleDataset,
 } from "@/modules/settings/composables/useDataManagement"
 import { FlagCircle } from "@/modules/teams/components"
 import { PLAYER_PACKS, type PlayerPack } from "@/modules/players/utils/playerPacks"
@@ -26,9 +27,8 @@ import { PlayerAvatar } from "@/modules/players/components"
 const { t } = useI18n()
 const { loadDataset, loadPlayerPack } = useDataManagement()
 
-type Dataset = (typeof SAMPLE_DATASETS)[number]
-
-/** Crests on a row, so a set reads at a glance before its name does. */
+/** Crests on a row, so a set reads at a glance before its name does. Matches the
+ *  preview size in scripts/vite-dataset-summary.ts. */
 const PREVIEW_CRESTS = 3
 
 /** Rows a category shows on the "All" view before "See all" takes over. */
@@ -94,11 +94,11 @@ async function showGroup(key: string) {
 
 const visibleGroups = computed(() => {
   const q = query.value.trim().toLocaleLowerCase()
-  const matches = (ds: (typeof SAMPLE_DATASETS)[number]) =>
+  const matches = (ds: SampleDataset) =>
     !q ||
     ds.label.toLocaleLowerCase().includes(q) ||
     ds.description.toLocaleLowerCase().includes(q) ||
-    ds.teams.some((team) => team.name.toLocaleLowerCase().includes(q))
+    ds.teamNames.some((name) => name.toLocaleLowerCase().includes(q))
   return groups.value
     .filter((g) => activeGroup.value === "all" || g.key === activeGroup.value)
     .map((g) => ({ ...g, items: g.items.filter(matches) }))
@@ -126,13 +126,13 @@ function starsOf(pack: PlayerPack) {
   return [...pack.players].sort((a, b) => b.power - a.power).slice(0, PREVIEW_CRESTS)
 }
 
-function rowsOf(group: { items: Dataset[] }) {
+function rowsOf(group: { items: SampleDataset[] }) {
   return browsing.value ? group.items.slice(0, PREVIEW_ROWS) : group.items
 }
 
-function metaOf(ds: Dataset) {
-  const teams = t("common.teams", { n: ds.teams.length })
-  return ds.players?.length ? `${teams} · ${t("settings.sampleData.withSquads")}` : teams
+function metaOf(ds: SampleDataset) {
+  const teams = t("common.teams", { n: ds.teamCount })
+  return ds.hasSquads ? `${teams} · ${t("settings.sampleData.withSquads")}` : teams
 }
 </script>
 
@@ -192,7 +192,7 @@ function metaOf(ds: Dataset) {
           <button type="button" class="dataset-row" @click="loadDataset(ds)">
             <span class="dataset-crests" aria-hidden="true">
               <span
-                v-for="team in ds.teams.slice(0, PREVIEW_CRESTS)"
+                v-for="team in ds.preview.slice(0, PREVIEW_CRESTS)"
                 :key="team.id"
                 class="dataset-crest"
               >

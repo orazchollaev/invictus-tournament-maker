@@ -1,6 +1,7 @@
 import { defineConfig } from "vite"
 import vue from "@vitejs/plugin-vue"
 import { fileURLToPath, URL } from "node:url"
+import { datasetSummary } from "./scripts/vite-dataset-summary.ts"
 
 /**
  * The project folder with an upper-case drive letter on Windows.
@@ -18,7 +19,7 @@ const root = fileURLToPath(new URL(".", import.meta.url)).replace(/^[a-z]:/, (dr
 
 export default defineConfig({
   root,
-  plugins: [vue()],
+  plugins: [vue(), datasetSummary()],
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
