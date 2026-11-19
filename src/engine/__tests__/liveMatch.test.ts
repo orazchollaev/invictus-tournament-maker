@@ -19,6 +19,7 @@ import {
   type LiveMatchState,
 } from "../liveMatch"
 import { setSimConfig } from "../simulation"
+import { makeRng } from "../utils"
 import { claimWatchedMatch, pendingKey, stashWatchedMatch } from "../events/pending"
 import { FULL_TIME_MINUTES, REGULATION_MINUTES } from "../periods"
 import { LINEUP_SIZE, slotPower } from "../events/lineup"
@@ -70,14 +71,20 @@ function team(id: string, power = 60, coach?: Coach): Team {
   return { id, name: id, color: "#333333", power, ...(coach ? { coach } : {}) }
 }
 
-function kickoff(overrides: Partial<Parameters<typeof createLiveMatch>[0]> = {}): LiveMatchState {
-  return createLiveMatch({
-    homeTeam: team("h"),
-    awayTeam: team("a"),
-    homeSquad: squad("h"),
-    awaySquad: squad("a"),
-    ...overrides,
-  })
+function kickoff(
+  overrides: Partial<Parameters<typeof createLiveMatch>[0]> = {},
+  rng?: () => number
+): LiveMatchState {
+  return createLiveMatch(
+    {
+      homeTeam: team("h"),
+      awayTeam: team("a"),
+      homeSquad: squad("h"),
+      awaySquad: squad("a"),
+      ...overrides,
+    },
+    rng
+  )
 }
 
 /** Goals on the timeline, per side — the invariant the scoreboard must match. */
@@ -340,17 +347,20 @@ describe("tactics during a match", () => {
       injuriesEnabled: false,
     })
 
+    // Seeded so the comparison is identical every run: two unseeded samples of
+    // 400 halves each overlapped now and then and failed the bound by chance.
     function secondHalfGoals(style: "attacking" | "defensive"): number {
+      const rng = makeRng(2026)
       let goals = 0
       for (let i = 0; i < 400; i++) {
-        const state = kickoff({
-          managedSide: "home",
-          managedTactics: { formation: "4-4-2", style: "balanced" },
-        })
-        while (state.minute < 45) advanceMinute(state)
+        const state = kickoff(
+          { managedSide: "home", managedTactics: { formation: "4-4-2", style: "balanced" } },
+          rng
+        )
+        while (state.minute < 45) advanceMinute(state, rng)
         const atHalfTime = state.score.home
         setTactics(state, "home", { formation: style === "attacking" ? "3-4-3" : "5-4-1", style })
-        playToEnd(state)
+        playToEnd(state, rng)
         goals += state.score.home - atHalfTime
       }
       return goals
@@ -778,12 +788,15 @@ describe("fatigue raises injury risk", () => {
   it("an exhausted side picks up more injuries than a fresh one, over many matches", () => {
     setSimConfig({ injuriesEnabled: true, injuryFatigueImpact: true })
 
+    // Seeded: 150 unseeded matches a side left the two counts close enough
+    // that the fresh side occasionally came out ahead by chance.
     function injuryCount(fatigue: number): number {
+      const rng = makeRng(2026)
       const fatigueMap = new Map(squad("h").map((p) => [p.id, fatigue]))
       let count = 0
       for (let i = 0; i < 150; i++) {
-        const state = kickoff({ homeFatigue: fatigueMap })
-        playToEnd(state)
+        const state = kickoff({ homeFatigue: fatigueMap }, rng)
+        playToEnd(state, rng)
         count += state.home.state.subs.filter((s) => s.reason === "injury").length
       }
       return count
