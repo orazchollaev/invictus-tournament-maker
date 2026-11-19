@@ -93,6 +93,8 @@ export function useCreateTournamentDraft() {
   // tournaments want; a number pins this one to its own.
   const homeAdvantage = ref<number | null>(null)
   const neutralFinal = ref(false)
+  /** A transfer window before every new season; see engine/transfers.ts. */
+  const autoTransfers = ref(false)
 
   const teamPointAdjustments = ref<Record<string, number>>({})
   const teamPowerAdjustments = ref<Record<string, number>>({})
@@ -386,6 +388,7 @@ export function useCreateTournamentDraft() {
     pendingSwissSeed,
     homeAdvantage,
     neutralFinal,
+    autoTransfers,
     hasFinal,
     venueConfigSummary,
     teamPointAdjustments,

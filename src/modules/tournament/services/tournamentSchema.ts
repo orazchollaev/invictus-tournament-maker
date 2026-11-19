@@ -47,6 +47,7 @@ import {
   inferPlayoffEdgeSets,
 } from "@/engine"
 import { packStats } from "@/engine/events/packStats"
+import type { TransferDeal } from "@/engine/transfers"
 import { reconcileLineupSlots } from "../utils/managerLineup"
 
 const FORMATS: TournamentFormat[] = ["bracket", "group+bracket", "league", "swiss", "custom"]
@@ -535,6 +536,9 @@ export function normalizeTournament(raw: unknown): Tournament | null {
     tournament.homeAdvantage = Math.max(0, Math.min(20, Math.round(raw.homeAdvantage)))
   }
   if (raw.neutralFinal === true) tournament.neutralFinal = true
+  if (raw.autoTransfers === true) tournament.autoTransfers = true
+  const transfers = normalizeTransfers(raw.transfers)
+  if (transfers) tournament.transfers = transfers
 
   const pointAdj = numberRecord(raw.teamPointAdjustments)
   if (pointAdj) tournament.teamPointAdjustments = pointAdj
@@ -545,6 +549,20 @@ export function normalizeTournament(raw: unknown): Tournament | null {
   if (manager) tournament.manager = manager
 
   return tournament
+}
+
+/** A deal missing any of its ids cannot be shown, so it is dropped. */
+function normalizeTransfers(value: unknown): TransferDeal[] | undefined {
+  if (!Array.isArray(value)) return undefined
+  const deals = value.flatMap((d): TransferDeal[] => {
+    if (!isObject(d)) return []
+    const playerId = str(d.playerId)
+    const toTeamId = str(d.toTeamId)
+    const swappedId = str(d.swappedId)
+    if (!playerId || !toTeamId || !swappedId) return []
+    return [{ playerId, fromTeamId: str(d.fromTeamId) ?? "", toTeamId, swappedId }]
+  })
+  return deals.length ? deals : undefined
 }
 
 /** Parses and normalizes one stored JSON record. Never throws. */

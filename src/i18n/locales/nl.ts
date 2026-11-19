@@ -924,6 +924,16 @@ export default {
     undoSimulation: "Laatste simulatie ongedaan maken",
     shareImage: "Delen als afbeelding",
     shareImageFailed: "De afbeelding kon niet worden gemaakt. Probeer het opnieuw.",
+    transfers: {
+      auto: "Automatische transfers",
+      autoHint:
+        "Voor elk nieuw seizoen kopen en verkopen clubs onderling spelers. Vereist selecties.",
+      title: "Transferperiode",
+      count: "{n} transfers",
+      exchange: "In ruil voor {name}",
+      released: "{name} vrijgegeven",
+      freeAgent: "Transfervrij",
+    },
     simulateWeek: "Sim week",
     simulateGroup: "Sim {group}",
     advanceToKnockout: "Door naar knock-out",

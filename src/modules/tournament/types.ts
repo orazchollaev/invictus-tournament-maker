@@ -1,5 +1,6 @@
 // modules/tournament/types.ts
 import type { PlayerPosition } from "@/modules/players/types"
+import type { TransferDeal } from "@/engine/transfers"
 import type { Formation, PlayStyle } from "@/modules/teams/types"
 
 export type LegMode = "single" | "double" | "triple" | "quadruple" | "sextuple"
@@ -536,6 +537,14 @@ export interface Tournament {
 
   // one team run by the user rather than simulated (see ManagerState)
   manager?: ManagerState
+
+  /**
+   * Runs a transfer window before every new season (engine/transfers.ts).
+   * Chosen when the tournament is created and carried from season to season.
+   */
+  autoTransfers?: boolean
+  /** The window that ran before this season started, for the transfers sheet. */
+  transfers?: TransferDeal[]
 
   // per-team adjustments for this season only (reset on new season)
   teamPointAdjustments?: Record<string, number> // +/- table points per team

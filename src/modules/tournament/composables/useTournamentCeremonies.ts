@@ -389,7 +389,10 @@ export function useTournamentCeremonies(
     if (!t?.tiers) return
     const { nextTierTeamIds: newTierTeamIds } = computeSeasonMoves(t)
     const id = store.newMultiTierSeason(t.id, newTierTeamIds)
-    if (id) router.push(`/tournaments/${id}`)
+    if (!id) return
+    // A season that opened with a transfer window shows it straight away (see the detail page).
+    const ranTransfers = !!store.tournaments.find((tr) => tr.id === id)?.transfers?.length
+    router.push({ path: `/tournaments/${id}`, query: ranTransfers ? { transfers: "1" } : {} })
   }
 
   function onStartLeaguePlayoff() {

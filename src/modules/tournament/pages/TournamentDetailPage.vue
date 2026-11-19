@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue"
-import { useRouter } from "vue-router"
+import { useRoute, useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
 
 import { BracketPanel } from "@/modules/tournament/components/bracket"
@@ -32,6 +32,7 @@ import { phaseTournamentView } from "../utils/phaseView"
 import { ManagerTeamPanel, ManagerTeamPickerModal } from "../components/manager"
 import { PhaseEntrantsModal, PhasePanel } from "../components/phases"
 import { TournamentPosterExport } from "../components/poster"
+import { TransfersSheet } from "../components/transfers"
 import { hasPendingManagedFixture } from "../utils/managerFixtures"
 import { useTournamentDetail } from "../composables/useTournamentDetail"
 import { useTournamentTabs } from "../composables/useTournamentTabs"
@@ -43,6 +44,7 @@ import { useTournamentEnd } from "../composables/useTournamentEnd"
 
 const { t: trns } = useI18n()
 const router = useRouter()
+const route = useRoute()
 
 const {
   store,
@@ -106,6 +108,22 @@ const managedTeamName = computed(() => {
 const showManagerPicker = ref(false)
 const showPrediction = ref(false)
 const sharingImage = ref(false)
+
+/**
+ * The transfer window sheet. A new season that ran one arrives with
+ * `?transfers=1` (see useTournamentDetail), which opens it once and is then
+ * dropped, so going back or reloading does not open it again.
+ */
+const showTransfers = ref(false)
+watch(
+  () => route.query.transfers,
+  (flag) => {
+    if (flag !== "1") return
+    showTransfers.value = true
+    void router.replace({ query: {} })
+  },
+  { immediate: true }
+)
 function onManagerConfirmed() {
   showManagerPicker.value = false
   changeTab("manager")
@@ -276,8 +294,10 @@ const showStartPlayoffButton = computed(
         :unsaved="unsaved"
         :saving="saving"
         :sharing-image="sharingImage"
+        :has-transfers="!!tournament.transfers?.length"
         @save="onSave"
         @share-image="sharingImage = true"
+        @show-transfers="showTransfers = true"
         @back="router.push('/tournaments')"
         @open-new-season="openNewSeason"
         @open-manager-picker="showManagerPicker = true"
@@ -471,6 +491,13 @@ const showStartPlayoffButton = computed(
         </AppSwipeView>
       </div>
     </template>
+
+    <TransfersSheet
+      v-if="showTransfers && tournament?.transfers?.length"
+      :deals="tournament.transfers"
+      :teams="allTeams"
+      @close="showTransfers = false"
+    />
 
     <TournamentPosterExport
       v-if="sharingImage && tournament"

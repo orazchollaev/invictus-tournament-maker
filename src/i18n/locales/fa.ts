@@ -920,6 +920,16 @@ export default {
     undoSimulation: "لغو آخرین شبیه‌سازی",
     shareImage: "اشتراک‌گذاری به‌صورت تصویر",
     shareImageFailed: "ساخت تصویر ممکن نشد. لطفاً دوباره تلاش کنید.",
+    transfers: {
+      auto: "نقل‌وانتقالات خودکار",
+      autoHint:
+        "پیش از هر فصل جدید، باشگاه‌ها بین خودشان بازیکن می‌خرند و می‌فروشند. به ترکیب تیم نیاز دارد.",
+      title: "پنجره نقل‌وانتقالات",
+      count: "{n} نقل‌وانتقال",
+      exchange: "در ازای {name}",
+      released: "{name} آزاد شد",
+      freeAgent: "بازیکن آزاد",
+    },
     simulateWeek: "شبیه‌سازی هفته",
     simulateGroup: "شبیه‌سازی {group}",
     advanceToKnockout: "رفتن به مرحله حذفی",

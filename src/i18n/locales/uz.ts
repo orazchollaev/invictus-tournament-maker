@@ -925,6 +925,16 @@ export default {
     undoSimulation: "Oxirgi simulyatsiyani bekor qilish",
     shareImage: "Rasm sifatida ulashish",
     shareImageFailed: "Rasmni yaratib bo‘lmadi. Qaytadan urinib ko‘ring.",
+    transfers: {
+      auto: "Avtomatik transferlar",
+      autoHint:
+        "Har yangi mavsumdan oldin klublar o‘zaro futbolchi sotib oladi va sotadi. Tarkib kerak.",
+      title: "Transfer oynasi",
+      count: "{n} ta transfer",
+      exchange: "Evaziga {name}",
+      released: "{name} ozod qilindi",
+      freeAgent: "Erkin futbolchi",
+    },
     simulateWeek: "Sim hafta",
     simulateGroup: "Sim {group}",
     advanceToKnockout: "Pley-offga o'tish",

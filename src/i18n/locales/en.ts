@@ -924,6 +924,16 @@
     undoSimulation: "Undo Last Simulation",
     shareImage: "Share as Image",
     shareImageFailed: "Could not create the image. Please try again.",
+    transfers: {
+      auto: "Automatic transfers",
+      autoHint:
+        "Before each new season, clubs buy and sell players between themselves. Needs squads.",
+      title: "Transfer Window",
+      count: "{n} transfers",
+      exchange: "Swapped for {name}",
+      released: "{name} released",
+      freeAgent: "Free agent",
+    },
     simulateWeek: "Sim Week",
     simulateGroup: "Sim {group}",
     advanceToKnockout: "Advance to Knockout",

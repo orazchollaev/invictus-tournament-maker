@@ -83,7 +83,9 @@ export function useTournamentDetail() {
    */
   function openSeasonOrExplain(id: string | undefined, teamIds?: string[]) {
     if (id) {
-      router.push(`/tournaments/${id}`)
+      // A season that opened with a transfer window shows it straight away.
+      const ranTransfers = !!store.tournaments.find((tr) => tr.id === id)?.transfers?.length
+      router.push({ path: `/tournaments/${id}`, query: ranTransfers ? { transfers: "1" } : {} })
       return
     }
     const tr = tournament.value

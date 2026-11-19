@@ -927,6 +927,16 @@ export default {
     undoSimulation: "Annuler la dernière simulation",
     shareImage: "Partager en image",
     shareImageFailed: "Impossible de créer l’image. Veuillez réessayer.",
+    transfers: {
+      auto: "Transferts automatiques",
+      autoHint:
+        "Avant chaque nouvelle saison, les clubs achètent et vendent des joueurs entre eux. Nécessite des effectifs.",
+      title: "Mercato",
+      count: "{n} transferts",
+      exchange: "En échange de {name}",
+      released: "{name} libéré",
+      freeAgent: "Joueur libre",
+    },
     simulateWeek: "Simuler la journée",
     simulateGroup: "Simuler {group}",
     advanceToKnockout: "Passer à l'élimination",

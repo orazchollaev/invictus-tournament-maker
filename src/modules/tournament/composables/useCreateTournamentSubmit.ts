@@ -63,6 +63,7 @@ export function useCreateTournamentSubmit(draft: ReturnType<typeof useCreateTour
     pendingSwissSeed,
     homeAdvantage,
     neutralFinal,
+    autoTransfers,
     hasFinal,
   } = draft
 
@@ -71,6 +72,7 @@ export function useCreateTournamentSubmit(draft: ReturnType<typeof useCreateTour
     if (homeAdvantage.value !== null || (hasFinal.value && neutralFinal.value)) {
       store.setVenue(id, homeAdvantage.value, hasFinal.value && neutralFinal.value)
     }
+    if (autoTransfers.value) store.setAutoTransfers(id, true)
     for (const [teamId, val] of Object.entries(teamPointAdjustments.value)) {
       if (val !== 0) store.setTeamPointAdjustment(id, teamId, val)
     }

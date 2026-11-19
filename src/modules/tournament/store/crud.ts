@@ -38,13 +38,17 @@ import {
 import type { CreateSwissOptions } from "@/engine"
 
 /**
+ * What a new season keeps from the last one beyond its format.
+ *
  * Managing a side is a commitment to a campaign, not to a fixture list, so
  * it survives into the next season — provided the team is still in the
  * competition after promotions, relegations and any hand-picked entry list.
+ * Automatic transfers were chosen for the competition, so they carry on too.
  */
-function carryManager(previous: Tournament, next: Tournament) {
+function carryOver(previous: Tournament, next: Tournament) {
   const manager = previous.manager
   if (manager && next.teamIds.includes(manager.teamId)) next.manager = { ...manager }
+  if (previous.autoTransfers) next.autoTransfers = true
 }
 
 function deriveDrawType(seeded: boolean, orderedIds?: string[]): DrawType {
@@ -217,7 +221,7 @@ export function useCrudActions(
         entryOrderedIds: orderedIds?.filter((id) => effectiveTeamIds.includes(id)),
       })
       if (!newT) return
-      carryManager(t, newT)
+      carryOver(t, newT)
       tournaments.value.push(newT)
       active.value = newT.id
       return newT.id
@@ -247,7 +251,7 @@ export function useCrudActions(
         lossPoints: t.lossPoints,
       })
       if (t.thirdPlaceLegMode) newT.thirdPlaceLegMode = t.thirdPlaceLegMode
-      carryManager(t, newT)
+      carryOver(t, newT)
       tournaments.value.push(newT)
       active.value = newT.id
       return newT.id
@@ -277,7 +281,7 @@ export function useCrudActions(
         if (t.thirdPlaceLegMode) newT.thirdPlaceLegMode = t.thirdPlaceLegMode
         if (t.doubleElim) newT.doubleElim = true
       }
-      carryManager(t, newT)
+      carryOver(t, newT)
       tournaments.value.push(newT)
       active.value = newT.id
       return newT.id
@@ -314,7 +318,7 @@ export function useCrudActions(
       applyThirdPlaceLegMode(newT.thirdPlaceMatch, newT)
       updateThirdPlaceSlotsIn(newT)
     }
-    carryManager(t, newT)
+    carryOver(t, newT)
     tournaments.value.push(newT)
     active.value = newT.id
     return newT.id
@@ -408,7 +412,7 @@ export function useCrudActions(
       if (t.thirdPlaceLegMode) newT.thirdPlaceLegMode = t.thirdPlaceLegMode
       if (t.doubleElim) newT.doubleElim = true
     }
-    carryManager(t, newT)
+    carryOver(t, newT)
     tournaments.value.push(newT)
     active.value = newT.id
     return newT.id

@@ -921,6 +921,16 @@ export default {
     undoSimulation: "Batalkan Simulasi Terakhir",
     shareImage: "Bagikan sebagai Gambar",
     shareImageFailed: "Gambar tidak dapat dibuat. Silakan coba lagi.",
+    transfers: {
+      auto: "Transfer otomatis",
+      autoHint:
+        "Sebelum setiap musim baru, klub saling membeli dan menjual pemain. Membutuhkan skuad.",
+      title: "Bursa Transfer",
+      count: "{n} transfer",
+      exchange: "Ditukar dengan {name}",
+      released: "{name} dilepas",
+      freeAgent: "Pemain bebas",
+    },
     simulateWeek: "Simulasikan Pekan",
     simulateGroup: "Simulasikan {group}",
     advanceToKnockout: "Lanjut ke Babak Gugur",

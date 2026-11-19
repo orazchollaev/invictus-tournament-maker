@@ -29,6 +29,9 @@ import {
   pendingStatsJobs,
   computeStatsForJobs,
   applyStatsResults,
+  planTransferWindow,
+  applyTransferDeals,
+  resolvePower,
 } from "@/engine"
 import type { MatchEntry } from "@/engine"
 import { generateStatsInWorker } from "@/engine/events/statsWorkerClient"
@@ -882,6 +885,32 @@ export const useTournamentStore = defineStore(
       statsMigrated.value = true
     }
 
+    /**
+     * The transfer window of a tournament with automatic transfers, run once
+     * its new season exists. Players move in the players store, which persists
+     * itself; the deals are kept on the new season for the transfers sheet.
+     * The side the user manages is left alone: its squad is the user's to pick.
+     */
+    function runTransferWindow(newId: string | undefined) {
+      const t = newId ? tournaments.value.find((x) => x.id === newId) : undefined
+      if (!t?.autoTransfers) return newId
+      const field = new Set(t.teamIds)
+      const teams = getTeams()
+        .filter((team) => field.has(team.id))
+        .map((team) => ({ id: team.id, power: resolvePower(team) }))
+      const locked = new Set(t.manager ? [t.manager.teamId] : [])
+      const deals = planTransferWindow(teams, getPlayers(), Math.random, locked)
+      if (!deals.length) return newId
+      applyTransferDeals(usePlayersStore().players, deals)
+      mutate(t.id, () => {
+        const draft = working.value.find((x) => x.id === t.id)
+        if (draft) draft.transfers = deals
+      })
+      return newId
+    }
+
+    const crudActions = withStats(crud)
+
     return {
       tournaments,
       active,
@@ -890,7 +919,11 @@ export const useTournamentStore = defineStore(
       saveNow,
       hasUnsaved,
       revision,
-      ...withStats(crud),
+      ...crudActions,
+      newSeason: (...args: Parameters<typeof crud.newSeason>) =>
+        runTransferWindow(crudActions.newSeason(...args)),
+      newMultiTierSeason: (...args: Parameters<typeof crud.newMultiTierSeason>) =>
+        runTransferWindow(crudActions.newMultiTierSeason(...args)),
       ...withStats(withManagerGuard(bracket)),
       ...withStats(withManagerGuard(thirdPlace)),
       ...withStats(withManagerGuard(withManagerBracketSettle(groups))),

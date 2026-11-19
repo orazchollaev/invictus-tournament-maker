@@ -929,6 +929,16 @@
     undoSimulation: "Son Simülasyonu Geri Al",
     shareImage: "Görsel Olarak Paylaş",
     shareImageFailed: "Görsel oluşturulamadı. Lütfen tekrar deneyin.",
+    transfers: {
+      auto: "Otomatik transferler",
+      autoHint:
+        "Her yeni sezondan önce kulüpler kendi aralarında oyuncu alıp satar. Kadro gerektirir.",
+      title: "Transfer Dönemi",
+      count: "{n} transfer",
+      exchange: "Karşılığında {name} gitti",
+      released: "{name} serbest bırakıldı",
+      freeAgent: "Serbest oyuncu",
+    },
     simulateWeek: "Haftayı Simüle Et",
     simulateGroup: "{group} Simüle Et",
     advanceToKnockout: "Eleme Aşamasına Geç",

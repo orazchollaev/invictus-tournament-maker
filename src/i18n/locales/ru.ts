@@ -924,6 +924,16 @@ export default {
     undoSimulation: "Отменить последнюю симуляцию",
     shareImage: "Поделиться изображением",
     shareImageFailed: "Не удалось создать изображение. Попробуйте ещё раз.",
+    transfers: {
+      auto: "Автоматические трансферы",
+      autoHint:
+        "Перед каждым новым сезоном клубы покупают и продают игроков друг другу. Нужны составы.",
+      title: "Трансферное окно",
+      count: "Трансферов: {n}",
+      exchange: "В обмен на {name}",
+      released: "{name} отпущен",
+      freeAgent: "Свободный агент",
+    },
     simulateWeek: "Симулировать тур",
     simulateGroup: "Симулировать {group}",
     advanceToKnockout: "Перейти к плей-офф",

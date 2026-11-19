@@ -925,6 +925,16 @@ export default {
     undoSimulation: "Annulla ultima simulazione",
     shareImage: "Condividi come immagine",
     shareImageFailed: "Impossibile creare l’immagine. Riprova.",
+    transfers: {
+      auto: "Trasferimenti automatici",
+      autoHint:
+        "Prima di ogni nuova stagione i club comprano e vendono giocatori tra loro. Servono le rose.",
+      title: "Calciomercato",
+      count: "{n} trasferimenti",
+      exchange: "In cambio di {name}",
+      released: "{name} svincolato",
+      freeAgent: "Svincolato",
+    },
     simulateWeek: "Sim Settimana",
     simulateGroup: "Sim {group}",
     advanceToKnockout: "Passa all'Eliminazione",

@@ -32,6 +32,7 @@ import {
   AppField,
   AppIcon,
   AppPageHeader,
+  AppToggle,
 } from "@/components/ui"
 import { useI18n } from "vue-i18n"
 import { useRouter } from "vue-router"
@@ -94,6 +95,7 @@ const {
   applyVenueConfig,
   homeAdvantage,
   neutralFinal,
+  autoTransfers,
   hasFinal,
   venueConfigSummary,
   pendingSwissSeed,
@@ -357,6 +359,17 @@ function onCeremonyComplete(orderedIds: string[]) {
           />
         </div>
       </CreateFormatSelector>
+
+      <!-- Only does anything from the second season on, so it sits apart from the format setup. -->
+      <AppCard padding="md">
+        <div class="form-option">
+          <span class="form-option-text">
+            <span class="form-option-label">{{ t("tournament.transfers.auto") }}</span>
+            <span class="form-option-hint">{{ t("tournament.transfers.autoHint") }}</span>
+          </span>
+          <AppToggle v-model="autoTransfers" :aria-label="t('tournament.transfers.auto')" />
+        </div>
+      </AppCard>
 
       <VenueConfigModal
         v-if="showVenueModal"

@@ -86,6 +86,14 @@ export function useScoringActions(tournaments: Ref<Tournament[]>) {
     })
   }
 
+  /** Whether a transfer window runs before each new season. */
+  function setAutoTransfers(tournamentId: string, enabled: boolean) {
+    withTournament(tournamentId, (t) => {
+      if (enabled) t.autoTransfers = true
+      else delete t.autoTransfers
+    })
+  }
+
   function setTeamPointAdjustment(tournamentId: string, teamId: string, value: number) {
     withTournament(tournamentId, (t) => {
       if (!t.teamPointAdjustments) t.teamPointAdjustments = {}
@@ -114,6 +122,7 @@ export function useScoringActions(tournaments: Ref<Tournament[]>) {
     setTiebreaker,
     setPointsConfig,
     setVenue,
+    setAutoTransfers,
     setTeamPointAdjustment,
     setTeamPowerAdjustment,
   }

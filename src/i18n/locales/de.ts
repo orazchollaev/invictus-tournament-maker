@@ -928,6 +928,16 @@ export default {
     undoSimulation: "Letzte Simulation rückgängig",
     shareImage: "Als Bild teilen",
     shareImageFailed: "Das Bild konnte nicht erstellt werden. Bitte versuche es erneut.",
+    transfers: {
+      auto: "Automatische Transfers",
+      autoHint:
+        "Vor jeder neuen Saison kaufen und verkaufen die Vereine untereinander Spieler. Benötigt Kader.",
+      title: "Transferfenster",
+      count: "{n} Transfers",
+      exchange: "Im Tausch gegen {name}",
+      released: "{name} freigestellt",
+      freeAgent: "Vereinslos",
+    },
     simulateWeek: "Spieltag simulieren",
     simulateGroup: "{group} simulieren",
     advanceToKnockout: "Zur K.-o.-Phase",

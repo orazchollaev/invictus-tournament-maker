@@ -12,6 +12,7 @@
  */
 import { computed } from "vue"
 import {
+  ArrowLeftRight,
   ArrowRight,
   BarChart2,
   ImageDown,
@@ -65,6 +66,8 @@ const props = defineProps<{
   saving?: boolean
   /** The poster image is being made; its menu entry waits until it is done. */
   sharingImage?: boolean
+  /** A transfer window ran before this season, so its sheet can be reopened. */
+  hasTransfers?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -78,6 +81,7 @@ const emit = defineEmits<{
   openManagerPicker: []
   predict: []
   shareImage: []
+  showTransfers: []
   save: []
   switchSeason: [id: string]
 }>()
@@ -111,7 +115,8 @@ const nextStep = computed(() => {
   return null
 })
 
-type MenuKey = "simulateAll" | "undo" | "predict" | "shareImage" | "manager" | "settings"
+type MenuKey =
+  "simulateAll" | "undo" | "predict" | "transfers" | "shareImage" | "manager" | "settings"
 
 const menuItems = computed(() => {
   const items: AppMenuItem<MenuKey>[] = []
@@ -133,6 +138,9 @@ const menuItems = computed(() => {
       icon: BarChart2,
     })
   }
+  if (props.hasTransfers) {
+    items.push({ key: "transfers", label: t("tournament.transfers.title"), icon: ArrowLeftRight })
+  }
   items.push({
     key: "shareImage",
     label: t("tournament.shareImage"),
@@ -150,6 +158,7 @@ function onMenu(key: MenuKey) {
   if (key === "simulateAll") emit("simulateAll")
   else if (key === "undo") emit("undo")
   else if (key === "predict") emit("predict")
+  else if (key === "transfers") emit("showTransfers")
   else if (key === "shareImage") emit("shareImage")
   else if (key === "manager") emit("openManagerPicker")
   else emit("openSettings")
