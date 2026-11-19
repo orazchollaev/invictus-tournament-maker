@@ -5,9 +5,9 @@ type Translate = (key: string, params?: Record<string, unknown>) => string
 
 const RULES: Array<[RegExp, string, (m: RegExpMatchArray) => Record<string, unknown>]> = [
   [/^Final$/, "rounds.final", () => ({})],
-  [/^Winners Round (d+)$/, "rounds.winnersRound", (m) => ({ n: Number(m[1]) })],
+  [/^Winners Round (\d+)$/, "rounds.winnersRound", (m) => ({ n: Number(m[1]) })],
   [/^Winners Final$/, "rounds.winnersFinal", () => ({})],
-  [/^Losers Round (d+)$/, "rounds.losersRound", (m) => ({ n: Number(m[1]) })],
+  [/^Losers Round (\d+)$/, "rounds.losersRound", (m) => ({ n: Number(m[1]) })],
   [/^Losers Final$/, "rounds.losersFinal", () => ({})],
   [/^Grand Final$/, "rounds.grandFinal", () => ({})],
   [/^Grand Final Reset$/, "rounds.grandFinalReset", () => ({})],
