@@ -1,0 +1,27 @@
+/* Shared by the simulation results tables. */
+.col-team {
+  min-width: 130px;
+}
+.col-stat {
+  text-align: end;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.col-place {
+  text-align: center;
+  min-width: 44px;
+}
+.stat-win {
+  font-weight: 700;
+  color: var(--accent);
+}
+/* --heat is set per cell from the odds: 0% is clear, 55% is a strong tint. */
+.heat {
+  background: color-mix(in srgb, var(--accent) var(--heat, 0%), transparent);
+}
+.sim-hint {
+  margin: 0;
+  padding: 0 var(--sp-4) var(--sp-2);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}

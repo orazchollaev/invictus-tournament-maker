@@ -1269,6 +1269,20 @@ export default {
       avgGA: "Média GS",
       saveJson: "Salvar como JSON",
       saveCsv: "Salvar como CSV",
+      tabs: {
+        odds: "Chances",
+        rounds: "Fases",
+        positions: "Posições",
+        finals: "Finais",
+      },
+      mode: "Início",
+      roundsTitle: "Chance de chegar a cada fase",
+      positionsTitle: "Posições finais",
+      positionsHint:
+        "Percentual de simulações em que o time termina em cada posição da sua tabela.",
+      avgPos: "Pos. média",
+      finalsTitle: "Finais mais comuns",
+      vs: "x",
     },
     settingsPage: {
       title: "Configurações do Torneio",
@@ -1389,6 +1403,11 @@ export default {
         simulating: "Simulando {name}…",
         done: "Simulação concluída — 10.000 execuções finalizadas.",
         viewResults: "Ver Resultados",
+        chooseStart: "Já houve jogos. De onde começar?",
+        fromCurrent: "Do estado atual",
+        fromCurrentHint: "Manter os resultados e simular o resto",
+        fromScratch: "Do zero",
+        fromScratchHint: "Repetir o torneio inteiro, ignorando resultados",
       },
       teamAdjustments: {
         title: "Ajustes de Time",

@@ -1,6 +1,7 @@
 import type { Team } from "@/modules/teams/types"
 import { saveFile } from "@/lib/fileShare"
 import type { Tournament } from "../types"
+import { averagePosition, reachOrder, reachStageShort } from "../utils/simStages"
 
 /** Per-team totals accumulated across every simulated run. */
 export interface SimTeamStat {
@@ -13,6 +14,10 @@ export interface SimTeamStat {
   totalGF: number
   totalGA: number
   topThree: number
+  /** Runs reaching each knockout round, by distance from the final (0 = final). */
+  reach?: number[]
+  /** Runs finishing in each place of the team's own table, 0 = first. */
+  positions?: number[]
 }
 
 export interface SimResultShape {
@@ -20,6 +25,8 @@ export interface SimResultShape {
   runs: number
   hasGroups?: boolean
   bracketRounds?: number
+  fromCurrent?: boolean
+  finals?: { teamIds: [string, string]; count: number }[]
   teamStats: SimTeamStat[]
 }
 
@@ -70,7 +77,13 @@ export function buildJsonPayload(ctx: SimExportContext) {
     season: ctx.tournament.season,
     format: result.format,
     runs,
+    fromCurrent: !!result.fromCurrent,
     generatedAt: new Date().toISOString(),
+    finals: (result.finals ?? []).map((f) => ({
+      teams: f.teamIds.map((id) => teamById(id)?.name ?? id),
+      count: f.count,
+      pct: ratio(f.count, runs),
+    })),
     teams: stats.map((s) => {
       const team = teamById(s.teamId)
       const base = {
@@ -78,6 +91,22 @@ export function buildJsonPayload(ctx: SimExportContext) {
         power: team?.power ?? 0,
         wins: s.wins,
         winPct: ratio(s.wins, runs),
+        ...(s.reach?.length
+          ? {
+              reachPct: Object.fromEntries(
+                reachOrder(s.reach.length).map((d) => [
+                  reachStageShort(d),
+                  ratio(s.reach![d], runs),
+                ])
+              ),
+            }
+          : {}),
+        ...(s.positions?.length
+          ? {
+              avgPosition: mean(averagePosition(s.positions) * runs, runs),
+              positionPct: s.positions.map((n) => ratio(n, runs)),
+            }
+          : {}),
       }
 
       if (!isBracket) {
@@ -115,6 +144,13 @@ export function buildCsv(ctx: SimExportContext): string {
   } else {
     headers.push("Title%", "Avg Pts", "Avg GF", "Avg GA", "Top 3%")
   }
+  const reachCols = reachOrder(stats[0]?.reach?.length ?? 0)
+  const placeCount = stats[0]?.positions?.length ?? 0
+  for (const d of reachCols) headers.push(`Reach ${reachStageShort(d)}%`)
+  if (placeCount) {
+    headers.push("Avg Pos")
+    for (let p = 1; p <= placeCount; p++) headers.push(`Pos ${p}%`)
+  }
 
   const rows = stats.map((s) => {
     const team = teamById(s.teamId)
@@ -137,6 +173,11 @@ export function buildCsv(ctx: SimExportContext): string {
         mean(s.totalGA, runs),
         ratio(s.topThree, runs)
       )
+    }
+    for (const d of reachCols) row.push(ratio(s.reach?.[d] ?? 0, runs))
+    if (placeCount) {
+      row.push(mean(averagePosition(s.positions ?? []) * runs, runs))
+      for (let p = 0; p < placeCount; p++) row.push(ratio(s.positions?.[p] ?? 0, runs))
     }
     return row
   })

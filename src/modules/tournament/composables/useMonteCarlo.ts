@@ -14,7 +14,8 @@ export function useMonteCarlo() {
   function run(
     tournament: Tournament,
     teams: Team[],
-    n = 10_000
+    n = 10_000,
+    fromCurrent = false
   ): Promise<MonteCarloResult | null> {
     isRunning.value = true
     progress.value = 0
@@ -69,6 +70,7 @@ export function useMonteCarlo() {
         n,
         simConfig: getSimConfig(),
         tiebreaker: getTiebreaker(),
+        fromCurrent,
       })
     })
   }

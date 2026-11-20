@@ -35,6 +35,20 @@ export interface TeamSimStats {
   totalGF: number
   totalGA: number
   topThree: number
+  /**
+   * Runs the team reached each knockout round, by distance from the final:
+   * [final, semifinal, quarterfinal, …]. Empty for a double-elimination
+   * bracket, whose rounds are not a ladder of stages.
+   */
+  reach: number[]
+  /** Runs the team finished in each place of its own table (league tier or group), 0 = first. */
+  positions: number[]
+}
+
+/** One pairing that contested the final, and how many runs it did. */
+export interface SimFinal {
+  teamIds: [string, string]
+  count: number
 }
 
 export interface MonteCarloResult {
@@ -43,6 +57,88 @@ export interface MonteCarloResult {
   teamStats: TeamSimStats[]
   hasGroups: boolean
   bracketRounds: number
+  /** Played results were kept and only the rest was simulated. */
+  fromCurrent: boolean
+  /** The most common finals, most frequent first. */
+  finals: SimFinal[]
+}
+
+export interface MonteCarloOptions {
+  /** Keep every result already played and simulate only what is left. */
+  fromCurrent?: boolean
+}
+
+const TOP_FINALS = 10
+
+/** What the runs add up into. */
+interface Tally {
+  stats: Map<string, TeamSimStats>
+  finals: Map<string, number>
+}
+
+function bump(arr: number[], i: number) {
+  arr[i] = (arr[i] ?? 0) + 1
+}
+
+interface KnockoutOutcome {
+  winnerId: string | null
+  runnerUpId: string | null
+  top4Ids: string[]
+}
+
+/** Champion, runner-up, last four, the final's pairing and how far everyone got. */
+function recordKnockout(t: Tournament, outcome: KnockoutOutcome, tally: Tally) {
+  const { stats, finals } = tally
+  if (outcome.winnerId) {
+    const s = stats.get(outcome.winnerId)
+    if (s) s.wins++
+  }
+  if (outcome.runnerUpId) {
+    const s = stats.get(outcome.runnerUpId)
+    if (s) s.runnerUp++
+  }
+  for (const id of outcome.top4Ids) {
+    const s = stats.get(id)
+    if (s) s.top4++
+  }
+  if (outcome.winnerId && outcome.runnerUpId) {
+    const key = [outcome.winnerId, outcome.runnerUpId].sort().join("|")
+    finals.set(key, (finals.get(key) ?? 0) + 1)
+  }
+  if (t.doubleElim) return
+  const last = t.rounds.length - 1
+  t.rounds.forEach((round, r) => {
+    for (const m of round.matches) {
+      for (const id of [m.homeId, m.awayId]) {
+        const s = id ? stats.get(id) : undefined
+        if (s) bump(s.reach, last - r)
+      }
+    }
+  })
+}
+
+function recordPositions(standings: { teamId: string }[], stats: Map<string, TeamSimStats>) {
+  standings.forEach((row, rank) => {
+    const s = stats.get(row.teamId)
+    if (s) bump(s.positions, rank)
+  })
+}
+
+/**
+ * A copy for one run that shares every played result with the base instead of
+ * copying it. Results are replaced, never edited, so sharing is safe, and it
+ * keeps a run from the current state cheap even with every report attached.
+ */
+function cloneForRun<T>(value: T): T {
+  if (Array.isArray(value)) return value.map(cloneForRun) as T
+  if (value && typeof value === "object") {
+    const out: Record<string, unknown> = {}
+    for (const [k, v] of Object.entries(value)) {
+      out[k] = k === "result" || k === "leg2Result" || k === "stats" ? v : cloneForRun(v)
+    }
+    return out as T
+  }
+  return value
 }
 
 function simDoubleLegInPlace(
@@ -180,58 +276,43 @@ function resetLeaguePlayoff(t: Tournament) {
 function runLeaguePlayoff(
   t: Tournament,
   teams: Team[],
-  stats: Map<string, TeamSimStats>,
-  adjustments: Adjustments
+  tally: Tally,
+  adjustments: Adjustments,
+  fromCurrent: boolean
 ): boolean {
   const data = getLeaguePlayoffData(t)
   if (!data?.enabled) return false
 
-  resetLeaguePlayoff(t)
+  // From the current state, a play-off already drawn is played on as it stands.
+  const keep = fromCurrent && data.started
+  if (!keep) resetLeaguePlayoff(t)
   for (const id of getLeaguePlayoffQualifierIds(t)) {
-    const s = stats.get(id)
+    const s = tally.stats.get(id)
     if (s) s.groupAdvanced++
   }
 
-  seedLeaguePlayoffBracket(t, teams, data.seedMode)
-  const { winnerId, runnerUpId, top4Ids } = simBracketInPlace(t, teams, adjustments)
-  if (winnerId) {
-    const s = stats.get(winnerId)
-    if (s) s.wins++
-  }
-  if (runnerUpId) {
-    const s = stats.get(runnerUpId)
-    if (s) s.runnerUp++
-  }
-  for (const id of top4Ids) {
-    const s = stats.get(id)
-    if (s) s.top4++
-  }
+  if (!keep) seedLeaguePlayoffBracket(t, teams, data.seedMode)
+  recordKnockout(t, simBracketInPlace(t, teams, adjustments), tally)
   return true
 }
 
 function runOnce(
   t: Tournament,
   teams: Team[],
-  stats: Map<string, TeamSimStats>,
-  adjustments: Adjustments
+  tally: Tally,
+  adjustments: Adjustments,
+  fromCurrent: boolean
 ) {
+  const { stats } = tally
   if (t.format === "bracket") {
-    const { winnerId, runnerUpId, top4Ids } = simBracketInPlace(t, teams, adjustments)
-    if (winnerId) {
-      const s = stats.get(winnerId)
-      if (s) s.wins++
-    }
-    if (runnerUpId) {
-      const s = stats.get(runnerUpId)
-      if (s) s.runnerUp++
-    }
-    for (const id of top4Ids) {
-      const s = stats.get(id)
-      if (s) s.top4++
-    }
+    recordKnockout(t, simBracketInPlace(t, teams, adjustments), tally)
   } else if (t.format === "group+bracket") {
-    simulateAllGroups(t, teams)
-    seedBracketFromGroups(t, teams, t.playoffSeedMode ?? "cross")
+    // From the current state, a bracket already seeded from the groups stays as drawn.
+    if (!(fromCurrent && t.groupsDone)) {
+      simulateAllGroups(t, teams)
+      seedBracketFromGroups(t, teams, t.playoffSeedMode ?? "cross")
+    }
+    for (const g of t.groups ?? []) recordPositions(g.standings, stats)
 
     for (const m of t.rounds[0]?.matches ?? []) {
       if (m.homeId) {
@@ -244,19 +325,7 @@ function runOnce(
       }
     }
 
-    const { winnerId, runnerUpId, top4Ids } = simBracketInPlace(t, teams, adjustments)
-    if (winnerId) {
-      const s = stats.get(winnerId)
-      if (s) s.wins++
-    }
-    if (runnerUpId) {
-      const s = stats.get(runnerUpId)
-      if (s) s.runnerUp++
-    }
-    for (const id of top4Ids) {
-      const s = stats.get(id)
-      if (s) s.top4++
-    }
+    recordKnockout(t, simBracketInPlace(t, teams, adjustments), tally)
   } else if (isLeagueLike(t)) {
     // With a playoff, the table only decides who qualifies; the bracket below
     // decides the champion, so rank 1 must not also be credited with a win.
@@ -276,6 +345,7 @@ function runOnce(
           t.lossPoints ?? 0,
           t.teamPointAdjustments
         )
+        recordPositions(tier.league.standings, stats)
       }
       const topTier = t.tiers[0].league.standings
       topTier.forEach((s, rank) => {
@@ -301,6 +371,7 @@ function runOnce(
         t.lossPoints ?? 0,
         t.teamPointAdjustments
       )
+      recordPositions(t.league.standings, stats)
       t.league.standings.forEach((s, rank) => {
         const st = stats.get(s.teamId)
         if (!st) return
@@ -311,7 +382,7 @@ function runOnce(
         st.totalGA += s.ga
       })
     }
-    runLeaguePlayoff(t, teams, stats, adjustments)
+    runLeaguePlayoff(t, teams, tally, adjustments, fromCurrent)
   }
 }
 
@@ -390,9 +461,15 @@ export async function runMonteCarloSimulations(
   teams: Team[],
   n: number,
   onProgress: (completed: number) => void,
-  cancelSignal: { cancelled: boolean }
+  cancelSignal: { cancelled: boolean },
+  options: MonteCarloOptions = {}
 ): Promise<MonteCarloResult | null> {
-  const template = buildTemplate(tournament)
+  const fromCurrent = !!options.fromCurrent
+  // From scratch: one emptied template, wiped again before every run. From the
+  // current state: the tournament as it stands, copied afresh for every run.
+  const template = fromCurrent
+    ? (JSON.parse(JSON.stringify(tournament)) as Tournament)
+    : buildTemplate(tournament)
   // Measured from the real tournament, before buildTemplate wipes its results.
   const adjustments = tournamentAdjustments(tournament)
 
@@ -408,8 +485,11 @@ export async function runMonteCarloSimulations(
       totalGF: 0,
       totalGA: 0,
       topThree: 0,
+      reach: [],
+      positions: [],
     })
   }
+  const tally: Tally = { stats: statsMap, finals: new Map() }
 
   const BATCH = 250
   let completed = 0
@@ -419,8 +499,12 @@ export async function runMonteCarloSimulations(
 
     const end = Math.min(completed + BATCH, n)
     for (let i = completed; i < end; i++) {
-      resetForRun(template)
-      runOnce(template, teams, statsMap, adjustments)
+      if (fromCurrent) {
+        runOnce(cloneForRun(template), teams, tally, adjustments, true)
+      } else {
+        resetForRun(template)
+        runOnce(template, teams, tally, adjustments, false)
+      }
     }
     completed = end
     onProgress(completed)
@@ -428,11 +512,26 @@ export async function runMonteCarloSimulations(
     await new Promise<void>((resolve) => setTimeout(resolve, 0))
   }
 
+  const teamStats = Array.from(statsMap.values())
+  // Fill the holes where a team never reached a round or never finished in a place.
+  const reachLen = Math.max(0, ...teamStats.map((s) => s.reach.length))
+  const posLen = Math.max(0, ...teamStats.map((s) => s.positions.length))
+  for (const s of teamStats) {
+    s.reach = Array.from({ length: reachLen }, (_, i) => s.reach[i] ?? 0)
+    s.positions = Array.from({ length: posLen }, (_, i) => s.positions[i] ?? 0)
+  }
+  const finals = [...tally.finals]
+    .map(([key, count]) => ({ teamIds: key.split("|") as [string, string], count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, TOP_FINALS)
+
   return {
     runs: n,
     format: tournament.format,
-    teamStats: Array.from(statsMap.values()),
+    teamStats,
     hasGroups: tournament.format === "group+bracket",
     bracketRounds: getBracketRounds(tournament),
+    fromCurrent,
+    finals,
   }
 }

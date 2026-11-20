@@ -1,17 +1,20 @@
 <script setup lang="ts">
 /**
  * Runs the 10,000× Monte Carlo prediction for a tournament and shows its
- * progress. Opened from the detail page's ⋯ menu; the run starts as soon as
- * the sheet mounts and is cancelled if the sheet closes before it finishes.
+ * progress. Opened from the detail page's ⋯ menu. Once matches have been
+ * played it first asks whether to run on from the current state or replay the
+ * whole tournament; otherwise the run starts as soon as the sheet mounts. It
+ * is cancelled if the sheet closes before it finishes.
  */
-import { onMounted, ref } from "vue"
+import { computed, onMounted, ref } from "vue"
 import { useRouter } from "vue-router"
-import { BarChart2 } from "@lucide/vue"
+import { BarChart2, Play, RotateCcw } from "@lucide/vue"
 import { useI18n } from "vue-i18n"
 import { useTeamsStore } from "@/modules/teams/store"
 import type { Tournament } from "@/modules/tournament/types"
 import { useMonteCarlo } from "@/modules/tournament/composables/useMonteCarlo"
 import { cacheSimResult } from "@/modules/tournament/utils/simulationCache"
+import { playedMatches } from "@/engine"
 import { AppButton, AppIcon, AppSheet } from "@/components/ui"
 import { showInterstitialAd } from "@/lib/admob"
 import { adConfig } from "@/lib/remoteConfig"
@@ -30,12 +33,23 @@ const { isRunning, progress, run, cancel } = useMonteCarlo()
 
 const done = ref(false)
 
-onMounted(async () => {
-  const result = await run(props.tournament, teamsStore.teams, RUNS)
+/** Worth asking only part-way through: before a ball is kicked both are the same run. */
+const canChoose = computed(
+  () => !props.tournament.winnerId && playedMatches(props.tournament).length > 0
+)
+const started = ref(false)
+
+async function start(fromCurrent: boolean) {
+  started.value = true
+  const result = await run(props.tournament, teamsStore.teams, RUNS, fromCurrent)
   if (result) {
     cacheSimResult(props.tournament.id, props.tournament, result)
     done.value = true
   }
+}
+
+onMounted(() => {
+  if (!canChoose.value) void start(false)
 })
 
 function close() {
@@ -59,7 +73,32 @@ function viewResults() {
     @close="close"
   >
     <div class="mc-body">
-      <template v-if="!done">
+      <div v-if="!started" class="mc-choices">
+        <p class="mc-text">{{ t("tournament.settingsPage.simulation.chooseStart") }}</p>
+        <button type="button" class="mc-choice" @click="start(true)">
+          <AppIcon :icon="Play" size="md" />
+          <span class="mc-choice-text">
+            <span class="mc-choice-label">
+              {{ t("tournament.settingsPage.simulation.fromCurrent") }}
+            </span>
+            <span class="mc-choice-hint">
+              {{ t("tournament.settingsPage.simulation.fromCurrentHint") }}
+            </span>
+          </span>
+        </button>
+        <button type="button" class="mc-choice" @click="start(false)">
+          <AppIcon :icon="RotateCcw" size="md" />
+          <span class="mc-choice-text">
+            <span class="mc-choice-label">
+              {{ t("tournament.settingsPage.simulation.fromScratch") }}
+            </span>
+            <span class="mc-choice-hint">
+              {{ t("tournament.settingsPage.simulation.fromScratchHint") }}
+            </span>
+          </span>
+        </button>
+      </div>
+      <template v-else-if="!done">
         <p class="mc-text">
           {{ t("tournament.settingsPage.simulation.simulating", { name: tournament.name }) }}
         </p>
@@ -91,6 +130,51 @@ function viewResults() {
 <style scoped>
 .mc-body {
   padding: var(--sp-4);
+}
+
+.mc-choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.mc-choices .mc-text {
+  margin-bottom: var(--sp-2);
+}
+.mc-choice {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  padding: var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.mc-choice:hover,
+.mc-choice:focus-visible {
+  border-color: var(--accent);
+}
+.mc-choice :deep(.icon) {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.mc-choice-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mc-choice-label {
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+.mc-choice-hint {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
 }
 
 .mc-text {

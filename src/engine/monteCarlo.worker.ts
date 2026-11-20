@@ -13,6 +13,7 @@ interface RunMessage {
   /** The main thread's settings — this worker's module state starts on defaults. */
   simConfig?: ReturnType<typeof getSimConfig>
   tiebreaker?: Tiebreaker
+  fromCurrent?: boolean
 }
 
 interface CancelMessage {
@@ -44,7 +45,8 @@ self.onmessage = async (event: MessageEvent<InboundMessage>) => {
       const progress: OutboundMessage = { type: "progress", completed }
       self.postMessage(progress)
     },
-    cancelSignal
+    cancelSignal,
+    { fromCurrent: msg.fromCurrent }
   )
 
   const done: OutboundMessage = { type: "result", result }

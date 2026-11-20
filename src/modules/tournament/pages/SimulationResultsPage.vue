@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue"
+import { computed, ref } from "vue"
 import { useRoute, useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
 
@@ -11,8 +11,14 @@ import {
   AppEmptyState,
   AppIcon,
   AppPageHeader,
+  AppSubTabBar,
   AppTable,
 } from "@/components/ui"
+import {
+  SimFinalsList,
+  SimPositionsTable,
+  SimRoundReachTable,
+} from "@/modules/tournament/components/simulation"
 
 import { useTournamentStore } from "@/modules/tournament/store"
 import { useTeamsStore } from "@/modules/teams/store"
@@ -93,6 +99,30 @@ const sortedStats = computed(() => {
 
 const maxWins = computed(() => Math.max(...sortedStats.value.map((s) => s.wins), 1))
 
+type SimView = "odds" | "rounds" | "positions" | "finals"
+const view = ref<string>("odds")
+
+/** Only the views this run has something to show for. */
+const viewOptions = computed(() => {
+  const r = result.value
+  const options: { value: SimView; label: string }[] = [
+    { value: "odds", label: t("tournament.simulationResults.tabs.odds") },
+  ]
+  if (r?.teamStats.some((s) => s.reach?.length))
+    options.push({ value: "rounds", label: t("tournament.simulationResults.tabs.rounds") })
+  if (r?.teamStats.some((s) => s.positions?.length))
+    options.push({ value: "positions", label: t("tournament.simulationResults.tabs.positions") })
+  if (r?.finals?.length)
+    options.push({ value: "finals", label: t("tournament.simulationResults.tabs.finals") })
+  return options
+})
+
+const modeLabel = computed(() =>
+  result.value?.fromCurrent
+    ? t("tournament.settingsPage.simulation.fromCurrent")
+    : t("tournament.settingsPage.simulation.fromScratch")
+)
+
 const { saveJSON: handleSaveJSON, saveCSV: handleSaveCSV } = useSimResultExport(() => {
   if (!result.value || !tournament.value) return null
   return {
@@ -146,119 +176,151 @@ const { saveJSON: handleSaveJSON, saveCSV: handleSaveCSV } = useSimResultExport(
               <dt>{{ t("tournament.simulationResults.simulations") }}</dt>
               <dd>{{ runs.toLocaleString() }}</dd>
             </div>
+            <div class="srp-summary-item">
+              <dt>{{ t("tournament.simulationResults.mode") }}</dt>
+              <dd>{{ modeLabel }}</dd>
+            </div>
           </dl>
         </AppCard>
 
-        <!-- Bracket stats table -->
-        <AppCard v-if="isBracket">
-          <template #title>
-            <AppIcon :icon="Trophy" size="md" />
-            {{ t("tournament.simulationResults.championshipOdds") }}
-          </template>
-          <AppTable>
-            <thead>
-              <tr>
-                <th class="col-rank">#</th>
-                <th class="col-team">{{ t("common.team") }}</th>
-                <th class="col-pwr">{{ t("participants.power") }}</th>
-                <th class="col-stat">
-                  <AppIcon :icon="Trophy" size="xs" />
-                  {{ t("tournament.simulationResults.win") }}
-                </th>
-                <th class="col-stat">
-                  <AppIcon :icon="Medal" size="xs" />
-                  {{ t("tournament.simulationResults.final") }}
-                </th>
-                <th v-if="showTop4" class="col-stat">
-                  <AppIcon :icon="Users" size="xs" />
-                  {{ t("tournament.simulationResults.top4") }}
-                </th>
-                <th v-if="hasGroups" class="col-stat">
-                  <AppIcon :icon="Users" size="xs" />
-                  {{ t("tournament.simulationResults.adv") }}
-                </th>
-                <th class="col-bar">{{ t("tournament.simulationResults.winProbability") }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="(s, i) in sortedStats" :key="s.teamId">
-                <td class="col-rank">{{ i + 1 }}</td>
-                <td class="col-team">
-                  <TeamBadge v-if="teamById(s.teamId)" :team="teamById(s.teamId)!" :size="14" />
-                  <span v-else>{{ s.teamId }}</span>
-                </td>
-                <td class="col-pwr">{{ teamById(s.teamId)?.power ?? "—" }}</td>
-                <td class="col-stat stat-win">{{ pct(s.wins) }}</td>
-                <td class="col-stat">{{ pct(s.runnerUp) }}</td>
-                <td v-if="showTop4" class="col-stat">{{ pct(s.top4) }}</td>
-                <td v-if="hasGroups" class="col-stat">{{ pct(s.groupAdvanced) }}</td>
-                <td class="col-bar">
-                  <div class="srp-bar-track">
-                    <div
-                      class="srp-bar-fill"
-                      :style="{
-                        width: barWidth(s.wins, maxWins),
-                        background: teamById(s.teamId)?.color ?? 'var(--accent)',
-                      }"
-                    />
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </AppTable>
-        </AppCard>
+        <AppSubTabBar
+          v-if="viewOptions.length > 1"
+          v-model="view"
+          :options="viewOptions"
+          size="sm"
+        />
 
-        <!-- League stats table -->
-        <AppCard v-if="isLeague">
-          <template #title>
-            <AppIcon :icon="Trophy" size="md" />
-            {{ t("tournament.simulationResults.leagueOdds") }}
-          </template>
-          <AppTable>
-            <thead>
-              <tr>
-                <th class="col-rank">#</th>
-                <th class="col-team">{{ t("common.team") }}</th>
-                <th class="col-pwr">{{ t("participants.power") }}</th>
-                <th class="col-stat">
-                  <AppIcon :icon="Trophy" size="xs" />
-                  {{ t("tournament.simulationResults.titleCol") }}
-                </th>
-                <th class="col-stat">{{ t("tournament.simulationResults.top3") }}</th>
-                <th class="col-stat">{{ t("tournament.simulationResults.avgPts") }}</th>
-                <th class="col-stat">{{ t("tournament.simulationResults.avgGF") }}</th>
-                <th class="col-stat">{{ t("tournament.simulationResults.avgGA") }}</th>
-                <th class="col-bar">{{ t("tournament.simulationResults.titleProbability") }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="(s, i) in sortedStats" :key="s.teamId">
-                <td class="col-rank">{{ i + 1 }}</td>
-                <td class="col-team">
-                  <TeamBadge v-if="teamById(s.teamId)" :team="teamById(s.teamId)!" :size="14" />
-                  <span v-else>{{ s.teamId }}</span>
-                </td>
-                <td class="col-pwr">{{ teamById(s.teamId)?.power ?? "—" }}</td>
-                <td class="col-stat stat-win">{{ pct(s.wins) }}</td>
-                <td class="col-stat">{{ pct(s.topThree) }}</td>
-                <td class="col-stat">{{ avg(s.totalPoints) }}</td>
-                <td class="col-stat">{{ avg(s.totalGF) }}</td>
-                <td class="col-stat">{{ avg(s.totalGA) }}</td>
-                <td class="col-bar">
-                  <div class="srp-bar-track">
-                    <div
-                      class="srp-bar-fill"
-                      :style="{
-                        width: barWidth(s.wins, maxWins),
-                        background: teamById(s.teamId)?.color ?? 'var(--accent)',
-                      }"
-                    />
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </AppTable>
-        </AppCard>
+        <SimRoundReachTable
+          v-if="view === 'rounds'"
+          :stats="sortedStats"
+          :runs="runs"
+          :team-by-id="teamById"
+        />
+        <SimPositionsTable
+          v-else-if="view === 'positions'"
+          :stats="sortedStats"
+          :runs="runs"
+          :team-by-id="teamById"
+        />
+        <SimFinalsList
+          v-else-if="view === 'finals'"
+          :finals="result.finals"
+          :runs="runs"
+          :team-by-id="teamById"
+        />
+
+        <template v-else>
+          <!-- Bracket stats table -->
+          <AppCard v-if="isBracket">
+            <template #title>
+              <AppIcon :icon="Trophy" size="md" />
+              {{ t("tournament.simulationResults.championshipOdds") }}
+            </template>
+            <AppTable>
+              <thead>
+                <tr>
+                  <th class="col-rank">#</th>
+                  <th class="col-team">{{ t("common.team") }}</th>
+                  <th class="col-pwr">{{ t("participants.power") }}</th>
+                  <th class="col-stat">
+                    <AppIcon :icon="Trophy" size="xs" />
+                    {{ t("tournament.simulationResults.win") }}
+                  </th>
+                  <th class="col-stat">
+                    <AppIcon :icon="Medal" size="xs" />
+                    {{ t("tournament.simulationResults.final") }}
+                  </th>
+                  <th v-if="showTop4" class="col-stat">
+                    <AppIcon :icon="Users" size="xs" />
+                    {{ t("tournament.simulationResults.top4") }}
+                  </th>
+                  <th v-if="hasGroups" class="col-stat">
+                    <AppIcon :icon="Users" size="xs" />
+                    {{ t("tournament.simulationResults.adv") }}
+                  </th>
+                  <th class="col-bar">{{ t("tournament.simulationResults.winProbability") }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(s, i) in sortedStats" :key="s.teamId">
+                  <td class="col-rank">{{ i + 1 }}</td>
+                  <td class="col-team">
+                    <TeamBadge v-if="teamById(s.teamId)" :team="teamById(s.teamId)!" :size="14" />
+                    <span v-else>{{ s.teamId }}</span>
+                  </td>
+                  <td class="col-pwr">{{ teamById(s.teamId)?.power ?? "—" }}</td>
+                  <td class="col-stat stat-win">{{ pct(s.wins) }}</td>
+                  <td class="col-stat">{{ pct(s.runnerUp) }}</td>
+                  <td v-if="showTop4" class="col-stat">{{ pct(s.top4) }}</td>
+                  <td v-if="hasGroups" class="col-stat">{{ pct(s.groupAdvanced) }}</td>
+                  <td class="col-bar">
+                    <div class="srp-bar-track">
+                      <div
+                        class="srp-bar-fill"
+                        :style="{
+                          width: barWidth(s.wins, maxWins),
+                          background: teamById(s.teamId)?.color ?? 'var(--accent)',
+                        }"
+                      />
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </AppTable>
+          </AppCard>
+
+          <!-- League stats table -->
+          <AppCard v-if="isLeague">
+            <template #title>
+              <AppIcon :icon="Trophy" size="md" />
+              {{ t("tournament.simulationResults.leagueOdds") }}
+            </template>
+            <AppTable>
+              <thead>
+                <tr>
+                  <th class="col-rank">#</th>
+                  <th class="col-team">{{ t("common.team") }}</th>
+                  <th class="col-pwr">{{ t("participants.power") }}</th>
+                  <th class="col-stat">
+                    <AppIcon :icon="Trophy" size="xs" />
+                    {{ t("tournament.simulationResults.titleCol") }}
+                  </th>
+                  <th class="col-stat">{{ t("tournament.simulationResults.top3") }}</th>
+                  <th class="col-stat">{{ t("tournament.simulationResults.avgPts") }}</th>
+                  <th class="col-stat">{{ t("tournament.simulationResults.avgGF") }}</th>
+                  <th class="col-stat">{{ t("tournament.simulationResults.avgGA") }}</th>
+                  <th class="col-bar">{{ t("tournament.simulationResults.titleProbability") }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(s, i) in sortedStats" :key="s.teamId">
+                  <td class="col-rank">{{ i + 1 }}</td>
+                  <td class="col-team">
+                    <TeamBadge v-if="teamById(s.teamId)" :team="teamById(s.teamId)!" :size="14" />
+                    <span v-else>{{ s.teamId }}</span>
+                  </td>
+                  <td class="col-pwr">{{ teamById(s.teamId)?.power ?? "—" }}</td>
+                  <td class="col-stat stat-win">{{ pct(s.wins) }}</td>
+                  <td class="col-stat">{{ pct(s.topThree) }}</td>
+                  <td class="col-stat">{{ avg(s.totalPoints) }}</td>
+                  <td class="col-stat">{{ avg(s.totalGF) }}</td>
+                  <td class="col-stat">{{ avg(s.totalGA) }}</td>
+                  <td class="col-bar">
+                    <div class="srp-bar-track">
+                      <div
+                        class="srp-bar-fill"
+                        :style="{
+                          width: barWidth(s.wins, maxWins),
+                          background: teamById(s.teamId)?.color ?? 'var(--accent)',
+                        }"
+                      />
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </AppTable>
+          </AppCard>
+        </template>
 
         <!-- Save actions -->
         <div class="srp-actions">
