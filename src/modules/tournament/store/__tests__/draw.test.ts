@@ -52,7 +52,7 @@ describe("adding and removing teams in a multi-tier league", () => {
 describe("adding teams to a custom tournament", () => {
   it("leaves the phase graph alone", () => {
     const lg = createPhase("league", { name: "L", teamCount: 6, isFinal: true })
-    const c = createCustomTournament("C", teams.slice(0, 6), { phases: [lg], phaseEdges: [] })
+    const c = createCustomTournament("C", teams.slice(0, 6), { phases: [lg], phaseEdges: [] })!
     const draw = useDrawActions(ref<Tournament[]>([c]), () => teams)
     draw.addTeamToTournament(c.id, "t7")
     expect(c.format).toBe("custom")
