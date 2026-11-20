@@ -465,7 +465,7 @@ export function usePhasesActions(tournaments: Ref<Tournament[]>, getTeams: () =>
   function advancePhase(tournamentId: string, phaseId: string): boolean {
     const t = getT(tournamentId)
     if (!t) return false
-    const seeded = seedPhaseFrom(t, phaseId, getTeams())
+    const seeded = seedPhaseFrom(t, phaseId, adjustedTeams(getTeams(), t))
     if (seeded) {
       refreshPhaseStatuses(t)
       t.winnerId = customWinnerId(t)
@@ -493,7 +493,7 @@ export function usePhasesActions(tournaments: Ref<Tournament[]>, getTeams: () =>
   ): boolean {
     const t = getT(tournamentId)
     if (!t) return false
-    const seeded = seedPhaseFrom(t, phaseId, getTeams(), orderedIds)
+    const seeded = seedPhaseFrom(t, phaseId, adjustedTeams(getTeams(), t), orderedIds)
     if (seeded) {
       refreshPhaseStatuses(t)
       t.winnerId = customWinnerId(t)

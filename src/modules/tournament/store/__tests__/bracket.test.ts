@@ -105,3 +105,25 @@ describe("useBracketActions", () => {
     expect(JSON.stringify(t)).toBe(before)
   })
 })
+
+describe("per-tournament power adjustments", () => {
+  it("are applied when a knockout tie is simulated", () => {
+    const teams = makeTeams(8)
+    const t = createTournament("B", teams, 1, true) as Tournament
+    const actions = actionsFor(t, teams)
+    const mi = t.rounds[0].matches.findIndex((m) => m.homeId === "t1" || m.awayId === "t1")
+    const m = t.rounds[0].matches[mi]
+    const opponent = teams.find((tm) => tm.id === (m.homeId === "t1" ? m.awayId : m.homeId))!
+    // On paper t1 is far stronger; the adjustments turn that around.
+    opponent.power = 10
+    t.teamPowerAdjustments = { t1: -99, [opponent.id]: 90 }
+
+    let t1Wins = 0
+    for (let i = 0; i < 30; i++) {
+      actions.clearResult(t.id, 0, mi)
+      actions.simulateBracketMatch(t.id, 0, mi)
+      if (t.rounds[1].matches[Math.floor(mi / 2)][mi % 2 ? "awayId" : "homeId"] === "t1") t1Wins++
+    }
+    expect(t1Wins).toBeLessThan(10)
+  })
+})

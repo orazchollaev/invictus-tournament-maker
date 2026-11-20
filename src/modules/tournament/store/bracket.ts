@@ -21,6 +21,7 @@ import {
   simulateKnockoutTie,
   tournamentAdjustments,
 } from "@/engine"
+import { adjustedTeams } from "./helpers"
 
 export function useBracketActions(
   tournaments: Ref<Tournament[]>,
@@ -58,7 +59,7 @@ export function useBracketActions(
   function clearResult(tournamentId: string, roundIdx: number, matchIdx: number) {
     const t = getT(tournamentId)
     if (!t) return
-    t.winnerId = clearKnockoutResult(t, roundIdx, matchIdx, getTeams())
+    t.winnerId = clearKnockoutResult(t, roundIdx, matchIdx, adjustedTeams(getTeams(), t))
   }
 
   function setLeg2Result(
@@ -88,37 +89,60 @@ export function useBracketActions(
   function clearLeg2Result(tournamentId: string, roundIdx: number, matchIdx: number) {
     const t = getT(tournamentId)
     if (!t) return
-    t.winnerId = clearKnockoutLeg2(t, roundIdx, matchIdx, getTeams())
+    t.winnerId = clearKnockoutLeg2(t, roundIdx, matchIdx, adjustedTeams(getTeams(), t))
   }
 
   function simulateLeg1(tournamentId: string, ri: number, mi: number) {
     const t = getT(tournamentId)
     if (!t) return
-    t.winnerId = simulateKnockoutLeg1(t, ri, mi, getTeams(), tournamentAdjustments(t))
+    t.winnerId = simulateKnockoutLeg1(
+      t,
+      ri,
+      mi,
+      adjustedTeams(getTeams(), t),
+      tournamentAdjustments(t)
+    )
   }
 
   function simulateLeg2(tournamentId: string, ri: number, mi: number) {
     const t = getT(tournamentId)
     if (!t) return
-    t.winnerId = simulateKnockoutLeg2(t, ri, mi, getTeams(), tournamentAdjustments(t))
+    t.winnerId = simulateKnockoutLeg2(
+      t,
+      ri,
+      mi,
+      adjustedTeams(getTeams(), t),
+      tournamentAdjustments(t)
+    )
   }
 
   function simulateBracketMatch(tournamentId: string, ri: number, mi: number) {
     const t = getT(tournamentId)
     if (!t) return
-    t.winnerId = simulateKnockoutTie(t, ri, mi, getTeams(), tournamentAdjustments(t))
+    t.winnerId = simulateKnockoutTie(
+      t,
+      ri,
+      mi,
+      adjustedTeams(getTeams(), t),
+      tournamentAdjustments(t)
+    )
   }
 
   function simulateRound(tournamentId: string, roundIdx: number) {
     const t = getT(tournamentId)
     if (!t) return
-    t.winnerId = simulateKnockoutRound(t, roundIdx, getTeams(), tournamentAdjustments(t))
+    t.winnerId = simulateKnockoutRound(
+      t,
+      roundIdx,
+      adjustedTeams(getTeams(), t),
+      tournamentAdjustments(t)
+    )
   }
 
   function simulateAll(tournamentId: string) {
     const t = getT(tournamentId)
     if (!t) return
-    t.winnerId = simulateKnockoutAll(t, getTeams(), {
+    t.winnerId = simulateKnockoutAll(t, adjustedTeams(getTeams(), t), {
       adjustments: () => tournamentAdjustments(t),
       stopAfterRound: (next) => hasTieFrom(t, next, t.manager?.teamId),
       onFinished: () => simulateThirdPlace(tournamentId),
