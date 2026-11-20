@@ -558,7 +558,7 @@ export function useCrudActions(
     }
     if (t.thirdPlaceMatch) {
       const m = t.thirdPlaceMatch
-      if (m.homeId && m.awayId && !m.result) return false
+      if (m.homeId && m.awayId && (!m.result || m.leg2Result === null)) return false
     }
     return true && !!t.winnerId
   }

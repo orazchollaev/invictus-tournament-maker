@@ -131,6 +131,18 @@ describe("resetResults", () => {
     expect(t.thirdPlaceMatch!.homeId).toBeNull()
   })
 
+  it("is not finished while a two-legged third-place tie still owes leg 2", () => {
+    const { crud, bracket, third, ids } = setup()
+    const id = crud.create("Cup", ids)
+    third.toggleThirdPlace(id)
+    third.setThirdPlaceLegMode(id, "double")
+    bracket.simulateAll(id)
+    expect(crud.isTournamentFinished(id)).toBe(true)
+
+    third.clearThirdPlaceLeg2Result(id)
+    expect(crud.isTournamentFinished(id)).toBe(false)
+  })
+
   it("keeps byes resolved so the bracket can be played again", () => {
     const { crud, bracket, third, ids } = setup(makeTeams(6))
     const id = crud.create("Cup", ids, true)
