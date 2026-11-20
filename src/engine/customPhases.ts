@@ -958,9 +958,10 @@ function groupPhaseOrder(groups: Group[]): string[] {
 /**
  * A knockout's field ranked by how far each side got: the winner, the beaten
  * finalist, then the losers of each earlier round in bracket order. A team
- * knocked out earlier never outranks one knocked out later.
+ * knocked out earlier never outranks one knocked out later. A played
+ * third-place match decides third and fourth.
  */
-function knockoutPhaseOrder(rounds: Round[]): string[] {
+function knockoutPhaseOrder(rounds: Round[], thirdPlace?: Match): string[] {
   const out: string[] = []
   const seen = new Set<string>()
   const push = (id: string | null) => {
@@ -974,6 +975,10 @@ function knockoutPhaseOrder(rounds: Round[]): string[] {
     const winner = getWinnerId(final)
     push(winner)
     push(getLoserId(final))
+  }
+  if (thirdPlace && getWinnerId(thirdPlace)) {
+    push(getWinnerId(thirdPlace))
+    push(getLoserId(thirdPlace))
   }
   for (let r = rounds.length - 2; r >= 0; r--) {
     for (const match of rounds[r].matches) push(getLoserId(match))
@@ -1010,7 +1015,7 @@ export function phaseStandingIds(phase: TournamentPhase): string[] {
   if (phase.rounds) {
     return phase.config.kind === "knockout" && phase.config.knockout.doubleElim
       ? doubleElimPlacements(phase.rounds)
-      : knockoutPhaseOrder(phase.rounds)
+      : knockoutPhaseOrder(phase.rounds, phase.thirdPlaceMatch)
   }
   return []
 }

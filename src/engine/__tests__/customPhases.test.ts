@@ -28,7 +28,12 @@ import {
   topoOrder,
   validatePhaseGraph,
 } from "../customPhases"
-import { createPhase, createPhaseEdge, createCustomTournament, clonePhaseGraph } from "../phaseFactory"
+import {
+  createPhase,
+  createPhaseEdge,
+  createCustomTournament,
+  clonePhaseGraph,
+} from "../phaseFactory"
 import { simulateKnockoutAll } from "../knockoutOps"
 import { getLoserId, getWinnerId } from "../bracket"
 import { makeTeams } from "./helpers"
@@ -68,10 +73,18 @@ describe("graph shape", () => {
     const cupA = createPhase("knockout", { name: "Cup", teamCount: 4, isFinal: true })
     const cupB = createPhase("knockout", { name: "Plate", teamCount: 4 })
     const phases = [cupA, cupB, table]
-    const edges = [createPhaseEdge(table.id, cupA.id, 1, 4), createPhaseEdge(table.id, cupB.id, 5, 8)]
+    const edges = [
+      createPhaseEdge(table.id, cupA.id, 1, 4),
+      createPhaseEdge(table.id, cupB.id, 5, 8),
+    ]
     const order = topoOrder(phases, edges)
     expect(order?.[0].id).toBe(table.id)
-    expect(order?.slice(1).map((p) => p.id).sort()).toEqual([cupA.id, cupB.id].sort())
+    expect(
+      order
+        ?.slice(1)
+        .map((p) => p.id)
+        .sort()
+    ).toEqual([cupA.id, cupB.id].sort())
   })
 
   it("returns null for a cycle", () => {
@@ -331,7 +344,11 @@ describe("buildPhase", () => {
     const teams = makeTeams(16)
     const phase = createPhase("group", { name: "Groups", teamCount: 16 })
     if (phase.config.kind === "group") phase.config.group.groupCount = 4
-    buildPhase(phase, teams.map((t) => t.id), teams)
+    buildPhase(
+      phase,
+      teams.map((t) => t.id),
+      teams
+    )
 
     expect(phase.status).toBe("active")
     expect(phase.groups).toHaveLength(4)
@@ -348,7 +365,11 @@ describe("buildPhase", () => {
   it("builds a league phase as a full round robin", () => {
     const teams = makeTeams(6)
     const phase = createPhase("league", { name: "Table" })
-    buildPhase(phase, teams.map((t) => t.id), teams)
+    buildPhase(
+      phase,
+      teams.map((t) => t.id),
+      teams
+    )
     expect(phase.league?.matchdays).toHaveLength(5)
     expect(phase.league?.standings).toHaveLength(6)
     expect(phase.groups).toBeUndefined()
@@ -358,7 +379,11 @@ describe("buildPhase", () => {
     const teams = makeTeams(8)
     const phase = createPhase("swiss", { name: "Swiss", teamCount: 8 })
     if (phase.config.kind === "swiss") phase.config.swiss.opponentCount = 4
-    buildPhase(phase, teams.map((t) => t.id), teams)
+    buildPhase(
+      phase,
+      teams.map((t) => t.id),
+      teams
+    )
 
     const played = new Map<string, number>()
     for (const md of phase.league?.matchdays ?? []) {
@@ -373,7 +398,11 @@ describe("buildPhase", () => {
   it("builds a knockout phase sized to the next power of two, spreading byes", () => {
     const teams = makeTeams(6)
     const phase = createPhase("knockout", { name: "Cup", teamCount: 6 })
-    buildPhase(phase, teams.slice(0, 6).map((t) => t.id), teams)
+    buildPhase(
+      phase,
+      teams.slice(0, 6).map((t) => t.id),
+      teams
+    )
 
     expect(phase.rounds).toHaveLength(3) // 8-team bracket: QF, SF, F
     expect(phase.rounds?.[0].matches).toHaveLength(4)
@@ -400,13 +429,38 @@ describe("buildPhase", () => {
     expect(withThird.thirdPlaceMatch).toBeDefined()
   })
 
+  it("ranks third and fourth by the third-place match", () => {
+    const teams = makeTeams(4)
+    const phase = createPhase("knockout", { name: "Cup", teamCount: 4 })
+    if (phase.config.kind === "knockout") phase.config.knockout.hasThirdPlace = true
+    buildPhase(
+      phase,
+      teams.map((t) => t.id),
+      teams
+    )
+    phase.rounds![0].matches.forEach((m) => (m.result = { home: 1, away: 0 }))
+    phase.rounds![1].matches[0].homeId = phase.rounds![0].matches[0].homeId
+    phase.rounds![1].matches[0].awayId = phase.rounds![0].matches[1].homeId
+    phase.rounds![1].matches[0].result = { home: 1, away: 0 }
+    const tp = phase.thirdPlaceMatch!
+    tp.homeId = phase.rounds![0].matches[0].awayId
+    tp.awayId = phase.rounds![0].matches[1].awayId
+    tp.result = { home: 0, away: 3 }
+
+    expect(phaseStandingIds(phase).slice(2)).toEqual([tp.awayId, tp.homeId])
+  })
+
   it("marks double-leg ties when the knockout config says so", () => {
     const teams = makeTeams(4)
     const phase = createPhase("knockout", { name: "Cup", teamCount: 4 })
     if (phase.config.kind === "knockout") {
       phase.config.knockout.roundLegModes = { semifinal: "double" }
     }
-    buildPhase(phase, teams.map((t) => t.id), teams)
+    buildPhase(
+      phase,
+      teams.map((t) => t.id),
+      teams
+    )
     expect(phase.rounds?.[0].matches.every((m) => m.leg2Result === null)).toBe(true)
     expect(phase.rounds?.[1].matches.every((m) => m.leg2Result === undefined)).toBe(true)
   })
@@ -465,7 +519,11 @@ describe("buildPhase", () => {
   it("resetPhase empties a built phase back to pending", () => {
     const teams = makeTeams(6)
     const phase = createPhase("league", { name: "Table" })
-    buildPhase(phase, teams.map((t) => t.id), teams)
+    buildPhase(
+      phase,
+      teams.map((t) => t.id),
+      teams
+    )
     resetPhase(phase)
     expect(phase.status).toBe("pending")
     expect(phase.teamIds).toEqual([])
@@ -478,7 +536,11 @@ describe("phaseStandingIds", () => {
     const teams = makeTeams(8)
     const phase = createPhase("group", { name: "Groups", teamCount: 8 })
     if (phase.config.kind === "group") phase.config.group.groupCount = 2
-    buildPhase(phase, teams.map((t) => t.id), teams)
+    buildPhase(
+      phase,
+      teams.map((t) => t.id),
+      teams
+    )
 
     // Strongest team always wins, so each group's table follows power order.
     const byId = new Map(teams.map((t) => [t.id, t]))
@@ -503,7 +565,11 @@ describe("phaseStandingIds", () => {
   it("ranks a league phase by its table", () => {
     const teams = makeTeams(4)
     const phase = createPhase("league", { name: "Table" })
-    buildPhase(phase, teams.map((t) => t.id), teams)
+    buildPhase(
+      phase,
+      teams.map((t) => t.id),
+      teams
+    )
     const byId = new Map(teams.map((t) => [t.id, t]))
     for (const md of phase.league!.matchdays) {
       for (const m of md.matches) {
@@ -519,7 +585,11 @@ describe("phaseStandingIds", () => {
   it("ranks a knockout by how far each side got", () => {
     const teams = makeTeams(4)
     const phase = createPhase("knockout", { name: "Cup", teamCount: 4 })
-    buildPhase(phase, teams.map((t) => t.id), teams)
+    buildPhase(
+      phase,
+      teams.map((t) => t.id),
+      teams
+    )
     simulateKnockoutAll(phase as unknown as { rounds: NonNullable<typeof phase.rounds> }, teams, {})
 
     const order = phaseStandingIds(phase)
@@ -670,7 +740,11 @@ describe("resolvePhaseQualifiers", () => {
   function playedTable(): TournamentPhase {
     const teams = makeTeams(8)
     const phase = createPhase("league", { name: "Table" })
-    buildPhase(phase, teams.map((t) => t.id), teams)
+    buildPhase(
+      phase,
+      teams.map((t) => t.id),
+      teams
+    )
     const byId = new Map(teams.map((t) => [t.id, t]))
     for (const md of phase.league!.matchdays) {
       for (const m of md.matches) {
@@ -685,7 +759,10 @@ describe("resolvePhaseQualifiers", () => {
 
   it("takes the named inclusive slice of the table", () => {
     const phase = playedTable()
-    expect(resolvePhaseQualifiers(phase, createPhaseEdge(phase.id, "x", 1, 2))).toEqual(["t1", "t2"])
+    expect(resolvePhaseQualifiers(phase, createPhaseEdge(phase.id, "x", 1, 2))).toEqual([
+      "t1",
+      "t2",
+    ])
     expect(resolvePhaseQualifiers(phase, createPhaseEdge(phase.id, "x", 3, 3))).toEqual(["t3"])
   })
 
@@ -770,9 +847,15 @@ describe("advancing the graph", () => {
       phaseEdges: edges,
     })!
 
-    playPhase(t.phases!.find((p) => p.id === table.id)!, teams)
+    playPhase(
+      t.phases!.find((p) => p.id === table.id)!,
+      teams
+    )
     expect(seedPhaseFrom(t, mid.id, teams)).toBe(true)
-    playPhase(t.phases!.find((p) => p.id === mid.id)!, teams)
+    playPhase(
+      t.phases!.find((p) => p.id === mid.id)!,
+      teams
+    )
 
     expect(seedPhaseFrom(t, cup.id, teams)).toBe(true)
     const cupPhase = t.phases!.find((p) => p.id === cup.id)!
@@ -785,15 +868,24 @@ describe("advancing the graph", () => {
     const { teams, phases, edges, group, league, cup } = chain(16)
     const t = createCustomTournament("Custom", teams, { phases, phaseEdges: edges })!
 
-    playPhase(t.phases!.find((p) => p.id === group.id)!, teams)
+    playPhase(
+      t.phases!.find((p) => p.id === group.id)!,
+      teams
+    )
     expect(customWinnerId(t)).toBeNull()
     seedPhaseFrom(t, league.id, teams)
-    playPhase(t.phases!.find((p) => p.id === league.id)!, teams)
+    playPhase(
+      t.phases!.find((p) => p.id === league.id)!,
+      teams
+    )
     expect(customWinnerId(t)).toBeNull()
     expect(isCustomFinished(t)).toBe(false)
 
     seedPhaseFrom(t, cup.id, teams)
-    playPhase(t.phases!.find((p) => p.id === cup.id)!, teams)
+    playPhase(
+      t.phases!.find((p) => p.id === cup.id)!,
+      teams
+    )
 
     const winner = customWinnerId(t)
     expect(winner).toBeTruthy()
@@ -816,7 +908,10 @@ describe("advancing the graph", () => {
 
     for (const id of [group.id, league.id, cup.id]) {
       if (id !== group.id) expect(seedPhaseFrom(t, id, teams)).toBe(true)
-      playPhase(t.phases!.find((p) => p.id === id)!, teams)
+      playPhase(
+        t.phases!.find((p) => p.id === id)!,
+        teams
+      )
     }
 
     expect(t.phases!.every((p) => isPhaseComplete(p))).toBe(true)
@@ -1028,9 +1123,7 @@ describe("phaseDestinations", () => {
     })!
 
     const destinations = phaseDestinations(t, table.id)
-    expect(
-      destinations.map((d) => [d.fromRank, d.toRank, d.target.name])
-    ).toEqual([
+    expect(destinations.map((d) => [d.fromRank, d.toRank, d.target.name])).toEqual([
       [1, 4, "Cup"],
       [5, 8, "Plate"],
     ])
@@ -1142,7 +1235,11 @@ describe("phaseOfMatch", () => {
 
     // A knockout phase that has been built is found the same way.
     const cupPhase = t.phases!.find((p) => p.id === cup.id)!
-    buildPhase(cupPhase, teams.slice(0, 4).map((x) => x.id), teams)
+    buildPhase(
+      cupPhase,
+      teams.slice(0, 4).map((x) => x.id),
+      teams
+    )
     expect(phaseOfMatch(t, cupPhase.rounds![0].matches[0].id)?.id).toBe(cup.id)
     expect(phaseOfMatch(t, "nope")).toBeUndefined()
   })
