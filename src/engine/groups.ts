@@ -77,45 +77,53 @@ function sortStandings(
   }
 }
 
-// ─── Round-robin fixture builder (circle method) ────────────────
+// ─── Round-robin fixture builder (circle method, Berger venues) ─
 // Groups matches by round so no team plays twice in the same round.
-// Home/away alternates per pair to balance home games (±1 over the season).
-// legs=N repeats the fixture N times, alternating direction each leg.
+//
+// Venues follow the Berger tables: the fixed team alternates home and away
+// round by round, and every other pairing gives home to the same side of the
+// circle, so each team alternates too, with at most one home-home or away-away
+// pair over a leg. With an odd count the bye is the fixed slot, so whoever
+// rests simply breaks the rhythm instead of creating a streak. (Assigning venues
+// by index parity only balanced the totals: a team could go 10 rounds away.)
+//
+// legs=N repeats the rounds N times, reversing venues on every odd leg. Each leg
+// starts one round later than the one before, so the turn of a leg neither puts
+// a team on three straight homes or aways nor replays a pairing back to back.
 export function buildGroupFixture(teamIds: string[], legs = 1): GroupMatch[] {
   const n = teamIds.length
   if (n < 2) return []
 
   const teams = [...teamIds]
-  if (teams.length % 2 !== 0) teams.push("") // phantom bye for odd counts
+  if (teams.length % 2 !== 0) teams.unshift("") // phantom bye for odd counts
   const size = teams.length
   const fixed = teams[0]
   const rotating = teams.slice(1)
-  const posMap = new Map(teamIds.map((id, i) => [id, i]))
 
-  // Build one set of round-robin pairs with home/away assigned
-  const basePairs: Array<[string, string]> = []
+  // One leg of rounds, each a list of [home, away] pairs.
+  const rounds: Array<Array<[string, string]>> = []
   for (let r = 0; r < size - 1; r++) {
     const circle = [fixed, ...rotating]
+    const round: Array<[string, string]> = []
     for (let i = 0; i < size / 2; i++) {
       const a = circle[i]
       const b = circle[size - 1 - i]
       if (!a || !b) continue
-      const posA = posMap.get(a) ?? 0
-      const posB = posMap.get(b) ?? 0
-      const sum = posA + posB
-      // Even sum → lower index is home; odd sum → higher index is home
-      const aIsHome = sum % 2 === 0 ? posA < posB : posA > posB
-      basePairs.push([aIsHome ? a : b, aIsHome ? b : a])
+      const aIsHome = i === 0 ? r % 2 === 0 : i % 2 === 1
+      round.push(aIsHome ? [a, b] : [b, a])
     }
+    rounds.push(round)
     rotating.unshift(rotating.pop()!)
   }
 
   const matches: GroupMatch[] = []
   for (let leg = 0; leg < legs; leg++) {
-    for (const [home, away] of basePairs) {
-      // Even legs: original direction; odd legs: reversed
-      const [h, a] = leg % 2 === 0 ? [home, away] : [away, home]
-      matches.push({ id: uid(), homeId: h, awayId: a, result: null })
+    const shift = leg % rounds.length
+    for (const round of [...rounds.slice(shift), ...rounds.slice(0, shift)]) {
+      for (const [home, away] of round) {
+        const [h, a] = leg % 2 === 0 ? [home, away] : [away, home]
+        matches.push({ id: uid(), homeId: h, awayId: a, result: null })
+      }
     }
   }
   return matches

@@ -87,6 +87,51 @@ describe("buildGroupFixture", () => {
     expect(buildGroupFixture([])).toEqual([])
     expect(buildGroupFixture(["a"])).toEqual([])
   })
+
+  /** Each team's venues in round order, "H"/"A", skipping the rounds it rests. */
+  function venues(ids: string[], legs: number): string[] {
+    const matches = buildGroupFixture(ids, legs)
+    const perRound = Math.floor(ids.length / 2)
+    const seq = ids.map(() => "")
+    for (let r = 0; r < matches.length; r += perRound) {
+      for (const m of matches.slice(r, r + perRound)) {
+        seq[ids.indexOf(m.homeId)] += "H"
+        seq[ids.indexOf(m.awayId)] += "A"
+      }
+    }
+    return seq
+  }
+
+  it("alternates venues: never three home or away games in a row", () => {
+    for (let n = 3; n <= 20; n++) {
+      const ids = Array.from({ length: n }, (_, i) => `t${i}`)
+      for (let legs = 1; legs <= 4; legs++) {
+        for (const seq of venues(ids, legs)) {
+          expect(seq, `${n} teams, ${legs} legs: ${seq}`).not.toMatch(/HHH|AAA/)
+        }
+      }
+    }
+  })
+
+  it("balances home games: within one per leg, equal over two legs", () => {
+    for (let n = 3; n <= 20; n++) {
+      const ids = Array.from({ length: n }, (_, i) => `t${i}`)
+      const homes = (legs: number) => venues(ids, legs).map((s) => s.split("H").length - 1)
+      const one = homes(1)
+      expect(Math.max(...one) - Math.min(...one)).toBeLessThanOrEqual(1)
+      expect(new Set(homes(2)).size).toBe(1)
+    }
+  })
+
+  it("never replays a pairing in back-to-back rounds across legs", () => {
+    const ids = ["a", "b", "c", "d", "e", "f"]
+    const matches = buildGroupFixture(ids, 4)
+    const key = (m: { homeId: string; awayId: string }) => [m.homeId, m.awayId].sort().join("|")
+    for (let r = 3; r < matches.length; r += 3) {
+      const prev = new Set(matches.slice(r - 3, r).map(key))
+      for (const m of matches.slice(r, r + 3)) expect(prev.has(key(m))).toBe(false)
+    }
+  })
 })
 
 describe("recalcStandings", () => {
