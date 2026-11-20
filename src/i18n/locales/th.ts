@@ -1,4 +1,20 @@
 export default {
+  promotion: {
+    up: "เลื่อนชั้น",
+    down: "ตกชั้น",
+    playoffUp: "เลื่อนชั้นผ่านเพลย์ออฟ",
+    playoffTitle: "เพลย์ออฟเลื่อนชั้น",
+    playoffPending: "อันดับ {from}–{to} จะชิงโควตาเลื่อนชั้นเพิ่มอีกหนึ่งที่เมื่อดิวิชันจบ",
+    playoffShort: "เพลย์ออฟ",
+    seasonTitle: "ฤดูกาลใหม่ — {name}",
+    relegationTitle: "ตกชั้น",
+    relegated: "ทีมที่ตกชั้น",
+    comingUp: "ทีมที่ขึ้นมา",
+    strongest: "แข็งแกร่งที่สุด",
+    random: "สุ่ม",
+    pickTeam: "เลือกทีม",
+    notEnoughTeams: "ทีมนอกทัวร์นาเมนต์ไม่พอสำหรับทุกตำแหน่ง",
+  },
   drawCeremony: {
     potLabel: "โถ {n}",
     potSingle: "โถ",
@@ -555,7 +571,6 @@ export default {
     previewSelected: "เลือกแล้ว {n}/{total} ทีม",
     previewSearch: "ค้นหาทีม",
     previewPlayers: "นักเตะ {n} คน",
-    downloadConfirm: 'เพิ่ม "{name}" ลงในทีมของคุณ?',
     downloaded: 'เพิ่ม "{name}" ลงในทีมของคุณแล้ว',
     invalidDataset: "ชุดข้อมูลนี้เสียหายและไม่สามารถโหลดได้",
     networkError: "เกิดข้อผิดพลาด ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
@@ -617,11 +632,6 @@ export default {
       title: "กฎตารางคะแนนเริ่มต้น",
       tiebreaker: {
         label: "เกณฑ์ตัดสินคะแนนเท่ากัน",
-        desc: "สิ่งที่ใช้แยกทีมที่มีคะแนนเท่ากัน — ใช้ได้ทั้งรอบแบ่งกลุ่มและตารางลีก {h2h} — ผลการแข่งขันระหว่างทีมที่เสมอกันก่อน · {goalDiff} — ผลต่างประตูรวมก่อน",
-        h2h: "พบกันเอง",
-        goalDiff: "ผลต่างประตู",
-        h2hShort: "พบกันเอง",
-        goalDiffShort: "ผลต่างประตู",
       },
     },
     matchDefaults: {
@@ -1052,6 +1062,8 @@ export default {
         qualifiersPerGroup: "ผ่านเข้ารอบต่อกลุ่ม",
         wildcards: "ไวลด์การ์ด",
         wildcardsHint: "ทีมที่ดีที่สุดจากทีมที่จบต่ำลงมาหนึ่งอันดับ",
+        relegation: "ตกชั้นเมื่อจบฤดูกาล",
+        relegationHint: "ทีมท้ายตารางออกไป คุณเลือกทีมที่มาแทนในฤดูกาลใหม่",
         advancing: "{count} ทีมผ่านเข้ารอบ",
         rounds: "จำนวนรอบ",
         roundsHint: "แต่ละรอบจะลดจำนวนทีมลงครึ่งหนึ่ง",
@@ -1207,6 +1219,10 @@ export default {
       divisions: "{n} ดิวิชัน",
       promotionRelegation: "เลื่อนชั้น/ตกชั้น",
       teamsSwap: "ทีมสลับกันระหว่างระดับที่ติดกัน",
+      promotionPlayoff: "เพลย์ออฟเลื่อนชั้น",
+      promotionPlayoffOff: "ปิด",
+      promotionPlayoffHint:
+        "อันดับถัดจากโควตาเลื่อนชั้นตรงจะแข่งแบบแพ้คัดออก ผู้ชนะได้เลื่อนชั้นด้วย",
       playoff: {
         enable: "เพิ่มรอบเพลย์ออฟ",
         hint: "ทีมอันดับต้นผ่านเข้ารอบเพลย์ออฟน็อกเอาต์หลังฤดูกาลปกติ",
@@ -1350,9 +1366,6 @@ export default {
         },
       },
       tiebreaker: {
-        method: "วิธีการ",
-        h2h: "พบกันเอง",
-        goalDiff: "ผลต่างประตู",
         criteria: {
           points: "คะแนน",
           h2h: "ผลการพบกัน",

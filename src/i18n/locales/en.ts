@@ -626,11 +626,6 @@
       title: "Default Table Rules",
       tiebreaker: {
         label: "Tiebreaker",
-        desc: "What separates teams level on points — applies to both group stage and league tables. {h2h} — results between tied teams first · {goalDiff} — overall GD first",
-        h2h: "Head-to-head",
-        goalDiff: "Goal difference",
-        h2hShort: "H2H",
-        goalDiffShort: "Goal diff",
       },
     },
     matchDefaults: {
@@ -1370,9 +1365,6 @@
         },
       },
       tiebreaker: {
-        method: "Method",
-        h2h: "H2H",
-        goalDiff: "Goal diff",
         criteria: {
           points: "Points",
           h2h: "Head-to-head",

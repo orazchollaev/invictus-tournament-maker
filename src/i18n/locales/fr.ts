@@ -1,4 +1,21 @@
 export default {
+  promotion: {
+    up: "Monte",
+    down: "Descend",
+    playoffUp: "Monte via les barrages",
+    playoffTitle: "Barrages d’accession",
+    playoffPending:
+      "Les places {from} à {to} se disputent une montée de plus une fois la division terminée.",
+    playoffShort: "Barrages",
+    seasonTitle: "Nouvelle saison — {name}",
+    relegationTitle: "Relégation",
+    relegated: "Relégués",
+    comingUp: "Promus",
+    strongest: "Les plus forts",
+    random: "Au hasard",
+    pickTeam: "Choisir une équipe",
+    notEnoughTeams: "Pas assez d’équipes hors du tournoi pour remplir toutes les places.",
+  },
   drawCeremony: {
     potLabel: "Chapeau {n}",
     potSingle: "Chapeau",
@@ -559,7 +576,6 @@ export default {
     previewSelected: "{n}/{total} équipes sélectionnées",
     previewSearch: "Rechercher des équipes",
     previewPlayers: "{n} joueurs",
-    downloadConfirm: "Ajouter « {name} » à vos équipes ?",
     downloaded: "« {name} » a été ajouté à vos équipes.",
     invalidDataset: "Ce jeu de données est endommagé et ne peut pas être chargé.",
     networkError: "Une erreur s’est produite. Vérifiez votre connexion et réessayez.",
@@ -622,11 +638,6 @@ export default {
       title: "Règles de classement par défaut",
       tiebreaker: {
         label: "Règle de départage",
-        desc: "Ce qui départage les équipes à égalité de points — s'applique aux groupes comme aux classements de championnat. {h2h} — résultats entre équipes à égalité en premier · {goalDiff} — différence de buts globale en premier",
-        h2h: "Confrontations directes",
-        goalDiff: "Différence de buts",
-        h2hShort: "Conf. dir.",
-        goalDiffShort: "Diff. buts",
       },
     },
     matchDefaults: {
@@ -1065,6 +1076,9 @@ export default {
         qualifiersPerGroup: "Qualifiés par groupe",
         wildcards: "Repêchés",
         wildcardsHint: "Les meilleures équipes terminant une place en dessous",
+        relegation: "Relégué en fin de saison",
+        relegationHint:
+          "Les derniers partent ; vous choisissez qui les remplace la saison suivante",
         advancing: "{count} équipes se qualifient",
         rounds: "Tours",
         roundsHint: "Chaque tour divise le tableau par deux",
@@ -1227,6 +1241,10 @@ export default {
       divisions: "{n} divisions",
       promotionRelegation: "Promotion / Relégation",
       teamsSwap: "les équipes s'échangent entre niveaux adjacents",
+      promotionPlayoff: "Barrages d’accession",
+      promotionPlayoffOff: "Non",
+      promotionPlayoffHint:
+        "Les places juste sous la montée directe jouent à élimination — le vainqueur monte aussi",
       playoff: {
         enable: "Ajouter une phase de barrages",
         hint: "Les meilleures équipes se qualifient pour des barrages à élimination après la saison régulière.",
@@ -1377,9 +1395,6 @@ export default {
         },
       },
       tiebreaker: {
-        method: "Méthode",
-        h2h: "Conf. dir.",
-        goalDiff: "Diff. buts",
         criteria: {
           points: "Points",
           h2h: "Confrontations directes",

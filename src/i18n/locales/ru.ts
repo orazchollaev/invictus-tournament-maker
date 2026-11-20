@@ -1,4 +1,21 @@
 export default {
+  promotion: {
+    up: "Вверх",
+    down: "Вниз",
+    playoffUp: "Вверх через плей-офф",
+    playoffTitle: "Плей-офф за повышение",
+    playoffPending:
+      "Места {from}–{to} разыграют ещё одну путёвку наверх, когда дивизион завершится.",
+    playoffShort: "Плей-офф",
+    seasonTitle: "Новый сезон — {name}",
+    relegationTitle: "Вылет",
+    relegated: "Выбывают",
+    comingUp: "Приходят",
+    strongest: "Сильнейшие",
+    random: "Случайно",
+    pickTeam: "Выберите команду",
+    notEnoughTeams: "Не хватает команд вне турнира, чтобы заполнить все места.",
+  },
   drawCeremony: {
     potLabel: "Корзина {n}",
     potSingle: "Корзина",
@@ -560,7 +577,6 @@ export default {
     previewSelected: "Выбрано команд: {n}/{total}",
     previewSearch: "Поиск команд",
     previewPlayers: "Игроков: {n}",
-    downloadConfirm: "Добавить «{name}» к вашим командам?",
     downloaded: "«{name}» добавлен к вашим командам.",
     invalidDataset: "Этот набор данных повреждён и не может быть загружен.",
     networkError: "Что-то пошло не так. Проверьте подключение и попробуйте снова.",
@@ -623,11 +639,6 @@ export default {
       title: "Правила таблицы по умолчанию",
       tiebreaker: {
         label: "Дополнительные показатели",
-        desc: "Что разделяет команды при равных очках — применяется к групповому этапу и лиговым таблицам. {h2h} — личные встречи первыми · {goalDiff} — общая разница голов первой",
-        h2h: "Личные встречи",
-        goalDiff: "Разница голов",
-        h2hShort: "Личные",
-        goalDiffShort: "Разн. голов",
       },
     },
     matchDefaults: {
@@ -1062,6 +1073,8 @@ export default {
         qualifiersPerGroup: "Выходят из группы",
         wildcards: "Уайлд-кард",
         wildcardsHint: "Лучшие из команд, занявших место ниже",
+        relegation: "Вылет по итогам сезона",
+        relegationHint: "Последние команды выбывают; вы выбираете, кто заменит их в новом сезоне",
         advancing: "Проходят дальше: {count}",
         rounds: "Раунды",
         roundsHint: "Каждый раунд вдвое сокращает число участников",
@@ -1223,6 +1236,10 @@ export default {
       divisions: "{n} дивизиона",
       promotionRelegation: "Повышение / Вылет",
       teamsSwap: "команды меняются между соседними дивизионами",
+      promotionPlayoff: "Плей-офф за повышение",
+      promotionPlayoffOff: "Выкл.",
+      promotionPlayoffHint:
+        "Места сразу за прямым повышением играют на выбывание — победитель тоже поднимается",
       playoff: {
         enable: "Добавить стадию плей-офф",
         hint: "Лучшие команды выходят в плей-офф на выбывание после регулярного сезона.",
@@ -1366,9 +1383,6 @@ export default {
         },
       },
       tiebreaker: {
-        method: "Метод",
-        h2h: "Личные встречи",
-        goalDiff: "Разница мячей",
         criteria: {
           points: "Очки",
           h2h: "Личные встречи",

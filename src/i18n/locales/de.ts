@@ -1,4 +1,21 @@
 export default {
+  promotion: {
+    up: "Aufstieg",
+    down: "Abstieg",
+    playoffUp: "Aufstieg über Relegation",
+    playoffTitle: "Aufstiegsrelegation",
+    playoffPending:
+      "Die Plätze {from}–{to} spielen nach Saisonende um einen weiteren Aufstiegsplatz.",
+    playoffShort: "Relegation",
+    seasonTitle: "Neue Saison — {name}",
+    relegationTitle: "Abstieg",
+    relegated: "Abgestiegen",
+    comingUp: "Steigen auf",
+    strongest: "Stärkste",
+    random: "Zufällig",
+    pickTeam: "Team wählen",
+    notEnoughTeams: "Nicht genug Teams außerhalb des Turniers, um alle Plätze zu füllen.",
+  },
   drawCeremony: {
     potLabel: "Topf {n}",
     potSingle: "Topf",
@@ -560,7 +577,6 @@ export default {
     previewSelected: "{n}/{total} Teams ausgewählt",
     previewSearch: "Teams suchen",
     previewPlayers: "{n} Spieler",
-    downloadConfirm: "„{name}“ zu deinen Teams hinzufügen?",
     downloaded: "„{name}“ wurde zu deinen Teams hinzugefügt.",
     invalidDataset: "Dieser Datensatz ist beschädigt und kann nicht geladen werden.",
     networkError: "Etwas ist schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.",
@@ -623,11 +639,6 @@ export default {
       title: "Standard-Tabellenregeln",
       tiebreaker: {
         label: "Tie-Break-Regel",
-        desc: "Was Teams mit gleicher Punktzahl trennt — gilt sowohl für die Gruppenphase als auch für Ligatabellen. {h2h} — zuerst Ergebnisse zwischen den punktgleichen Teams · {goalDiff} — zuerst die Gesamttordifferenz",
-        h2h: "Direkter Vergleich",
-        goalDiff: "Tordifferenz",
-        h2hShort: "DV",
-        goalDiffShort: "Tordiff.",
       },
     },
     matchDefaults: {
@@ -1066,6 +1077,8 @@ export default {
         qualifiersPerGroup: "Weiter pro Gruppe",
         wildcards: "Wildcards",
         wildcardsHint: "Die besten Teams, die einen Platz darunter landen",
+        relegation: "Steigt am Saisonende ab",
+        relegationHint: "Die letzten Teams gehen; du wählst, wer sie in der neuen Saison ersetzt",
         advancing: "{count} Teams kommen weiter",
         rounds: "Runden",
         roundsHint: "Jede Runde halbiert das Feld",
@@ -1226,6 +1239,10 @@ export default {
       divisions: "{n} Divisionen",
       promotionRelegation: "Auf- und Abstieg",
       teamsSwap: "Teams tauschen zwischen benachbarten Ebenen",
+      promotionPlayoff: "Aufstiegsrelegation",
+      promotionPlayoffOff: "Aus",
+      promotionPlayoffHint:
+        "Die Plätze direkt hinter den direkten Aufstiegsplätzen spielen K.-o. — der Sieger steigt ebenfalls auf",
       playoff: {
         enable: "Playoff-Phase hinzufügen",
         hint: "Die besten Teams qualifizieren sich nach der regulären Saison für ein K.-o.-Playoff.",
@@ -1374,9 +1391,6 @@ export default {
         },
       },
       tiebreaker: {
-        method: "Methode",
-        h2h: "DV",
-        goalDiff: "Tordiff.",
         criteria: {
           points: "Punkte",
           h2h: "Direkter Vergleich",

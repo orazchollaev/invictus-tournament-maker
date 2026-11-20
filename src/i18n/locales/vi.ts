@@ -1,4 +1,20 @@
 export default {
+  promotion: {
+    up: "Lên hạng",
+    down: "Xuống hạng",
+    playoffUp: "Lên hạng qua play-off",
+    playoffTitle: "Play-off thăng hạng",
+    playoffPending: "Các vị trí {from}–{to} tranh thêm một suất thăng hạng khi hạng đấu kết thúc.",
+    playoffShort: "Play-off",
+    seasonTitle: "Mùa mới — {name}",
+    relegationTitle: "Xuống hạng",
+    relegated: "Bị xuống hạng",
+    comingUp: "Lên hạng",
+    strongest: "Mạnh nhất",
+    random: "Ngẫu nhiên",
+    pickTeam: "Chọn đội",
+    notEnoughTeams: "Không đủ đội ngoài giải để lấp mọi vị trí.",
+  },
   drawCeremony: {
     potLabel: "Nhóm {n}",
     potSingle: "Nhóm",
@@ -558,7 +574,6 @@ export default {
     previewSelected: "Đã chọn {n}/{total} đội",
     previewSearch: "Tìm đội",
     previewPlayers: "{n} cầu thủ",
-    downloadConfirm: 'Thêm "{name}" vào danh sách đội của bạn?',
     downloaded: 'Đã thêm "{name}" vào danh sách đội của bạn.',
     invalidDataset: "Bộ dữ liệu này bị hỏng và không thể tải.",
     networkError: "Đã xảy ra lỗi. Hãy kiểm tra kết nối và thử lại.",
@@ -620,11 +635,6 @@ export default {
       title: "Luật bảng mặc định",
       tiebreaker: {
         label: "Tiêu chí phụ",
-        desc: "Tiêu chí phân hạng các đội bằng điểm — áp dụng cho cả vòng bảng và bảng league. {h2h} — ưu tiên kết quả đối đầu · {goalDiff} — ưu tiên hiệu số tổng thể",
-        h2h: "Đối đầu",
-        goalDiff: "Hiệu số bàn thắng",
-        h2hShort: "Đối đầu",
-        goalDiffShort: "Hiệu số",
       },
     },
     matchDefaults: {
@@ -1057,6 +1067,8 @@ export default {
         qualifiersPerGroup: "Đi tiếp mỗi bảng",
         wildcards: "Suất đặc cách",
         wildcardsHint: "Các đội tốt nhất trong số đội xếp ngay dưới một bậc",
+        relegation: "Xuống hạng cuối mùa",
+        relegationHint: "Các đội cuối bảng rời đi; bạn chọn đội thay thế ở mùa mới",
         advancing: "{count} đội đi tiếp",
         rounds: "Số vòng",
         roundsHint: "Mỗi vòng giảm một nửa số đội",
@@ -1216,6 +1228,10 @@ export default {
       divisions: "{n} hạng đấu",
       promotionRelegation: "Thăng hạng / Xuống hạng",
       teamsSwap: "các đội đổi chỗ giữa các hạng liền kề",
+      promotionPlayoff: "Play-off thăng hạng",
+      promotionPlayoffOff: "Tắt",
+      promotionPlayoffHint:
+        "Các vị trí ngay dưới suất lên hạng trực tiếp đá loại trực tiếp — đội thắng cũng được lên hạng",
       playoff: {
         enable: "Thêm vòng play-off",
         hint: "Các đội đứng đầu đủ điều kiện vào play-off loại trực tiếp sau mùa giải chính.",
@@ -1359,9 +1375,6 @@ export default {
         },
       },
       tiebreaker: {
-        method: "Phương thức",
-        h2h: "Đối đầu",
-        goalDiff: "Hiệu số",
         criteria: {
           points: "Điểm",
           h2h: "Đối đầu",

@@ -1,4 +1,20 @@
 export default {
+  promotion: {
+    up: "昇格",
+    down: "降格",
+    playoffUp: "プレーオフで昇格",
+    playoffTitle: "昇格プレーオフ",
+    playoffPending: "ディビジョン終了後、{from}〜{to}位がもう1枠の昇格を争います。",
+    playoffShort: "プレーオフ",
+    seasonTitle: "新シーズン — {name}",
+    relegationTitle: "降格",
+    relegated: "降格チーム",
+    comingUp: "昇格チーム",
+    strongest: "強い順",
+    random: "ランダム",
+    pickTeam: "チームを選択",
+    notEnoughTeams: "すべての枠を埋めるだけの大会外チームがありません。",
+  },
   drawCeremony: {
     potLabel: "ポット{n}",
     potSingle: "ポット",
@@ -557,7 +573,6 @@ export default {
     previewSelected: "{n}/{total} チームを選択中",
     previewSearch: "チームを検索",
     previewPlayers: "選手 {n} 人",
-    downloadConfirm: "「{name}」をチームに追加しますか？",
     downloaded: "「{name}」をチームに追加しました。",
     invalidDataset: "このデータセットは破損しているため読み込めません。",
     networkError: "問題が発生しました。接続を確認して再試行してください。",
@@ -620,11 +635,6 @@ export default {
       title: "デフォルトの順位決定ルール",
       tiebreaker: {
         label: "タイブレーク（順位決定方法）",
-        desc: "勝ち点が並んだ場合の順位決定方法 — グループステージとリーグ戦の両方に適用されます。{h2h} — 並んだチーム間の直接対決の結果を優先 · {goalDiff} — 全体の得失点差を優先",
-        h2h: "直接対決 (H2H)",
-        goalDiff: "得失点差",
-        h2hShort: "直接対決",
-        goalDiffShort: "得失点差",
       },
     },
     matchDefaults: {
@@ -1055,6 +1065,8 @@ export default {
         qualifiersPerGroup: "各グループの突破数",
         wildcards: "ワイルドカード",
         wildcardsHint: "1つ下の順位で終えたチームの中の上位",
+        relegation: "シーズン終了時に降格",
+        relegationHint: "下位チームは去り、新シーズンの代わりはあなたが選びます",
         advancing: "{count}チームが勝ち上がり",
         rounds: "ラウンド数",
         roundsHint: "ラウンドごとにチーム数が半分になります",
@@ -1214,6 +1226,9 @@ export default {
       divisions: "{n} ディビジョン",
       promotionRelegation: "昇格 / 降格",
       teamsSwap: "隣接する階層間で入れ替わるチーム数",
+      promotionPlayoff: "昇格プレーオフ",
+      promotionPlayoffOff: "オフ",
+      promotionPlayoffHint: "自動昇格のすぐ下の順位がノックアウトで戦い、勝者も昇格します",
       playoff: {
         enable: "プレーオフステージを追加",
         hint: "レギュラーシーズン終了後、上位チームがノックアウト方式のプレーオフに進出します。",
@@ -1359,9 +1374,6 @@ export default {
         },
       },
       tiebreaker: {
-        method: "方法",
-        h2h: "直接対決 (H2H)",
-        goalDiff: "得失点差",
         criteria: {
           points: "勝点",
           h2h: "直接対決",

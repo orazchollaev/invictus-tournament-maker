@@ -1,4 +1,20 @@
 export default {
+  promotion: {
+    up: "صعود",
+    down: "هبوط",
+    playoffUp: "صعود عبر الملحق",
+    playoffTitle: "ملحق الصعود",
+    playoffPending: "تتنافس المراكز {from}–{to} على مقعد صعود إضافي بعد انتهاء الدرجة.",
+    playoffShort: "الملحق",
+    seasonTitle: "موسم جديد — {name}",
+    relegationTitle: "الهبوط",
+    relegated: "الهابطون",
+    comingUp: "الصاعدون",
+    strongest: "الأقوى",
+    random: "عشوائي",
+    pickTeam: "اختر فريقًا",
+    notEnoughTeams: "لا توجد فرق كافية خارج البطولة لملء كل المراكز.",
+  },
   drawCeremony: {
     potLabel: "التصنيف {n}",
     potSingle: "التصنيف",
@@ -556,7 +572,6 @@ export default {
     previewSelected: "تم اختيار {n}/{total} من الفرق",
     previewSearch: "ابحث عن الفرق",
     previewPlayers: "{n} لاعبًا",
-    downloadConfirm: 'إضافة "{name}" إلى فرقك؟',
     downloaded: 'تمت إضافة "{name}" إلى فرقك.',
     invalidDataset: "مجموعة البيانات هذه تالفة ولا يمكن تحميلها.",
     networkError: "حدث خطأ ما. تحقق من اتصالك وحاول مرة أخرى.",
@@ -618,11 +633,6 @@ export default {
       title: "قواعد الجدول الافتراضية",
       tiebreaker: {
         label: "كسر التعادل",
-        desc: "ما الذي يفصل بين الفرق المتساوية في النقاط — ينطبق على مرحلة المجموعات وجداول الدوري. {h2h} — نتائج المواجهات المباشرة أولاً · {goalDiff} — فارق الأهداف العام أولاً",
-        h2h: "المواجهة المباشرة",
-        goalDiff: "فارق الأهداف",
-        h2hShort: "مواجهة",
-        goalDiffShort: "فارق أهداف",
       },
     },
     matchDefaults: {
@@ -1049,6 +1059,8 @@ export default {
         qualifiersPerGroup: "المتأهلون من كل مجموعة",
         wildcards: "البطاقات الحرة",
         wildcardsHint: "أفضل الفرق التي أنهت بمركز واحد أدنى",
+        relegation: "يهبط في نهاية الموسم",
+        relegationHint: "تغادر الفرق الأخيرة؛ وتختار أنت من يحل محلها في الموسم الجديد",
         advancing: "{count} فرق تتأهل",
         rounds: "الأدوار",
         roundsHint: "كل دور يقلّص عدد الفرق إلى النصف",
@@ -1207,6 +1219,10 @@ export default {
       divisions: "{n} أقسام",
       promotionRelegation: "صعود / هبوط",
       teamsSwap: "تتبادل الفرق بين المستويات المتجاورة",
+      promotionPlayoff: "ملحق الصعود",
+      promotionPlayoffOff: "إيقاف",
+      promotionPlayoffHint:
+        "تلعب المراكز التي تلي الصعود المباشر أدوارًا إقصائية — ويصعد الفائز أيضًا",
       playoff: {
         enable: "إضافة مرحلة ملحق",
         hint: "تتأهل أفضل الفرق لملحق إقصائي بعد انتهاء الموسم العادي.",
@@ -1350,9 +1366,6 @@ export default {
         },
       },
       tiebreaker: {
-        method: "الطريقة",
-        h2h: "مواجهة",
-        goalDiff: "فارق أهداف",
         criteria: {
           points: "النقاط",
           h2h: "المواجهات المباشرة",

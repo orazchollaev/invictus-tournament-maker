@@ -1,4 +1,20 @@
 export default {
+  promotion: {
+    up: "ऊपर",
+    down: "नीचे",
+    playoffUp: "प्लेऑफ़ से ऊपर",
+    playoffTitle: "प्रमोशन प्लेऑफ़",
+    playoffPending: "डिवीज़न ख़त्म होने पर स्थान {from}–{to} एक और प्रमोशन स्थान के लिए खेलेंगे।",
+    playoffShort: "प्लेऑफ़",
+    seasonTitle: "नया सीज़न — {name}",
+    relegationTitle: "रेलीगेशन",
+    relegated: "रेलीगेट",
+    comingUp: "ऊपर आ रही",
+    strongest: "सबसे मज़बूत",
+    random: "रैंडम",
+    pickTeam: "टीम चुनें",
+    notEnoughTeams: "सभी स्थान भरने के लिए टूर्नामेंट से बाहर पर्याप्त टीमें नहीं हैं।",
+  },
   drawCeremony: {
     potLabel: "पॉट {n}",
     potSingle: "पॉट",
@@ -556,7 +572,6 @@ export default {
     previewSelected: "{n}/{total} टीमें चुनी गईं",
     previewSearch: "टीम खोजें",
     previewPlayers: "{n} खिलाड़ी",
-    downloadConfirm: '"{name}" को अपनी टीमों में जोड़ें?',
     downloaded: '"{name}" आपकी टीमों में जोड़ दिया गया।',
     invalidDataset: "यह डेटासेट खराब है और लोड नहीं हो सकता।",
     networkError: "कुछ गलत हो गया। अपना कनेक्शन जाँचें और फिर से कोशिश करें।",
@@ -619,11 +634,6 @@ export default {
       title: "डिफ़ॉल्ट तालिका नियम",
       tiebreaker: {
         label: "टाईब्रेकर",
-        desc: "समान अंकों वाली टीमों को अलग करने का तरीका — ग्रुप चरण और लीग तालिका दोनों पर लागू। {h2h} — पहले आमने-सामने के परिणाम · {goalDiff} — पहले कुल गोल अंतर",
-        h2h: "आमने-सामने",
-        goalDiff: "गोल अंतर",
-        h2hShort: "H2H",
-        goalDiffShort: "गोल अंतर",
       },
     },
     matchDefaults: {
@@ -1059,6 +1069,9 @@ export default {
         qualifiersPerGroup: "प्रति ग्रुप आगे बढ़ें",
         wildcards: "वाइल्डकार्ड",
         wildcardsHint: "एक स्थान नीचे रहने वाली टीमों में से सर्वश्रेष्ठ",
+        relegation: "सीज़न के अंत में रेलीगेट",
+        relegationHint:
+          "नीचे की टीमें बाहर होती हैं; नए सीज़न में उनकी जगह कौन आएगा, यह आप चुनते हैं",
         advancing: "{count} टीमें आगे बढ़ती हैं",
         rounds: "राउंड",
         roundsHint: "हर राउंड में टीमें आधी हो जाती हैं",
@@ -1218,6 +1231,10 @@ export default {
       divisions: "{n} डिवीजन",
       promotionRelegation: "प्रमोशन / रेलिगेशन",
       teamsSwap: "टीमें पड़ोसी स्तरों के बीच बदलती हैं",
+      promotionPlayoff: "प्रमोशन प्लेऑफ़",
+      promotionPlayoffOff: "बंद",
+      promotionPlayoffHint:
+        "सीधे प्रमोशन के ठीक नीचे के स्थान नॉकआउट खेलते हैं — विजेता भी ऊपर जाता है",
       playoff: {
         enable: "प्लेऑफ चरण जोड़ें",
         hint: "रेगुलर सीज़न के बाद शीर्ष टीमें नॉकआउट प्लेऑफ के लिए क्वालिफ़ाई करती हैं।",
@@ -1362,9 +1379,6 @@ export default {
         },
       },
       tiebreaker: {
-        method: "तरीका",
-        h2h: "H2H",
-        goalDiff: "गोल अंतर",
         criteria: {
           points: "अंक",
           h2h: "आमने-सामने",

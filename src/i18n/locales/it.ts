@@ -1,4 +1,20 @@
 export default {
+  promotion: {
+    up: "Sale",
+    down: "Scende",
+    playoffUp: "Sale dai playoff",
+    playoffTitle: "Playoff promozione",
+    playoffPending: "Le posizioni {from}–{to} si giocano un’altra promozione a fine campionato.",
+    playoffShort: "Playoff",
+    seasonTitle: "Nuova stagione — {name}",
+    relegationTitle: "Retrocessione",
+    relegated: "Retrocesse",
+    comingUp: "In arrivo",
+    strongest: "Le più forti",
+    random: "Casuale",
+    pickTeam: "Scegli una squadra",
+    notEnoughTeams: "Non ci sono abbastanza squadre fuori dal torneo per coprire tutti i posti.",
+  },
   drawCeremony: {
     potLabel: "Urna {n}",
     potSingle: "Urna",
@@ -560,7 +576,6 @@ export default {
     previewSelected: "{n}/{total} squadre selezionate",
     previewSearch: "Cerca squadre",
     previewPlayers: "{n} giocatori",
-    downloadConfirm: 'Aggiungere "{name}" alle tue squadre?',
     downloaded: '"{name}" è stato aggiunto alle tue squadre.',
     invalidDataset: "Questo dataset è danneggiato e non può essere caricato.",
     networkError: "Qualcosa è andato storto. Controlla la connessione e riprova.",
@@ -623,11 +638,6 @@ export default {
       title: "Regole Classifica Predefinite",
       tiebreaker: {
         label: "Criterio di Spareggio",
-        desc: "Cosa separa le squadre a pari punti — vale sia per i gironi che per il campionato. {h2h} — prima gli scontri diretti · {goalDiff} — prima la differenza reti generale",
-        h2h: "Scontri diretti",
-        goalDiff: "Differenza reti",
-        h2hShort: "Sc. dir.",
-        goalDiffShort: "Diff. reti",
       },
     },
     matchDefaults: {
@@ -1063,6 +1073,8 @@ export default {
         qualifiersPerGroup: "Avanzano per girone",
         wildcards: "Ripescaggi",
         wildcardsHint: "Le migliori squadre che chiudono una posizione più sotto",
+        relegation: "Retrocede a fine stagione",
+        relegationHint: "Le ultime escono; scegli tu chi le sostituisce nella nuova stagione",
         advancing: "{count} squadre avanzano",
         rounds: "Turni",
         roundsHint: "Ogni turno dimezza il tabellone",
@@ -1223,6 +1235,10 @@ export default {
       divisions: "{n} divisioni",
       promotionRelegation: "Promozione / Retrocessione",
       teamsSwap: "squadre scambiate tra divisioni adiacenti",
+      promotionPlayoff: "Playoff promozione",
+      promotionPlayoffOff: "No",
+      promotionPlayoffHint:
+        "Le posizioni subito sotto la promozione diretta giocano a eliminazione: anche la vincente sale",
       playoff: {
         enable: "Aggiungi una fase playoff",
         hint: "Le migliori squadre si qualificano per un playoff a eliminazione dopo la stagione regolare.",
@@ -1372,9 +1388,6 @@ export default {
         },
       },
       tiebreaker: {
-        method: "Metodo",
-        h2h: "Sc. dir.",
-        goalDiff: "Diff. reti",
         criteria: {
           points: "Punti",
           h2h: "Scontri diretti",

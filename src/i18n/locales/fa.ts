@@ -1,4 +1,21 @@
 export default {
+  promotion: {
+    up: "صعود",
+    down: "سقوط",
+    playoffUp: "صعود از پلی‌آف",
+    playoffTitle: "پلی‌آف صعود",
+    playoffPending:
+      "پس از پایان دسته، رتبه‌های {from} تا {to} برای یک سهمیه صعود دیگر بازی می‌کنند.",
+    playoffShort: "پلی‌آف",
+    seasonTitle: "فصل جدید — {name}",
+    relegationTitle: "سقوط",
+    relegated: "سقوط‌کرده‌ها",
+    comingUp: "صعودکننده‌ها",
+    strongest: "قوی‌ترین",
+    random: "تصادفی",
+    pickTeam: "یک تیم انتخاب کن",
+    notEnoughTeams: "تیم کافی بیرون از تورنمنت برای پر کردن همه جایگاه‌ها نیست.",
+  },
   drawCeremony: {
     potLabel: "سید {n}",
     potSingle: "سید",
@@ -558,7 +575,6 @@ export default {
     previewSelected: "{n}/{total} تیم انتخاب شد",
     previewSearch: "جستجوی تیم",
     previewPlayers: "{n} بازیکن",
-    downloadConfirm: "«{name}» به تیم‌های شما اضافه شود؟",
     downloaded: "«{name}» به تیم‌های شما اضافه شد.",
     invalidDataset: "این مجموعه داده خراب است و بارگذاری نمی‌شود.",
     networkError: "مشکلی پیش آمد. اتصال خود را بررسی کنید و دوباره تلاش کنید.",
@@ -621,11 +637,6 @@ export default {
       title: "قوانین پیش‌فرض جدول",
       tiebreaker: {
         label: "معیار برتری",
-        desc: "آنچه تیم‌های هم‌امتیاز را از هم جدا می‌کند — هم برای جدول گروهی و هم لیگ. {h2h} — ابتدا نتایج رو در رو · {goalDiff} — ابتدا تفاضل گل کل",
-        h2h: "رو در رو",
-        goalDiff: "تفاضل گل",
-        h2hShort: "رو در رو",
-        goalDiffShort: "تفاضل گل",
       },
     },
     matchDefaults: {
@@ -1058,6 +1069,8 @@ export default {
         qualifiersPerGroup: "صعودکننده از هر گروه",
         wildcards: "وایلدکارت‌ها",
         wildcardsHint: "بهترین تیم‌ها از رتبه یکی پایین‌تر",
+        relegation: "سقوط در پایان فصل",
+        relegationHint: "تیم‌های انتهای جدول می‌روند؛ جانشین‌شان را در فصل جدید تو انتخاب می‌کنی",
         advancing: "{count} تیم صعود می‌کنند",
         rounds: "دورها",
         roundsHint: "هر دور تعداد تیم‌ها را نصف می‌کند",
@@ -1216,6 +1229,10 @@ export default {
       divisions: "{n} دسته",
       promotionRelegation: "صعود / سقوط",
       teamsSwap: "تیم‌ها بین سطوح مجاور جابه‌جا می‌شوند",
+      promotionPlayoff: "پلی‌آف صعود",
+      promotionPlayoffOff: "خاموش",
+      promotionPlayoffHint:
+        "رتبه‌های درست زیر صعود مستقیم حذفی بازی می‌کنند — برنده هم صعود می‌کند",
       playoff: {
         enable: "افزودن مرحله پلی‌آف",
         hint: "تیم‌های برتر پس از فصل عادی به پلی‌آف حذفی راه می‌یابند.",
@@ -1359,9 +1376,6 @@ export default {
         },
       },
       tiebreaker: {
-        method: "روش",
-        h2h: "رو در رو",
-        goalDiff: "تفاضل گل",
         criteria: {
           points: "امتیاز",
           h2h: "رودررو",

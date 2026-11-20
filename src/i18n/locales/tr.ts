@@ -572,7 +572,6 @@
     previewSelected: "{n}/{total} takım seçili",
     previewSearch: "Takım ara",
     previewPlayers: "{n} oyuncu",
-    downloadConfirm: '"{name}" takımlarınıza eklensin mi?',
     downloaded: '"{name}" takımlarınıza eklendi.',
     invalidDataset: "Bu veri seti bozuk, yüklenemiyor.",
     networkError: "Bir sorun oluştu. Bağlantınızı kontrol edip tekrar deneyin.",
@@ -629,11 +628,6 @@
       title: "Varsayılan Tablo Kuralları",
       tiebreaker: {
         label: "Eşitlik Bozucu",
-        desc: "Puan eşitliğinde takımları ayıran kural — grup aşaması ve lig tablolarına uygulanır. {h2h} — önce karşılıklı sonuçlar · {goalDiff} — önce genel averaj",
-        h2h: "Karşılıklı Maç",
-        goalDiff: "Gol Farkı",
-        h2hShort: "KM",
-        goalDiffShort: "Gol farkı",
       },
     },
     matchDefaults: {
@@ -1374,9 +1368,6 @@
         },
       },
       tiebreaker: {
-        method: "Yöntem",
-        h2h: "H2H",
-        goalDiff: "Gol farkı",
         criteria: {
           points: "Puan",
           h2h: "İkili averaj",

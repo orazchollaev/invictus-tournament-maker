@@ -1,4 +1,20 @@
 export default {
+  promotion: {
+    up: "승격",
+    down: "강등",
+    playoffUp: "플레이오프로 승격",
+    playoffTitle: "승격 플레이오프",
+    playoffPending: "디비전이 끝나면 {from}–{to}위가 승격 한 자리를 더 두고 겨룹니다.",
+    playoffShort: "플레이오프",
+    seasonTitle: "새 시즌 — {name}",
+    relegationTitle: "강등",
+    relegated: "강등 팀",
+    comingUp: "승격 팀",
+    strongest: "강한 순",
+    random: "무작위",
+    pickTeam: "팀 선택",
+    notEnoughTeams: "모든 자리를 채울 만큼 대회 밖의 팀이 없습니다.",
+  },
   drawCeremony: {
     potLabel: "포트 {n}",
     potSingle: "포트",
@@ -556,7 +572,6 @@ export default {
     previewSelected: "{n}/{total}팀 선택됨",
     previewSearch: "팀 검색",
     previewPlayers: "선수 {n}명",
-    downloadConfirm: '"{name}"을(를) 내 팀에 추가할까요?',
     downloaded: '"{name}"이(가) 내 팀에 추가되었습니다.',
     invalidDataset: "이 데이터셋은 손상되어 불러올 수 없습니다.",
     networkError: "문제가 발생했습니다. 연결을 확인하고 다시 시도하세요.",
@@ -619,11 +634,6 @@ export default {
       title: "기본 순위표 규칙",
       tiebreaker: {
         label: "동률 기준",
-        desc: "승점이 같은 팀을 가르는 기준 — 조별리그와 리그 순위표 모두 적용됩니다. {h2h} — 동률팀 간 상대 전적 우선 · {goalDiff} — 전체 득실차 우선",
-        h2h: "상대 전적",
-        goalDiff: "득실차",
-        h2hShort: "상대전적",
-        goalDiffShort: "득실차",
       },
     },
     matchDefaults: {
@@ -1053,6 +1063,8 @@ export default {
         qualifiersPerGroup: "조별 진출 수",
         wildcards: "와일드카드",
         wildcardsHint: "한 순위 아래로 마친 팀 중 상위 팀",
+        relegation: "시즌 종료 시 강등",
+        relegationHint: "하위 팀이 떠나고, 새 시즌에 누가 대신할지는 직접 고릅니다",
         advancing: "{count}팀 진출",
         rounds: "라운드",
         roundsHint: "라운드마다 팀 수가 절반으로 줄어듭니다",
@@ -1211,6 +1223,9 @@ export default {
       divisions: "{n}개 디비전",
       promotionRelegation: "승격/강등",
       teamsSwap: "인접 티어 간 팀 교체",
+      promotionPlayoff: "승격 플레이오프",
+      promotionPlayoffOff: "끔",
+      promotionPlayoffHint: "자동 승격 바로 아래 순위 팀들이 토너먼트를 치르고, 승자도 승격합니다",
       playoff: {
         enable: "플레이오프 단계 추가",
         hint: "정규 시즌 후 상위팀이 토너먼트 플레이오프에 진출합니다.",
@@ -1354,9 +1369,6 @@ export default {
         },
       },
       tiebreaker: {
-        method: "방식",
-        h2h: "상대전적",
-        goalDiff: "득실차",
         criteria: {
           points: "승점",
           h2h: "상대 전적",

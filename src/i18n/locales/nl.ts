@@ -1,4 +1,20 @@
 export default {
+  promotion: {
+    up: "Promotie",
+    down: "Degradatie",
+    playoffUp: "Promotie via play-offs",
+    playoffTitle: "Promotie-play-offs",
+    playoffPending: "Plaatsen {from}–{to} spelen na afloop van de divisie om nog een promotieplek.",
+    playoffShort: "Play-offs",
+    seasonTitle: "Nieuw seizoen — {name}",
+    relegationTitle: "Degradatie",
+    relegated: "Gedegradeerd",
+    comingUp: "Komen erbij",
+    strongest: "Sterkste",
+    random: "Willekeurig",
+    pickTeam: "Kies een team",
+    notEnoughTeams: "Niet genoeg teams buiten het toernooi om alle plekken te vullen.",
+  },
   drawCeremony: {
     potLabel: "Pot {n}",
     potSingle: "Pot",
@@ -557,7 +573,6 @@ export default {
     previewSelected: "{n}/{total} teams geselecteerd",
     previewSearch: "Teams zoeken",
     previewPlayers: "{n} spelers",
-    downloadConfirm: '"{name}" toevoegen aan je teams?',
     downloaded: '"{name}" is toegevoegd aan je teams.',
     invalidDataset: "Deze dataset is beschadigd en kan niet worden geladen.",
     networkError: "Er ging iets mis. Controleer je verbinding en probeer het opnieuw.",
@@ -619,11 +634,6 @@ export default {
       title: "Standaard ranglijstregels",
       tiebreaker: {
         label: "Tiebreaker",
-        desc: "Wat teams met evenveel punten scheidt — geldt voor zowel groeps- als competitieranglijsten. {h2h} — eerst de onderlinge resultaten · {goalDiff} — eerst het totale doelsaldo",
-        h2h: "Onderling resultaat",
-        goalDiff: "Doelsaldo",
-        h2hShort: "Onderling",
-        goalDiffShort: "Doelsaldo",
       },
     },
     matchDefaults: {
@@ -1062,6 +1072,9 @@ export default {
         qualifiersPerGroup: "Door per groep",
         wildcards: "Wildcards",
         wildcardsHint: "Beste teams van de plaats daaronder",
+        relegation: "Degradeert aan het einde van het seizoen",
+        relegationHint:
+          "De onderste teams vertrekken; jij kiest wie ze vervangen in het nieuwe seizoen",
         advancing: "{count} teams gaan door",
         rounds: "Rondes",
         roundsHint: "Elke ronde halveert het deelnemersveld",
@@ -1221,6 +1234,10 @@ export default {
       divisions: "{n} divisies",
       promotionRelegation: "Promotie / degradatie",
       teamsSwap: "teams wisselen tussen aangrenzende niveaus",
+      promotionPlayoff: "Promotie-play-offs",
+      promotionPlayoffOff: "Uit",
+      promotionPlayoffHint:
+        "De plaatsen net onder directe promotie spelen knock-out — de winnaar promoveert ook",
       playoff: {
         enable: "Play-offs toevoegen",
         hint: "De beste teams plaatsen zich na de reguliere competitie voor knock-out play-offs.",
@@ -1372,9 +1389,6 @@ export default {
         },
       },
       tiebreaker: {
-        method: "Methode",
-        h2h: "Onderling",
-        goalDiff: "Doelsaldo",
         criteria: {
           points: "Punten",
           h2h: "Onderling resultaat",

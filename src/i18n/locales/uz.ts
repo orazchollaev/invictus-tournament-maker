@@ -1,4 +1,22 @@
 export default {
+  promotion: {
+    up: "Ko‘tariladi",
+    down: "Tushadi",
+    playoffUp: "Pley-off orqali ko‘tariladi",
+    playoffTitle: "Ko‘tarilish pley-offi",
+    playoffPending:
+      "Divizion tugagach, {from}–{to}-o‘rinlar yana bitta ko‘tarilish yo‘llanmasi uchun o‘ynaydi.",
+    playoffShort: "Pley-off",
+    seasonTitle: "Yangi mavsum — {name}",
+    relegationTitle: "Quyi ligaga tushish",
+    relegated: "Tushganlar",
+    comingUp: "Ko‘tarilayotganlar",
+    strongest: "Eng kuchlilar",
+    random: "Tasodifiy",
+    pickTeam: "Jamoani tanlang",
+    notEnoughTeams:
+      "Barcha o‘rinlarni to‘ldirish uchun turnirdan tashqarida jamoalar yetarli emas.",
+  },
   drawCeremony: {
     potLabel: "Savat {n}",
     potSingle: "Savat",
@@ -560,7 +578,6 @@ export default {
     previewSelected: "{n}/{total} jamoa tanlandi",
     previewSearch: "Jamoa qidirish",
     previewPlayers: "{n} futbolchi",
-    downloadConfirm: '"{name}" jamoalaringizga qo\'shilsinmi?',
     downloaded: '"{name}" jamoalaringizga qo\'shildi.',
     invalidDataset: "Bu ma'lumotlar to'plami shikastlangan va yuklab bo'lmaydi.",
     networkError: "Xatolik yuz berdi. Ulanishni tekshirib, qayta urinib ko'ring.",
@@ -622,11 +639,6 @@ export default {
       title: "Standart jadval qoidalari",
       tiebreaker: {
         label: "Teng holatda",
-        desc: "Ochkolari teng jamoalarni nima ajratadi — guruh va liga jadvallariga taalluqli. {h2h} — avval o'zaro o'yinlar · {goalDiff} — avval umumiy gollar farqi",
-        h2h: "O'zaro o'yinlar",
-        goalDiff: "Gollar farqi",
-        h2hShort: "O'zaro",
-        goalDiffShort: "Gol farqi",
       },
     },
     matchDefaults: {
@@ -1064,6 +1076,9 @@ export default {
         qualifiersPerGroup: "Har guruhdan o'tadi",
         wildcards: "Uaylkartlar",
         wildcardsHint: "Bir pog'ona pastda tugatgan jamoalarning eng yaxshilari",
+        relegation: "Mavsum oxirida tushadi",
+        relegationHint:
+          "Oxirgi jamoalar chiqadi; yangi mavsumda ularning o‘rniga kim kelishini siz tanlaysiz",
         advancing: "{count} ta jamoa o'tadi",
         rounds: "Raundlar",
         roundsHint: "Har bir raund ishtirokchilar sonini ikki baravar kamaytiradi",
@@ -1226,6 +1241,10 @@ export default {
       divisions: "{n} ta divizion",
       promotionRelegation: "Ko'tarilish / tushib ketish",
       teamsSwap: "qo'shni pog'onalar orasida almashadigan jamoalar",
+      promotionPlayoff: "Ko‘tarilish pley-offi",
+      promotionPlayoffOff: "O‘chiq",
+      promotionPlayoffHint:
+        "To‘g‘ridan-to‘g‘ri ko‘tarilishdan keyingi o‘rinlar pley-off o‘ynaydi — g‘olib ham ko‘tariladi",
       playoff: {
         enable: "Pley-off bosqichini qo'shish",
         hint: "Muntazam mavsumdan so'ng eng yaxshi jamoalar pley-offga chiqadi.",
@@ -1370,9 +1389,6 @@ export default {
         },
       },
       tiebreaker: {
-        method: "Usul",
-        h2h: "O'zaro",
-        goalDiff: "Gol farqi",
         criteria: {
           points: "Ochko",
           h2h: "Shaxsiy uchrashuvlar",

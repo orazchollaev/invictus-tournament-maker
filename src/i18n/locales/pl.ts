@@ -1,4 +1,20 @@
 export default {
+  promotion: {
+    up: "Awans",
+    down: "Spadek",
+    playoffUp: "Awans przez baraże",
+    playoffTitle: "Baraże o awans",
+    playoffPending: "Miejsca {from}–{to} zagrają o jeszcze jeden awans po zakończeniu ligi.",
+    playoffShort: "Baraże",
+    seasonTitle: "Nowy sezon — {name}",
+    relegationTitle: "Spadek",
+    relegated: "Spadają",
+    comingUp: "Awansują",
+    strongest: "Najsilniejsze",
+    random: "Losowo",
+    pickTeam: "Wybierz drużynę",
+    notEnoughTeams: "Za mało drużyn spoza turnieju, by zapełnić wszystkie miejsca.",
+  },
   drawCeremony: {
     potLabel: "Koszyk {n}",
     potSingle: "Koszyk",
@@ -557,7 +573,6 @@ export default {
     previewSelected: "Wybrano drużyn: {n}/{total}",
     previewSearch: "Szukaj drużyn",
     previewPlayers: "Zawodników: {n}",
-    downloadConfirm: 'Dodać "{name}" do Twoich drużyn?',
     downloaded: 'Dodano "{name}" do Twoich drużyn.',
     invalidDataset: "Ten zestaw danych jest uszkodzony i nie można go wczytać.",
     networkError: "Coś poszło nie tak. Sprawdź połączenie i spróbuj ponownie.",
@@ -620,11 +635,6 @@ export default {
       title: "Domyślne zasady tabeli",
       tiebreaker: {
         label: "Kryterium remisowe",
-        desc: "Co rozstrzyga o kolejności drużyn z tą samą liczbą punktów — dotyczy zarówno fazy grupowej, jak i tabel ligowych. {h2h} — najpierw wyniki bezpośrednich meczów · {goalDiff} — najpierw ogólna różnica bramek",
-        h2h: "Bezpośrednie spotkania",
-        goalDiff: "Różnica bramek",
-        h2hShort: "BBP",
-        goalDiffShort: "Różn. bramek",
       },
     },
     matchDefaults: {
@@ -1061,6 +1071,8 @@ export default {
         qualifiersPerGroup: "Awans z grupy",
         wildcards: "Dzikie karty",
         wildcardsHint: "Najlepsze z drużyn o jedno miejsce niżej",
+        relegation: "Spadek na koniec sezonu",
+        relegationHint: "Ostatnie drużyny odpadają; ty wybierasz, kto je zastąpi w nowym sezonie",
         advancing: "Awansujące drużyny: {count}",
         rounds: "Rundy",
         roundsHint: "Każda runda zmniejsza stawkę o połowę",
@@ -1220,6 +1232,10 @@ export default {
       divisions: "{n} dywizji",
       promotionRelegation: "Awans/spadek",
       teamsSwap: "drużyny zamieniają się między sąsiednimi poziomami",
+      promotionPlayoff: "Baraże o awans",
+      promotionPlayoffOff: "Wył.",
+      promotionPlayoffHint:
+        "Miejsca tuż pod bezpośrednim awansem grają baraż — zwycięzca też awansuje",
       playoff: {
         enable: "Dodaj fazę play-off",
         hint: "Najlepsze drużyny kwalifikują się do pucharowego play-off po sezonie zasadniczym.",
@@ -1364,9 +1380,6 @@ export default {
         },
       },
       tiebreaker: {
-        method: "Metoda",
-        h2h: "BBP",
-        goalDiff: "Różn. bramek",
         criteria: {
           points: "Punkty",
           h2h: "Bezpośrednie mecze",

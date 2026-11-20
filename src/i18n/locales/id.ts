@@ -1,4 +1,21 @@
 export default {
+  promotion: {
+    up: "Naik",
+    down: "Turun",
+    playoffUp: "Naik lewat playoff",
+    playoffTitle: "Playoff promosi",
+    playoffPending:
+      "Peringkat {from}–{to} memperebutkan satu tiket promosi lagi setelah divisi selesai.",
+    playoffShort: "Playoff",
+    seasonTitle: "Musim baru — {name}",
+    relegationTitle: "Degradasi",
+    relegated: "Terdegradasi",
+    comingUp: "Naik ke sini",
+    strongest: "Terkuat",
+    random: "Acak",
+    pickTeam: "Pilih tim",
+    notEnoughTeams: "Tim di luar turnamen tidak cukup untuk mengisi semua tempat.",
+  },
   drawCeremony: {
     potLabel: "Pot {n}",
     potSingle: "Pot",
@@ -558,7 +575,6 @@ export default {
     previewSelected: "{n}/{total} tim dipilih",
     previewSearch: "Cari tim",
     previewPlayers: "{n} pemain",
-    downloadConfirm: 'Tambahkan "{name}" ke tim Anda?',
     downloaded: '"{name}" ditambahkan ke tim Anda.',
     invalidDataset: "Dataset ini rusak dan tidak dapat dimuat.",
     networkError: "Terjadi kesalahan. Periksa koneksi Anda dan coba lagi.",
@@ -621,11 +637,6 @@ export default {
       title: "Aturan Klasemen Bawaan",
       tiebreaker: {
         label: "Penentu Seri (Tiebreaker)",
-        desc: "Apa yang membedakan tim dengan poin yang sama — berlaku untuk klasemen grup maupun liga. {h2h} — hasil antara tim yang seri diutamakan · {goalDiff} — selisih gol keseluruhan diutamakan",
-        h2h: "Head-to-head",
-        goalDiff: "Selisih gol",
-        h2hShort: "H2H",
-        goalDiffShort: "Selisih Gol",
       },
     },
     matchDefaults: {
@@ -1061,6 +1072,8 @@ export default {
         qualifiersPerGroup: "Lolos per grup",
         wildcards: "Wildcard",
         wildcardsHint: "Terbaik dari tim yang finis satu peringkat di bawahnya",
+        relegation: "Terdegradasi di akhir musim",
+        relegationHint: "Tim terbawah keluar; kamu memilih penggantinya di musim baru",
         advancing: "{count} tim lolos",
         rounds: "Babak",
         roundsHint: "Setiap babak membagi dua jumlah tim",
@@ -1221,6 +1234,10 @@ export default {
       divisions: "{n} divisi",
       promotionRelegation: "Promosi / Degradasi",
       teamsSwap: "tim bertukar antara tingkatan yang berdekatan",
+      promotionPlayoff: "Playoff promosi",
+      promotionPlayoffOff: "Mati",
+      promotionPlayoffHint:
+        "Peringkat tepat di bawah promosi langsung memainkan sistem gugur — pemenangnya ikut naik",
       playoff: {
         enable: "Tambahkan babak playoff",
         hint: "Tim teratas lolos ke playoff sistem gugur setelah musim reguler.",
@@ -1365,9 +1382,6 @@ export default {
         },
       },
       tiebreaker: {
-        method: "Metode",
-        h2h: "H2H",
-        goalDiff: "Selisih gol",
         criteria: {
           points: "Poin",
           h2h: "Head-to-head",

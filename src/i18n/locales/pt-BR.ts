@@ -1,4 +1,21 @@
 export default {
+  promotion: {
+    up: "Sobe",
+    down: "Desce",
+    playoffUp: "Sobe pelo playoff",
+    playoffTitle: "Playoff de acesso",
+    playoffPending:
+      "As posições {from}–{to} disputam mais uma vaga de acesso quando a divisão terminar.",
+    playoffShort: "Playoff",
+    seasonTitle: "Nova temporada — {name}",
+    relegationTitle: "Rebaixamento",
+    relegated: "Rebaixados",
+    comingUp: "Chegando",
+    strongest: "Mais fortes",
+    random: "Aleatório",
+    pickTeam: "Escolha um time",
+    notEnoughTeams: "Não há times suficientes fora do torneio para preencher todas as vagas.",
+  },
   drawCeremony: {
     potLabel: "Pote {n}",
     potSingle: "Pote",
@@ -559,7 +576,6 @@ export default {
     previewSelected: "{n}/{total} times selecionados",
     previewSearch: "Buscar times",
     previewPlayers: "{n} jogadores",
-    downloadConfirm: 'Adicionar "{name}" aos seus times?',
     downloaded: '"{name}" foi adicionado aos seus times.',
     invalidDataset: "Este conjunto está corrompido e não pode ser carregado.",
     networkError: "Algo deu errado. Verifique sua conexão e tente de novo.",
@@ -621,11 +637,6 @@ export default {
       title: "Regras Padrão da Tabela",
       tiebreaker: {
         label: "Critério de Desempate",
-        desc: "O que separa times empatados em pontos — vale tanto para a fase de grupos quanto para a tabela de pontos corridos. {h2h} — confrontos diretos primeiro · {goalDiff} — saldo de gols geral primeiro",
-        h2h: "Confronto direto",
-        goalDiff: "Saldo de gols",
-        h2hShort: "Conf. direto",
-        goalDiffShort: "Saldo de gols",
       },
     },
     matchDefaults: {
@@ -1060,6 +1071,8 @@ export default {
         qualifiersPerGroup: "Avançam por grupo",
         wildcards: "Repescados",
         wildcardsHint: "Os melhores times que terminam uma colocação abaixo",
+        relegation: "Rebaixado no fim da temporada",
+        relegationHint: "Os últimos saem; você escolhe quem os substitui na nova temporada",
         advancing: "{count} times avançam",
         rounds: "Rodadas",
         roundsHint: "Cada rodada reduz os times pela metade",
@@ -1219,6 +1232,10 @@ export default {
       divisions: "{n} divisões",
       promotionRelegation: "Acesso / Rebaixamento",
       teamsSwap: "times trocam entre divisões adjacentes",
+      promotionPlayoff: "Playoff de acesso",
+      promotionPlayoffOff: "Desligado",
+      promotionPlayoffHint:
+        "As posições logo abaixo do acesso direto jogam um mata-mata — o vencedor também sobe",
       playoff: {
         enable: "Adicionar uma fase de playoff",
         hint: "Os melhores times se classificam para um playoff eliminatório após a temporada regular.",
@@ -1370,9 +1387,6 @@ export default {
         },
       },
       tiebreaker: {
-        method: "Método",
-        h2h: "Conf. direto",
-        goalDiff: "Saldo de gols",
         criteria: {
           points: "Pontos",
           h2h: "Confronto direto",
