@@ -34,6 +34,8 @@ export const useSettingsStore = defineStore("settings", () => {
   const confettiOnWin = ref(true)
   const soundOnWin = ref(true)
   const drawCeremony = ref(true)
+  /** Snowfall and the nav's snow cap, only in the winter season (useWinter). */
+  const winterEffects = ref(true)
   /**
    * Whether the blueprint editor's walkthrough has been dismissed. The custom
    * format is the one screen in the app whose controls are not self-evident —
@@ -164,6 +166,7 @@ export const useSettingsStore = defineStore("settings", () => {
     confettiOnWin.value = true
     soundOnWin.value = true
     drawCeremony.value = true
+    winterEffects.value = true
     phasesGuideSeen.value = false
     newSeasonDrawType.value = "random"
     newSeasonGroupDrawType.value = "random"
@@ -213,6 +216,7 @@ export const useSettingsStore = defineStore("settings", () => {
     confettiOnWin,
     soundOnWin,
     drawCeremony,
+    winterEffects,
     newSeasonDrawType,
     newSeasonGroupDrawType,
     newSeasonPlayoffSeedMode,

@@ -14,6 +14,13 @@
   --accent-subtle: color-mix(in srgb, var(--accent) 10%, transparent);
   --accent-2: #e08b1f;
   --on-accent: #ffffff;
+  /* Winter season: snowfall (pale blue so it shows on white) and the nav's lights. */
+  --snow: #c3d8ec;
+  --xmas-red: #e0453a;
+  --xmas-gold: #f2b632;
+  --xmas-green: #2f9e5a;
+  --xmas-blue: #3f8ee8;
+  --xmas-wire: #3f4d45;
 
   /* ── Status ──────────────────────────────────────────────────── */
   --danger: #d93a30;
@@ -136,6 +143,8 @@
   --accent-subtle: color-mix(in srgb, var(--accent) 12%, transparent);
   --accent-2: #f0aa46;
   --on-accent: #12141a;
+  --snow: #f2f6fc;
+  --xmas-wire: #8d9a92;
 
   --danger: #f0736a;
   --success: #34c39c;

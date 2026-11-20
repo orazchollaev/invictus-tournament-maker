@@ -15,6 +15,7 @@ import { useTournamentStore } from "@/modules/tournament/store"
 import { useStatusBar } from "@/composables/useStatusBar"
 import { scheduleSupportPrompt, supportOpen } from "@/composables/useSupport"
 import { scheduleOtherAppPrompt } from "@/composables/useOtherApp"
+import { useWinter } from "@/composables/useWinter"
 import { logEvent } from "@/composables/useAnalytics"
 import { flushPendingSaves } from "@/modules/tournament/services/persistence"
 import {
@@ -27,6 +28,11 @@ import {
 const SettingsSupportModal = defineAsyncComponent(
   () => import("@/modules/settings/components/SettingsSupportModal.vue")
 )
+// Only in the winter season, so the rest of the year it is never loaded.
+const WinterSnow = defineAsyncComponent(() => import("@/components/layout/WinterSnow.vue"))
+const WinterLights = defineAsyncComponent(() => import("@/components/layout/WinterLights.vue"))
+const { active: winter } = useWinter()
+
 // Most launches have no announcement to show, so the sheet loads only when one does.
 const AnnouncementSheet = defineAsyncComponent(
   () => import("@/modules/announcements/components/AnnouncementSheet.vue")
@@ -137,6 +143,10 @@ onUnmounted(() => {
         </RouterView>
       </ErrorBoundary>
     </main>
+    <template v-if="winter">
+      <WinterSnow />
+      <WinterLights />
+    </template>
     <AppDialog />
     <AppOnboarding v-if="!settings.onboardingSeen" />
     <SettingsSupportModal v-if="supportOpen" @close="supportOpen = false" />
