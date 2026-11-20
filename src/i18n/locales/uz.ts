@@ -1785,4 +1785,20 @@ export default {
     message: "Sahifa topilmadi",
     goHome: "Bosh sahifaga",
   },
+  shareImage: {
+    image: "Rasm",
+    format: "Format",
+    full: "To‘liq poster",
+    square: "Kvadrat",
+    story: "Story 9:16",
+    storyHint: "Shorts, Reels va TikTok uchun 1080×1920",
+    create: "Rasm yaratish",
+    kinds: {
+      poster: "Poster",
+      champion: "Chempion kartasi",
+      odds: "Chempionlik ehtimoli",
+    },
+    oddsTitle: "Chempionlik ehtimoli",
+    oddsRuns: "{n} ta simulyatsiya",
+  },
 }

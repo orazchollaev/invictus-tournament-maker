@@ -1780,4 +1780,20 @@ export default {
     message: "Страница не найдена",
     goHome: "На главную",
   },
+  shareImage: {
+    image: "Изображение",
+    format: "Формат",
+    full: "Полный постер",
+    square: "Квадрат",
+    story: "Сторис 9:16",
+    storyHint: "1080×1920 для Shorts, Reels и TikTok",
+    create: "Создать изображение",
+    kinds: {
+      poster: "Постер",
+      champion: "Карточка чемпиона",
+      odds: "Шансы на титул",
+    },
+    oddsTitle: "Шансы на титул",
+    oddsRuns: "{n} симуляций",
+  },
 }

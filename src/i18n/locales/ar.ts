@@ -1763,4 +1763,20 @@ export default {
     message: "الصفحة غير موجودة",
     goHome: "العودة للرئيسية",
   },
+  shareImage: {
+    image: "الصورة",
+    format: "التنسيق",
+    full: "الملصق الكامل",
+    square: "مربع",
+    story: "قصة 9:16",
+    storyHint: "1080×1920 لـ Shorts وReels وTikTok",
+    create: "إنشاء الصورة",
+    kinds: {
+      poster: "ملصق",
+      champion: "بطاقة البطل",
+      odds: "فرص اللقب",
+    },
+    oddsTitle: "فرص اللقب",
+    oddsRuns: "{n} محاكاة",
+  },
 }

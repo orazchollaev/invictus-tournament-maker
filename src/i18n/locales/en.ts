@@ -1783,4 +1783,20 @@
     message: "Page not found",
     goHome: "Go home",
   },
+  shareImage: {
+    image: "Image",
+    format: "Format",
+    full: "Full poster",
+    square: "Square",
+    story: "Story 9:16",
+    storyHint: "1080×1920 for Shorts, Reels and TikTok",
+    create: "Create image",
+    kinds: {
+      poster: "Poster",
+      champion: "Champion card",
+      odds: "Title odds",
+    },
+    oddsTitle: "Title odds",
+    oddsRuns: "{n} simulations",
+  },
 } as const

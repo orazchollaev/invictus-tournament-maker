@@ -1774,4 +1774,20 @@ export default {
     message: "ページが見つかりません",
     goHome: "ホームへ戻る",
   },
+  shareImage: {
+    image: "画像",
+    format: "形式",
+    full: "フルポスター",
+    square: "正方形",
+    story: "ストーリー 9:16",
+    storyHint: "Shorts・Reels・TikTok 用の 1080×1920",
+    create: "画像を作成",
+    kinds: {
+      poster: "ポスター",
+      champion: "優勝カード",
+      odds: "優勝確率",
+    },
+    oddsTitle: "優勝確率",
+    oddsRuns: "{n} 回のシミュレーション",
+  },
 }

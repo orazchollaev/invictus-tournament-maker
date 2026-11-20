@@ -1774,4 +1774,20 @@ export default {
     message: "Không tìm thấy trang",
     goHome: "Về trang chủ",
   },
+  shareImage: {
+    image: "Hình ảnh",
+    format: "Định dạng",
+    full: "Poster đầy đủ",
+    square: "Vuông",
+    story: "Story 9:16",
+    storyHint: "1080×1920 cho Shorts, Reels và TikTok",
+    create: "Tạo ảnh",
+    kinds: {
+      poster: "Poster",
+      champion: "Thẻ nhà vô địch",
+      odds: "Tỷ lệ vô địch",
+    },
+    oddsTitle: "Tỷ lệ vô địch",
+    oddsRuns: "{n} lần mô phỏng",
+  },
 }

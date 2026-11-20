@@ -1779,4 +1779,20 @@ export default {
     message: "Nie znaleziono strony",
     goHome: "Wróć na stronę główną",
   },
+  shareImage: {
+    image: "Obraz",
+    format: "Format",
+    full: "Pełny plakat",
+    square: "Kwadrat",
+    story: "Relacja 9:16",
+    storyHint: "1080×1920 dla Shorts, Reels i TikToka",
+    create: "Utwórz obraz",
+    kinds: {
+      poster: "Plakat",
+      champion: "Karta mistrza",
+      odds: "Szanse na tytuł",
+    },
+    oddsTitle: "Szanse na tytuł",
+    oddsRuns: "Symulacje: {n}",
+  },
 }

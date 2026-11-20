@@ -1767,4 +1767,20 @@ export default {
     message: "페이지를 찾을 수 없습니다",
     goHome: "홈으로",
   },
+  shareImage: {
+    image: "이미지",
+    format: "형식",
+    full: "전체 포스터",
+    square: "정사각형",
+    story: "스토리 9:16",
+    storyHint: "Shorts, Reels, TikTok용 1080×1920",
+    create: "이미지 만들기",
+    kinds: {
+      poster: "포스터",
+      champion: "우승 카드",
+      odds: "우승 확률",
+    },
+    oddsTitle: "우승 확률",
+    oddsRuns: "시뮬레이션 {n}회",
+  },
 }

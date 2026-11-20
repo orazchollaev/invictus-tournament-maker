@@ -1791,4 +1791,20 @@ export default {
     message: "Seite nicht gefunden",
     goHome: "Zur Startseite",
   },
+  shareImage: {
+    image: "Bild",
+    format: "Format",
+    full: "Ganzes Poster",
+    square: "Quadrat",
+    story: "Story 9:16",
+    storyHint: "1080×1920 für Shorts, Reels und TikTok",
+    create: "Bild erstellen",
+    kinds: {
+      poster: "Poster",
+      champion: "Meisterkarte",
+      odds: "Titelchancen",
+    },
+    oddsTitle: "Titelchancen",
+    oddsRuns: "{n} Simulationen",
+  },
 }

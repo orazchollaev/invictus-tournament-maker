@@ -1792,4 +1792,20 @@ export default {
     message: "Page introuvable",
     goHome: "Retour à l'accueil",
   },
+  shareImage: {
+    image: "Image",
+    format: "Format",
+    full: "Affiche complète",
+    square: "Carré",
+    story: "Story 9:16",
+    storyHint: "1080×1920 pour Shorts, Reels et TikTok",
+    create: "Créer l’image",
+    kinds: {
+      poster: "Affiche",
+      champion: "Carte du champion",
+      odds: "Chances de titre",
+    },
+    oddsTitle: "Chances de titre",
+    oddsRuns: "{n} simulations",
+  },
 }

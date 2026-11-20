@@ -1783,4 +1783,20 @@ export default {
     message: "Página no encontrada",
     goHome: "Ir al inicio",
   },
+  shareImage: {
+    image: "Imagen",
+    format: "Formato",
+    full: "Póster completo",
+    square: "Cuadrado",
+    story: "Historia 9:16",
+    storyHint: "1080×1920 para Shorts, Reels y TikTok",
+    create: "Crear imagen",
+    kinds: {
+      poster: "Póster",
+      champion: "Tarjeta del campeón",
+      odds: "Probabilidades de título",
+    },
+    oddsTitle: "Probabilidades de título",
+    oddsRuns: "{n} simulaciones",
+  },
 }

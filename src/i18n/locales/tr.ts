@@ -1788,4 +1788,20 @@
     message: "Sayfa bulunamadı",
     goHome: "Ana sayfaya dön",
   },
+  shareImage: {
+    image: "Görsel",
+    format: "Biçim",
+    full: "Tam poster",
+    square: "Kare",
+    story: "Hikâye 9:16",
+    storyHint: "Shorts, Reels ve TikTok için 1080×1920",
+    create: "Görsel oluştur",
+    kinds: {
+      poster: "Poster",
+      champion: "Şampiyon kartı",
+      odds: "Şampiyonluk oranları",
+    },
+    oddsTitle: "Şampiyonluk oranları",
+    oddsRuns: "{n} simülasyon",
+  },
 } as const

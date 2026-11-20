@@ -1777,4 +1777,20 @@ export default {
     message: "पेज नहीं मिला",
     goHome: "होम पर जाएँ",
   },
+  shareImage: {
+    image: "छवि",
+    format: "प्रारूप",
+    full: "पूरा पोस्टर",
+    square: "वर्गाकार",
+    story: "स्टोरी 9:16",
+    storyHint: "Shorts, Reels और TikTok के लिए 1080×1920",
+    create: "छवि बनाएँ",
+    kinds: {
+      poster: "पोस्टर",
+      champion: "चैंपियन कार्ड",
+      odds: "खिताब की संभावना",
+    },
+    oddsTitle: "खिताब की संभावना",
+    oddsRuns: "{n} सिमुलेशन",
+  },
 }

@@ -1780,4 +1780,20 @@ export default {
     message: "Halaman tidak ditemukan",
     goHome: "Ke beranda",
   },
+  shareImage: {
+    image: "Gambar",
+    format: "Format",
+    full: "Poster lengkap",
+    square: "Persegi",
+    story: "Story 9:16",
+    storyHint: "1080×1920 untuk Shorts, Reels, dan TikTok",
+    create: "Buat gambar",
+    kinds: {
+      poster: "Poster",
+      champion: "Kartu juara",
+      odds: "Peluang juara",
+    },
+    oddsTitle: "Peluang juara",
+    oddsRuns: "{n} simulasi",
+  },
 }

@@ -20,6 +20,8 @@ import PosterRoundList from "./PosterRoundList.vue"
 const props = defineProps<{
   tournament: Tournament
   teams: Team[]
+  /** Story (9:16) cut: only the deciding section, so it still reads once scaled to fit. */
+  story?: boolean
 }>()
 
 const { t, locale } = useI18n()
@@ -35,7 +37,7 @@ const champion = computed(() =>
   props.tournament.winnerId ? teamById(props.tournament.winnerId) : undefined
 )
 
-const sections = computed(() =>
+const allSections = computed(() =>
   buildPosterSections(props.tournament, {
     groups: t("tournament.tabs.groups"),
     league: t("tournament.tabs.league"),
@@ -45,6 +47,7 @@ const sections = computed(() =>
     thirdPlace: t("rounds.thirdPlace"),
   })
 )
+const sections = computed(() => (props.story ? allSections.value.slice(-1) : allSections.value))
 
 const { topScorers } = useTournamentPlayerStats(() => props.tournament)
 const scorers = computed(() =>

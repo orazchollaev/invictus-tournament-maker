@@ -1789,4 +1789,20 @@ export default {
     message: "Pagina niet gevonden",
     goHome: "Naar start",
   },
+  shareImage: {
+    image: "Afbeelding",
+    format: "Formaat",
+    full: "Volledige poster",
+    square: "Vierkant",
+    story: "Story 9:16",
+    storyHint: "1080×1920 voor Shorts, Reels en TikTok",
+    create: "Afbeelding maken",
+    kinds: {
+      poster: "Poster",
+      champion: "Kampioenskaart",
+      odds: "Titelkansen",
+    },
+    oddsTitle: "Titelkansen",
+    oddsRuns: "{n} simulaties",
+  },
 }

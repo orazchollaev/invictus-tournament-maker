@@ -3,7 +3,7 @@ import { computed, ref } from "vue"
 import { useRoute, useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
 
-import { Download, BarChart2, Trophy, Medal, Users } from "@lucide/vue"
+import { Download, BarChart2, ImageDown, Trophy, Medal, Users } from "@lucide/vue"
 import { TeamBadge } from "@/modules/teams/components"
 import {
   AppButton,
@@ -24,6 +24,8 @@ import { useTournamentStore } from "@/modules/tournament/store"
 import { useTeamsStore } from "@/modules/teams/store"
 import { getCachedSimResult } from "@/modules/tournament/utils/simulationCache"
 import { useSimResultExport } from "@/modules/tournament/composables/useSimResultExport"
+import { ShareImageSheet, SimOddsExport } from "@/modules/tournament/components/poster"
+import type { ShareImageFormat } from "@/modules/tournament/types"
 
 const route = useRoute()
 const router = useRouter()
@@ -122,6 +124,13 @@ const modeLabel = computed(() =>
     ? t("tournament.settingsPage.simulation.fromCurrent")
     : t("tournament.settingsPage.simulation.fromScratch")
 )
+
+const showShareSheet = ref(false)
+const shareFormat = ref<ShareImageFormat | null>(null)
+function onShareImage(_kind: unknown, format: ShareImageFormat) {
+  showShareSheet.value = false
+  shareFormat.value = format
+}
 
 const { saveJSON: handleSaveJSON, saveCSV: handleSaveCSV } = useSimResultExport(() => {
   if (!result.value || !tournament.value) return null
@@ -332,8 +341,28 @@ const { saveJSON: handleSaveJSON, saveCSV: handleSaveCSV } = useSimResultExport(
             <AppIcon :icon="Download" />
             {{ t("tournament.simulationResults.saveCsv") }}
           </AppButton>
+          <AppButton @click="showShareSheet = true">
+            <AppIcon :icon="ImageDown" />
+            {{ t("tournament.shareImage") }}
+          </AppButton>
         </div>
       </div>
+
+      <ShareImageSheet
+        v-if="showShareSheet"
+        :kinds="['odds']"
+        @close="showShareSheet = false"
+        @create="onShareImage"
+      />
+      <SimOddsExport
+        v-if="shareFormat"
+        :tournament="tournament"
+        :stats="sortedStats"
+        :runs="runs"
+        :team-by-id="teamById"
+        :format="shareFormat"
+        @done="shareFormat = null"
+      />
     </template>
   </div>
 </template>

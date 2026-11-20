@@ -567,3 +567,9 @@ export interface Tournament {
 
   createdAt: number
 }
+
+/** What a shared image shows. */
+export type ShareImageKind = "poster" | "champion" | "odds"
+
+/** Standard (full poster, square card) or a 1080×1920 story for Shorts, Reels and TikTok. */
+export type ShareImageFormat = "standard" | "story"

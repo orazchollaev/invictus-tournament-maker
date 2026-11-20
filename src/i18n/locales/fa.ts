@@ -1773,4 +1773,20 @@ export default {
     message: "صفحه یافت نشد",
     goHome: "بازگشت به خانه",
   },
+  shareImage: {
+    image: "تصویر",
+    format: "قالب",
+    full: "پوستر کامل",
+    square: "مربع",
+    story: "استوری 9:16",
+    storyHint: "1080×1920 برای Shorts، Reels و TikTok",
+    create: "ساخت تصویر",
+    kinds: {
+      poster: "پوستر",
+      champion: "کارت قهرمان",
+      odds: "شانس قهرمانی",
+    },
+    oddsTitle: "شانس قهرمانی",
+    oddsRuns: "{n} شبیه‌سازی",
+  },
 }

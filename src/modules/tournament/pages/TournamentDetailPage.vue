@@ -31,7 +31,8 @@ import {
 import { phaseTournamentView } from "../utils/phaseView"
 import { ManagerTeamPanel, ManagerTeamPickerModal } from "../components/manager"
 import { PhaseEntrantsModal, PhasePanel } from "../components/phases"
-import { TournamentPosterExport } from "../components/poster"
+import { ShareImageSheet, TournamentPosterExport } from "../components/poster"
+import type { ShareImageFormat, ShareImageKind } from "../types"
 import { TransfersSheet } from "../components/transfers"
 import { hasPendingManagedFixture } from "../utils/managerFixtures"
 import { useTournamentDetail } from "../composables/useTournamentDetail"
@@ -108,6 +109,15 @@ const managedTeamName = computed(() => {
 const showManagerPicker = ref(false)
 const showPrediction = ref(false)
 const sharingImage = ref(false)
+const showShareSheet = ref(false)
+const shareKind = ref<ShareImageKind>("poster")
+const shareFormat = ref<ShareImageFormat>("standard")
+function onShareImage(kind: ShareImageKind, format: ShareImageFormat) {
+  shareKind.value = kind
+  shareFormat.value = format
+  showShareSheet.value = false
+  sharingImage.value = true
+}
 
 /**
  * The transfer window sheet. A new season that ran one arrives with
@@ -296,7 +306,7 @@ const showStartPlayoffButton = computed(
         :sharing-image="sharingImage"
         :has-transfers="!!tournament.transfers?.length"
         @save="onSave"
-        @share-image="sharingImage = true"
+        @share-image="showShareSheet = true"
         @show-transfers="showTransfers = true"
         @back="router.push('/tournaments')"
         @open-new-season="openNewSeason"
@@ -499,10 +509,19 @@ const showStartPlayoffButton = computed(
       @close="showTransfers = false"
     />
 
+    <ShareImageSheet
+      v-if="showShareSheet && tournament"
+      :kinds="['poster', 'champion']"
+      :disabled-kinds="tournament.winnerId ? [] : ['champion']"
+      @close="showShareSheet = false"
+      @create="onShareImage"
+    />
     <TournamentPosterExport
       v-if="sharingImage && tournament"
       :tournament="tournament"
       :teams="allTeams"
+      :kind="shareKind"
+      :format="shareFormat"
       @done="sharingImage = false"
     />
 

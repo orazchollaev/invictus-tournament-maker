@@ -1763,4 +1763,20 @@ export default {
     message: "ไม่พบหน้านี้",
     goHome: "กลับหน้าแรก",
   },
+  shareImage: {
+    image: "รูปภาพ",
+    format: "รูปแบบ",
+    full: "โปสเตอร์เต็ม",
+    square: "สี่เหลี่ยมจัตุรัส",
+    story: "สตอรี่ 9:16",
+    storyHint: "1080×1920 สำหรับ Shorts, Reels และ TikTok",
+    create: "สร้างรูปภาพ",
+    kinds: {
+      poster: "โปสเตอร์",
+      champion: "การ์ดแชมป์",
+      odds: "โอกาสคว้าแชมป์",
+    },
+    oddsTitle: "โอกาสคว้าแชมป์",
+    oddsRuns: "จำลอง {n} ครั้ง",
+  },
 }
