@@ -102,7 +102,7 @@ function simBracketInPlace(
   const runnerUpId = winnerId ? (final.homeId === winnerId ? final.awayId : final.homeId) : null
 
   const top4Ids: string[] = []
-  if (rounds.length >= 3) {
+  if (rounds.length >= 2) {
     for (const m of rounds[rounds.length - 2].matches) {
       if (m.homeId) top4Ids.push(m.homeId)
       if (m.awayId) top4Ids.push(m.awayId)
