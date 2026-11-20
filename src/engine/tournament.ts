@@ -410,6 +410,20 @@ export function seedBracketFromGroups(
     distributeWildcards(firstHalf, secondHalf)
   }
 
+  // Each half must hold between half/2 and half real teams: fewer leaves an
+  // empty round-1 match (two byes meeting nobody), more overflows the half.
+  // Wildcards are pushed last, so moving from the tail moves them first.
+  function balanceHalves(fh: (Team | null)[], sh: (Team | null)[]): [Team[], Team[]] {
+    const a = fh.filter(Boolean) as Team[]
+    const b = sh.filter(Boolean) as Team[]
+    const min = Math.ceil(half / 2)
+    while ((a.length < min && b.length > min) || b.length > half) a.push(b.pop()!)
+    while ((b.length < min && a.length > min) || a.length > half) b.push(a.pop()!)
+    return [a, b]
+  }
+
+  if (!directSlots) [firstHalf, secondHalf] = balanceHalves(firstHalf, secondHalf)
+
   const winnersRounds = buildBracketRounds(
     directSlots ?? [
       ...buildHalfSlots(prioritizeByesByStanding(firstHalf), half),

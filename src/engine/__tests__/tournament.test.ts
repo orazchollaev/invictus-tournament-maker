@@ -6,7 +6,10 @@ import {
   createMultiTierLeague,
   createTournament,
   crossPlayoffOrder,
+  seedBracketFromGroups,
 } from "../tournament"
+import { simulateAllGroups } from "../groups"
+import { simulateKnockoutAll } from "../knockoutOps"
 import { makeTeams, playGroupByRule, powerWins } from "./helpers"
 
 describe("createTournament — bracket", () => {
@@ -122,5 +125,26 @@ describe("crossPlayoffOrder", () => {
 
     const g = createTournament("T", makeTeams(12), 1, false, makeTeams(12), 3, 3) as Tournament
     expect(crossPlayoffOrder(g, makeTeams(12))).toBeNull()
+  })
+})
+
+describe("seedBracketFromGroups — wildcard balance", () => {
+  it("always produces a finishable knockout with one qualifier per group plus wildcards", () => {
+    const stalls: string[] = []
+    for (let n = 8; n <= 28; n++) {
+      for (let gc = 2; gc <= Math.floor(n / 2); gc++) {
+        for (let wc = 0; wc <= Math.min(gc, 7); wc++) {
+          for (const mode of ["cross", "no-same-group", "random"] as const) {
+            const teams = makeTeams(n)
+            const t = createTournament("T", teams, 1, false, undefined, gc, 1, wc) as Tournament
+            simulateAllGroups(t, teams)
+            seedBracketFromGroups(t, teams, mode)
+            const emptyR1 = t.rounds[0].matches.some((m) => !m.homeId && !m.awayId)
+            if (emptyR1 || !simulateKnockoutAll(t, teams)) stalls.push(`${n}/${gc}/${wc} ${mode}`)
+          }
+        }
+      }
+    }
+    expect(stalls).toEqual([])
   })
 })
