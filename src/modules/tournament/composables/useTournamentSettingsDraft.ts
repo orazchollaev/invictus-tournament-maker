@@ -1,5 +1,11 @@
 import { computed, ref, type ComputedRef } from "vue"
-import { getLeaguePlayoffData, isLeagueLike, isSwiss } from "@/engine"
+import {
+  DEFAULT_TIEBREAKER,
+  getLeaguePlayoffData,
+  isLeagueLike,
+  isSwiss,
+  sameTiebreaker,
+} from "@/engine"
 import { useTournamentStore } from "../store"
 import type {
   KnockoutStage,
@@ -22,7 +28,7 @@ const DEFAULTS = {
   qualifiersPerGroup: 2,
   wildcardCount: 0,
   legMode: "single" as LegMode,
-  tiebreaker: "goal-diff" as Tiebreaker,
+  tiebreaker: DEFAULT_TIEBREAKER as Tiebreaker,
   tierCount: 1,
   promotionCount: 1,
   playoffQualifierCount: 4,
@@ -90,6 +96,7 @@ export function useTournamentSettingsDraft(
     >
   )
   const thirdPlaceLegMode = ref<LegMode>(t0?.thirdPlaceLegMode ?? DEFAULTS.legMode)
+  const awayGoals = ref(!!t0?.awayGoals)
 
   const tiebreaker = ref<Tiebreaker>(t0?.tiebreaker ?? DEFAULTS.tiebreaker)
   const promotionCount = ref(t0?.promotionCount ?? DEFAULTS.promotionCount)
@@ -196,7 +203,8 @@ export function useTournamentSettingsDraft(
       (isMultiTier.value && promotionPlayoffSize.value !== (orig.promotionPlayoffSize ?? 0)) ||
       (isLeagueFormat.value && playoffChanged.value) ||
       (isSwissFormat.value && swissChanged.value) ||
-      tiebreaker.value !== (orig.tiebreaker ?? DEFAULTS.tiebreaker) ||
+      !sameTiebreaker(tiebreaker.value, orig.tiebreaker ?? DEFAULTS.tiebreaker) ||
+      awayGoals.value !== !!orig.awayGoals ||
       venueChanged.value ||
       (usesStandings.value && pointsChanged.value) ||
       (usesStandings.value &&
@@ -320,9 +328,10 @@ export function useTournamentSettingsDraft(
       })
     }
 
-    if (tiebreaker.value !== (orig.tiebreaker ?? DEFAULTS.tiebreaker)) {
+    if (!sameTiebreaker(tiebreaker.value, orig.tiebreaker ?? DEFAULTS.tiebreaker)) {
       store.setTiebreaker(id, tiebreaker.value)
     }
+    if (awayGoals.value !== !!orig.awayGoals) store.setAwayGoals(id, awayGoals.value)
     if (venueChanged.value) {
       store.setVenue(id, homeAdvantage.value, hasFinal.value && neutralFinal.value)
     }
@@ -355,6 +364,7 @@ export function useTournamentSettingsDraft(
     groupLegMode,
     roundLegModes,
     thirdPlaceLegMode,
+    awayGoals,
     finalLegMode,
     leagueLegMode,
     tiebreaker,

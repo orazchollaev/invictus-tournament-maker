@@ -11,6 +11,7 @@ import type {
 } from "../types"
 import type { Team } from "@/modules/teams/types"
 import { dropSimResult } from "../utils/simulationCache"
+import { applyAwayGoals } from "./scoring"
 import {
   createTournament,
   createLeague,
@@ -50,6 +51,7 @@ function carryOver(previous: Tournament, next: Tournament) {
   const manager = previous.manager
   if (manager && next.teamIds.includes(manager.teamId)) next.manager = { ...manager }
   if (previous.autoTransfers) next.autoTransfers = true
+  if (previous.awayGoals) applyAwayGoals(next, true)
 }
 
 function deriveDrawType(seeded: boolean, orderedIds?: string[]): DrawType {

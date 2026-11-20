@@ -27,31 +27,45 @@ export function resolveRoundLegMode(
 // builder/rebuild path so the per-round leg logic lives in one place.
 export function applyLegModes(
   rounds: Round[],
-  t: Pick<Tournament, "knockoutLegMode" | "roundLegModes" | "finalLegMode">
+  t: Pick<Tournament, "knockoutLegMode" | "roundLegModes" | "finalLegMode" | "awayGoals">
 ) {
+  const twoLegged = (m: Match) => {
+    const isBye = (m.homeId && !m.awayId) || (!m.homeId && m.awayId)
+    if (isBye) return
+    m.leg2Result = null
+    if (t.awayGoals) m.awayGoals = true
+  }
   for (let r = 0; r < rounds.length - 1; r++) {
     const distance = rounds.length - 1 - r
     const mode = resolveRoundLegMode(t, distance)
-    if (mode === "double") {
-      rounds[r].matches.forEach((m) => {
-        const isBye = (m.homeId && !m.awayId) || (!m.homeId && m.awayId)
-        if (!isBye) m.leg2Result = null
-      })
-    }
+    if (mode === "double") rounds[r].matches.forEach(twoLegged)
   }
   if (t.finalLegMode === "double" && rounds.length > 0) {
-    rounds[rounds.length - 1].matches.forEach((m) => {
-      const isBye = (m.homeId && !m.awayId) || (!m.homeId && m.awayId)
-      if (!isBye) m.leg2Result = null
-    })
+    rounds[rounds.length - 1].matches.forEach(twoLegged)
   }
 }
 
 export function applyThirdPlaceLegMode(
   match: Match | undefined,
-  t: Pick<Tournament, "thirdPlaceLegMode">
+  t: Pick<Tournament, "thirdPlaceLegMode" | "awayGoals">
 ) {
-  if (match && t.thirdPlaceLegMode === "double") match.leg2Result = null
+  if (match && t.thirdPlaceLegMode === "double") {
+    match.leg2Result = null
+    if (t.awayGoals) match.awayGoals = true
+  }
+}
+
+/**
+ * Turns the away-goals rule on or off for every two-legged tie still to be
+ * decided. A tie already settled keeps the rule it was settled under, so
+ * changing the setting never rewrites a result that has happened.
+ */
+export function setAwayGoalsRule(matches: Iterable<Match | undefined>, on: boolean) {
+  for (const m of matches) {
+    if (!m || m.leg2Result !== null) continue
+    if (on) m.awayGoals = true
+    else delete m.awayGoals
+  }
 }
 
 export function getLoserId(match: Match): string | null {
@@ -75,6 +89,12 @@ export function getWinnerId(match: Match): string | null {
     if (match.leg2Result.penHome !== undefined && match.leg2Result.penAway !== undefined) {
       if (match.leg2Result.penAway > match.leg2Result.penHome) return match.homeId
       if (match.leg2Result.penHome > match.leg2Result.penAway) return match.awayId
+    }
+    // Away goals: homeId played away in leg 2, awayId in leg 1. Kicks, when
+    // taken, already settled it above.
+    if (match.awayGoals) {
+      if (match.leg2Result.away > match.result.away) return match.homeId
+      if (match.result.away > match.leg2Result.away) return match.awayId
     }
     return null
   }

@@ -28,6 +28,7 @@ import {
   type LiveTactics,
   type Side,
   type WatchedMatch,
+  type AggregateOffset,
 } from "@/engine"
 import { useManagerMatch, type LiveSpeed } from "@/modules/tournament/composables/useManagerMatch"
 import { useSettingsStore } from "@/modules/settings/store"
@@ -60,7 +61,7 @@ const props = defineProps<{
   homeFatigue?: Map<string, number>
   awayFatigue?: Map<string, number>
   requiresWinner?: boolean
-  aggregateOffset?: { home: number; away: number } | null
+  aggregateOffset?: AggregateOffset | null
   /** This fixture's home edge; unset uses the app-wide setting. */
   homeAdvantage?: number
   subtitle?: string

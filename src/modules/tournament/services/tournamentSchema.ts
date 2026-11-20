@@ -46,6 +46,7 @@ import {
   PLAY_STYLES,
   inferPlayoffEdgeSets,
   groupName,
+  normalizeTiebreaker,
 } from "@/engine"
 import { packStats } from "@/engine/events/packStats"
 import type { TransferDeal } from "@/engine/transfers"
@@ -155,6 +156,7 @@ function normalizeMatch(value: unknown): Match | null {
   // two-legged tie into a one-legged one, or the reverse.
   if ("leg2Result" in value && value.leg2Result !== undefined) {
     match.leg2Result = normalizeResult(value.leg2Result)
+    if (value.awayGoals === true) match.awayGoals = true
   }
   return match
 }
@@ -272,6 +274,7 @@ function normalizePhaseConfig(value: unknown, kind: PhaseKind): PhaseConfig | nu
       kind: "group",
       group: {
         ...inner,
+        tiebreaker: normalizeTiebreaker(inner.tiebreaker),
         groupCount: Math.max(1, Math.round(num(inner.groupCount, 2))),
         qualifiersPerGroup: Math.max(1, Math.round(num(inner.qualifiersPerGroup, 2))),
         wildcardCount: Math.max(0, Math.round(num(inner.wildcardCount, 0))),
@@ -289,6 +292,14 @@ function normalizePhaseConfig(value: unknown, kind: PhaseKind): PhaseConfig | nu
         legMode: inner.legMode === "double" ? "double" : "single",
       },
     }
+  }
+
+  // Older builds saved the tiebreaker as one of two presets.
+  if (kind === "league" || kind === "swiss") {
+    return {
+      kind,
+      [kind]: { ...inner, tiebreaker: normalizeTiebreaker(inner.tiebreaker) },
+    } as unknown as PhaseConfig
   }
 
   return value as unknown as PhaseConfig
@@ -518,7 +529,6 @@ export function normalizeTournament(raw: unknown): Tournament | null {
     "roundLegModes",
     "thirdPlaceLegMode",
     "doubleElim",
-    "tiebreaker",
     "leaguePlayoff",
     "swiss",
     "promotionCount",
@@ -531,6 +541,10 @@ export function normalizeTournament(raw: unknown): Tournament | null {
     if (raw[key] !== undefined) (tournament as unknown as Record<string, unknown>)[key] = raw[key]
   }
 
+  // Unset follows the app-wide setting; the two presets older builds saved
+  // are read as the ordered list they meant.
+  if (raw.tiebreaker !== undefined) tournament.tiebreaker = normalizeTiebreaker(raw.tiebreaker)
+
   // Unset means "follow the app-wide setting", so a missing or broken value
   // is dropped rather than replaced with a number that would pin it.
   if (typeof raw.homeAdvantage === "number" && Number.isFinite(raw.homeAdvantage)) {
@@ -538,6 +552,7 @@ export function normalizeTournament(raw: unknown): Tournament | null {
   }
   if (raw.neutralFinal === true) tournament.neutralFinal = true
   if (raw.autoTransfers === true) tournament.autoTransfers = true
+  if (raw.awayGoals === true) tournament.awayGoals = true
   const transfers = normalizeTransfers(raw.transfers)
   if (transfers) tournament.transfers = transfers
 

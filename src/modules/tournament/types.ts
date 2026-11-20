@@ -4,7 +4,14 @@ import type { TransferDeal } from "@/engine/transfers"
 import type { Formation, PlayStyle } from "@/modules/teams/types"
 
 export type LegMode = "single" | "double" | "triple" | "quadruple" | "sextuple"
-export type Tiebreaker = "head-to-head" | "goal-diff"
+/**
+ * What separates teams level on points, in order. Points always decide first;
+ * the team id settles anything the list leaves level. See engine/tiebreak.ts.
+ */
+export type TiebreakerCriterion = "h2h" | "gd" | "gf" | "awayGoals" | "wins" | "fairPlay" | "lots"
+export type Tiebreaker = TiebreakerCriterion[]
+/** The two presets builds before the ordered list saved. Read through normalizeTiebreaker. */
+export type LegacyTiebreaker = "head-to-head" | "goal-diff"
 
 // Named knockout stages, keyed by distance from the final (1 = semifinal, … 5+ = r64).
 // Independent of actual bracket size — see engine/bracket.ts:stageForDistance.
@@ -143,6 +150,12 @@ export interface Match {
   result: MatchResult | null
   // undefined = single-leg, null = double-leg leg2 not yet played, object = played
   leg2Result?: MatchResult | null
+  /**
+   * Two-legged tie decided on away goals when level on aggregate after leg 2's
+   * ninety (and extra time) — before any kicks. Set per tie when it is built,
+   * from the tournament's `awayGoals` setting.
+   */
+  awayGoals?: boolean
 }
 
 export interface Round {
@@ -490,6 +503,8 @@ export interface Tournament {
   thirdPlaceLegMode?: LegMode
 
   tiebreaker?: Tiebreaker
+  /** Two-legged knockout ties level on aggregate go to the side with more away goals. */
+  awayGoals?: boolean
 
   /**
    * This tournament's home edge, 0-20 power. Unset follows the app-wide

@@ -52,6 +52,7 @@ import {
   isInjuryFatigueImpactEnabled,
   isMoraleFactorEnabled,
   playedMatches,
+  leg2Offset,
 } from "@/engine"
 import { useHaptic } from "@/composables/useHaptic"
 import type { Formation, PlayStyle } from "@/modules/teams/types"
@@ -158,9 +159,7 @@ const requiresWinner = computed(() => {
 const aggregateOffset = computed(() => {
   const entry = shown.value
   if (!entry || legOf(entry) !== 2) return null
-  const leg1 = entry.match.result
-  if (!leg1) return null
-  return { home: leg1.away, away: leg1.home }
+  return leg2Offset(entry.match)
 })
 
 function save(home: number, away: number, penHome?: number, penAway?: number) {

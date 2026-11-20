@@ -76,7 +76,7 @@ describe("phaseTournamentView", () => {
 
   it("carries the tournament's identity and scoring, not its containers", () => {
     const { t, group } = custom()
-    t.tiebreaker = "head-to-head"
+    t.tiebreaker = ["h2h", "gd", "gf"]
     t.winPoints = 2
     t.teamPointAdjustments = { t1: -3 }
     const view = phaseTournamentView(t, group)
@@ -84,7 +84,7 @@ describe("phaseTournamentView", () => {
     expect(view.id).toBe(t.id)
     expect(view.name).toBe(t.name)
     expect(view.season).toBe(t.season)
-    expect(view.tiebreaker).toBe("head-to-head")
+    expect(view.tiebreaker).toEqual(["h2h", "gd", "gf"])
     expect(view.winPoints).toBe(2)
     expect(view.teamPointAdjustments).toEqual({ t1: -3 })
     // The tournament's own tiers must never leak into a phase view — a panel

@@ -21,6 +21,8 @@ import {
   shootoutTally,
   type MatchDraft,
   type WatchedMatch,
+  isAggregateLevel,
+  type AggregateOffset,
 } from "@/engine"
 import { MAX_GOALS } from "@/constants"
 import { usePlayersStore } from "@/modules/players/store"
@@ -44,7 +46,7 @@ const props = withDefaults(
     /** Knockout tie: a winner is required, so extra time and a shootout are possible. */
     requiresWinner?: boolean
     /** Leg 2: the other leg's score in this fixture's home/away frame. */
-    aggregateOffset?: { home: number; away: number } | null
+    aggregateOffset?: AggregateOffset | null
     subtitle?: string
   }>(),
   { extraTime: false, requiresWinner: false, aggregateOffset: null }
@@ -65,8 +67,7 @@ const awaySquad = computed(() => (props.awayTeam ? playersStore.byTeam(props.awa
 const score = computed(() => scoreOfEvents(draft.value.events, draft.value.extraTime))
 const tally = computed(() => shootoutTally(draft.value.shootout))
 
-const isLevel = (h: number, a: number) =>
-  h + (props.aggregateOffset?.home ?? 0) === a + (props.aggregateOffset?.away ?? 0)
+const isLevel = (h: number, a: number) => isAggregateLevel(h, a, props.aggregateOffset)
 
 /** A level knockout tie (on aggregate, for leg 2) must be settled from the spot. */
 const needsShootout = computed(

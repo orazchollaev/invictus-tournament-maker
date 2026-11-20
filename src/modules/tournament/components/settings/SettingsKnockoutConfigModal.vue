@@ -12,6 +12,7 @@ import type {
 } from "@/modules/tournament/types"
 import { AppModal, AppButton, AppStepper, AppButtonGroup, AppToggle } from "@/components/ui"
 import TspLockedCard from "./TspLockedCard.vue"
+import { AwayGoalsOption } from "@/modules/tournament/components/config"
 import { showConfirm } from "@/composables/useDialog"
 import { useLegOptions } from "@/modules/tournament/composables/useLegOptions"
 import {
@@ -50,6 +51,7 @@ export interface KnockoutConfigPayload {
   roundLegModes: Record<KnockoutStage, LegMode>
   finalLegMode: LegMode
   thirdPlaceLegMode: LegMode
+  awayGoals: boolean
   playoffEnabled: boolean
   playoffQualifierCount: number
   playoffSeedMode: LeaguePlayoffSeedMode
@@ -66,6 +68,7 @@ const hasThirdPlace = ref(props.hasThirdPlace)
 const roundLegModes = ref<Record<KnockoutStage, LegMode>>({ ...props.roundLegModes })
 const finalLegMode = ref(props.finalLegMode)
 const thirdPlaceLegMode = ref(props.thirdPlaceLegMode)
+const awayGoals = ref(props.awayGoals)
 const playoffEnabled = ref(props.playoffEnabled)
 const playoffQualifierCount = ref(props.playoffQualifierCount)
 const playoffSeedMode = ref(props.playoffSeedMode)
@@ -119,6 +122,7 @@ function handleSave() {
     roundLegModes: roundLegModes.value,
     finalLegMode: finalLegMode.value,
     thirdPlaceLegMode: thirdPlaceLegMode.value,
+    awayGoals: awayGoals.value,
     playoffEnabled: playoffEnabled.value,
     playoffQualifierCount: playoffQualifierCount.value,
     playoffSeedMode: playoffSeedMode.value,
@@ -201,6 +205,8 @@ function handleSave() {
             </div>
           </div>
         </TspLockedCard>
+
+        <AwayGoalsOption v-model="awayGoals" />
       </template>
 
       <template v-else>
@@ -241,6 +247,8 @@ function handleSave() {
             </div>
           </div>
         </TspLockedCard>
+
+        <AwayGoalsOption v-if="playoffEnabled" v-model="awayGoals" />
       </template>
     </div>
 

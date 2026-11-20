@@ -62,6 +62,7 @@ export function useCreateTournamentDraft() {
     >
   )
   const thirdPlaceLegMode = ref<LegMode>(settingsStore.knockoutLegMode)
+  const awayGoals = ref(false)
   const finalLegMode = ref<LegMode>(settingsStore.finalLegMode)
 
   const leagueLegMode = ref<LegMode>("single")
@@ -261,6 +262,7 @@ export function useCreateTournamentDraft() {
     hasThirdPlace.value = payload.hasThirdPlace && !payload.doubleElim
     roundLegModes.value = payload.roundLegModes
     thirdPlaceLegMode.value = payload.thirdPlaceLegMode
+    awayGoals.value = payload.awayGoals
     finalLegMode.value = payload.finalLegMode
     playoffQualifierCount.value = payload.playoffQualifierCount
     leaguePlayoffSeedMode.value = payload.leaguePlayoffSeedMode
@@ -367,6 +369,7 @@ export function useCreateTournamentDraft() {
     playoffSeedMode,
     roundLegModes,
     thirdPlaceLegMode,
+    awayGoals,
     finalLegMode,
     leagueLegMode,
     tierCount,

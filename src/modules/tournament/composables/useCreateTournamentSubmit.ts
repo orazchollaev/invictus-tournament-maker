@@ -39,6 +39,7 @@ export function useCreateTournamentSubmit(draft: ReturnType<typeof useCreateTour
     playoffSeedMode,
     roundLegModes,
     thirdPlaceLegMode,
+    awayGoals,
     finalLegMode,
     leagueLegMode,
     tierNames,
@@ -73,6 +74,7 @@ export function useCreateTournamentSubmit(draft: ReturnType<typeof useCreateTour
       store.setVenue(id, homeAdvantage.value, hasFinal.value && neutralFinal.value)
     }
     if (autoTransfers.value) store.setAutoTransfers(id, true)
+    if (awayGoals.value) store.setAwayGoals(id, true)
     for (const [teamId, val] of Object.entries(teamPointAdjustments.value)) {
       if (val !== 0) store.setTeamPointAdjustment(id, teamId, val)
     }

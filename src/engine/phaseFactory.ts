@@ -20,6 +20,7 @@ import type {
 } from "../modules/tournament/types"
 import { randomSeed, uid } from "./utils"
 import { clampSwissOpponentCount } from "./swiss"
+import { DEFAULT_TIEBREAKER } from "./tiebreak"
 import { buildPhase, entryPhases, inferPlayoffEdgeSets, isPhaseGraphValid } from "./customPhases"
 
 export interface PhaseScoringDefaults {
@@ -29,7 +30,7 @@ export interface PhaseScoringDefaults {
   lossPoints?: number
 }
 
-const DEFAULT_SCORING = { tiebreaker: "goal-diff" as Tiebreaker, win: 3, draw: 1, loss: 0 }
+const DEFAULT_SCORING = { win: 3, draw: 1, loss: 0 }
 
 /** A playable config for a phase of this kind, before the user touches it. */
 export function defaultPhaseConfig(
@@ -37,7 +38,7 @@ export function defaultPhaseConfig(
   scoring: PhaseScoringDefaults = {},
   teamCount = 8
 ): PhaseConfig {
-  const tiebreaker = scoring.tiebreaker ?? DEFAULT_SCORING.tiebreaker
+  const tiebreaker: Tiebreaker = [...(scoring.tiebreaker ?? DEFAULT_TIEBREAKER)]
   const winPoints = scoring.winPoints ?? DEFAULT_SCORING.win
   const drawPoints = scoring.drawPoints ?? DEFAULT_SCORING.draw
   const lossPoints = scoring.lossPoints ?? DEFAULT_SCORING.loss

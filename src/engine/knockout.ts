@@ -16,6 +16,36 @@ import type { ShootoutOutcome } from "./shootout"
 export interface AggregateOffset {
   home: number
   away: number
+  /**
+   * The tie uses the away-goals rule: level on aggregate is only level when
+   * both sides also scored as many away goals. In leg 2's frame the home side
+   * scored its away goals in leg 1 (`home`), the away side scores them now.
+   */
+  awayGoals?: boolean
+}
+
+/** Level on aggregate when an offset is given, level on this leg alone otherwise. */
+export function isAggregateLevel(
+  home: number,
+  away: number,
+  offset?: AggregateOffset | null
+): boolean {
+  if (!offset) return home === away
+  if (home + offset.home !== away + offset.away) return false
+  return !offset.awayGoals || offset.home === away
+}
+
+/** Leg 2's view of a two-legged tie: leg 1 flipped into its frame, plus the tie's rule. */
+export function leg2Offset(
+  match: Pick<Match, "result" | "awayGoals"> | null | undefined
+): AggregateOffset | null {
+  const leg1 = match?.result
+  if (!leg1) return null
+  return {
+    home: leg1.away,
+    away: leg1.home,
+    ...(match.awayGoals ? { awayGoals: true } : {}),
+  }
 }
 
 export interface KnockoutDecision {
@@ -27,11 +57,7 @@ export interface KnockoutDecision {
   extraTimeGoals?: { home: number; away: number }
 }
 
-/** Level on aggregate when an offset is given, level on this leg alone otherwise. */
-function isLevel(home: number, away: number, offset?: AggregateOffset | null): boolean {
-  if (!offset) return home === away
-  return home + offset.home === away + offset.away
-}
+const isLevel = isAggregateLevel
 
 /**
  * Play a knockout tie out and report how it ended.

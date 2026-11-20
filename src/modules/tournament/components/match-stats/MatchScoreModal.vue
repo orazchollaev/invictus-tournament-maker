@@ -40,6 +40,8 @@ import {
   type LiveTactics,
   type Side,
   type WatchedMatch,
+  isAggregateLevel,
+  type AggregateOffset,
 } from "@/engine"
 import { usePlayersStore } from "@/modules/players/store"
 import { useTournamentStore } from "@/modules/tournament/store"
@@ -69,7 +71,7 @@ const props = withDefaults(
      * leg 1 win followed by a 0-0 leg 2 sends the first team through
      * without a shootout.
      */
-    aggregateOffset?: { home: number; away: number } | null
+    aggregateOffset?: AggregateOffset | null
   }>(),
   { requiresWinner: false, canSimulate: true, aggregateOffset: null }
 )
@@ -134,10 +136,7 @@ const penAway = ref(props.result?.penAway ?? 0)
 
 /** Level check — on aggregate when aggregateOffset is set, else on this leg alone. */
 function isLevel(h: number, a: number): boolean {
-  if (props.aggregateOffset) {
-    return h + props.aggregateOffset.home === a + props.aggregateOffset.away
-  }
-  return h === a
+  return isAggregateLevel(h, a, props.aggregateOffset)
 }
 
 const pensRevealed = ref(

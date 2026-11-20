@@ -4,8 +4,9 @@
  * existing table is read, so it stays editable after results exist.
  */
 import { useI18n } from "vue-i18n"
-import { AppButtonGroup, AppCard } from "@/components/ui"
+import { AppCard } from "@/components/ui"
 import type { Tiebreaker } from "@/modules/tournament/types"
+import TiebreakerOrderList from "./TiebreakerOrderList.vue"
 
 const tiebreaker = defineModel<Tiebreaker>({ required: true })
 
@@ -14,17 +15,6 @@ const { t } = useI18n()
 
 <template>
   <AppCard variant="outlined" padding="md" :title="t('tournament.create.tiebreaker')">
-    <div class="form-row">
-      <span class="form-label form-label--md">
-        {{ t("tournament.settingsPage.tiebreaker.method") }}
-      </span>
-      <AppButtonGroup
-        v-model="tiebreaker"
-        :options="[
-          { value: 'head-to-head', label: t('tournament.settingsPage.tiebreaker.h2h') },
-          { value: 'goal-diff', label: t('tournament.settingsPage.tiebreaker.goalDiff') },
-        ]"
-      />
-    </div>
+    <TiebreakerOrderList v-model="tiebreaker" />
   </AppCard>
 </template>

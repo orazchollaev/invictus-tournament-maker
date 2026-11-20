@@ -58,6 +58,7 @@ const {
   playoffSeedMode,
   roundLegModes,
   thirdPlaceLegMode,
+  awayGoals,
   finalLegMode,
   leagueLegMode,
   tierCount,
@@ -414,6 +415,7 @@ function onCeremonyComplete(orderedIds: string[]) {
         :round-leg-modes="roundLegModes"
         :final-leg-mode="finalLegMode"
         :third-place-leg-mode="thirdPlaceLegMode"
+        :away-goals="awayGoals"
         :playoff-qualifier-count="playoffQualifierCount"
         :league-playoff-seed-mode="leaguePlayoffSeedMode"
         :group-playoff-seed-mode="playoffSeedMode"

@@ -1,7 +1,13 @@
 import { defineStore } from "pinia"
 import { ref, watch } from "vue"
 import type { LegMode, MatchEventType, PlayoffSeedMode } from "@/modules/tournament/types"
-import { setSimConfig, setTableConfig, setPowerResolver } from "@/engine"
+import {
+  DEFAULT_TIEBREAKER,
+  normalizeTiebreaker,
+  setSimConfig,
+  setTableConfig,
+  setPowerResolver,
+} from "@/engine"
 import type { Tiebreaker } from "@/modules/tournament/types"
 import { detectLocale, i18n, isRtl, loadLocale } from "@/i18n"
 import type { Locale } from "@/i18n"
@@ -48,7 +54,7 @@ export const useSettingsStore = defineStore("settings", () => {
   const newSeasonDrawType = ref<DrawType>("random")
   const newSeasonGroupDrawType = ref<DrawType>("random")
   const newSeasonPlayoffSeedMode = ref<PlayoffSeedMode>("cross")
-  const tiebreaker = ref<Tiebreaker>("goal-diff")
+  const tiebreaker = ref<Tiebreaker>([...DEFAULT_TIEBREAKER])
   const formFactorEnabled = ref(false)
   const homeAdvantage = ref(6)
   const redCardImpact = ref(true)
@@ -125,7 +131,19 @@ export const useSettingsStore = defineStore("settings", () => {
   )
 
   watch(surpriseFactor, (val) => setSimConfig({ surpriseFactor: val }), { immediate: true })
-  watch(tiebreaker, (val) => setTableConfig({ tiebreaker: val }), { immediate: true })
+  watch(
+    tiebreaker,
+    (val) => {
+      // Builds before the ordered list saved one of two presets; hydrating one
+      // rewrites it as the list it always meant.
+      if (!Array.isArray(val)) {
+        tiebreaker.value = normalizeTiebreaker(val)
+        return
+      }
+      setTableConfig({ tiebreaker: val })
+    },
+    { immediate: true }
+  )
   watch(formFactorEnabled, (val) => setSimConfig({ formFactor: val }), { immediate: true })
   watch(homeAdvantage, (val) => setSimConfig({ homeAdvantage: val }), { immediate: true })
   watch(redCardImpact, (val) => setSimConfig({ redCardImpact: val }), { immediate: true })
@@ -171,7 +189,7 @@ export const useSettingsStore = defineStore("settings", () => {
     newSeasonDrawType.value = "random"
     newSeasonGroupDrawType.value = "random"
     newSeasonPlayoffSeedMode.value = "cross"
-    tiebreaker.value = "goal-diff"
+    tiebreaker.value = [...DEFAULT_TIEBREAKER]
     formFactorEnabled.value = false
     homeAdvantage.value = 6
     redCardImpact.value = true

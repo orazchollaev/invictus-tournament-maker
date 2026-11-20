@@ -69,6 +69,7 @@ import { resolvePower } from "./power"
 import { rollShootout, type ShootoutOutcome } from "./shootout"
 import { DEFAULT_STYLE, aiStyleFor, tacticsProfile, teamFormation } from "./tactics"
 import { FULL_TIME_MINUTES, REGULATION_MINUTES } from "./periods"
+import { isAggregateLevel, type AggregateOffset } from "./knockout"
 
 export type Side = "home" | "away"
 
@@ -137,7 +138,7 @@ export interface LiveMatchState {
   reds: RedCard[]
   shootout?: ShootoutOutcome
   requiresWinner: boolean
-  aggregateOffset: { home: number; away: number } | null
+  aggregateOffset: AggregateOffset | null
   /** True once the match is known to be going to 120. */
   extraTime: boolean
   /** This fixture's home edge, fixed at kick-off. Unset uses the app-wide setting. */
@@ -169,7 +170,7 @@ export interface CreateLiveMatchInput {
   awayFatigue?: Map<string, number>
   requiresWinner?: boolean
   /** Leg 2 of a tie: the first leg's score, in this match's home/away frame. */
-  aggregateOffset?: { home: number; away: number } | null
+  aggregateOffset?: AggregateOffset | null
   /** This fixture's home edge — 0 on neutral ground; unset uses the app-wide setting. */
   homeAdvantage?: number
 }
@@ -684,10 +685,7 @@ function advanceStage(state: LiveMatchState, rng: () => number): void {
 }
 
 function isLevel(state: LiveMatchState): boolean {
-  const offset = state.aggregateOffset
-  const home = state.score.home + (offset?.home ?? 0)
-  const away = state.score.away + (offset?.away ?? 0)
-  return home === away
+  return isAggregateLevel(state.score.home, state.score.away, state.aggregateOffset)
 }
 
 function goalDiff(state: LiveMatchState, which: Side): number {

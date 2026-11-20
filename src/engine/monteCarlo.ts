@@ -2,7 +2,7 @@
 import type { Team } from "../modules/teams/types"
 import type { Tournament } from "../modules/tournament/types"
 import { simulateMatch } from "./simulation"
-import { decideKnockoutResult } from "./knockout"
+import { decideKnockoutResult, leg2Offset } from "./knockout"
 import { getWinnerId, propagateWinners } from "./bracket"
 import { doubleElimPlacements, doubleElimWinnerId, reconcileDoubleElim } from "./doubleElim"
 import { simulateAllGroups } from "./groups"
@@ -60,7 +60,7 @@ function simDoubleLegInPlace(
     const leg2 = { id: match.id, homeId: match.awayId, awayId: match.homeId }
     match.leg2Result = decideKnockoutResult(leg2 as any, teams, {
       adjustments,
-      aggregateOffset: { home: match.result.away, away: match.result.home },
+      aggregateOffset: leg2Offset(match),
       homeAdvantage,
     }).result
   }

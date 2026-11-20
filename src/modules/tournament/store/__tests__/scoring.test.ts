@@ -50,8 +50,8 @@ describe("useScoringActions", () => {
     // store's job, and it used to happen on only one of these two paths.
     expect(t.winnerId).toBeFalsy()
 
-    actionsFor(t).setTiebreaker(t.id, "head-to-head")
-    expect(t.tiebreaker).toBe("head-to-head")
+    actionsFor(t).setTiebreaker(t.id, ["h2h", "gd", "gf"])
+    expect(t.tiebreaker).toEqual(["h2h", "gd", "gf"])
     expect(t.winnerId).toBe("t1")
 
     // A penalty big enough to drop the leader has to move the trophy too.

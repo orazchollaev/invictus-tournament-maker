@@ -13,7 +13,7 @@ import type { Team } from "../modules/teams/types"
 import type { Match, MatchResult } from "../modules/tournament/types"
 import type { KnockoutHost } from "./hosts"
 import { getLoserId, getWinnerId, propagateWinners } from "./bracket"
-import { decideKnockoutResult } from "./knockout"
+import { decideKnockoutResult, leg2Offset } from "./knockout"
 import { simulateMatch } from "./simulation"
 import { doubleElimWinnerId, reconcileDoubleElim } from "./doubleElim"
 import { knockoutHomeAdvantage } from "./venue"
@@ -168,7 +168,7 @@ export function decideLeg2Result(
   const leg2Sim = { id: match.id, homeId: match.awayId, awayId: match.homeId }
   return decideKnockoutResult(leg2Sim as never, teams, {
     adjustments,
-    aggregateOffset: { home: match.result!.away, away: match.result!.home },
+    aggregateOffset: leg2Offset(match),
     homeAdvantage,
   }).result
 }

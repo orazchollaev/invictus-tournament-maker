@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Team } from "@/modules/teams/types"
-import { getWinnerId } from "@/engine"
+import { getWinnerId, leg2Offset, type AggregateOffset } from "@/engine"
 import { TeamBadge } from "@/modules/teams/components"
 import FixtureLegRow from "./FixtureLegRow.vue"
 import type { FlatMatch } from "./types"
@@ -42,9 +42,8 @@ function aggWinnerId(match: FlatMatch): string | null {
 }
 
 /** Leg 2's row frame is home=awayId/away=homeId, so leg 1's score offsets swapped. */
-function leg2AggregateOffset(match: FlatMatch): { home: number; away: number } | null {
-  if (!match.result) return null
-  return { home: match.result.away, away: match.result.home }
+function leg2AggregateOffset(match: FlatMatch): AggregateOffset | null {
+  return leg2Offset(match)
 }
 
 function onSim(leg: 1 | 2) {

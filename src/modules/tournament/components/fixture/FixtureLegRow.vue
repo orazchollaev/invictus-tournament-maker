@@ -7,6 +7,7 @@
  */
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
+import type { AggregateOffset } from "@/engine"
 import type { Team } from "@/modules/teams/types"
 import type { MatchResult } from "@/modules/tournament/types"
 import { TeamBadge } from "@/modules/teams/components"
@@ -26,7 +27,7 @@ const props = defineProps<{
   /** Manager mode: only the managed team's own fixtures stay editable. */
   locked?: boolean
   /** Leg 2 only: leg 1's score, in this row's home/away frame, to judge level on aggregate. */
-  aggregateOffset?: { home: number; away: number } | null
+  aggregateOffset?: AggregateOffset | null
 }>()
 
 const emit = defineEmits<{

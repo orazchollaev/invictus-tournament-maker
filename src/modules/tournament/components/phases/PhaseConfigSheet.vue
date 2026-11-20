@@ -34,6 +34,7 @@ import type {
 import {
   clampSwissOpponentCount,
   legModeToCount,
+  normalizeTiebreaker,
   phaseEntrantCount,
   PHASE_MIN_TEAMS,
 } from "@/engine"
@@ -83,13 +84,15 @@ const legMode = ref<LegMode>(
         : "single"
 )
 const tiebreaker = ref<Tiebreaker>(
-  cfg.kind === "group"
-    ? cfg.group.tiebreaker
-    : cfg.kind === "league"
-      ? cfg.league.tiebreaker
-      : cfg.kind === "swiss"
-        ? cfg.swiss.tiebreaker
-        : "goal-diff"
+  normalizeTiebreaker(
+    cfg.kind === "group"
+      ? cfg.group.tiebreaker
+      : cfg.kind === "league"
+        ? cfg.league.tiebreaker
+        : cfg.kind === "swiss"
+          ? cfg.swiss.tiebreaker
+          : undefined
+  )
 )
 const winPoints = ref(
   cfg.kind === "group"

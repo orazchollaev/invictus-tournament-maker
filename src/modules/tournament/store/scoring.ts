@@ -11,6 +11,7 @@ import {
   getLeaguePlayoffData,
   clampHomeAdvantage,
   syncPromotionPlayoffs,
+  setAwayGoalsRule,
 } from "@/engine"
 import type { Team } from "@/modules/teams/types"
 import { adjustedTeams, makeWithTournament } from "./helpers"
@@ -24,6 +25,17 @@ import { adjustedTeams, makeWithTournament } from "./helpers"
  * or a points adjustment could reorder a finished table and leave the old
  * champion recorded. One function, one behaviour.
  */
+/**
+ * The away-goals rule, on the tournament and on every two-legged tie still to
+ * be decided — including a league or Swiss play-off's, built later from the
+ * flag. Ties already settled keep the rule they were settled under.
+ */
+export function applyAwayGoals(t: Tournament, on: boolean) {
+  if (on) t.awayGoals = true
+  else delete t.awayGoals
+  setAwayGoalsRule([...t.rounds.flatMap((r) => r.matches), t.thirdPlaceMatch], on)
+}
+
 export function recalcAllStandings(t: Tournament) {
   const winPts = t.winPoints ?? 3
   const drawPts = t.drawPoints ?? 1
@@ -60,9 +72,13 @@ export function useScoringActions(tournaments: Ref<Tournament[]>, getTeams: () =
 
   function setTiebreaker(tournamentId: string, tiebreaker: Tiebreaker) {
     withTournament(tournamentId, (t) => {
-      t.tiebreaker = tiebreaker
+      t.tiebreaker = [...tiebreaker]
       recalcAndSync(t)
     })
+  }
+
+  function setAwayGoals(tournamentId: string, on: boolean) {
+    withTournament(tournamentId, (t) => applyAwayGoals(t, on))
   }
 
   function setPointsConfig(
@@ -128,6 +144,7 @@ export function useScoringActions(tournaments: Ref<Tournament[]>, getTeams: () =
 
   return {
     setTiebreaker,
+    setAwayGoals,
     setPointsConfig,
     setVenue,
     setAutoTransfers,

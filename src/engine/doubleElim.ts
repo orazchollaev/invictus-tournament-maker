@@ -268,7 +268,7 @@ export function doubleElimPlacements(rounds: Round[]): string[] {
  */
 export function applyDoubleElimLegModes(
   rounds: Round[],
-  t: Pick<Tournament, "knockoutLegMode" | "roundLegModes" | "finalLegMode">
+  t: Pick<Tournament, "knockoutLegMode" | "roundLegModes" | "finalLegMode" | "awayGoals">
 ) {
   const l = doubleElimLayout(rounds.length)
   const general: LegMode = t.knockoutLegMode ?? "single"
@@ -283,7 +283,9 @@ export function applyDoubleElimLegModes(
     if (mode === "single") return
     round.matches.forEach((m) => {
       const bye = (m.homeId && !m.awayId) || (!m.homeId && m.awayId)
-      if (!bye) m.leg2Result = null
+      if (bye) return
+      m.leg2Result = null
+      if (t.awayGoals) m.awayGoals = true
     })
   })
 }
@@ -295,7 +297,8 @@ export function applyDoubleElimLegModes(
  */
 export function finalizeBracket(
   winners: Round[],
-  t: Pick<Tournament, "knockoutLegMode" | "roundLegModes" | "finalLegMode"> & RoundsHost,
+  t: Pick<Tournament, "knockoutLegMode" | "roundLegModes" | "finalLegMode" | "awayGoals"> &
+    RoundsHost,
   teams: Team[]
 ): Round[] {
   if (!t.doubleElim || winners.length < 2) {

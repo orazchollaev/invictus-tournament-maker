@@ -5,33 +5,30 @@ import type {
   League,
   LeagueTier,
   MatchResult,
+  LegacyTiebreaker,
   Tiebreaker,
   Tournament,
 } from "../modules/tournament/types"
 import type { LeagueHost } from "./hosts"
-import { buildGroupFixture, sortTiedByHeadToHead } from "./groups"
+import { buildGroupFixture } from "./groups"
 import { simulateMatch } from "./simulation"
 import { fixtureAdjustments } from "./form"
 import { getTiebreaker } from "./tableConfig"
+import { sortTable } from "./tiebreak"
 
 function sortLeagueStandings(
   standings: GroupStanding[],
   matchdays: League["matchdays"],
-  tiebreaker?: Tiebreaker,
+  tiebreaker?: Tiebreaker | LegacyTiebreaker,
   winPts = 3,
   drawPts = 1,
   lossPts = 0
 ) {
-  standings.sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf)
-
-  if ((tiebreaker ?? getTiebreaker()) !== "head-to-head") return
-
-  sortTiedByHeadToHead(
+  sortTable(
     standings,
     matchdays.flatMap((md) => md.matches),
-    winPts,
-    drawPts,
-    lossPts
+    tiebreaker ?? getTiebreaker(),
+    { winPts, drawPts, lossPts }
   )
 }
 
@@ -52,7 +49,7 @@ export function buildLeagueMatchdays(teamIds: string[], legs = 1): League["match
 
 export function recalcLeagueStandings(
   league: League,
-  tiebreaker?: Tiebreaker,
+  tiebreaker?: Tiebreaker | LegacyTiebreaker,
   winPts = 3,
   drawPts = 1,
   lossPts = 0,

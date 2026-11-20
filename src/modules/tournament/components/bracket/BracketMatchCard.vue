@@ -5,7 +5,7 @@ import type { Match } from "@/modules/tournament/types"
 import type { Team } from "@/modules/teams/types"
 import { TeamBadge } from "@/modules/teams/components"
 import { NO_TEAM_COLOR } from "@/modules/teams/utils/color"
-import { getWinnerId } from "@/engine"
+import { getWinnerId, leg2Offset } from "@/engine"
 import { useSettingsStore } from "@/modules/settings/store"
 import { useManagedTeamId } from "@/composables/useManagedTeam"
 import { useBracketTeams } from "@/modules/tournament/composables/useBracketTeams"
@@ -104,8 +104,8 @@ const modalResult = computed(() =>
 const modalSubtitle = computed(() => (isDouble.value ? `Leg ${editingLeg.value}` : undefined))
 /** Leg 2's modal frame is home=awayId/away=homeId, so leg 1's score offsets swapped. */
 const modalAggregateOffset = computed(() => {
-  if (editingLeg.value !== 2 || !props.match.result) return null
-  return { home: props.match.result.away, away: props.match.result.home }
+  if (editingLeg.value !== 2) return null
+  return leg2Offset(props.match)
 })
 
 /* Panning the bracket must not count as a tap. The layer swallows the click if

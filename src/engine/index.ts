@@ -96,7 +96,7 @@ export {
   isInjuryFatigueImpactEnabled,
   computeFormAdjustments,
 } from "./simulation"
-export { decideKnockoutResult, extraTimeGoalsOf } from "./knockout"
+export { decideKnockoutResult, extraTimeGoalsOf, isAggregateLevel, leg2Offset } from "./knockout"
 export type { KnockoutDecision, AggregateOffset } from "./knockout"
 export { rollShootout, reconstructShootout, REGULATION_KICKS } from "./shootout"
 export type { ShootoutOutcome, ShootoutKickOutcome, ShootoutSide } from "./shootout"
@@ -150,6 +150,12 @@ export {
 } from "./fatigue"
 export { MORALE_STEP, MORALE_MAX, MORALE_STREAK_WINDOW, computeMoraleAdjustments } from "./morale"
 export { setTableConfig, getTiebreaker } from "./tableConfig"
+export {
+  TIEBREAKER_CRITERIA,
+  DEFAULT_TIEBREAKER,
+  normalizeTiebreaker,
+  sameTiebreaker,
+} from "./tiebreak"
 export { isFinalRound, knockoutHomeAdvantage, matchHomeAdvantage, phaseVenue } from "./venue"
 export { setPowerResolver, resolvePower } from "./power"
 export {
@@ -170,6 +176,7 @@ export {
   resolveRoundLegMode,
   applyLegModes,
   applyThirdPlaceLegMode,
+  setAwayGoalsRule,
 } from "./bracket"
 export {
   DOUBLE_ELIM_MIN_TEAMS,
