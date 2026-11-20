@@ -96,7 +96,9 @@ export function buildPlayoffPots(tournament: Tournament, teams: Team[]): Pot[] {
     if (ids.length) pots.push({ label: rankLabel(p), teamIds: ids })
   }
   if (wc > 0) {
-    const wcIds = selectWildcards(tournament.groups, qpg, wc, teams).map((w) => w.team.id)
+    const wcIds = selectWildcards(tournament.groups, qpg, wc, teams, tournament).map(
+      (w) => w.team.id
+    )
     if (wcIds.length) pots.push({ label: "Wildcards", teamIds: wcIds })
   }
   return pots

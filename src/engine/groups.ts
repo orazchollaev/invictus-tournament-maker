@@ -301,34 +301,96 @@ export function allGroupsDone(tournament: GroupHost): boolean {
   return tournament.groups.every((g) => g.matches.every((m) => m.result !== null))
 }
 
+/** Points per result, for taking discarded matches back off a table row. */
+export interface GroupScoring {
+  winPoints?: number
+  drawPoints?: number
+  lossPoints?: number
+}
+
+export interface ComparableRecord {
+  pts: number
+  gd: number
+  gf: number
+}
+
+/**
+ * Every team's record for ranking across groups (best thirds, wildcards, the
+ * order group winners seed in). When the groups differ in size, results
+ * against the bottom team(s) of the larger groups are left out, so every team
+ * is measured over the same number of opponents: the FIFA / UEFA rule. With
+ * equal groups this is simply each team's standings row.
+ */
+export function comparableRecords(
+  groups: Group[],
+  scoring: GroupScoring = {}
+): Map<string, ComparableRecord> {
+  const win = scoring.winPoints ?? 3
+  const draw = scoring.drawPoints ?? 1
+  const loss = scoring.lossPoints ?? 0
+  const smallest = groups.reduce((min, g) => Math.min(min, g.standings.length), Infinity)
+  const out = new Map<string, ComparableRecord>()
+  for (const g of groups) {
+    const dropped = new Set(g.standings.slice(smallest).map((s) => s.teamId))
+    for (const s of g.standings) {
+      const rec = { pts: s.pts, gd: s.gd, gf: s.gf }
+      if (dropped.size && !dropped.has(s.teamId)) {
+        for (const m of g.matches) {
+          if (!m.result) continue
+          const home = m.homeId === s.teamId
+          const away = m.awayId === s.teamId
+          if (!(home && dropped.has(m.awayId)) && !(away && dropped.has(m.homeId))) continue
+          const scored = home ? m.result.home : m.result.away
+          const conceded = home ? m.result.away : m.result.home
+          rec.gf -= scored
+          rec.gd -= scored - conceded
+          rec.pts -= scored > conceded ? win : scored === conceded ? draw : loss
+        }
+      }
+      out.set(s.teamId, rec)
+    }
+  }
+  return out
+}
+
+/** Best first by comparable pts → gd → gf. */
+export function compareRecords(a: ComparableRecord, b: ComparableRecord): number {
+  return b.pts - a.pts || b.gd - a.gd || b.gf - a.gf
+}
+
 // Returns the best `count` teams at rank `rankIdx` (0-based) across all groups,
-// sorted by pts → gd → gf. Used for wildcard / best-runner-up advancement.
+// by comparable pts → gd → gf (see comparableRecords). Used for wildcard /
+// best-runner-up advancement.
 export function selectWildcards(
   groups: Group[],
   rankIdx: number,
   count: number,
-  teams: Team[]
+  teams: Team[],
+  scoring?: GroupScoring
 ): { team: Team; fromGroupIdx: number }[] {
-  const candidates: { team: Team; pts: number; gd: number; gf: number; fromGroupIdx: number }[] = []
+  const records = comparableRecords(groups, scoring)
+  const candidates: ({ team: Team; fromGroupIdx: number } & ComparableRecord)[] = []
   for (let g = 0; g < groups.length; g++) {
     const s = groups[g].standings[rankIdx]
     if (!s) continue
     const team = teams.find((t) => t.id === s.teamId)
     if (!team) continue
-    candidates.push({ team, pts: s.pts, gd: s.gd, gf: s.gf, fromGroupIdx: g })
+    candidates.push({ team, ...records.get(s.teamId)!, fromGroupIdx: g })
   }
-  candidates.sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf)
+  candidates.sort(compareRecords)
   return candidates.slice(0, count).map((c) => ({ team: c.team, fromGroupIdx: c.fromGroupIdx }))
 }
 
-// Ranks an arbitrary list of teams by their own group's pts → gd → gf,
-// for candidate pools that aren't all at the same standings rank (unlike selectWildcards).
-export function rankTeamsByStanding(groups: Group[], candidates: Team[]): Team[] {
-  const scored = candidates.map((team) => {
-    const g = groups.find((gr) => gr.teamIds.includes(team.id))
-    const s = g?.standings.find((st) => st.teamId === team.id)
-    return { team, pts: s?.pts ?? 0, gd: s?.gd ?? 0, gf: s?.gf ?? 0 }
-  })
-  scored.sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf)
+// Ranks an arbitrary list of teams by their comparable group record, for
+// candidate pools that aren't all at the same standings rank (unlike selectWildcards).
+export function rankTeamsByStanding(
+  groups: Group[],
+  candidates: Team[],
+  scoring?: GroupScoring
+): Team[] {
+  const records = comparableRecords(groups, scoring)
+  const none = { pts: 0, gd: 0, gf: 0 }
+  const scored = candidates.map((team) => ({ team, ...(records.get(team.id) ?? none) }))
+  scored.sort(compareRecords)
   return scored.map((s) => s.team)
 }

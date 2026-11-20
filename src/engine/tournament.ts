@@ -205,17 +205,21 @@ export function crossPlayoffOrder(
   const winners = groups.map((g) => byId(g.standings[0]?.teamId))
   const runners = groups.map((g) => byId(g.standings[1]?.teamId))
   const wildcards =
-    wcCount > 0 ? selectWildcards(groups, qpg, wcCount, teams).map((w) => w.team) : []
+    wcCount > 0 ? selectWildcards(groups, qpg, wcCount, teams, tournament).map((w) => w.team) : []
 
   const realCount = [...winners, ...runners, ...wildcards].filter(Boolean).length || 2
   const size = Math.pow(2, Math.ceil(Math.log2(realCount)))
   const byeCount = Math.max(0, size - realCount)
 
   // Bye recipients: strongest group winners first, then strongest runners-up if more are needed.
-  const byeTeams = selectWildcards(groups, 0, Math.min(byeCount, gc), teams).map((w) => w.team)
+  const byeTeams = selectWildcards(groups, 0, Math.min(byeCount, gc), teams, tournament).map(
+    (w) => w.team
+  )
   if (byeCount > byeTeams.length) {
     byeTeams.push(
-      ...selectWildcards(groups, 1, byeCount - byeTeams.length, teams).map((w) => w.team)
+      ...selectWildcards(groups, 1, byeCount - byeTeams.length, teams, tournament).map(
+        (w) => w.team
+      )
     )
   }
   const byeIds = new Set(byeTeams.map((t) => t.id))
@@ -274,7 +278,8 @@ export function seedBracketFromGroups(
   )
 
   // Wildcards: best wcCount teams at rank qpg across all groups
-  const wildcards = wcCount > 0 ? selectWildcards(tournament.groups, qpg, wcCount, teams) : []
+  const wildcards =
+    wcCount > 0 ? selectWildcards(tournament.groups, qpg, wcCount, teams, tournament) : []
 
   const realCount = byGroup.flat().filter(Boolean).length + wildcards.length || 2
   const size = Math.pow(2, Math.ceil(Math.log2(realCount)))
@@ -309,7 +314,7 @@ export function seedBracketFromGroups(
     if (!tournament.groups) return bracketHalf
     const real = bracketHalf.filter(Boolean) as Team[]
     const nullCount = bracketHalf.length - real.length
-    const ranked = rankTeamsByStanding(tournament.groups, real)
+    const ranked = rankTeamsByStanding(tournament.groups, real, tournament)
     return [...ranked, ...Array(nullCount).fill(null)]
   }
 

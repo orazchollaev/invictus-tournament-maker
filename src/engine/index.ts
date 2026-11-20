@@ -223,6 +223,7 @@ export {
   simulateWeek,
   allGroupsDone,
   selectWildcards,
+  comparableRecords,
 } from "./groups"
 export {
   createTournament,

@@ -30,7 +30,14 @@ import type {
   TournamentPhase,
 } from "../modules/tournament/types"
 import { uid, shuffle, groupName } from "./utils"
-import { buildGroupFixture, recalcStandings, selectWildcards } from "./groups"
+import {
+  buildGroupFixture,
+  comparableRecords,
+  compareRecords,
+  recalcStandings,
+  selectWildcards,
+  type GroupScoring,
+} from "./groups"
 import { buildLeagueMatchdays, recalcLeagueStandings, allLeagueDone } from "./league"
 import { buildSwissLeague, SWISS_MIN_TEAMS } from "./swiss"
 import {
@@ -939,17 +946,19 @@ export function recalcPhase(phase: TournamentPhase) {
 /**
  * A group phase's field ranked as one list: every group winner first (best of
  * them leading), then every runner-up, and so on. This is what an outgoing
- * edge's rank range indexes into, and it is the same pts → gd → gf comparison
- * selectWildcards uses to pick between teams who finished level.
+ * edge's rank range indexes into, and it is the same comparable pts → gd → gf
+ * comparison selectWildcards uses (results against the extra bottom teams of
+ * larger groups left out).
  */
-function groupPhaseOrder(groups: Group[]): string[] {
+function groupPhaseOrder(groups: Group[], scoring?: GroupScoring): string[] {
+  const records = comparableRecords(groups, scoring)
   const depth = groups.reduce((max, g) => Math.max(max, g.standings.length), 0)
   const out: string[] = []
   for (let pos = 0; pos < depth; pos++) {
     const atPos = groups
       .map((g) => g.standings[pos])
       .filter((s): s is GroupStanding => !!s)
-      .sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf)
+      .sort((a, b) => compareRecords(records.get(a.teamId)!, records.get(b.teamId)!))
     for (const s of atPos) out.push(s.teamId)
   }
   return out
@@ -1009,7 +1018,11 @@ function playoffPhaseOrder(phase: TournamentPhase): string[] {
 
 /** A phase's field in finishing order, best first. */
 export function phaseStandingIds(phase: TournamentPhase): string[] {
-  if (phase.groups) return groupPhaseOrder(phase.groups)
+  if (phase.groups)
+    return groupPhaseOrder(
+      phase.groups,
+      phase.config.kind === "group" ? phase.config.group : undefined
+    )
   if (phase.league) return phase.league.standings.map((s) => s.teamId)
   if (phase.rounds && phase.kind === "playoff") return playoffPhaseOrder(phase)
   if (phase.rounds) {
@@ -1045,13 +1058,14 @@ export function groupQualifierIds(phase: TournamentPhase): string[] {
   )
   const cfg = phase.config.group
   const perGroup = Math.max(1, Math.min(cfg.qualifiersPerGroup, smallestGroup))
+  const records = comparableRecords(groups, cfg)
 
   const out: string[] = []
   for (let pos = 0; pos < perGroup; pos++) {
     const atPos = groups
       .map((g) => g.standings[pos])
       .filter((s): s is GroupStanding => !!s)
-      .sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf)
+      .sort((a, b) => compareRecords(records.get(a.teamId)!, records.get(b.teamId)!))
     for (const s of atPos) out.push(s.teamId)
   }
 
@@ -1061,7 +1075,7 @@ export function groupQualifierIds(phase: TournamentPhase): string[] {
     // rows already carry everything the comparison needs, so the stand-ins are
     // enough and this stays free of the team list.
     const stubs = groups.flatMap((g) => g.standings.map((s) => ({ id: s.teamId }) as Team))
-    for (const pick of selectWildcards(groups, perGroup, wildcards, stubs)) {
+    for (const pick of selectWildcards(groups, perGroup, wildcards, stubs, cfg)) {
       if (!out.includes(pick.team.id)) out.push(pick.team.id)
     }
   }
