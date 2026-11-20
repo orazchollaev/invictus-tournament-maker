@@ -3,6 +3,7 @@ import type { Tournament } from "../types"
 import type { Team } from "@/modules/teams/types"
 import type { MonteCarloResult } from "@/engine/monteCarlo"
 import { getSimConfig, getTiebreaker } from "@/engine"
+import { effectiveTeams } from "../utils/effectiveTeams"
 
 export function useMonteCarlo() {
   const isRunning = ref(false)
@@ -52,8 +53,10 @@ export function useMonteCarlo() {
       // big tournament), and without the teams' pictures, which the engine never
       // reads. Match reports stay: discipline, fatigue and injuries read them.
       const plainTournament = JSON.parse(JSON.stringify(toRaw(tournament))) as Tournament
+      // The worker has no power resolver and never sees the tournament slices that
+      // apply power adjustments, so the power every team plays at is baked in here.
       const plainTeams = JSON.parse(
-        JSON.stringify(toRaw(teams), (key, value) =>
+        JSON.stringify(effectiveTeams(toRaw(tournament), toRaw(teams)), (key, value) =>
           key === "image" || key === "crest" ? undefined : value
         )
       ) as Team[]
