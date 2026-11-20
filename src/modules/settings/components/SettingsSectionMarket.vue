@@ -40,7 +40,18 @@ onMounted(() => market.init())
       <AppButton variant="filled" @click="router.push('/market')">{{ t("market.open") }}</AppButton>
     </AppField>
 
-    <AppField layout="split" :label="t('market.account')">
+    <!-- Not a tip: who is signed in, so it stays as a plain line under the label. -->
+    <AppField
+      layout="split"
+      :label="t('market.account')"
+      :description="
+        market.user
+          ? t('market.signedInAs', { name: market.user.name })
+          : market.authChecked
+            ? t('market.signInHint')
+            : t('market.checkingAccount')
+      "
+    >
       <template v-if="market.user">
         <AppButton @click="market.signOut()">{{ t("market.signOut") }}</AppButton>
         <AppButton variant="danger" @click="actions.deleteAccount()">
