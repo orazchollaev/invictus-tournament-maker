@@ -3,16 +3,16 @@ import type { MusicTrack } from "./types"
 /**
  * The track that ships with the app.
  *
- * The file itself is dropped in by hand — see public/music/. Its absence is
- * not an error: `useMusicPlayer` treats a track that will not load as one
+ * "Spacetime" by Alexander Ehlers, CC0 (public/music/CREDITS.txt). Its absence
+ * is not an error: `useMusicPlayer` treats a track that will not load as one
  * that is simply not there, and moves on to whatever the user has uploaded.
  */
 export const BUILT_IN_TRACK_ID = "builtin"
-export const BUILT_IN_TRACK_URL = "music/theme.ogg"
+export const BUILT_IN_TRACK_URL = "music/spacetime.mp3"
 
 export const BUILT_IN_TRACK: MusicTrack = {
   id: BUILT_IN_TRACK_ID,
-  name: "Invictus Theme",
+  name: "Spacetime",
   source: "builtin",
   addedAt: 0,
 }
@@ -28,8 +28,8 @@ export const DEFAULT_VOLUME = 50
 
 /**
  * The loudest the built-in track is ever allowed to get, even at the slider's
- * top end — the source file is mastered hot, so a straight 0-100% mapping
- * onto `<audio>.volume` made even a low slider value read as blasting.
+ * top end — the track is normalised close to full scale, so a straight 0-100%
+ * mapping onto `<audio>.volume` made even a low slider value read as blasting.
  */
 const MAX_GAIN = 0.6
 
