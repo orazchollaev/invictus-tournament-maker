@@ -46,6 +46,8 @@ export function useLeagueActions(tournaments: Ref<Tournament[]>, getTeams: () =>
     const t = getT(tournamentId)
     if (!t) return
     clearLeagueMatchResult(t, matchdayIdx, matchIdx)
+    // The table crowned the champion; with a match unplayed again it has not.
+    if (!getLeaguePlayoffData(t)?.enabled && !allLeagueDone(t)) t.winnerId = null
   }
 
   function simLeagueMatch(tournamentId: string, matchdayIdx: number, matchIdx: number) {
@@ -104,6 +106,7 @@ export function useLeagueActions(tournaments: Ref<Tournament[]>, getTeams: () =>
     if (!t) return
     clearTierMatchResult(t, tierIdx, matchdayIdx, matchIdx)
     syncPromotionPlayoffs(t, adjustedTeams(getTeams(), t))
+    if (!getLeaguePlayoffData(t)?.enabled && !allTiersDone(t)) t.winnerId = null
   }
 
   function simTierMatch(
