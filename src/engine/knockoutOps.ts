@@ -99,10 +99,12 @@ export function commitKnockoutResult(
 ): string | null {
   const match = host.rounds[ri]?.matches[mi]
   if (!match) return knockoutWinnerId(host)
+  const before = getWinnerId(match)
   match.result = result
   // Editing leg 1 of a double-leg match resets leg 2.
   if (match.leg2Result !== undefined) match.leg2Result = null
-  invalidateFrom(host, ri, mi)
+  // A corrected score with the same winner leaves every later round valid.
+  if (!before || getWinnerId(match) !== before) invalidateFrom(host, ri, mi)
   return settleKnockout(host, teams)
 }
 

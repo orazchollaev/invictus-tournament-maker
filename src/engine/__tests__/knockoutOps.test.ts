@@ -26,6 +26,17 @@ function scoreFor(host: KnockoutHost, mi: number, sameWinner: boolean): MatchRes
 }
 
 describe("commitKnockoutResult", () => {
+  it("keeps later rounds when an edit does not change the winner", () => {
+    const host = playedHost()
+    const champion = simulateKnockoutAll(host, teams)
+    const final = JSON.stringify(host.rounds[2].matches[0])
+
+    const winner = commitKnockoutResult(host, 0, 0, scoreFor(host, 0, true), teams)
+    expect(winner).toBe(champion)
+    expect(JSON.stringify(host.rounds[2].matches[0])).toBe(final)
+    expect(host.thirdPlaceMatch!.result).not.toBeNull()
+  })
+
   it("clears the third-place tie when an earlier round's winner changes", () => {
     const host = playedHost()
     expect(host.thirdPlaceMatch!.result).not.toBeNull()
