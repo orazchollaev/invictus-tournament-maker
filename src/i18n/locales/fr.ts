@@ -1856,4 +1856,45 @@ export default {
     badCode: "Ce code n’est pas valable pour ce tournoi.",
     you: "Vous",
   },
+  templates: {
+    button: "Modèles",
+    summary: "Coupe du monde, Euro, Ligue des champions et plus",
+    loaded: "Modèle à {n} équipes chargé",
+    title: "Modèles de format",
+    hint: "Formats de compétitions célèbres. Choisissez-en un, puis sélectionnez exactement ce nombre d’équipes.",
+    items: {
+      wc1930: {
+        name: "Coupe du monde façon 1930",
+        desc: "4 groupes de 4, les premiers en demi-finale",
+      },
+      wc1998: {
+        name: "Coupe du monde 1998",
+        desc: "8 groupes de 4, les deux premiers en huitièmes, petite finale",
+      },
+      wc2026: {
+        name: "Coupe du monde 2026",
+        desc: "12 groupes de 4, les deux premiers et les 8 meilleurs troisièmes en seizièmes",
+      },
+      wc2030: {
+        name: "Coupe du monde à 64",
+        desc: "16 groupes de 4, les deux premiers en seizièmes",
+      },
+      euro: {
+        name: "Championnat d’Europe",
+        desc: "6 groupes de 4, les deux premiers et les 4 meilleurs troisièmes en huitièmes",
+      },
+      copa: {
+        name: "Copa América",
+        desc: "4 groupes de 4, les deux premiers en quarts, petite finale",
+      },
+      ucl: {
+        name: "Ligue des champions (2024)",
+        desc: "Ligue suisse à 36, barrages pour les 9e à 24e, phase finale aller-retour",
+      },
+      uclClassic: {
+        name: "Ligue des champions (classique)",
+        desc: "8 groupes de 4 aller-retour, phase finale aller-retour",
+      },
+    },
+  },
 }

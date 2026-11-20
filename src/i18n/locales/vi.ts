@@ -1837,4 +1837,45 @@ export default {
     badCode: "Mã này không hợp lệ cho giải đấu này.",
     you: "Bạn",
   },
+  templates: {
+    button: "Mẫu",
+    summary: "World Cup, Euro, Champions League và hơn nữa",
+    loaded: "Đã tải mẫu {n} đội",
+    title: "Mẫu thể thức",
+    hint: "Thể thức của các giải nổi tiếng. Chọn một mẫu, rồi chọn đúng số đội đó.",
+    items: {
+      wc1930: {
+        name: "World Cup kiểu 1930",
+        desc: "4 bảng 4 đội, đội nhất bảng vào bán kết",
+      },
+      wc1998: {
+        name: "World Cup 1998",
+        desc: "8 bảng 4 đội, hai đội đầu vào vòng 16, tranh hạng ba",
+      },
+      wc2026: {
+        name: "World Cup 2026",
+        desc: "12 bảng 4 đội, hai đội đầu và 8 đội thứ ba tốt nhất vào vòng 32",
+      },
+      wc2030: {
+        name: "World Cup 64 đội",
+        desc: "16 bảng 4 đội, hai đội đầu vào vòng 32",
+      },
+      euro: {
+        name: "Giải vô địch châu Âu",
+        desc: "6 bảng 4 đội, hai đội đầu và 4 đội thứ ba tốt nhất vào vòng 16",
+      },
+      copa: {
+        name: "Copa América",
+        desc: "4 bảng 4 đội, hai đội đầu vào tứ kết, tranh hạng ba",
+      },
+      ucl: {
+        name: "Champions League (2024)",
+        desc: "Giải hệ Thụy Sĩ 36 đội, play-off cho hạng 9–24, loại trực tiếp hai lượt",
+      },
+      uclClassic: {
+        name: "Champions League (cổ điển)",
+        desc: "8 bảng 4 đội lượt đi và về, loại trực tiếp hai lượt",
+      },
+    },
+  },
 }

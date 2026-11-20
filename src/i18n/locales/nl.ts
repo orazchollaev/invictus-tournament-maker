@@ -1853,4 +1853,45 @@ export default {
     badCode: "Die code hoort niet bij dit toernooi.",
     you: "Jij",
   },
+  templates: {
+    button: "Sjablonen",
+    summary: "WK, EK, Champions League en meer",
+    loaded: "Sjabloon voor {n} teams geladen",
+    title: "Formaatsjablonen",
+    hint: "Bekende competitieformaten. Kies er een en selecteer dan precies zoveel teams.",
+    items: {
+      wc1930: {
+        name: "WK in 1930-stijl",
+        desc: "4 groepen van 4, groepswinnaars naar de halve finale",
+      },
+      wc1998: {
+        name: "WK 1998",
+        desc: "8 groepen van 4, nummers één en twee naar de achtste finale, troostfinale",
+      },
+      wc2026: {
+        name: "WK 2026",
+        desc: "12 groepen van 4, nummers één en twee en de 8 beste nummers drie naar de laatste 32",
+      },
+      wc2030: {
+        name: "WK met 64 teams",
+        desc: "16 groepen van 4, nummers één en twee naar de laatste 32",
+      },
+      euro: {
+        name: "Europees kampioenschap",
+        desc: "6 groepen van 4, nummers één en twee en de 4 beste nummers drie naar de achtste finale",
+      },
+      copa: {
+        name: "Copa América",
+        desc: "4 groepen van 4, nummers één en twee naar de kwartfinale, troostfinale",
+      },
+      ucl: {
+        name: "Champions League (2024)",
+        desc: "Zwitserse competitie met 36 teams, play-off voor 9–24, knock-out over twee duels",
+      },
+      uclClassic: {
+        name: "Champions League (klassiek)",
+        desc: "8 groepen van 4 thuis en uit, knock-out over twee duels",
+      },
+    },
+  },
 }

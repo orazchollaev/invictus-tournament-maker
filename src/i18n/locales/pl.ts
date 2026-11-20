@@ -1843,4 +1843,45 @@ export default {
     badCode: "Ten kod nie pasuje do tego turnieju.",
     you: "Ty",
   },
+  templates: {
+    button: "Szablony",
+    summary: "Mundial, Euro, Liga Mistrzów i więcej",
+    loaded: "Wczytano szablon na {n} drużyn",
+    title: "Szablony formatów",
+    hint: "Formaty słynnych rozgrywek. Wybierz jeden, a potem dokładnie tyle drużyn.",
+    items: {
+      wc1930: {
+        name: "Mundial w stylu 1930",
+        desc: "4 grupy po 4, zwycięzcy grup do półfinału",
+      },
+      wc1998: {
+        name: "Mundial 1998",
+        desc: "8 grup po 4, dwie pierwsze do 1/8, mecz o 3. miejsce",
+      },
+      wc2026: {
+        name: "Mundial 2026",
+        desc: "12 grup po 4, dwie pierwsze i 8 najlepszych z trzecich miejsc do 1/16",
+      },
+      wc2030: {
+        name: "Mundial na 64 drużyny",
+        desc: "16 grup po 4, dwie pierwsze do 1/16",
+      },
+      euro: {
+        name: "Mistrzostwa Europy",
+        desc: "6 grup po 4, dwie pierwsze i 4 najlepsze z trzecich miejsc do 1/8",
+      },
+      copa: {
+        name: "Copa América",
+        desc: "4 grupy po 4, dwie pierwsze do ćwierćfinału, mecz o 3. miejsce",
+      },
+      ucl: {
+        name: "Liga Mistrzów (2024)",
+        desc: "Liga szwajcarska 36 drużyn, baraże dla miejsc 9–24, dwumecze w fazie pucharowej",
+      },
+      uclClassic: {
+        name: "Liga Mistrzów (klasyczna)",
+        desc: "8 grup po 4 mecz i rewanż, dwumecze w fazie pucharowej",
+      },
+    },
+  },
 }

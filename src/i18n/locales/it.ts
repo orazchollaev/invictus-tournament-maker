@@ -1850,4 +1850,45 @@ export default {
     badCode: "Questo codice non è valido per questo torneo.",
     you: "Tu",
   },
+  templates: {
+    button: "Modelli",
+    summary: "Mondiali, Europei, Champions League e altro",
+    loaded: "Modello da {n} squadre caricato",
+    title: "Modelli di formato",
+    hint: "Formati di competizioni famose. Scegline uno, poi seleziona esattamente quel numero di squadre.",
+    items: {
+      wc1930: {
+        name: "Mondiale stile 1930",
+        desc: "4 gironi da 4, le prime in semifinale",
+      },
+      wc1998: {
+        name: "Mondiale 1998",
+        desc: "8 gironi da 4, prime due agli ottavi, finale per il terzo posto",
+      },
+      wc2026: {
+        name: "Mondiale 2026",
+        desc: "12 gironi da 4, prime due e 8 migliori terze ai sedicesimi",
+      },
+      wc2030: {
+        name: "Mondiale a 64 squadre",
+        desc: "16 gironi da 4, prime due ai sedicesimi",
+      },
+      euro: {
+        name: "Campionato europeo",
+        desc: "6 gironi da 4, prime due e 4 migliori terze agli ottavi",
+      },
+      copa: {
+        name: "Copa América",
+        desc: "4 gironi da 4, prime due ai quarti, finale per il terzo posto",
+      },
+      ucl: {
+        name: "Champions League (2024)",
+        desc: "Lega svizzera a 36, spareggi per 9ª–24ª, eliminazione andata e ritorno",
+      },
+      uclClassic: {
+        name: "Champions League (classica)",
+        desc: "8 gironi da 4 andata e ritorno, eliminazione andata e ritorno",
+      },
+    },
+  },
 }

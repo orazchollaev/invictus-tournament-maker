@@ -1849,4 +1849,45 @@ export default {
     badCode: "Bu kod ushbu turnir uchun yaroqsiz.",
     you: "Siz",
   },
+  templates: {
+    button: "Shablonlar",
+    summary: "Jahon chempionati, Yevro, Chempionlar ligasi va boshqalar",
+    loaded: "{n} jamoalik shablon yuklandi",
+    title: "Format shablonlari",
+    hint: "Mashhur musobaqalar formatlari. Birini tanlang, so‘ng aynan shuncha jamoa tanlang.",
+    items: {
+      wc1930: {
+        name: "1930-yilgi JCh uslubi",
+        desc: "4 tadan 4 guruh, guruh g‘oliblari yarim finalga",
+      },
+      wc1998: {
+        name: "1998-yilgi JCh",
+        desc: "4 tadan 8 guruh, ilk ikkitasi 1/8 finalga, uchinchi o‘rin uchun o‘yin",
+      },
+      wc2026: {
+        name: "2026-yilgi JCh",
+        desc: "4 tadan 12 guruh, ilk ikkitasi va eng yaxshi 8 ta uchinchi 1/16 finalga",
+      },
+      wc2030: {
+        name: "64 jamoalik JCh",
+        desc: "4 tadan 16 guruh, ilk ikkitasi 1/16 finalga",
+      },
+      euro: {
+        name: "Yevropa chempionati",
+        desc: "4 tadan 6 guruh, ilk ikkitasi va eng yaxshi 4 ta uchinchi 1/8 finalga",
+      },
+      copa: {
+        name: "Amerika kubogi",
+        desc: "4 tadan 4 guruh, ilk ikkitasi chorak finalga, uchinchi o‘rin uchun o‘yin",
+      },
+      ucl: {
+        name: "Chempionlar ligasi (2024)",
+        desc: "36 jamoalik shveytsar ligasi, 9–24-o‘rinlar uchun pley-off, ikki o‘yinli pley-off",
+      },
+      uclClassic: {
+        name: "Chempionlar ligasi (klassik)",
+        desc: "4 tadan 8 guruh, uy va mehmonda, ikki o‘yinli pley-off",
+      },
+    },
+  },
 }

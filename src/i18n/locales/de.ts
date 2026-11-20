@@ -1855,4 +1855,45 @@ export default {
     badCode: "Dieser Code passt nicht zu diesem Turnier.",
     you: "Du",
   },
+  templates: {
+    button: "Vorlagen",
+    summary: "WM, EM, Champions League und mehr",
+    loaded: "Vorlage für {n} Teams geladen",
+    title: "Formatvorlagen",
+    hint: "Bekannte Wettbewerbsformate. Wähle eines und dann genau so viele Teams.",
+    items: {
+      wc1930: {
+        name: "WM im Stil von 1930",
+        desc: "4 Gruppen à 4, Gruppensieger ins Halbfinale",
+      },
+      wc1998: {
+        name: "WM 1998",
+        desc: "8 Gruppen à 4, die ersten zwei ins Achtelfinale, Spiel um Platz 3",
+      },
+      wc2026: {
+        name: "WM 2026",
+        desc: "12 Gruppen à 4, die ersten zwei und 8 beste Dritte in die Runde der 32",
+      },
+      wc2030: {
+        name: "WM mit 64 Teams",
+        desc: "16 Gruppen à 4, die ersten zwei in die Runde der 32",
+      },
+      euro: {
+        name: "Europameisterschaft",
+        desc: "6 Gruppen à 4, die ersten zwei und 4 beste Dritte ins Achtelfinale",
+      },
+      copa: {
+        name: "Copa América",
+        desc: "4 Gruppen à 4, die ersten zwei ins Viertelfinale, Spiel um Platz 3",
+      },
+      ucl: {
+        name: "Champions League (2024)",
+        desc: "Schweizer Liga mit 36 Teams, Play-off für Platz 9–24, K.-o.-Runde mit Hin- und Rückspiel",
+      },
+      uclClassic: {
+        name: "Champions League (klassisch)",
+        desc: "8 Gruppen à 4 mit Hin- und Rückspiel, K.-o.-Runde mit Hin- und Rückspiel",
+      },
+    },
+  },
 }

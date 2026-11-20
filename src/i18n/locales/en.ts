@@ -1847,4 +1847,45 @@
     badCode: "That code is not valid for this tournament.",
     you: "You",
   },
+  templates: {
+    button: "Templates",
+    summary: "World Cup, Euro, Champions League and more",
+    loaded: "{n}-team template loaded",
+    title: "Format templates",
+    hint: "Famous competition formats. Pick one, then select exactly that many teams.",
+    items: {
+      wc1930: {
+        name: "World Cup 1930 style",
+        desc: "4 groups of 4, group winners to the semifinals",
+      },
+      wc1998: {
+        name: "World Cup 1998",
+        desc: "8 groups of 4, top two to the round of 16, third-place match",
+      },
+      wc2026: {
+        name: "World Cup 2026",
+        desc: "12 groups of 4, top two and 8 best thirds to the round of 32",
+      },
+      wc2030: {
+        name: "World Cup 64 teams",
+        desc: "16 groups of 4, top two to the round of 32",
+      },
+      euro: {
+        name: "European Championship",
+        desc: "6 groups of 4, top two and 4 best thirds to the round of 16",
+      },
+      copa: {
+        name: "Copa América",
+        desc: "4 groups of 4, top two to the quarterfinals, third-place match",
+      },
+      ucl: {
+        name: "Champions League (2024)",
+        desc: "36-team Swiss league, 9th–24th play off, two-legged knockout",
+      },
+      uclClassic: {
+        name: "Champions League (classic)",
+        desc: "8 groups of 4 home and away, two-legged knockout",
+      },
+    },
+  },
 } as const

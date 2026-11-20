@@ -1844,4 +1844,45 @@ export default {
     badCode: "Kode itu tidak berlaku untuk turnamen ini.",
     you: "Kamu",
   },
+  templates: {
+    button: "Templat",
+    summary: "Piala Dunia, Euro, Liga Champions, dan lainnya",
+    loaded: "Templat {n} tim dimuat",
+    title: "Templat format",
+    hint: "Format kompetisi terkenal. Pilih satu, lalu pilih tepat sebanyak itu tim.",
+    items: {
+      wc1930: {
+        name: "Piala Dunia gaya 1930",
+        desc: "4 grup isi 4, juara grup ke semifinal",
+      },
+      wc1998: {
+        name: "Piala Dunia 1998",
+        desc: "8 grup isi 4, dua teratas ke 16 besar, perebutan tempat ketiga",
+      },
+      wc2026: {
+        name: "Piala Dunia 2026",
+        desc: "12 grup isi 4, dua teratas dan 8 peringkat ketiga terbaik ke 32 besar",
+      },
+      wc2030: {
+        name: "Piala Dunia 64 tim",
+        desc: "16 grup isi 4, dua teratas ke 32 besar",
+      },
+      euro: {
+        name: "Kejuaraan Eropa",
+        desc: "6 grup isi 4, dua teratas dan 4 peringkat ketiga terbaik ke 16 besar",
+      },
+      copa: {
+        name: "Copa América",
+        desc: "4 grup isi 4, dua teratas ke perempat final, perebutan tempat ketiga",
+      },
+      ucl: {
+        name: "Liga Champions (2024)",
+        desc: "Liga Swiss 36 tim, playoff untuk peringkat 9–24, gugur dua leg",
+      },
+      uclClassic: {
+        name: "Liga Champions (klasik)",
+        desc: "8 grup isi 4 kandang-tandang, gugur dua leg",
+      },
+    },
+  },
 }

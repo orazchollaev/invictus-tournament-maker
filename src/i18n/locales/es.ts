@@ -1847,4 +1847,45 @@ export default {
     badCode: "Ese código no es válido para este torneo.",
     you: "Tú",
   },
+  templates: {
+    button: "Plantillas",
+    summary: "Mundial, Eurocopa, Champions League y más",
+    loaded: "Plantilla de {n} equipos cargada",
+    title: "Plantillas de formato",
+    hint: "Formatos de competiciones famosas. Elige uno y selecciona exactamente esos equipos.",
+    items: {
+      wc1930: {
+        name: "Mundial estilo 1930",
+        desc: "4 grupos de 4, los primeros a semifinales",
+      },
+      wc1998: {
+        name: "Mundial 1998",
+        desc: "8 grupos de 4, dos primeros a octavos, tercer puesto",
+      },
+      wc2026: {
+        name: "Mundial 2026",
+        desc: "12 grupos de 4, dos primeros y 8 mejores terceros a dieciseisavos",
+      },
+      wc2030: {
+        name: "Mundial de 64 equipos",
+        desc: "16 grupos de 4, dos primeros a dieciseisavos",
+      },
+      euro: {
+        name: "Eurocopa",
+        desc: "6 grupos de 4, dos primeros y 4 mejores terceros a octavos",
+      },
+      copa: {
+        name: "Copa América",
+        desc: "4 grupos de 4, dos primeros a cuartos, tercer puesto",
+      },
+      ucl: {
+        name: "Champions League (2024)",
+        desc: "Liga suiza de 36, playoff del 9.º al 24.º, eliminatorias a doble partido",
+      },
+      uclClassic: {
+        name: "Champions League (clásica)",
+        desc: "8 grupos de 4 ida y vuelta, eliminatorias a doble partido",
+      },
+    },
+  },
 }

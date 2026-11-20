@@ -1851,4 +1851,45 @@
     badCode: "Bu kod bu turnuva için geçerli değil.",
     you: "Sen",
   },
+  templates: {
+    button: "Şablonlar",
+    summary: "Dünya Kupası, Avrupa Şampiyonası, Şampiyonlar Ligi ve dahası",
+    loaded: "{n} takımlık şablon yüklendi",
+    title: "Format şablonları",
+    hint: "Ünlü turnuva formatları. Birini seç, sonra tam o sayıda takım seç.",
+    items: {
+      wc1930: {
+        name: "1930 Dünya Kupası tarzı",
+        desc: "4'lü 4 grup, grup birincileri yarı finale",
+      },
+      wc1998: {
+        name: "1998 Dünya Kupası",
+        desc: "4'lü 8 grup, ilk iki son 16'ya, üçüncülük maçı",
+      },
+      wc2026: {
+        name: "2026 Dünya Kupası",
+        desc: "4'lü 12 grup, ilk iki ve en iyi 8 üçüncü son 32'ye",
+      },
+      wc2030: {
+        name: "64 takımlı Dünya Kupası",
+        desc: "4'lü 16 grup, ilk iki son 32'ye",
+      },
+      euro: {
+        name: "Avrupa Şampiyonası",
+        desc: "4'lü 6 grup, ilk iki ve en iyi 4 üçüncü son 16'ya",
+      },
+      copa: {
+        name: "Copa América",
+        desc: "4'lü 4 grup, ilk iki çeyrek finale, üçüncülük maçı",
+      },
+      ucl: {
+        name: "Şampiyonlar Ligi (2024)",
+        desc: "36 takımlı İsviçre ligi, 9–24 arası play-off, çift maçlı eleme",
+      },
+      uclClassic: {
+        name: "Şampiyonlar Ligi (klasik)",
+        desc: "4'lü 8 grup iç-dış saha, çift maçlı eleme",
+      },
+    },
+  },
 } as const

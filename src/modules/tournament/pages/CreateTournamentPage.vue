@@ -5,13 +5,24 @@ import { ManualDraw } from "../components/draw"
 import { GroupDraw } from "../components/group"
 import { TeamSelectorButton, TeamSelectorFullscreenModal } from "../components/shared"
 import { DrawCeremony } from "../components/draw-ceremony"
-import { House, Info, LayoutGrid, List, Shuffle, Trophy, Users, Workflow } from "@lucide/vue"
+import {
+  House,
+  Info,
+  LayoutGrid,
+  LayoutTemplate,
+  List,
+  Shuffle,
+  Trophy,
+  Users,
+  Workflow,
+} from "@lucide/vue"
 import { randomTournamentName } from "@/composables/useRandomNames"
 import type { CeremonyContext, DrawMode, DrawPlan, Pot } from "@/engine"
 import {
   CreateFormatSelector,
   CreateKnockoutConfigModal,
   CreateLeagueConfigModal,
+  CreateTemplateSheet,
 } from "../components/create"
 import { GroupConfigModal, SwissConfigModal, VenueConfigModal } from "../components/config"
 // Lazy: the blueprint editor pulls in Vue Flow, and most visits to this page
@@ -19,7 +30,13 @@ import { GroupConfigModal, SwissConfigModal, VenueConfigModal } from "../compone
 const PhaseGraphModal = defineAsyncComponent(
   () => import("../components/phases/PhaseGraphModal.vue")
 )
-import { entryPhases, phaseSeedMode, playoffPhaseDraw, randomSeed } from "@/engine"
+import {
+  entryPhases,
+  phaseSeedMode,
+  playoffPhaseDraw,
+  randomSeed,
+  type PortableFormat,
+} from "@/engine"
 import { useCreateTournamentDraft } from "../composables/useCreateTournamentDraft"
 import { useCreateTournamentSubmit } from "../composables/useCreateTournamentSubmit"
 import { SettingsTeamAdjustments } from "../components/settings"
@@ -121,6 +138,21 @@ const showKnockoutModal = ref(false)
 const showLeagueModal = ref(false)
 const showSwissModal = ref(false)
 const showVenueModal = ref(false)
+
+// Format templates: a famous competition shape, loaded as a custom format.
+const showTemplates = ref(false)
+const templateTeams = ref<number | null>(null)
+function applyTemplate(f: PortableFormat) {
+  format.value = "custom"
+  phaseGraph.value = { phases: f.phases, phaseEdges: f.phaseEdges }
+  templateTeams.value = f.teamCount
+  showTemplates.value = false
+}
+const templateSummary = computed(() =>
+  templateTeams.value && format.value === "custom"
+    ? t("templates.loaded", { n: templateTeams.value })
+    : t("templates.summary")
+)
 
 function handleCreate() {
   if (!canCreate.value) return
@@ -306,6 +338,12 @@ function onCeremonyComplete(orderedIds: string[]) {
       >
         <div class="config-button-stack">
           <AppConfigButton
+            :icon="LayoutTemplate"
+            :label="t('templates.button')"
+            :summary="templateSummary"
+            @click="showTemplates = true"
+          />
+          <AppConfigButton
             v-if="format === 'custom'"
             :icon="Workflow"
             :label="t('tournament.phases.button')"
@@ -381,6 +419,11 @@ function onCeremonyComplete(orderedIds: string[]) {
         @close="showVenueModal = false"
       />
 
+      <CreateTemplateSheet
+        v-if="showTemplates"
+        @apply="applyTemplate"
+        @close="showTemplates = false"
+      />
       <PhaseGraphModal
         v-if="showPhasesModal"
         :draft="phaseGraph"
