@@ -855,6 +855,13 @@
     tutorials: "Eğitim Videoları",
     about: "Hakkında",
     aboutBy: "geliştirici",
+    otherApp: {
+      title: "Diğer uygulamamız",
+      pitch: "Elemelerden Dünya Kupası'na bir milli takımın başına geç.",
+      get: "İndir",
+      prompt:
+        "{name} uygulamasını da dene: bir milli takımın başına geç ve onu Dünya Kupası'na taşı. Google Play'de ücretsiz.",
+    },
     privacyOptions: "Reklam gizlilik tercihleri",
     specialThanks: "Özel teşekkürler",
     openSource: "Açık kaynak",

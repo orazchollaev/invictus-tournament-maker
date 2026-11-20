@@ -847,6 +847,13 @@ export default {
     tutorials: "Hướng dẫn",
     about: "Giới thiệu",
     aboutBy: "bởi",
+    otherApp: {
+      title: "Ứng dụng khác của chúng tôi",
+      pitch: "Dẫn dắt một đội tuyển quốc gia, từ vòng loại đến World Cup.",
+      get: "Tải về",
+      prompt:
+        "Hãy thử cả {name}: dẫn dắt một đội tuyển quốc gia và đưa họ đến World Cup. Miễn phí trên Google Play.",
+    },
     privacyOptions: "Tùy chọn quyền riêng tư quảng cáo",
     specialThanks: "Đặc biệt cảm ơn",
     openSource: "Mã nguồn mở",

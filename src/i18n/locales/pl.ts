@@ -848,6 +848,13 @@ export default {
     tutorials: "Samouczki",
     about: "O aplikacji",
     aboutBy: "autor",
+    otherApp: {
+      title: "Nasza druga aplikacja",
+      pitch: "Poprowadź reprezentację narodową, od eliminacji po mundial.",
+      get: "Pobierz",
+      prompt:
+        "Wypróbuj też {name}: przejmij reprezentację narodową i poprowadź ją na mundial. Za darmo w Google Play.",
+    },
     privacyOptions: "Ustawienia prywatności reklam",
     specialThanks: "Specjalne podziękowania",
     openSource: "Open source",

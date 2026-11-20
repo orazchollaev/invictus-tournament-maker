@@ -850,6 +850,13 @@ export default {
     tutorials: "Tutoriais",
     about: "Sobre",
     aboutBy: "por",
+    otherApp: {
+      title: "A nossa outra app",
+      pitch: "Assume o comando de uma seleção, da qualificação ao Mundial.",
+      get: "Obter",
+      prompt:
+        "Experimenta também {name}: assume o comando de uma seleção e leva-a ao Mundial. Grátis no Google Play.",
+    },
     privacyOptions: "Privacidade dos anúncios",
     specialThanks: "Agradecimento especial",
     openSource: "Código aberto",

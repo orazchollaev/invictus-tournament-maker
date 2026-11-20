@@ -848,6 +848,13 @@ export default {
     tutorials: "チュートリアル",
     about: "アプリについて",
     aboutBy: "開発:",
+    otherApp: {
+      title: "もうひとつのアプリ",
+      pitch: "代表チームを率いて、予選からワールドカップへ。",
+      get: "入手",
+      prompt:
+        "{name} もお試しください。代表チームを率いてワールドカップを目指せます。Google Play で無料。",
+    },
     privacyOptions: "広告のプライバシー設定",
     specialThanks: "スペシャルサンクス",
     openSource: "オープンソース",

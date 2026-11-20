@@ -849,6 +849,13 @@ export default {
     tutorials: "Tutoriais",
     about: "Sobre",
     aboutBy: "por",
+    otherApp: {
+      title: "Nosso outro app",
+      pitch: "Comande uma seleção, das eliminatórias à Copa do Mundo.",
+      get: "Baixar",
+      prompt:
+        "Experimente também {name}: comande uma seleção e leve-a à Copa do Mundo. Grátis no Google Play.",
+    },
     privacyOptions: "Privacidade de anúncios",
     specialThanks: "Agradecimentos especiais",
     openSource: "Código aberto",

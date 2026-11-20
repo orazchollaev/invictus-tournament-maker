@@ -844,6 +844,13 @@ export default {
     tutorials: "튜토리얼",
     about: "정보",
     aboutBy: "제작",
+    otherApp: {
+      title: "다른 앱",
+      pitch: "예선부터 월드컵까지 국가대표팀을 이끄세요.",
+      get: "받기",
+      prompt:
+        "{name}도 사용해 보세요. 국가대표팀을 맡아 월드컵으로 이끌어 보세요. Google Play에서 무료.",
+    },
     privacyOptions: "광고 개인정보 설정",
     specialThanks: "특별 감사",
     openSource: "오픈 소스",

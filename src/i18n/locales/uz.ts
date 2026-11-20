@@ -852,6 +852,13 @@ export default {
     tutorials: "Qo'llanmalar",
     about: "Ilova haqida",
     aboutBy: "muallif",
+    otherApp: {
+      title: "Boshqa ilovamiz",
+      pitch: "Saralashdan Jahon chempionatigacha terma jamoani boshqaring.",
+      get: "Yuklab olish",
+      prompt:
+        "{name} ilovasini ham sinab ko'ring: terma jamoani boshqaring va uni Jahon chempionatiga olib boring. Google Play'da bepul.",
+    },
     privacyOptions: "Reklama maxfiylik sozlamalari",
     specialThanks: "Alohida minnatdorchilik",
     openSource: "Ochiq manba",

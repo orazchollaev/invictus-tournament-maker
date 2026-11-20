@@ -848,6 +848,13 @@ export default {
     tutorials: "آموزش‌ها",
     about: "درباره",
     aboutBy: "توسط",
+    otherApp: {
+      title: "برنامهٔ دیگر ما",
+      pitch: "هدایت یک تیم ملی را از مقدماتی تا جام جهانی به دست بگیر.",
+      get: "دریافت",
+      prompt:
+        "{name} را هم امتحان کن: هدایت یک تیم ملی را به دست بگیر و آن را به جام جهانی ببر. رایگان در Google Play.",
+    },
     privacyOptions: "گزینه‌های حریم خصوصی تبلیغات",
     specialThanks: "سپاس ویژه",
     openSource: "متن‌باز",

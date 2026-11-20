@@ -851,6 +851,13 @@
     tutorials: "Tutorials",
     about: "About",
     aboutBy: "by",
+    otherApp: {
+      title: "Our other app",
+      pitch: "Take charge of a national team, from qualifiers to the World Cup.",
+      get: "Get it",
+      prompt:
+        "Also try {name}: take charge of a national team and lead it to the World Cup. Free on Google Play.",
+    },
     privacyOptions: "Ad privacy choices",
     specialThanks: "Special thanks",
     openSource: "Open source",

@@ -849,6 +849,13 @@ export default {
     tutorials: "Handleidingen",
     about: "Over",
     aboutBy: "door",
+    otherApp: {
+      title: "Onze andere app",
+      pitch: "Neem een nationaal elftal onder je hoede, van kwalificatie tot WK.",
+      get: "Downloaden",
+      prompt:
+        "Probeer ook {name}: neem een nationaal elftal onder je hoede en leid het naar het WK. Gratis op Google Play.",
+    },
     privacyOptions: "Privacykeuzes voor advertenties",
     specialThanks: "Speciale dank",
     openSource: "Open source",

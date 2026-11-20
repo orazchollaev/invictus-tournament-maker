@@ -853,6 +853,13 @@ export default {
     tutorials: "Anleitungen",
     about: "Über",
     aboutBy: "von",
+    otherApp: {
+      title: "Unsere andere App",
+      pitch: "Übernimm eine Nationalmannschaft, von der Qualifikation bis zur WM.",
+      get: "Holen",
+      prompt:
+        "Probier auch {name}: Übernimm eine Nationalmannschaft und führe sie zur WM. Kostenlos bei Google Play.",
+    },
     privacyOptions: "Datenschutzoptionen für Werbung",
     specialThanks: "Besonderer Dank",
     openSource: "Open Source",

@@ -852,6 +852,13 @@ export default {
     tutorials: "Tutoriels",
     about: "À propos",
     aboutBy: "par",
+    otherApp: {
+      title: "Notre autre app",
+      pitch: "Prends en main une sélection nationale, des qualifications à la Coupe du monde.",
+      get: "Obtenir",
+      prompt:
+        "Essaie aussi {name} : prends en main une sélection nationale et mène-la à la Coupe du monde. Gratuit sur Google Play.",
+    },
     privacyOptions: "Confidentialité des annonces",
     specialThanks: "Remerciements particuliers",
     openSource: "Open source",

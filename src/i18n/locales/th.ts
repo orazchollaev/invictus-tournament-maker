@@ -843,6 +843,12 @@ export default {
     tutorials: "บทแนะนำ",
     about: "เกี่ยวกับ",
     aboutBy: "โดย",
+    otherApp: {
+      title: "แอปอื่นของเรา",
+      pitch: "คุมทีมชาติ ตั้งแต่รอบคัดเลือกจนถึงฟุตบอลโลก",
+      get: "ดาวน์โหลด",
+      prompt: "ลองเล่น {name} ด้วย: คุมทีมชาติและพาไปสู่ฟุตบอลโลก ฟรีบน Google Play",
+    },
     privacyOptions: "ตัวเลือกความเป็นส่วนตัวของโฆษณา",
     specialThanks: "ขอบคุณเป็นพิเศษ",
     openSource: "โอเพนซอร์ส",

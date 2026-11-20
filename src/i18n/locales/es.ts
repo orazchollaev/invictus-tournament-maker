@@ -849,6 +849,13 @@ export default {
     tutorials: "Tutoriales",
     about: "Acerca de",
     aboutBy: "por",
+    otherApp: {
+      title: "Nuestra otra app",
+      pitch: "Dirige una selección nacional, de la clasificación al Mundial.",
+      get: "Descargar",
+      prompt:
+        "Prueba también {name}: dirige una selección nacional y llévala al Mundial. Gratis en Google Play.",
+    },
     privacyOptions: "Privacidad de anuncios",
     specialThanks: "Agradecimiento especial",
     openSource: "Código abierto",

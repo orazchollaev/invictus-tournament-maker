@@ -843,6 +843,13 @@ export default {
     tutorials: "دروس تعليمية",
     about: "حول",
     aboutBy: "بواسطة",
+    otherApp: {
+      title: "تطبيقنا الآخر",
+      pitch: "تولَّ قيادة منتخب وطني من التصفيات حتى كأس العالم.",
+      get: "حمّله",
+      prompt:
+        "جرّب أيضًا {name}: تولَّ قيادة منتخب وطني وقده إلى كأس العالم. مجاني على Google Play.",
+    },
     privacyOptions: "خيارات خصوصية الإعلانات",
     specialThanks: "شكر خاص",
     openSource: "مفتوح المصدر",

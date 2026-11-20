@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { APP_VERSION } from "@/constants"
+import { APP_VERSION, OTHER_APP } from "@/constants"
 import { useI18n } from "vue-i18n"
 import { AppButton, AppModal } from "@/components/ui"
 import { privacyOptionsRequired, showPrivacyOptions } from "@/lib/admob"
+import { openOtherApp } from "@/composables/useOtherApp"
 
 defineEmits<{ close: [] }>()
 
@@ -43,6 +44,20 @@ const CREDITS = [
 
       <h3 class="about-title">Invictus {{ t("settings.aboutBy") }} ShiftFn Dev</h3>
       <span class="about-version">v{{ APP_VERSION }}</span>
+
+      <div class="about-thanks">
+        <span class="about-thanks-title">{{ t("settings.otherApp.title") }}</span>
+        <div class="other-app">
+          <img :src="OTHER_APP.icon" alt="" class="other-app-icon" />
+          <div class="other-app-text">
+            <strong>{{ OTHER_APP.name }}</strong>
+            <span>{{ t("settings.otherApp.pitch") }}</span>
+          </div>
+          <AppButton variant="filled" size="sm" @click="openOtherApp('about')">
+            {{ t("settings.otherApp.get") }}
+          </AppButton>
+        </div>
+      </div>
 
       <div class="about-thanks">
         <span class="about-thanks-title">{{ t("settings.specialThanks") }}</span>
@@ -154,6 +169,37 @@ const CREDITS = [
 .about-thanks-list li {
   font-size: var(--fs-base);
   color: var(--text-muted);
+}
+
+.other-app {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  text-align: start;
+}
+.other-app-icon {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+}
+.other-app-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.other-app-text strong {
+  font-size: var(--fs-sm);
+}
+.other-app-text span {
+  font-size: var(--fs-xs);
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+.other-app :deep(.btn) {
+  flex: none;
 }
 
 .about-credits {

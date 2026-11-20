@@ -853,6 +853,13 @@ export default {
     tutorials: "Tutorial",
     about: "Informazioni",
     aboutBy: "di",
+    otherApp: {
+      title: "La nostra altra app",
+      pitch: "Guida una nazionale, dalle qualificazioni ai Mondiali.",
+      get: "Scarica",
+      prompt:
+        "Prova anche {name}: guida una nazionale e portala ai Mondiali. Gratis su Google Play.",
+    },
     privacyOptions: "Scelte privacy annunci",
     specialThanks: "Ringraziamenti speciali",
     openSource: "Open source",

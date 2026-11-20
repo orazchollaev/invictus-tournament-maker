@@ -848,6 +848,13 @@ export default {
     tutorials: "Tutorial",
     about: "Tentang",
     aboutBy: "oleh",
+    otherApp: {
+      title: "Aplikasi kami yang lain",
+      pitch: "Pimpin tim nasional, dari kualifikasi hingga Piala Dunia.",
+      get: "Unduh",
+      prompt:
+        "Coba juga {name}: pimpin tim nasional dan bawa ke Piala Dunia. Gratis di Google Play.",
+    },
     privacyOptions: "Pilihan privasi iklan",
     specialThanks: "Terima kasih khusus",
     openSource: "Sumber terbuka",
