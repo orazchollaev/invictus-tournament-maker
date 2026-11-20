@@ -24,6 +24,7 @@ import {
 } from "@/components/ui"
 import {
   SettingsCalendarCard,
+  SettingsLinksCard,
   SettingsDangerZone,
   SettingsFormatCard,
   SettingsTeamAdjustments,
@@ -212,6 +213,12 @@ function onLeaveClosed() {
         </AppCard>
 
         <SettingsCalendarCard :tournament="tournament" />
+
+        <SettingsLinksCard
+          v-if="!tournament.tiers?.length"
+          :tournament="tournament"
+          :teams="allTeams"
+        />
 
         <SettingsDangerZone :tournament-id="tournamentId" />
       </div>

@@ -51,6 +51,7 @@ import {
 } from "@/engine"
 import { isIsoDate, normalizeSchedule } from "@/engine/schedule"
 import { normalizePicks } from "@/engine/predictions"
+import { normalizeLinks } from "@/engine/competitionLinks"
 import { packStats } from "@/engine/events/packStats"
 import type { TransferDeal } from "@/engine/transfers"
 import { reconcileLineupSlots } from "../utils/managerLineup"
@@ -569,6 +570,10 @@ export function normalizeTournament(raw: unknown): Tournament | null {
   if (schedule) tournament.schedule = schedule
   const predictions = readPredictions(raw.predictions, tournament.teamIds)
   if (predictions) tournament.predictions = predictions
+  const links = normalizeLinks(raw.links)
+  if (links.length) tournament.links = links
+  const linked = stringArray(raw.linkedTeamIds).filter((id) => tournament.teamIds.includes(id))
+  if (linked.length) tournament.linkedTeamIds = linked
   const transfers = normalizeTransfers(raw.transfers)
   if (transfers) tournament.transfers = transfers
 

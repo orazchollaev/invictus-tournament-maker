@@ -37,6 +37,8 @@ import {
   recalcLeagueStandings,
   applyThirdPlaceLegMode,
   addDays,
+  applyLinkedEntrants,
+  linkedEntrants,
 } from "@/engine"
 import type { CreateSwissOptions } from "@/engine"
 
@@ -48,7 +50,7 @@ import type { CreateSwissOptions } from "@/engine"
  * competition after promotions, relegations and any hand-picked entry list.
  * Automatic transfers were chosen for the competition, so they carry on too.
  */
-function carryOver(previous: Tournament, next: Tournament) {
+function carryOver(previous: Tournament, next: Tournament, linked: string[] = []) {
   const manager = previous.manager
   if (manager && next.teamIds.includes(manager.teamId)) next.manager = { ...manager }
   if (previous.autoTransfers) next.autoTransfers = true
@@ -56,6 +58,10 @@ function carryOver(previous: Tournament, next: Tournament) {
   // Same stadiums, a year on: 52 weeks keeps the weekday.
   if (previous.schedule)
     next.schedule = { ...previous.schedule, startDate: addDays(previous.schedule.startDate, 364) }
+  // Links feed every season, and the new field remembers who came in through them.
+  if (previous.links?.length) next.links = previous.links.map((l) => ({ ...l }))
+  const viaLinks = linked.filter((id) => next.teamIds.includes(id))
+  if (viaLinks.length) next.linkedTeamIds = viaLinks
 }
 
 function deriveDrawType(seeded: boolean, orderedIds?: string[]): DrawType {
@@ -198,11 +204,28 @@ export function useCrudActions(
     groupCount?: number,
     withThirdPlace?: boolean,
     playoffSeedMode?: PlayoffSeedMode,
-    overrideTeamIds?: string[]
+    requestedTeamIds?: string[]
   ): string | undefined {
     const t = tournaments.value.find((t) => t.id === id)
     if (!t || !t.winnerId) return
     const allTeams = getTeams()
+    // Linked competitions bring their qualifiers in, unless the user already
+    // picked the field by hand (the new-season sheet pre-fills it with them).
+    const linked = t.links?.length
+      ? linkedEntrants(
+          t.links,
+          tournaments.value.filter((x) => x.name !== t.name)
+        )
+      : []
+    const overrideTeamIds =
+      requestedTeamIds ??
+      (t.links?.length
+        ? applyLinkedEntrants(
+            isCustomFormat(t) ? entryFieldIds(t) : t.teamIds,
+            t.linkedTeamIds,
+            linked
+          )
+        : undefined)
     // A custom tournament's list also holds the teams that joined a later phase
     // directly. They are not part of next season's starting field — their phase
     // asks for its entrants again when it starts — so only the field carries on.
@@ -228,7 +251,7 @@ export function useCrudActions(
         entryOrderedIds: orderedIds?.filter((id) => effectiveTeamIds.includes(id)),
       })
       if (!newT) return
-      carryOver(t, newT)
+      carryOver(t, newT, linked)
       tournaments.value.push(newT)
       active.value = newT.id
       return newT.id
@@ -258,7 +281,7 @@ export function useCrudActions(
         lossPoints: t.lossPoints,
       })
       if (t.thirdPlaceLegMode) newT.thirdPlaceLegMode = t.thirdPlaceLegMode
-      carryOver(t, newT)
+      carryOver(t, newT, linked)
       tournaments.value.push(newT)
       active.value = newT.id
       return newT.id
@@ -288,7 +311,7 @@ export function useCrudActions(
         if (t.thirdPlaceLegMode) newT.thirdPlaceLegMode = t.thirdPlaceLegMode
         if (t.doubleElim) newT.doubleElim = true
       }
-      carryOver(t, newT)
+      carryOver(t, newT, linked)
       tournaments.value.push(newT)
       active.value = newT.id
       return newT.id
@@ -325,7 +348,7 @@ export function useCrudActions(
       applyThirdPlaceLegMode(newT.thirdPlaceMatch, newT)
       updateThirdPlaceSlotsIn(newT)
     }
-    carryOver(t, newT)
+    carryOver(t, newT, linked)
     tournaments.value.push(newT)
     active.value = newT.id
     return newT.id
@@ -432,6 +455,12 @@ export function useCrudActions(
     if (!t) return
     const oldName = t.name
     tournaments.value.filter((tr) => tr.name === oldName).forEach((tr) => (tr.name = trimmed))
+    // Links name their source competition, so they follow it to its new name.
+    for (const tr of tournaments.value) {
+      tr.links?.forEach((l) => {
+        if (l.source === oldName) l.source = trimmed
+      })
+    }
   }
 
   function remove(id: string) {

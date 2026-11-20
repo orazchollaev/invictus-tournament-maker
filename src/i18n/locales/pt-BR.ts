@@ -1891,4 +1891,20 @@ export default {
       },
     },
   },
+  links: {
+    title: "Competições vinculadas",
+    hint: "Posições de outra competição entram nesta quando começa a nova temporada, ex.: os quatro primeiros da liga na copa.",
+    row: "Posições {from}–{to} de {name}",
+    fromSeason: "Da temporada {n}",
+    noFinished: "Ainda não há temporada concluída",
+    preview: "A próxima temporada adiciona: {teams}",
+    source: "Competição",
+    pickSource: "Escolha uma competição",
+    fromRank: "Da posição",
+    toRank: "Até a posição",
+    add: "Adicionar vínculo",
+    noSources: "Crie outra competição primeiro para vinculá-la aqui.",
+    newSeasonNote:
+      "{n} times chegam de competições vinculadas. Confira a lista e comece o sorteio.",
+  },
 }

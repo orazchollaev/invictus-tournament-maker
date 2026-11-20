@@ -1896,4 +1896,20 @@ export default {
       },
     },
   },
+  links: {
+    title: "Verknüpfte Wettbewerbe",
+    hint: "Plätze aus einem anderen Wettbewerb ziehen zur neuen Saison in diesen ein, z. B. die ersten vier der Liga in den Pokal.",
+    row: "Plätze {from}–{to} von {name}",
+    fromSeason: "Aus dessen Saison {n}",
+    noFinished: "Noch keine beendete Saison",
+    preview: "Neue Saison kommen hinzu: {teams}",
+    source: "Wettbewerb",
+    pickSource: "Wettbewerb wählen",
+    fromRank: "Ab Platz",
+    toRank: "Bis Platz",
+    add: "Verknüpfung hinzufügen",
+    noSources: "Lege zuerst einen anderen Wettbewerb an, um ihn hier zu verknüpfen.",
+    newSeasonNote:
+      "{n} Teams kommen aus verknüpften Wettbewerben. Prüfe die Liste und starte dann die Auslosung.",
+  },
 }

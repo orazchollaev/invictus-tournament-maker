@@ -575,6 +575,9 @@ export interface Tournament {
   schedule?: FixtureSchedule
   /** The predictions game: the user's picks and any friends' to compare against. */
   predictions?: TournamentPredictions
+  /** Linked competitions feeding this one's next season, and who got in through them this season. */
+  links?: CompetitionLink[]
+  linkedTeamIds?: string[]
 
   createdAt: number
 }
@@ -607,4 +610,16 @@ export interface TournamentPredictions {
   picks: PredictionPicks
   /** Friends' picks pasted in from their share codes, to compare scores. */
   friends?: { name: string; picks: PredictionPicks }[]
+}
+
+/**
+ * Places `fromRank`-`toRank` (1-based, inclusive) of competition `source`
+ * enter this one when its next season is built (engine/competitionLinks.ts).
+ * `source` is the competition's name, which every one of its seasons shares.
+ */
+export interface CompetitionLink {
+  id: string
+  source: string
+  fromRank: number
+  toRank: number
 }

@@ -1884,4 +1884,20 @@ export default {
       },
     },
   },
+  links: {
+    title: "Powiązane rozgrywki",
+    hint: "Miejsca z innych rozgrywek wchodzą do tych na start nowego sezonu, np. czołowa czwórka ligi do pucharu.",
+    row: "Miejsca {from}–{to} w {name}",
+    fromSeason: "Z sezonu {n}",
+    noFinished: "Brak zakończonego sezonu",
+    preview: "W nowym sezonie dojdą: {teams}",
+    source: "Rozgrywki",
+    pickSource: "Wybierz rozgrywki",
+    fromRank: "Od miejsca",
+    toRank: "Do miejsca",
+    add: "Dodaj powiązanie",
+    noSources: "Najpierw utwórz inne rozgrywki, by je tu powiązać.",
+    newSeasonNote:
+      "Z powiązanych rozgrywek dochodzi drużyn: {n}. Sprawdź listę i rozpocznij losowanie.",
+  },
 }

@@ -1894,4 +1894,20 @@ export default {
       },
     },
   },
+  links: {
+    title: "Gekoppelde competities",
+    hint: "Plaatsen uit een andere competitie stromen in deze in bij de start van het nieuwe seizoen, bv. de top vier van de competitie naar de beker.",
+    row: "Plaatsen {from}–{to} van {name}",
+    fromSeason: "Uit seizoen {n}",
+    noFinished: "Nog geen afgerond seizoen",
+    preview: "Volgend seizoen komen erbij: {teams}",
+    source: "Competitie",
+    pickSource: "Kies een competitie",
+    fromRank: "Vanaf plaats",
+    toRank: "Tot plaats",
+    add: "Koppeling toevoegen",
+    noSources: "Maak eerst een andere competitie aan om die hier te koppelen.",
+    newSeasonNote:
+      "{n} teams komen uit gekoppelde competities. Controleer de lijst en start dan de loting.",
+  },
 }

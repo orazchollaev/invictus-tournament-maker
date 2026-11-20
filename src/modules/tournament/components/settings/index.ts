@@ -6,3 +6,4 @@ export { default as SettingsTeamAdjustments } from "./SettingsTeamAdjustments.vu
 export { default as SettingsTeamsCard } from "./SettingsTeamsCard.vue"
 export { default as TspLockedCard } from "./TspLockedCard.vue"
 export { default as SettingsCalendarCard } from "./SettingsCalendarCard.vue"
+export { default as SettingsLinksCard } from "./SettingsLinksCard.vue"

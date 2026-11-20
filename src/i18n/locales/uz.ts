@@ -1890,4 +1890,20 @@ export default {
       },
     },
   },
+  links: {
+    title: "Bog‘langan musobaqalar",
+    hint: "Boshqa musobaqadagi o‘rinlar bu musobaqaning yangi mavsumi boshlanganda qo‘shiladi, masalan, liganing kuchli to‘rtligi kubokka.",
+    row: "{name}: {from}–{to}-o‘rinlar",
+    fromSeason: "Uning {n}-mavsumidan",
+    noFinished: "Hali tugagan mavsum yo‘q",
+    preview: "Yangi mavsumga qo‘shiladi: {teams}",
+    source: "Musobaqa",
+    pickSource: "Musobaqani tanlang",
+    fromRank: "O‘rindan",
+    toRank: "O‘ringacha",
+    add: "Bog‘lanish qo‘shish",
+    noSources: "Bu yerda bog‘lash uchun avval boshqa musobaqa yarating.",
+    newSeasonNote:
+      "Bog‘langan musobaqalardan {n} ta jamoa keladi. Ro‘yxatni tekshiring, so‘ng qur’ani boshlang.",
+  },
 }

@@ -1897,4 +1897,20 @@ export default {
       },
     },
   },
+  links: {
+    title: "Compétitions liées",
+    hint: "Des places d’une autre compétition entrent dans celle-ci au début de sa nouvelle saison, p. ex. les quatre premiers du championnat en coupe.",
+    row: "Places {from}–{to} de {name}",
+    fromSeason: "De sa saison {n}",
+    noFinished: "Aucune saison terminée pour l’instant",
+    preview: "La prochaine saison ajoute : {teams}",
+    source: "Compétition",
+    pickSource: "Choisir une compétition",
+    fromRank: "De la place",
+    toRank: "À la place",
+    add: "Ajouter un lien",
+    noSources: "Créez d’abord une autre compétition pour la lier ici.",
+    newSeasonNote:
+      "{n} équipes arrivent des compétitions liées. Vérifiez la liste, puis lancez le tirage.",
+  },
 }

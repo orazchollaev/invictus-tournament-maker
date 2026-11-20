@@ -7,6 +7,8 @@ import NewSeasonChoice from "./NewSeasonChoice.vue"
 import NewSeasonTeamList from "./NewSeasonTeamList.vue"
 import type { Tournament } from "@/modules/tournament/types"
 import type { Team } from "@/modules/teams/types"
+import { applyLinkedEntrants, linkedEntrants } from "@/engine"
+import { useTournamentStore } from "@/modules/tournament/store"
 
 const props = defineProps<{
   tournament: Tournament
@@ -25,8 +27,23 @@ const { t } = useI18n()
 const appModal = ref<InstanceType<typeof AppModal>>()
 
 type Step = "choice" | "manage"
-const step = ref<Step>("choice")
-const localTeamIds = ref<string[]>([...props.tournament.teamIds])
+const store = useTournamentStore()
+
+// Linked competitions change the field, so the old draw no longer fits: the
+// sheet opens on the team list, already holding the teams the links bring in.
+const links = props.tournament.links ?? []
+const linked = links.length
+  ? linkedEntrants(
+      links,
+      store.tournaments.filter((x) => x.name !== props.tournament.name)
+    )
+  : []
+const step = ref<Step>(links.length ? "manage" : "choice")
+const localTeamIds = ref<string[]>(
+  links.length
+    ? applyLinkedEntrants(props.tournament.teamIds, props.tournament.linkedTeamIds, linked)
+    : [...props.tournament.teamIds]
+)
 
 const currentTeams = computed(
   () =>
@@ -79,10 +96,11 @@ function closeThen(action: () => void) {
     </div>
 
     <div v-else class="manage">
-      <button class="back" @click="step = 'choice'">
+      <button v-if="!links.length" class="back" @click="step = 'choice'">
         <AppIcon :icon="ArrowLeft" size="sm" />
         {{ t("common.back") }}
       </button>
+      <p v-else class="linked-note">{{ t("links.newSeasonNote", { n: linked.length }) }}</p>
 
       <NewSeasonTeamList
         :title="t('tournament.newSeasonModal.currentTeams')"
@@ -154,5 +172,10 @@ function closeThen(action: () => void) {
 }
 .back:hover {
   color: var(--text);
+}
+.linked-note {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
 }
 </style>

@@ -1888,4 +1888,20 @@
       },
     },
   },
+  links: {
+    title: "Linked competitions",
+    hint: "Places from another competition enter this one when its next season starts, e.g. a league's top four into the cup.",
+    row: "Places {from}–{to} of {name}",
+    fromSeason: "From its season {n}",
+    noFinished: "No finished season yet",
+    preview: "Next season adds: {teams}",
+    source: "Competition",
+    pickSource: "Pick a competition",
+    fromRank: "From place",
+    toRank: "To place",
+    add: "Add link",
+    noSources: "Create another competition first to link it here.",
+    newSeasonNote:
+      "{n} teams come in from linked competitions. Check the list, then start the draw.",
+  },
 } as const

@@ -1892,4 +1892,20 @@
       },
     },
   },
+  links: {
+    title: "Bağlı turnuvalar",
+    hint: "Başka bir turnuvadaki sıralar, bu turnuvanın yeni sezonu başlarken katılır; ör. ligin ilk dördü kupaya.",
+    row: "{name}: {from}–{to}. sıralar",
+    fromSeason: "{n}. sezonundan",
+    noFinished: "Henüz biten sezon yok",
+    preview: "Yeni sezona katılacaklar: {teams}",
+    source: "Turnuva",
+    pickSource: "Bir turnuva seç",
+    fromRank: "Başlangıç sırası",
+    toRank: "Bitiş sırası",
+    add: "Bağlantı ekle",
+    noSources: "Buraya bağlamak için önce başka bir turnuva oluştur.",
+    newSeasonNote:
+      "Bağlı turnuvalardan {n} takım geliyor. Listeyi kontrol et, sonra kurayı başlat.",
+  },
 } as const

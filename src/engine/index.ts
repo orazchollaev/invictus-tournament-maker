@@ -419,3 +419,11 @@ export {
 export type { PredictionShape, PredictionScore, PredictionTable } from "./predictions"
 export { FORMAT_TEMPLATES } from "./formatTemplates"
 export type { FormatTemplate, PortableFormat, TemplatePhaseNames } from "./formatTemplates"
+export {
+  MAX_LINK_PLACES,
+  finalRanking,
+  latestFinishedSeason,
+  linkedEntrants,
+  applyLinkedEntrants,
+  normalizeLinks,
+} from "./competitionLinks"
