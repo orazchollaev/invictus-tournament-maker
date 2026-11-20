@@ -849,6 +849,10 @@ export default {
     tutorials: "Handleidingen",
     about: "Over",
     aboutBy: "door",
+    winter: {
+      label: "Wintereffecten",
+      desc: "Vallende sneeuwvlokken en kerstlichtjes op de menubalk, tot 10 januari",
+    },
     otherApp: {
       title: "Onze andere app",
       pitch: "Neem een nationaal elftal onder je hoede, van kwalificatie tot WK.",

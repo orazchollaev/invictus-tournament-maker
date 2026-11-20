@@ -852,6 +852,10 @@ export default {
     tutorials: "Tutoriels",
     about: "À propos",
     aboutBy: "par",
+    winter: {
+      label: "Effets d'hiver",
+      desc: "Flocons qui tombent et guirlande de Noël sur la barre de menu, jusqu'au 10 janvier",
+    },
     otherApp: {
       title: "Notre autre app",
       pitch: "Prends en main une sélection nationale, des qualifications à la Coupe du monde.",

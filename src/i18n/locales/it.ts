@@ -853,6 +853,10 @@ export default {
     tutorials: "Tutorial",
     about: "Informazioni",
     aboutBy: "di",
+    winter: {
+      label: "Effetti invernali",
+      desc: "Fiocchi di neve che cadono e luci di Natale sulla barra del menu, fino al 10 gennaio",
+    },
     otherApp: {
       title: "La nostra altra app",
       pitch: "Guida una nazionale, dalle qualificazioni ai Mondiali.",

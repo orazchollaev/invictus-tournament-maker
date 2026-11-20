@@ -851,6 +851,10 @@
     tutorials: "Tutorials",
     about: "About",
     aboutBy: "by",
+    winter: {
+      label: "Winter effects",
+      desc: "Falling snowflakes and Christmas lights on the menu bar, until 10 January",
+    },
     otherApp: {
       title: "Our other app",
       pitch: "Take charge of a national team, from qualifiers to the World Cup.",

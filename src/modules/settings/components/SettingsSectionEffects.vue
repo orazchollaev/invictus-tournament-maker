@@ -5,9 +5,12 @@ import { useI18n } from "vue-i18n"
 import { PartyPopper } from "@lucide/vue"
 import { AppCard, AppField, AppIcon, AppButtonGroup, AppToggle } from "@/components/ui"
 import SettingDesc from "./SettingDesc.vue"
+import { useWinter } from "@/composables/useWinter"
 
 const { t } = useI18n()
 const settings = useSettingsStore()
+// The switch exists only in the season it controls (20 November – 9 January).
+const { inSeason } = useWinter()
 
 const speedOptions = computed(() =>
   ([1, 2, 4, 10] as const).map((value) => ({
@@ -23,6 +26,13 @@ const speedOptions = computed(() =>
       <AppIcon :icon="PartyPopper" size="md" />
       {{ t("settings.effects.title") }}
     </template>
+
+    <AppField v-if="inSeason" layout="split" :label="t('settings.winter.label')">
+      <template #description>
+        <SettingDesc>{{ t("settings.winter.desc") }}</SettingDesc>
+      </template>
+      <AppToggle v-model="settings.winterEffects" :aria-label="t('settings.winter.label')" />
+    </AppField>
 
     <AppField layout="split" :label="t('settings.display.confetti.label')">
       <template #description>

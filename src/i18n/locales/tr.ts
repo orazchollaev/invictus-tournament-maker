@@ -855,6 +855,10 @@
     tutorials: "Eğitim Videoları",
     about: "Hakkında",
     aboutBy: "geliştirici",
+    winter: {
+      label: "Kış efektleri",
+      desc: "Yağan kar taneleri ve menü çubuğunda yılbaşı ışıkları, 10 Ocak'a kadar",
+    },
     otherApp: {
       title: "Diğer uygulamamız",
       pitch: "Elemelerden Dünya Kupası'na bir milli takımın başına geç.",

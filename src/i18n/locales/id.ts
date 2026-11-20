@@ -848,6 +848,10 @@ export default {
     tutorials: "Tutorial",
     about: "Tentang",
     aboutBy: "oleh",
+    winter: {
+      label: "Efek musim dingin",
+      desc: "Kepingan salju turun dan lampu Natal di bilah menu, hingga 10 Januari",
+    },
     otherApp: {
       title: "Aplikasi kami yang lain",
       pitch: "Pimpin tim nasional, dari kualifikasi hingga Piala Dunia.",

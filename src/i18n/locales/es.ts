@@ -849,6 +849,10 @@ export default {
     tutorials: "Tutoriales",
     about: "Acerca de",
     aboutBy: "por",
+    winter: {
+      label: "Efectos de invierno",
+      desc: "Copos de nieve que caen y luces de Navidad en la barra de menú, hasta el 10 de enero",
+    },
     otherApp: {
       title: "Nuestra otra app",
       pitch: "Dirige una selección nacional, de la clasificación al Mundial.",

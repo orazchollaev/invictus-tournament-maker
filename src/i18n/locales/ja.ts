@@ -848,6 +848,10 @@ export default {
     tutorials: "チュートリアル",
     about: "アプリについて",
     aboutBy: "開発:",
+    winter: {
+      label: "冬のエフェクト",
+      desc: "舞い落ちる雪の結晶とメニューバーのクリスマスライト(1月10日まで)",
+    },
     otherApp: {
       title: "もうひとつのアプリ",
       pitch: "代表チームを率いて、予選からワールドカップへ。",

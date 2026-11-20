@@ -848,6 +848,10 @@ export default {
     tutorials: "Samouczki",
     about: "O aplikacji",
     aboutBy: "autor",
+    winter: {
+      label: "Efekty zimowe",
+      desc: "Padające płatki śniegu i lampki choinkowe na pasku menu, do 10 stycznia",
+    },
     otherApp: {
       title: "Nasza druga aplikacja",
       pitch: "Poprowadź reprezentację narodową, od eliminacji po mundial.",

@@ -847,6 +847,10 @@ export default {
     tutorials: "Hướng dẫn",
     about: "Giới thiệu",
     aboutBy: "bởi",
+    winter: {
+      label: "Hiệu ứng mùa đông",
+      desc: "Bông tuyết rơi và đèn Giáng sinh trên thanh menu, đến ngày 10 tháng 1",
+    },
     otherApp: {
       title: "Ứng dụng khác của chúng tôi",
       pitch: "Dẫn dắt một đội tuyển quốc gia, từ vòng loại đến World Cup.",

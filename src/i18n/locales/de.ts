@@ -853,6 +853,10 @@ export default {
     tutorials: "Anleitungen",
     about: "Über",
     aboutBy: "von",
+    winter: {
+      label: "Wintereffekte",
+      desc: "Fallende Schneeflocken und Weihnachtslichter an der Menüleiste, bis zum 10. Januar",
+    },
     otherApp: {
       title: "Unsere andere App",
       pitch: "Übernimm eine Nationalmannschaft, von der Qualifikation bis zur WM.",

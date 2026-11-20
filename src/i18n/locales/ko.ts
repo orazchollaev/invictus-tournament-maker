@@ -844,6 +844,10 @@ export default {
     tutorials: "튜토리얼",
     about: "정보",
     aboutBy: "제작",
+    winter: {
+      label: "겨울 효과",
+      desc: "내리는 눈송이와 메뉴 바의 크리스마스 조명, 1월 10일까지",
+    },
     otherApp: {
       title: "다른 앱",
       pitch: "예선부터 월드컵까지 국가대표팀을 이끄세요.",

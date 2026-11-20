@@ -852,6 +852,10 @@ export default {
     tutorials: "Qo'llanmalar",
     about: "Ilova haqida",
     aboutBy: "muallif",
+    winter: {
+      label: "Qishki effektlar",
+      desc: "Yog'ayotgan qor parchalari va menyu panelida yangi yil chiroqlari, 10-yanvargacha",
+    },
     otherApp: {
       title: "Boshqa ilovamiz",
       pitch: "Saralashdan Jahon chempionatigacha terma jamoani boshqaring.",
