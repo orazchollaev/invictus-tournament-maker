@@ -1,5 +1,59 @@
 # Changelog
 
+## [4.3.0](https://github.com/orazchollaev/invictus-tournament-maker/compare/v4.2.0...v4.3.0) (2026-11-20)
+
+### 🚀 New Features
+
+- **core:** ask once each winter whether to keep the snow, with a hint to the setting ([eb2a18f](https://github.com/orazchollaev/invictus-tournament-maker/commit/eb2a18fd4c9f36a7d85cd5ae0ce3dc083b7732cd))
+- **core:** snowflakes and Christmas lights from 20 November to 9 January ([75ab0ee](https://github.com/orazchollaev/invictus-tournament-maker/commit/75ab0ee13990060bf33b213dde1341292548e312))
+- **core:** suggest Invictus: National Manager now and then on launch ([5fd376b](https://github.com/orazchollaev/invictus-tournament-maker/commit/5fd376ba7e04e7f0244293f344f27f4070575874))
+- **music:** replace the built-in track with a CC0 one ([aa22b62](https://github.com/orazchollaev/invictus-tournament-maker/commit/aa22b62d654196eee6060f1fb94ea215f0dbb6cd))
+- **settings:** show Invictus: National Manager in About with a Google Play link ([232f88a](https://github.com/orazchollaev/invictus-tournament-maker/commit/232f88af43f4827f8a8f9f03bc0e858c719833ef))
+- **settings:** switch to turn the winter effects off, shown only in season ([0cb99d0](https://github.com/orazchollaev/invictus-tournament-maker/commit/0cb99d04c99de179a2905ed6d862a247577ec98f))
+- **tournament:** add 9:16 story export for the poster, champion card and title odds ([6044bf4](https://github.com/orazchollaev/invictus-tournament-maker/commit/6044bf4d148cb69d42464e9199dbdd36e96e00fb))
+- **tournament:** add a fixture calendar with matchday dates and host venues ([1185d7b](https://github.com/orazchollaev/invictus-tournament-maker/commit/1185d7b259e3218ab29e48e73440681616c6f46a))
+- **tournament:** add a predictions game with scoring and shareable pick codes ([8206b6b](https://github.com/orazchollaev/invictus-tournament-maker/commit/8206b6b0bceac526b80bacd25f3ee24cb42ba893))
+- **tournament:** add an orderable tiebreaker list and an away goals rule ([36cb468](https://github.com/orazchollaev/invictus-tournament-maker/commit/36cb4683fef03493d2484238baa5b555fc976e2a))
+- **tournament:** add built-in format templates to the create page ([95aa83c](https://github.com/orazchollaev/invictus-tournament-maker/commit/95aa83c5c067456b891cd9c12981e9400434dd63))
+- **tournament:** add round odds, positions, top finals and from-now runs to simulation ([aed1ef7](https://github.com/orazchollaev/invictus-tournament-maker/commit/aed1ef756b068dad66a812bf3b8dc046d98241b7))
+- **tournament:** link competitions so ranked places enter another's next season ([a807f01](https://github.com/orazchollaev/invictus-tournament-maker/commit/a807f01d194e6d610a645480c4aa54018f15bf89))
+
+### 🐛 Bug Fixes
+
+- **engine:** alternate home and away in league and group fixtures ([7caec9a](https://github.com/orazchollaev/invictus-tournament-maker/commit/7caec9aa2523a9eff7e73467868bfefac070be09))
+- **engine:** balance bracket halves so wildcards never leave an empty match ([df5872b](https://github.com/orazchollaev/invictus-tournament-maker/commit/df5872b8721babe1f898dcd897f21bbb030b6fdb))
+- **engine:** clear the third-place tie when any round before the final changes ([03c5695](https://github.com/orazchollaev/invictus-tournament-maker/commit/03c56956108180f19a7ff7234a516403b4b21aa7))
+- **engine:** count monte carlo top four in three- and four-team brackets ([a072690](https://github.com/orazchollaev/invictus-tournament-maker/commit/a07269006cc0da6d97606f762ec786a9a80e1c45))
+- **engine:** keep later knockout rounds when an edited score keeps the same winner ([606ad7b](https://github.com/orazchollaev/invictus-tournament-maker/commit/606ad7beb3603aacc0d11f35b6895a32a4e82630))
+- **engine:** name groups past Z as AA, AB and so on ([8d73389](https://github.com/orazchollaev/invictus-tournament-maker/commit/8d7338925bd55162480bd262c56decb659647f4a))
+- **engine:** rank best thirds and wildcards like-for-like across uneven groups ([602005b](https://github.com/orazchollaev/invictus-tournament-maker/commit/602005b994613b82164536a432fa9c63275253d2))
+- **engine:** rank custom knockout third and fourth by the third-place match ([74e2db8](https://github.com/orazchollaev/invictus-tournament-maker/commit/74e2db8aae8a67caf63a2d1d66774b78638a18b2))
+- **engine:** re-apply head-to-head among teams a mini-table leaves level ([2c902db](https://github.com/orazchollaev/invictus-tournament-maker/commit/2c902dbb8e0c2bd219cc3fa92a39bdfe55e7aeab))
+- **engine:** stop promotion places overlapping relegation in middle divisions ([ed2248c](https://github.com/orazchollaev/invictus-tournament-maker/commit/ed2248c943c843c57ff6bfbaff19efcefc2fa053))
+- **i18n:** translate promotion and relegation strings in every locale and drop unused keys ([640a2dc](https://github.com/orazchollaev/invictus-tournament-maker/commit/640a2dce9a3061530dc5fa15486b93f2e4c11532))
+- **settings:** keep the market account status line under the account row ([838c047](https://github.com/orazchollaev/invictus-tournament-maker/commit/838c047954ef1365516919cf18cd10bfe3161a9c))
+- **tournament:** apply power adjustments to knockout, third-place and phase draws ([77efcd6](https://github.com/orazchollaev/invictus-tournament-maker/commit/77efcd60ca1e19abd395da9f6d25925b93bfccba))
+- **tournament:** drop the league champion when a result is cleared ([8fc22c6](https://github.com/orazchollaev/invictus-tournament-maker/commit/8fc22c64bc813311667fece9656713c9cb9c5f8c))
+- **tournament:** keep byes and clear the third-place second leg when resetting results ([a7061eb](https://github.com/orazchollaev/invictus-tournament-maker/commit/a7061eb7a13c7d68f4cfe85a8d3a71048b0146d3))
+- **tournament:** keep point adjustments in standings after resetting results ([6fc8f6b](https://github.com/orazchollaev/invictus-tournament-maker/commit/6fc8f6ba53ff87dcb5acb786ee7a605b0a1c4db1))
+- **tournament:** rebuild divisions on team changes and lock the custom field ([bd0705b](https://github.com/orazchollaev/invictus-tournament-maker/commit/bd0705b9bc7574379eb08d60e54bef81aefe7e1f))
+- **tournament:** redraw promotion play-offs when scoring settings re-rank a table ([efdfece](https://github.com/orazchollaev/invictus-tournament-maker/commit/efdfece21835f97f2c12da239132e9b2bc7fadc0))
+- **tournament:** run monte carlo on player power and power adjustments ([ae2a343](https://github.com/orazchollaev/invictus-tournament-maker/commit/ae2a3439827db533f6501cc90987933c3ef3c3e2))
+- **tournament:** wait for a two-legged third-place tie's leg 2 before finishing ([73407b6](https://github.com/orazchollaev/invictus-tournament-maker/commit/73407b60e91484739f067c52cb6641832658ea1b))
+
+### ♻️ Refactoring
+
+- **settings:** drop the info buttons and description texts from settings rows ([7f3dfc1](https://github.com/orazchollaev/invictus-tournament-maker/commit/7f3dfc1f9375416eb12b5f22f8a51131f65a4162))
+
+### 🔧 Maintenance
+
+- bump gradle version to 4.3.0 ([3a4e225](https://github.com/orazchollaev/invictus-tournament-maker/commit/3a4e2258139880d0b05deb6317ade2f884c8ee2d))
+- **i18n:** drop the settings description texts no longer shown ([97b7708](https://github.com/orazchollaev/invictus-tournament-maker/commit/97b7708a8535542deed891159e00e5a1cebe6c47))
+
+### ✅ Tests
+
+- **tournament:** type the custom tournament in the draw test ([0386372](https://github.com/orazchollaev/invictus-tournament-maker/commit/0386372607bad03cc7b5fdbb3af7387e0f12bb7d))
+
 ## [4.2.0](https://github.com/orazchollaev/invictus-tournament-maker/compare/v4.1.0...v4.2.0) (2026-11-19)
 
 ### 🚀 New Features
