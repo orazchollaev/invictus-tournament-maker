@@ -1827,4 +1827,30 @@ export default {
     undated: "{n} wedstrijden zonder datum",
     leg2: "Return",
   },
+  predictions: {
+    tab: "Voorspellingen",
+    reach: {
+      "0": "Finalisten ({n})",
+      "1": "Halvefinalisten ({n})",
+      "2": "Kwartfinalisten ({n})",
+    },
+    score: "Jouw score",
+    points: "{n} ptn",
+    intro:
+      "Voorspel de standen, de laatste rondes en de kampioen vóór de eerste wedstrijd. Zodra er een wedstrijd is gespeeld, liggen je voorspellingen vast.",
+    locked: "Voorspellingen vergrendeld: het toernooi is begonnen.",
+    breakdown: "Standen {tables} · Knock-out {reach} · Kampioen {champion}",
+    yourPicks: "Jouw voorspellingen",
+    noPicks: "Er is niets voorspeld voordat het toernooi begon.",
+    compare: "Vergelijk met vrienden",
+    compareHint:
+      "Stuur je code naar een vriend die hetzelfde toernooi speelt en plak de zijne hier om te zien wie het beste zat.",
+    copyCode: "Code kopiëren",
+    copied: "Code gekopieerd.",
+    friendName: "Naam van je vriend",
+    friendCode: "Code van je vriend",
+    addFriend: "Vriend toevoegen",
+    badCode: "Die code hoort niet bij dit toernooi.",
+    you: "Jij",
+  },
 }

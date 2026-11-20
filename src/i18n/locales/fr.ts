@@ -1830,4 +1830,30 @@ export default {
     undated: "{n} matchs sans date",
     leg2: "Match retour",
   },
+  predictions: {
+    tab: "Pronostics",
+    reach: {
+      "0": "Finalistes ({n})",
+      "1": "Demi-finalistes ({n})",
+      "2": "Quart-de-finalistes ({n})",
+    },
+    score: "Votre score",
+    points: "{n} pts",
+    intro:
+      "Pronostiquez les classements, les derniers tours et le champion avant le premier match. Les pronostics se verrouillent dès qu’un match est joué.",
+    locked: "Pronostics verrouillés : le tournoi a commencé.",
+    breakdown: "Classements {tables} · Phase finale {reach} · Champion {champion}",
+    yourPicks: "Vos pronostics",
+    noPicks: "Aucun pronostic n’a été fait avant le début du tournoi.",
+    compare: "Comparer avec des amis",
+    compareHint:
+      "Envoyez votre code à un ami qui joue le même tournoi et collez le sien ici pour voir qui a vu le plus juste.",
+    copyCode: "Copier le code",
+    copied: "Code copié.",
+    friendName: "Nom de l’ami",
+    friendCode: "Code de l’ami",
+    addFriend: "Ajouter un ami",
+    badCode: "Ce code n’est pas valable pour ce tournoi.",
+    you: "Vous",
+  },
 }

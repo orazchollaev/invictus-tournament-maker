@@ -1823,4 +1823,30 @@ export default {
     undated: "Sanasiz o‘yinlar: {n}",
     leg2: "Javob o‘yini",
   },
+  predictions: {
+    tab: "Bashoratlar",
+    reach: {
+      "0": "Finalchilar ({n})",
+      "1": "Yarim finalchilar ({n})",
+      "2": "Chorak finalchilar ({n})",
+    },
+    score: "Sizning ochkoingiz",
+    points: "{n} ochko",
+    intro:
+      "Birinchi o‘yindan oldin jadvallar, so‘nggi bosqichlar va chempionni bashorat qiling. Biror o‘yin o‘tkazilgach, bashoratlar qulflanadi.",
+    locked: "Bashoratlar qulflangan: turnir boshlandi.",
+    breakdown: "Jadvallar {tables} · Pley-off {reach} · Chempion {champion}",
+    yourPicks: "Sizning bashoratingiz",
+    noPicks: "Turnir boshlanishidan oldin bashorat qilinmagan.",
+    compare: "Do‘stlar bilan solishtirish",
+    compareHint:
+      "Kodingizni xuddi shu turnirni o‘ynayotgan do‘stingizga yuboring va uning kodini shu yerga qo‘yib, kim yaxshiroq topganini ko‘ring.",
+    copyCode: "Kodni nusxalash",
+    copied: "Kod nusxalandi.",
+    friendName: "Do‘stning ismi",
+    friendCode: "Do‘stning kodi",
+    addFriend: "Do‘st qo‘shish",
+    badCode: "Bu kod ushbu turnir uchun yaroqsiz.",
+    you: "Siz",
+  },
 }

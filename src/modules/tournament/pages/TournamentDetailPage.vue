@@ -32,6 +32,7 @@ import { phaseTournamentView } from "../utils/phaseView"
 import { ManagerTeamPanel, ManagerTeamPickerModal } from "../components/manager"
 import { PhaseEntrantsModal, PhasePanel } from "../components/phases"
 import { ShareImageSheet, TournamentPosterExport } from "../components/poster"
+import { PredictionsPanel } from "../components/predictions"
 import type { ShareImageFormat, ShareImageKind } from "../types"
 import { TransfersSheet } from "../components/transfers"
 import { hasPendingManagedFixture } from "../utils/managerFixtures"
@@ -328,6 +329,7 @@ const showStartPlayoffButton = computed(
         :bracket-allowed="bracketAllowed"
         :manager-team-name="managedTeamName"
         :phases="isCustom ? orderedPhases.map((p) => ({ id: p.id, name: p.name })) : undefined"
+        :show-predictions="visibleTabs.includes('predictions')"
         @change-tab="changeTab"
       />
 
@@ -492,6 +494,9 @@ const showStartPlayoffButton = computed(
             <div v-else-if="tab === 'stats'" class="tab-panel">
               <TournamentStats v-if="hasAnyResults" :tournament="tournament" :teams="allTeams" />
               <div v-else class="locked-panel">{{ trns("tournament.locked.stats") }}</div>
+            </div>
+            <div v-else-if="tab === 'predictions'" class="tab-panel">
+              <PredictionsPanel :tournament="tournament" :teams="allTeams" />
             </div>
             <!-- The table draws its own cell padding. -->
             <div v-else class="tab-panel tab-panel--flush">

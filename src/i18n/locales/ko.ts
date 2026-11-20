@@ -1803,4 +1803,30 @@ export default {
     undated: "날짜 없는 경기 {n}개",
     leg2: "2차전",
   },
+  predictions: {
+    tab: "예측",
+    reach: {
+      "0": "결승 진출 ({n})",
+      "1": "4강 진출 ({n})",
+      "2": "8강 진출 ({n})",
+    },
+    score: "내 점수",
+    points: "{n}점",
+    intro:
+      "첫 경기 전에 순위표, 마지막 라운드, 우승팀을 예측하세요. 경기가 하나라도 진행되면 예측이 잠깁니다.",
+    locked: "예측이 잠겼습니다: 대회가 시작되었습니다.",
+    breakdown: "순위표 {tables} · 토너먼트 {reach} · 우승 {champion}",
+    yourPicks: "내 예측",
+    noPicks: "대회 시작 전에 예측하지 않았습니다.",
+    compare: "친구와 비교",
+    compareHint:
+      "같은 대회를 하는 친구에게 코드를 보내고, 친구의 코드를 여기에 붙여 넣어 누가 더 잘 맞혔는지 확인하세요.",
+    copyCode: "코드 복사",
+    copied: "코드를 복사했습니다.",
+    friendName: "친구 이름",
+    friendCode: "친구 코드",
+    addFriend: "친구 추가",
+    badCode: "이 대회에서 사용할 수 없는 코드입니다.",
+    you: "나",
+  },
 }

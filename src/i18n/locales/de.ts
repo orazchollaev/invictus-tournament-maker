@@ -1829,4 +1829,30 @@ export default {
     undated: "{n} Spiele ohne Datum",
     leg2: "Rückspiel",
   },
+  predictions: {
+    tab: "Tipps",
+    reach: {
+      "0": "Finalisten ({n})",
+      "1": "Halbfinalisten ({n})",
+      "2": "Viertelfinalisten ({n})",
+    },
+    score: "Deine Punkte",
+    points: "{n} Pkt.",
+    intro:
+      "Tippe vor dem ersten Spiel die Tabellen, die letzten Runden und den Sieger. Sobald ein Spiel gespielt ist, sind die Tipps gesperrt.",
+    locked: "Tipps gesperrt: Das Turnier hat begonnen.",
+    breakdown: "Tabellen {tables} · K.-o.-Runde {reach} · Sieger {champion}",
+    yourPicks: "Deine Tipps",
+    noPicks: "Vor Turnierbeginn wurden keine Tipps abgegeben.",
+    compare: "Mit Freunden vergleichen",
+    compareHint:
+      "Schick deinen Code an jemanden, der dasselbe Turnier spielt, und füge seinen hier ein, um zu sehen, wer besser getippt hat.",
+    copyCode: "Code kopieren",
+    copied: "Code kopiert.",
+    friendName: "Name",
+    friendCode: "Code des Freundes",
+    addFriend: "Freund hinzufügen",
+    badCode: "Dieser Code passt nicht zu diesem Turnier.",
+    you: "Du",
+  },
 }

@@ -406,3 +406,14 @@ export {
   normalizeSchedule,
 } from "./schedule"
 export type { CalendarEntry } from "./schedule"
+export {
+  PREDICTION_POINTS,
+  reachSize,
+  predictionShape,
+  scorePredictions,
+  hasPicks,
+  encodePicks,
+  decodePicks,
+  normalizePicks,
+} from "./predictions"
+export type { PredictionShape, PredictionScore, PredictionTable } from "./predictions"

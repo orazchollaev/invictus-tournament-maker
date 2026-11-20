@@ -1820,4 +1820,30 @@ export default {
     undated: "{n} jogos sem data",
     leg2: "2.ª mão",
   },
+  predictions: {
+    tab: "Previsões",
+    reach: {
+      "0": "Finalistas ({n})",
+      "1": "Semifinalistas ({n})",
+      "2": "Quartos-finalistas ({n})",
+    },
+    score: "A tua pontuação",
+    points: "{n} pts",
+    intro:
+      "Prevê as tabelas, as últimas eliminatórias e o campeão antes do primeiro jogo. As previsões fecham quando um jogo é disputado.",
+    locked: "Previsões fechadas: o torneio já começou.",
+    breakdown: "Tabelas {tables} · Eliminatórias {reach} · Campeão {champion}",
+    yourPicks: "As tuas previsões",
+    noPicks: "Não foram feitas previsões antes do início do torneio.",
+    compare: "Comparar com amigos",
+    compareHint:
+      "Envia o teu código a um amigo que jogue o mesmo torneio e cola aqui o dele para ver quem acertou mais.",
+    copyCode: "Copiar código",
+    copied: "Código copiado.",
+    friendName: "Nome do amigo",
+    friendCode: "Código do amigo",
+    addFriend: "Adicionar amigo",
+    badCode: "Esse código não é válido para este torneio.",
+    you: "Tu",
+  },
 }

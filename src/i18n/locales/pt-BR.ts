@@ -1824,4 +1824,30 @@ export default {
     undated: "{n} jogos sem data",
     leg2: "Jogo de volta",
   },
+  predictions: {
+    tab: "Palpites",
+    reach: {
+      "0": "Finalistas ({n})",
+      "1": "Semifinalistas ({n})",
+      "2": "Quartas de final ({n})",
+    },
+    score: "Sua pontuação",
+    points: "{n} pts",
+    intro:
+      "Dê seus palpites para as tabelas, as fases finais e o campeão antes do primeiro jogo. Os palpites travam quando um jogo é disputado.",
+    locked: "Palpites travados: o torneio já começou.",
+    breakdown: "Tabelas {tables} · Mata-mata {reach} · Campeão {champion}",
+    yourPicks: "Seus palpites",
+    noPicks: "Nenhum palpite foi feito antes do início do torneio.",
+    compare: "Comparar com amigos",
+    compareHint:
+      "Envie seu código para um amigo que jogue o mesmo torneio e cole o dele aqui para ver quem acertou mais.",
+    copyCode: "Copiar código",
+    copied: "Código copiado.",
+    friendName: "Nome do amigo",
+    friendCode: "Código do amigo",
+    addFriend: "Adicionar amigo",
+    badCode: "Esse código não é válido para este torneio.",
+    you: "Você",
+  },
 }

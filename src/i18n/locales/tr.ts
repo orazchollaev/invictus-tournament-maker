@@ -1825,4 +1825,30 @@
     undated: "Tarihi olmayan {n} maç",
     leg2: "2. maç",
   },
+  predictions: {
+    tab: "Tahminler",
+    reach: {
+      "0": "Finalistler ({n})",
+      "1": "Yarı finalistler ({n})",
+      "2": "Çeyrek finalistler ({n})",
+    },
+    score: "Puanın",
+    points: "{n} puan",
+    intro:
+      "İlk maçtan önce tabloları, son turları ve şampiyonu tahmin et. Bir maç oynanınca tahminler kilitlenir.",
+    locked: "Tahminler kilitli: turnuva başladı.",
+    breakdown: "Tablolar {tables} · Eleme {reach} · Şampiyon {champion}",
+    yourPicks: "Tahminlerin",
+    noPicks: "Turnuva başlamadan önce tahmin yapılmadı.",
+    compare: "Arkadaşlarla karşılaştır",
+    compareHint:
+      "Kodunu aynı turnuvayı oynayan bir arkadaşına gönder, onunkini buraya yapıştır ve kimin daha iyi tahmin ettiğini gör.",
+    copyCode: "Kodu kopyala",
+    copied: "Kod kopyalandı.",
+    friendName: "Arkadaşın adı",
+    friendCode: "Arkadaşın kodu",
+    addFriend: "Arkadaş ekle",
+    badCode: "Bu kod bu turnuva için geçerli değil.",
+    you: "Sen",
+  },
 } as const

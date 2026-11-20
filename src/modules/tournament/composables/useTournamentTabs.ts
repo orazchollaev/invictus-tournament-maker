@@ -1,6 +1,12 @@
 import { ref, computed, watch, type ComputedRef } from "vue"
 import { useRoute } from "vue-router"
-import { getLeaguePlayoffData, isCustomFormat, isLeagueLike, topoOrder } from "@/engine"
+import {
+  getLeaguePlayoffData,
+  isCustomFormat,
+  isLeagueLike,
+  predictionShape,
+  topoOrder,
+} from "@/engine"
 import type { Tournament, TournamentPhase } from "@/modules/tournament/types"
 import { phaseTab, type MainTab } from "../components/detail"
 
@@ -97,6 +103,7 @@ export function useTournamentTabs(tournament: ComputedRef<Tournament | undefined
       tabs.push("bracket")
     }
     tabs.push("fixtures", "stats", "participants")
+    if (tournament.value && predictionShape(tournament.value)) tabs.push("predictions")
     return tabs
   })
 

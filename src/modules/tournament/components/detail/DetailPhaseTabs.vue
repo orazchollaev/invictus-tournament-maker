@@ -19,6 +19,8 @@ const props = defineProps<{
    * the user gave it. Its presence is what replaces the fixed tabs below.
    */
   phases?: { id: string; name: string }[]
+  /** The predictions game tab, for formats that have picks to make. */
+  showPredictions?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -82,6 +84,10 @@ function onUpdate(value: string) {
     <AppTab value="stats">{{ t("tournament.tabs.stats") }}</AppTab>
 
     <AppTab value="participants">{{ t("tournament.tabs.participants") }}</AppTab>
+
+    <AppTab v-if="showPredictions" value="predictions">
+      {{ t("predictions.tab") }}
+    </AppTab>
   </AppTabs>
 </template>
 

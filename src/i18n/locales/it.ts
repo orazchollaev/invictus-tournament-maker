@@ -1824,4 +1824,30 @@ export default {
     undated: "{n} partite senza data",
     leg2: "Ritorno",
   },
+  predictions: {
+    tab: "Pronostici",
+    reach: {
+      "0": "Finaliste ({n})",
+      "1": "Semifinaliste ({n})",
+      "2": "Quartifinaliste ({n})",
+    },
+    score: "Il tuo punteggio",
+    points: "{n} pt",
+    intro:
+      "Pronostica classifiche, turni finali e campione prima della prima partita. I pronostici si bloccano appena si gioca una partita.",
+    locked: "Pronostici bloccati: il torneo è iniziato.",
+    breakdown: "Classifiche {tables} · Eliminazione {reach} · Campione {champion}",
+    yourPicks: "I tuoi pronostici",
+    noPicks: "Nessun pronostico prima dell’inizio del torneo.",
+    compare: "Confronta con gli amici",
+    compareHint:
+      "Invia il tuo codice a un amico che gioca lo stesso torneo e incolla qui il suo per vedere chi ci ha preso di più.",
+    copyCode: "Copia codice",
+    copied: "Codice copiato.",
+    friendName: "Nome dell’amico",
+    friendCode: "Codice dell’amico",
+    addFriend: "Aggiungi amico",
+    badCode: "Questo codice non è valido per questo torneo.",
+    you: "Tu",
+  },
 }

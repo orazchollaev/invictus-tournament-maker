@@ -1821,4 +1821,30 @@
     undated: "{n} matches without a date",
     leg2: "2nd leg",
   },
+  predictions: {
+    tab: "Predictions",
+    reach: {
+      "0": "Finalists ({n})",
+      "1": "Semifinalists ({n})",
+      "2": "Quarterfinalists ({n})",
+    },
+    score: "Your score",
+    points: "{n} pts",
+    intro:
+      "Call the tables, the last rounds and the champion before the first match. Picks lock once a match is played.",
+    locked: "Picks are locked: the tournament has started.",
+    breakdown: "Tables {tables} · Knockout {reach} · Champion {champion}",
+    yourPicks: "Your picks",
+    noPicks: "No picks were made before the tournament started.",
+    compare: "Compare with friends",
+    compareHint:
+      "Send your code to a friend playing the same tournament, and paste theirs here to see who called it best.",
+    copyCode: "Copy code",
+    copied: "Code copied.",
+    friendName: "Friend's name",
+    friendCode: "Friend's code",
+    addFriend: "Add friend",
+    badCode: "That code is not valid for this tournament.",
+    you: "You",
+  },
 } as const

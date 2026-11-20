@@ -33,6 +33,7 @@ import type {
   PhaseStatus,
   Round,
   Tournament,
+  TournamentPredictions,
   TournamentFormat,
   TournamentPhase,
 } from "../types"
@@ -49,6 +50,7 @@ import {
   normalizeTiebreaker,
 } from "@/engine"
 import { isIsoDate, normalizeSchedule } from "@/engine/schedule"
+import { normalizePicks } from "@/engine/predictions"
 import { packStats } from "@/engine/events/packStats"
 import type { TransferDeal } from "@/engine/transfers"
 import { reconcileLineupSlots } from "../utils/managerLineup"
@@ -565,6 +567,8 @@ export function normalizeTournament(raw: unknown): Tournament | null {
   if (raw.awayGoals === true) tournament.awayGoals = true
   const schedule = normalizeSchedule(raw.schedule)
   if (schedule) tournament.schedule = schedule
+  const predictions = readPredictions(raw.predictions, tournament.teamIds)
+  if (predictions) tournament.predictions = predictions
   const transfers = normalizeTransfers(raw.transfers)
   if (transfers) tournament.transfers = transfers
 
@@ -577,6 +581,20 @@ export function normalizeTournament(raw: unknown): Tournament | null {
   if (manager) tournament.manager = manager
 
   return tournament
+}
+
+/** Picks naming teams outside the tournament lose those teams; empty friends are dropped. */
+function readPredictions(value: unknown, teamIds: string[]): TournamentPredictions | undefined {
+  if (!isObject(value)) return undefined
+  const friends = arr(value.friends).flatMap((f) =>
+    isObject(f) && str(f.name)
+      ? [{ name: str(f.name)!.slice(0, 40), picks: normalizePicks(f.picks, teamIds) }]
+      : []
+  )
+  return {
+    picks: normalizePicks(value.picks, teamIds),
+    ...(friends.length ? { friends } : {}),
+  }
 }
 
 /** A deal missing any of its ids cannot be shown, so it is dropped. */

@@ -573,6 +573,8 @@ export interface Tournament {
 
   /** Fixture calendar: matchday dates and host venues (engine/schedule.ts). */
   schedule?: FixtureSchedule
+  /** The predictions game: the user's picks and any friends' to compare against. */
+  predictions?: TournamentPredictions
 
   createdAt: number
 }
@@ -590,4 +592,19 @@ export interface FixtureSchedule {
   daysBetween: number
   /** Host stadiums, used in turn. */
   venues?: string[]
+}
+
+/** One player's calls for the predictions game (engine/predictions.ts). */
+export interface PredictionPicks {
+  champion?: string
+  /** Called finishing order per table: group index as a string, or "league". */
+  tables?: Record<string, string[]>
+  /** Teams called to reach each round, keyed by distance from the final (0 = final). */
+  reach?: Record<string, string[]>
+}
+
+export interface TournamentPredictions {
+  picks: PredictionPicks
+  /** Friends' picks pasted in from their share codes, to compare scores. */
+  friends?: { name: string; picks: PredictionPicks }[]
 }

@@ -14,6 +14,7 @@ export type MainTab =
   | "league"
   | "stats"
   | "participants"
+  | "predictions"
   | PhaseTab
 
 export function phaseTab(phaseId: string): PhaseTab {

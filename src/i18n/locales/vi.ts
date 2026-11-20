@@ -1811,4 +1811,30 @@ export default {
     undated: "{n} trận chưa có ngày",
     leg2: "Lượt về",
   },
+  predictions: {
+    tab: "Dự đoán",
+    reach: {
+      "0": "Vào chung kết ({n})",
+      "1": "Vào bán kết ({n})",
+      "2": "Vào tứ kết ({n})",
+    },
+    score: "Điểm của bạn",
+    points: "{n} điểm",
+    intro:
+      "Dự đoán bảng xếp hạng, các vòng cuối và nhà vô địch trước trận đầu tiên. Dự đoán bị khóa khi có trận được đá.",
+    locked: "Dự đoán đã khóa: giải đã bắt đầu.",
+    breakdown: "Bảng {tables} · Loại trực tiếp {reach} · Vô địch {champion}",
+    yourPicks: "Dự đoán của bạn",
+    noPicks: "Chưa có dự đoán nào trước khi giải bắt đầu.",
+    compare: "So với bạn bè",
+    compareHint:
+      "Gửi mã của bạn cho người bạn chơi cùng giải, rồi dán mã của họ vào đây để xem ai đoán đúng hơn.",
+    copyCode: "Sao chép mã",
+    copied: "Đã sao chép mã.",
+    friendName: "Tên bạn bè",
+    friendCode: "Mã của bạn bè",
+    addFriend: "Thêm bạn",
+    badCode: "Mã này không hợp lệ cho giải đấu này.",
+    you: "Bạn",
+  },
 }

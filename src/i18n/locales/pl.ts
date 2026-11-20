@@ -1817,4 +1817,30 @@ export default {
     undated: "Mecze bez daty: {n}",
     leg2: "Rewanż",
   },
+  predictions: {
+    tab: "Typy",
+    reach: {
+      "0": "Finaliści ({n})",
+      "1": "Półfinaliści ({n})",
+      "2": "Ćwierćfinaliści ({n})",
+    },
+    score: "Twój wynik",
+    points: "{n} pkt",
+    intro:
+      "Przed pierwszym meczem wytypuj tabele, ostatnie rundy i mistrza. Typy blokują się po rozegraniu pierwszego meczu.",
+    locked: "Typy zablokowane: turniej się rozpoczął.",
+    breakdown: "Tabele {tables} · Faza pucharowa {reach} · Mistrz {champion}",
+    yourPicks: "Twoje typy",
+    noPicks: "Przed startem turnieju nie wytypowano niczego.",
+    compare: "Porównaj ze znajomymi",
+    compareHint:
+      "Wyślij swój kod znajomemu, który gra ten sam turniej, i wklej tu jego kod, by sprawdzić, kto trafił lepiej.",
+    copyCode: "Kopiuj kod",
+    copied: "Skopiowano kod.",
+    friendName: "Imię znajomego",
+    friendCode: "Kod znajomego",
+    addFriend: "Dodaj znajomego",
+    badCode: "Ten kod nie pasuje do tego turnieju.",
+    you: "Ty",
+  },
 }

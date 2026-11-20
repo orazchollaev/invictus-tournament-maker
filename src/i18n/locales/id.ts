@@ -1818,4 +1818,30 @@ export default {
     undated: "{n} laga tanpa tanggal",
     leg2: "Leg ke-2",
   },
+  predictions: {
+    tab: "Prediksi",
+    reach: {
+      "0": "Finalis ({n})",
+      "1": "Semifinalis ({n})",
+      "2": "Perempat finalis ({n})",
+    },
+    score: "Skor kamu",
+    points: "{n} poin",
+    intro:
+      "Tebak klasemen, babak akhir, dan juara sebelum laga pertama. Prediksi terkunci begitu satu laga dimainkan.",
+    locked: "Prediksi terkunci: turnamen sudah dimulai.",
+    breakdown: "Klasemen {tables} · Gugur {reach} · Juara {champion}",
+    yourPicks: "Prediksimu",
+    noPicks: "Tidak ada prediksi sebelum turnamen dimulai.",
+    compare: "Bandingkan dengan teman",
+    compareHint:
+      "Kirim kodemu ke teman yang memainkan turnamen yang sama, lalu tempel kodenya di sini untuk melihat siapa yang paling jitu.",
+    copyCode: "Salin kode",
+    copied: "Kode disalin.",
+    friendName: "Nama teman",
+    friendCode: "Kode teman",
+    addFriend: "Tambah teman",
+    badCode: "Kode itu tidak berlaku untuk turnamen ini.",
+    you: "Kamu",
+  },
 }

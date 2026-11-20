@@ -48,6 +48,7 @@ import { useLeagueActions } from "./league"
 import { useLeaguePlayoffActions } from "./leaguePlayoff"
 import { useScoringActions } from "./scoring"
 import { useCalendarActions } from "./calendar"
+import { usePredictionActions } from "./predictions"
 import { useManagerActions } from "./manager"
 import { usePhasesActions } from "./phases"
 import { hasPendingManagedFixture } from "../utils/managerFixtures"
@@ -506,6 +507,7 @@ export const useTournamentStore = defineStore(
     const leaguePlayoff = useLeaguePlayoffActions(working, getTeams)
     const scoring = useScoringActions(working, getTeams)
     const calendar = useCalendarActions(working)
+    const predictions = usePredictionActions(working)
     const manager = useManagerActions(working, getTeams, getPlayers)
     const phases = usePhasesActions(working, getTeams)
 
@@ -520,6 +522,7 @@ export const useTournamentStore = defineStore(
         leaguePlayoff,
         scoring,
         calendar,
+        predictions,
         manager,
         phases,
       })
@@ -935,6 +938,7 @@ export const useTournamentStore = defineStore(
       ...withStats(withManagerBracketSettle(leaguePlayoff)),
       ...withStats(scoring),
       ...withStats(calendar),
+      ...withStats(predictions),
       ...withStats(manager),
       ...withStats(withManagerGuard(withManagerBracketSettle(phases))),
       createMultiTierLeagueTournament,
