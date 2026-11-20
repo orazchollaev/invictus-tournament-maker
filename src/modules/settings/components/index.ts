@@ -1,4 +1,3 @@
-export { default as SettingDesc } from "./SettingDesc.vue"
 export { default as SettingsAboutModal } from "./SettingsAboutModal.vue"
 export { default as SettingsSectionAppearance } from "./SettingsSectionAppearance.vue"
 export { default as SettingsSectionDataManagement } from "./SettingsSectionDataManagement.vue"

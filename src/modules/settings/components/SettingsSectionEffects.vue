@@ -4,7 +4,6 @@ import { useSettingsStore, type LiveMatchSpeed } from "../store"
 import { useI18n } from "vue-i18n"
 import { PartyPopper } from "@lucide/vue"
 import { AppCard, AppField, AppIcon, AppButtonGroup, AppToggle } from "@/components/ui"
-import SettingDesc from "./SettingDesc.vue"
 import { useWinter } from "@/composables/useWinter"
 
 const { t } = useI18n()
@@ -28,16 +27,10 @@ const speedOptions = computed(() =>
     </template>
 
     <AppField v-if="inSeason" layout="split" :label="t('settings.winter.label')">
-      <template #description>
-        <SettingDesc>{{ t("settings.winter.desc") }}</SettingDesc>
-      </template>
       <AppToggle v-model="settings.winterEffects" :aria-label="t('settings.winter.label')" />
     </AppField>
 
     <AppField layout="split" :label="t('settings.display.confetti.label')">
-      <template #description>
-        <SettingDesc>{{ t("settings.display.confetti.desc") }}</SettingDesc>
-      </template>
       <AppToggle
         v-model="settings.confettiOnWin"
         :aria-label="t('settings.display.confetti.label')"
@@ -45,9 +38,6 @@ const speedOptions = computed(() =>
     </AppField>
 
     <AppField layout="split" :label="t('liveMatch.settingsLabel')">
-      <template #description>
-        <SettingDesc>{{ t("liveMatch.settingsDesc") }}</SettingDesc>
-      </template>
       <AppButtonGroup
         :model-value="String(settings.liveMatchSpeed)"
         :options="speedOptions"
@@ -57,9 +47,6 @@ const speedOptions = computed(() =>
     </AppField>
 
     <AppField layout="split" :label="t('drawCeremony.settingsLabel')">
-      <template #description>
-        <SettingDesc>{{ t("drawCeremony.settingsDesc") }}</SettingDesc>
-      </template>
       <AppToggle v-model="settings.drawCeremony" :aria-label="t('drawCeremony.settingsLabel')" />
     </AppField>
   </AppCard>

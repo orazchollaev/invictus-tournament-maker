@@ -4,7 +4,6 @@ import { useSettingsStore } from "../store"
 import { useI18n } from "vue-i18n"
 import { Dices } from "@lucide/vue"
 import { AppCard, AppChip, AppField, AppIcon, AppNumberInput, AppToggle } from "@/components/ui"
-import SettingDesc from "./SettingDesc.vue"
 
 const { t } = useI18n()
 const settings = useSettingsStore()
@@ -36,21 +35,11 @@ const surpriseFactorLabel = computed(() => {
     </template>
 
     <AppField layout="split" :label="t('settings.simulation.homeAdvantage.label')">
-      <template #description>
-        <SettingDesc>
-          {{ t("settings.simulation.homeAdvantage.desc", { zero: "0", default: "6", max: "20" }) }}
-        </SettingDesc>
-      </template>
       <AppChip variant="accent" square>{{ homeAdvantageLabel }}</AppChip>
       <AppNumberInput v-model="settings.homeAdvantage" :min="0" :max="20" editable />
     </AppField>
 
     <AppField layout="split" :label="t('settings.simulation.surpriseFactor.label')">
-      <template #description>
-        <SettingDesc>
-          {{ t("settings.simulation.surpriseFactor.desc", { zero: "0", max: "100" }) }}
-        </SettingDesc>
-      </template>
       <AppChip variant="accent" square>{{ surpriseFactorLabel }}</AppChip>
       <AppNumberInput
         v-model="settings.surpriseFactor"
@@ -63,11 +52,6 @@ const surpriseFactorLabel = computed(() => {
     </AppField>
 
     <AppField layout="split" :label="t('settings.simulation.formFactor.label')">
-      <template #description>
-        <SettingDesc>
-          {{ t("settings.simulation.formFactor.desc", { plus: "+10", minus: "−10" }) }}
-        </SettingDesc>
-      </template>
       <AppToggle
         v-model="settings.formFactorEnabled"
         :aria-label="t('settings.simulation.formFactor.label')"
@@ -75,11 +59,6 @@ const surpriseFactorLabel = computed(() => {
     </AppField>
 
     <AppField layout="split" :label="t('settings.simulation.redCardImpact.label')">
-      <template #description>
-        <SettingDesc>
-          {{ t("settings.simulation.redCardImpact.desc") }}
-        </SettingDesc>
-      </template>
       <AppToggle
         v-model="settings.redCardImpact"
         :aria-label="t('settings.simulation.redCardImpact.label')"
@@ -87,11 +66,6 @@ const surpriseFactorLabel = computed(() => {
     </AppField>
 
     <AppField layout="split" :label="t('settings.simulation.injuries.label')">
-      <template #description>
-        <SettingDesc>
-          {{ t("settings.simulation.injuries.desc") }}
-        </SettingDesc>
-      </template>
       <AppToggle
         v-model="settings.injuriesEnabled"
         :aria-label="t('settings.simulation.injuries.label')"
@@ -99,11 +73,6 @@ const surpriseFactorLabel = computed(() => {
     </AppField>
 
     <AppField layout="split" :label="t('settings.simulation.injuryFatigueImpact.label')">
-      <template #description>
-        <SettingDesc>
-          {{ t("settings.simulation.injuryFatigueImpact.desc") }}
-        </SettingDesc>
-      </template>
       <AppToggle
         v-model="settings.injuryFatigueImpact"
         :disabled="!settings.injuriesEnabled"
@@ -112,11 +81,6 @@ const surpriseFactorLabel = computed(() => {
     </AppField>
 
     <AppField layout="split" :label="t('settings.simulation.fatigueFactor.label')">
-      <template #description>
-        <SettingDesc>
-          {{ t("settings.simulation.fatigueFactor.desc") }}
-        </SettingDesc>
-      </template>
       <AppToggle
         v-model="settings.fatigueFactorEnabled"
         :aria-label="t('settings.simulation.fatigueFactor.label')"
@@ -124,11 +88,6 @@ const surpriseFactorLabel = computed(() => {
     </AppField>
 
     <AppField layout="split" :label="t('settings.simulation.moraleFactor.label')">
-      <template #description>
-        <SettingDesc>
-          {{ t("settings.simulation.moraleFactor.desc") }}
-        </SettingDesc>
-      </template>
       <AppToggle
         v-model="settings.moraleFactorEnabled"
         :aria-label="t('settings.simulation.moraleFactor.label')"
@@ -136,11 +95,6 @@ const surpriseFactorLabel = computed(() => {
     </AppField>
 
     <AppField layout="split" :label="t('settings.simulation.usePlayerPower.label')">
-      <template #description>
-        <SettingDesc>
-          {{ t("settings.simulation.usePlayerPower.desc") }}
-        </SettingDesc>
-      </template>
       <AppToggle
         v-model="settings.usePlayerPower"
         :aria-label="t('settings.simulation.usePlayerPower.label')"

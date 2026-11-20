@@ -5,7 +5,6 @@ import type { Theme } from "../store"
 import { useI18n } from "vue-i18n"
 import { Palette } from "@lucide/vue"
 import { AppCard, AppField, AppIcon, AppButtonGroup } from "@/components/ui"
-import SettingDesc from "./SettingDesc.vue"
 
 const { t } = useI18n()
 const settings = useSettingsStore()
@@ -50,16 +49,10 @@ function selectColor(c: string) {
     </template>
 
     <AppField layout="split" :label="t('settings.appearance.theme.label')">
-      <template #description>
-        <SettingDesc>{{ t("settings.appearance.theme.desc") }}</SettingDesc>
-      </template>
       <AppButtonGroup v-model="settings.theme" :options="themes" />
     </AppField>
 
     <AppField layout="split" :label="t('settings.appearance.primaryColor.label')">
-      <template #description>
-        <SettingDesc>{{ t("settings.appearance.primaryColor.desc") }}</SettingDesc>
-      </template>
       <div class="presets">
         <button
           v-for="c in COLOR_PRESETS"

@@ -31,8 +31,7 @@ withDefaults(
       <label v-if="label || $slots.label" class="field-label">
         <slot name="label">{{ label }}</slot>
       </label>
-      <!-- Raw slot: settings rows pass SettingDesc, which brings its own
-           responsive desktop-text / mobile-popover wrapper. -->
+      <!-- Raw slot, so a row can pass its own markup in place of the plain text. -->
       <slot name="description">
         <p v-if="description" class="field-desc">{{ description }}</p>
       </slot>

@@ -6,7 +6,6 @@ import { Store } from "@lucide/vue"
 import { AppButton, AppCard, AppField, AppIcon } from "@/components/ui"
 import { useMarketStore } from "@/modules/market/store"
 import { useMarketActions } from "@/modules/market/composables/useMarketActions"
-import SettingDesc from "./SettingDesc.vue"
 
 const { t } = useI18n()
 const router = useRouter()
@@ -38,24 +37,10 @@ onMounted(() => market.init())
     </template>
 
     <AppField layout="split" :label="t('market.settingsOpenLabel')">
-      <template #description>
-        <SettingDesc>{{ t("market.settingsIntro") }}</SettingDesc>
-      </template>
       <AppButton variant="filled" @click="router.push('/market')">{{ t("market.open") }}</AppButton>
     </AppField>
 
     <AppField layout="split" :label="t('market.account')">
-      <template #description>
-        <SettingDesc>
-          {{
-            market.user
-              ? t("market.signedInAs", { name: market.user.name })
-              : market.authChecked
-                ? t("market.signInHint")
-                : t("market.checkingAccount")
-          }}
-        </SettingDesc>
-      </template>
       <template v-if="market.user">
         <AppButton @click="market.signOut()">{{ t("market.signOut") }}</AppButton>
         <AppButton variant="danger" @click="actions.deleteAccount()">

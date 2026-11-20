@@ -409,18 +409,6 @@ function selectCategory(id: Category) {
   border-bottom: none;
 }
 
-@media (max-width: 600px) {
-  .settings-panel :deep(.field-info) {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-1);
-    width: 100%;
-  }
-  .settings-panel :deep(.field-label) {
-    flex: 1;
-  }
-}
-
 .version-row {
   display: flex;
   align-items: center;

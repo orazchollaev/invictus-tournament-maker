@@ -5,7 +5,6 @@ import type { BracketStyle } from "../store"
 import { useI18n } from "vue-i18n"
 import { Monitor } from "@lucide/vue"
 import { AppCard, AppField, AppIcon, AppButtonGroup, AppToggle } from "@/components/ui"
-import SettingDesc from "./SettingDesc.vue"
 import type { MatchEventType } from "@/modules/tournament/types"
 
 const { t } = useI18n()
@@ -36,9 +35,6 @@ const liveEventTypes: MatchEventType[] = [
     </template>
 
     <AppField layout="split" :label="t('settings.display.teamAbbr.label')">
-      <template #description>
-        <SettingDesc>{{ t("settings.display.teamAbbr.desc", { example: "BRA" }) }}</SettingDesc>
-      </template>
       <AppToggle
         v-model="settings.showTeamAbbr"
         :aria-label="t('settings.display.teamAbbr.label')"
@@ -46,23 +42,10 @@ const liveEventTypes: MatchEventType[] = [
     </AppField>
 
     <AppField layout="split" :label="t('settings.display.bracketStyle.label')">
-      <template #description>
-        <SettingDesc>
-          <strong>{{ t("settings.display.bracketStyle.doubleSided") }}</strong>
-          — teams on both sides ·
-          <strong>{{ t("settings.display.bracketStyle.classic") }}</strong>
-          — single left-to-right ·
-          <strong>{{ t("settings.display.bracketStyle.auto") }}</strong>
-          — Double-Sided for 17+ teams
-        </SettingDesc>
-      </template>
       <AppButtonGroup v-model="settings.bracketStyle" :options="bracketStyleOptions" />
     </AppField>
 
     <AppField layout="split" :label="t('settings.display.bracketHover.label')">
-      <template #description>
-        <SettingDesc>{{ t("settings.display.bracketHover.desc") }}</SettingDesc>
-      </template>
       <AppToggle
         v-model="settings.bracketHighlightOnHover"
         :aria-label="t('settings.display.bracketHover.label')"
@@ -70,9 +53,6 @@ const liveEventTypes: MatchEventType[] = [
     </AppField>
 
     <AppField layout="split" :label="t('settings.display.bracketConnectorColors.label')">
-      <template #description>
-        <SettingDesc>{{ t("settings.display.bracketConnectorColors.desc") }}</SettingDesc>
-      </template>
       <AppToggle
         v-model="settings.bracketConnectorColors"
         :aria-label="t('settings.display.bracketConnectorColors.label')"
@@ -80,9 +60,6 @@ const liveEventTypes: MatchEventType[] = [
     </AppField>
 
     <AppField layout="split" :label="t('settings.display.gradualReveal.label')">
-      <template #description>
-        <SettingDesc>{{ t("settings.display.gradualReveal.desc") }}</SettingDesc>
-      </template>
       <AppToggle
         v-model="settings.gradualReveal"
         :aria-label="t('settings.display.gradualReveal.label')"
@@ -90,9 +67,6 @@ const liveEventTypes: MatchEventType[] = [
     </AppField>
 
     <AppField layout="split" :label="t('settings.display.autoAdvanceFixtureStage.label')">
-      <template #description>
-        <SettingDesc>{{ t("settings.display.autoAdvanceFixtureStage.desc") }}</SettingDesc>
-      </template>
       <AppToggle
         v-model="settings.autoAdvanceFixtureStage"
         :aria-label="t('settings.display.autoAdvanceFixtureStage.label')"
@@ -100,9 +74,6 @@ const liveEventTypes: MatchEventType[] = [
     </AppField>
 
     <AppField layout="split" :label="t('settings.display.liveEvents.label')">
-      <template #description>
-        <SettingDesc>{{ t("settings.display.liveEvents.desc") }}</SettingDesc>
-      </template>
       <div class="live-event-toggles">
         <label v-for="type in liveEventTypes" :key="type" class="live-event-toggle">
           <AppToggle

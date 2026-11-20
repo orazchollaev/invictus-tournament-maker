@@ -4,7 +4,6 @@ import { useSettingsStore } from "../store"
 import { useI18n } from "vue-i18n"
 import { CalendarPlus } from "@lucide/vue"
 import { AppCard, AppField, AppIcon, AppNumberInput, AppButtonGroup } from "@/components/ui"
-import SettingDesc from "./SettingDesc.vue"
 
 const { t } = useI18n()
 const settings = useSettingsStore()
@@ -39,30 +38,18 @@ const SCORING = [
     <p class="section-intro">{{ t("settings.newTournament.intro") }}</p>
 
     <AppField layout="split" :label="t('settings.newTournament.knockoutDraw.label')">
-      <template #description>
-        <SettingDesc>{{ t("settings.newTournament.knockoutDraw.desc") }}</SettingDesc>
-      </template>
       <AppButtonGroup v-model="settings.newSeasonDrawType" :options="drawOptions" />
     </AppField>
 
     <AppField layout="split" :label="t('settings.newTournament.groupDraw.label')">
-      <template #description>
-        <SettingDesc>{{ t("settings.newTournament.groupDraw.desc") }}</SettingDesc>
-      </template>
       <AppButtonGroup v-model="settings.newSeasonGroupDrawType" :options="drawOptions" />
     </AppField>
 
     <AppField layout="split" :label="t('settings.newTournament.playoffSeeding.label')">
-      <template #description>
-        <SettingDesc>{{ t("settings.newTournament.playoffSeeding.desc") }}</SettingDesc>
-      </template>
       <AppButtonGroup v-model="settings.newSeasonPlayoffSeedMode" :options="playoffSeedOptions" />
     </AppField>
 
     <AppField layout="split" :label="t('settings.newTournament.scoring.title')" class="scoring-row">
-      <template #description>
-        <SettingDesc>{{ t("settings.newTournament.scoring.desc") }}</SettingDesc>
-      </template>
       <div class="scoring-steppers">
         <div v-for="s in SCORING" :key="s.key" class="scoring-item">
           <span class="scoring-label">{{ t(s.label) }}</span>
