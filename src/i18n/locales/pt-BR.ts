@@ -852,6 +852,10 @@ export default {
     winter: {
       label: "Efeitos de inverno",
       desc: "Flocos de neve caindo e luzes de Natal na barra de menu, até 10 de janeiro",
+      prompt: "O inverno chegou! Manter a neve e as luzes?",
+      keep: "Manter",
+      turnOff: "Desligar",
+      promptNote: "Você pode mudar isso quando quiser em Configurações → Chaveamento e Efeitos.",
     },
     otherApp: {
       title: "Nosso outro app",

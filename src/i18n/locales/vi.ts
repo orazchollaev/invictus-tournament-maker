@@ -850,6 +850,10 @@ export default {
     winter: {
       label: "Hiệu ứng mùa đông",
       desc: "Bông tuyết rơi và đèn Giáng sinh trên thanh menu, đến ngày 10 tháng 1",
+      prompt: "Mùa đông đến rồi! Giữ tuyết và đèn trang trí?",
+      keep: "Giữ",
+      turnOff: "Tắt",
+      promptNote: "Bạn có thể đổi bất cứ lúc nào trong Cài đặt → Nhánh đấu & Hiệu ứng.",
     },
     otherApp: {
       title: "Ứng dụng khác của chúng tôi",

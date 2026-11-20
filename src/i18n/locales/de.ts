@@ -856,6 +856,10 @@ export default {
     winter: {
       label: "Wintereffekte",
       desc: "Fallende Schneeflocken und Weihnachtslichter an der Menüleiste, bis zum 10. Januar",
+      prompt: "Der Winter ist da! Schnee und Lichter anlassen?",
+      keep: "Anlassen",
+      turnOff: "Ausschalten",
+      promptNote: "Jederzeit änderbar unter Einstellungen → K.-o.-Baum & Effekte.",
     },
     otherApp: {
       title: "Unsere andere App",

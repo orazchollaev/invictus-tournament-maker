@@ -15,7 +15,7 @@ import { useTournamentStore } from "@/modules/tournament/store"
 import { useStatusBar } from "@/composables/useStatusBar"
 import { scheduleSupportPrompt, supportOpen } from "@/composables/useSupport"
 import { scheduleOtherAppPrompt } from "@/composables/useOtherApp"
-import { useWinter } from "@/composables/useWinter"
+import { scheduleWinterPrompt, useWinter } from "@/composables/useWinter"
 import { logEvent } from "@/composables/useAnalytics"
 import { flushPendingSaves } from "@/modules/tournament/services/persistence"
 import {
@@ -99,6 +99,7 @@ onMounted(async () => {
   void logEvent("app_open")
   scheduleSupportPrompt()
   scheduleOtherAppPrompt()
+  scheduleWinterPrompt()
   initAnnouncements(router)
 
   const backHandle = await App.addListener("backButton", () => {

@@ -851,6 +851,10 @@ export default {
     winter: {
       label: "Efek musim dingin",
       desc: "Kepingan salju turun dan lampu Natal di bilah menu, hingga 10 Januari",
+      prompt: "Musim dingin tiba! Biarkan salju dan lampunya menyala?",
+      keep: "Biarkan",
+      turnOff: "Matikan",
+      promptNote: "Kamu bisa mengubahnya kapan saja di Pengaturan → Braket & Efek.",
     },
     otherApp: {
       title: "Aplikasi kami yang lain",

@@ -852,6 +852,10 @@ export default {
     winter: {
       label: "Wintereffecten",
       desc: "Vallende sneeuwvlokken en kerstlichtjes op de menubalk, tot 10 januari",
+      prompt: "De winter is er! Sneeuw en lichtjes aan laten?",
+      keep: "Aan laten",
+      turnOff: "Uitzetten",
+      promptNote: "Je kunt dit altijd wijzigen in Instellingen → Schema & effecten.",
     },
     otherApp: {
       title: "Onze andere app",

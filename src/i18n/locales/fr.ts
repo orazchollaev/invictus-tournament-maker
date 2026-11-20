@@ -855,6 +855,10 @@ export default {
     winter: {
       label: "Effets d'hiver",
       desc: "Flocons qui tombent et guirlande de Noël sur la barre de menu, jusqu'au 10 janvier",
+      prompt: "L'hiver est là ! Garder la neige et les guirlandes ?",
+      keep: "Garder",
+      turnOff: "Désactiver",
+      promptNote: "Modifiable à tout moment dans Paramètres → Tableau et effets.",
     },
     otherApp: {
       title: "Notre autre app",

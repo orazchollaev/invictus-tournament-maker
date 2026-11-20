@@ -856,6 +856,10 @@ export default {
     winter: {
       label: "Effetti invernali",
       desc: "Fiocchi di neve che cadono e luci di Natale sulla barra del menu, fino al 10 gennaio",
+      prompt: "È arrivato l'inverno! Tenere neve e luci?",
+      keep: "Tieni",
+      turnOff: "Disattiva",
+      promptNote: "Puoi cambiarlo quando vuoi in Impostazioni → Tabellone ed Effetti.",
     },
     otherApp: {
       title: "La nostra altra app",

@@ -851,6 +851,10 @@ export default {
     winter: {
       label: "Efekty zimowe",
       desc: "Padające płatki śniegu i lampki choinkowe na pasku menu, do 10 stycznia",
+      prompt: "Nadeszła zima! Zostawić śnieg i światełka?",
+      keep: "Zostaw",
+      turnOff: "Wyłącz",
+      promptNote: "Możesz to zmienić w każdej chwili w Ustawienia → Drabinka i efekty.",
     },
     otherApp: {
       title: "Nasza druga aplikacja",

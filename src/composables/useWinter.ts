@@ -1,5 +1,9 @@
 import { computed } from "vue"
 import { useSettingsStore } from "@/modules/settings/store"
+import { dialogState, showConfirm } from "@/composables/useDialog"
+import { supportOpen } from "@/composables/useSupport"
+import { i18n } from "@/i18n"
+import { currentAnnouncement } from "@/modules/announcements/composables/useAnnouncements"
 
 /**
  * The winter season: every year from 20 November up to (not including)
@@ -14,6 +18,11 @@ export function isWinterSeason(date: Date): boolean {
   return false
 }
 
+/** The year a season started in: January belongs to the season of the November before. */
+export function winterSeasonYear(date: Date): number {
+  return date.getMonth() === 0 ? date.getFullYear() - 1 : date.getFullYear()
+}
+
 // Read once per launch: a session that crosses midnight on 10 January keeps its snow.
 const inSeason = isWinterSeason(new Date())
 
@@ -24,4 +33,51 @@ export function useWinter() {
     inSeason,
     active: computed(() => inSeason && settings.winterEffects),
   }
+}
+
+const ASKED_KEY = "invictus_winter_asked"
+const PROMPT_DELAY_MS = 4_000
+
+/**
+ * Once a season, on the first launch from 20 November, turns the effects back on
+ * (a switch turned off last winter would otherwise hide them for good) and asks
+ * whether to keep them. Waits for anything else already on screen; a launch that
+ * could not ask tries again next time.
+ */
+export function scheduleWinterPrompt() {
+  if (!inSeason) return
+  const year = winterSeasonYear(new Date())
+  let asked = 0
+  try {
+    asked = Number(localStorage.getItem(ASKED_KEY)) || 0
+  } catch {
+    return
+  }
+  if (asked >= year) return
+  const settings = useSettingsStore()
+  settings.winterEffects = true
+
+  setTimeout(async () => {
+    if (
+      dialogState.visible ||
+      supportOpen.value ||
+      currentAnnouncement.value !== null ||
+      !settings.onboardingSeen
+    )
+      return
+    try {
+      localStorage.setItem(ASKED_KEY, String(year))
+    } catch {
+      return
+    }
+    const t = i18n.global.t
+    const keep = await showConfirm(t("settings.winter.prompt"), {
+      confirmLabel: t("settings.winter.keep"),
+      cancelLabel: t("settings.winter.turnOff"),
+      note: t("settings.winter.promptNote"),
+      // Tapping past it keeps the snow: only the button turns it off.
+      dismissValue: true,
+    })
+    settings.winterEffects = keep
+  }, PROMPT_DELAY_MS)
 }

@@ -855,6 +855,11 @@ export default {
     winter: {
       label: "Qishki effektlar",
       desc: "Yog'ayotgan qor parchalari va menyu panelida yangi yil chiroqlari, 10-yanvargacha",
+      prompt: "Qish keldi! Qor va chiroqlar qolsinmi?",
+      keep: "Qolsin",
+      turnOff: "O'chirish",
+      promptNote:
+        "Istalgan vaqtda Sozlamalar → Setka va effektlar bo'limida o'zgartirishingiz mumkin.",
     },
     otherApp: {
       title: "Boshqa ilovamiz",

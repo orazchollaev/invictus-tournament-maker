@@ -858,6 +858,10 @@
     winter: {
       label: "Kış efektleri",
       desc: "Yağan kar taneleri ve menü çubuğunda yılbaşı ışıkları, 10 Ocak'a kadar",
+      prompt: "Kış geldi! Kar ve ışıklar açık kalsın mı?",
+      keep: "Açık kalsın",
+      turnOff: "Kapat",
+      promptNote: "İstediğiniz zaman Ayarlar → Bracket ve Efektler bölümünden değiştirebilirsiniz.",
     },
     otherApp: {
       title: "Diğer uygulamamız",

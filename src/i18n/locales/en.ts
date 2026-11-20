@@ -854,6 +854,10 @@
     winter: {
       label: "Winter effects",
       desc: "Falling snowflakes and Christmas lights on the menu bar, until 10 January",
+      prompt: "Winter is here! Keep the snow and lights on?",
+      keep: "Keep on",
+      turnOff: "Turn off",
+      promptNote: "You can change this anytime in Settings → Bracket & Effects.",
     },
     otherApp: {
       title: "Our other app",
