@@ -4,6 +4,22 @@ export function uid(): string {
   return Math.random().toString(36).slice(2)
 }
 
+/** Spreadsheet-style group letters: A…Z, then AA, AB, … */
+export function groupLetter(index: number): string {
+  let n = index
+  let out = ""
+  do {
+    out = String.fromCharCode(65 + (n % 26)) + out
+    n = Math.floor(n / 26) - 1
+  } while (n >= 0)
+  return out
+}
+
+/** The engine's (English, persisted) name for group `index`. */
+export function groupName(index: number): string {
+  return `Group ${groupLetter(index)}`
+}
+
 export function shuffle<T>(arr: T[]): T[] {
   const a = [...arr]
   for (let i = a.length - 1; i > 0; i--) {

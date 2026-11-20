@@ -45,6 +45,7 @@ import {
   FORMATION_LIST,
   PLAY_STYLES,
   inferPlayoffEdgeSets,
+  groupName,
 } from "@/engine"
 import { packStats } from "@/engine/events/packStats"
 import type { TransferDeal } from "@/engine/transfers"
@@ -180,7 +181,7 @@ function normalizeGroup(value: unknown, idx: number): Group | null {
   const teamIds = stringArray(value.teamIds)
   if (!teamIds.length) return null
   return {
-    name: str(value.name) ?? `Group ${String.fromCharCode(65 + idx)}`,
+    name: str(value.name) ?? groupName(idx),
     teamIds,
     matches: arr(value.matches)
       .map(normalizeGroupMatch)

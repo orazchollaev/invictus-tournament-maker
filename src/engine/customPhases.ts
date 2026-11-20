@@ -29,7 +29,7 @@ import type {
   Tournament,
   TournamentPhase,
 } from "../modules/tournament/types"
-import { uid, shuffle } from "./utils"
+import { uid, shuffle, groupName } from "./utils"
 import { buildGroupFixture, recalcStandings, selectWildcards } from "./groups"
 import { buildLeagueMatchdays, recalcLeagueStandings, allLeagueDone } from "./league"
 import { buildSwissLeague, SWISS_MIN_TEAMS } from "./swiss"
@@ -580,7 +580,7 @@ function buildGroupPhase(
         ? [...ids]
         : seededBands(ids, teams, groupCount)
   const groups: Group[] = Array.from({ length: groupCount }, (_, g) => ({
-    name: `Group ${String.fromCharCode(65 + g)}`,
+    name: groupName(g),
     teamIds: [] as string[],
     matches: [],
     standings: [],

@@ -4,6 +4,7 @@ import { useI18n } from "vue-i18n"
 import { AppButton } from "@/components/ui"
 import type { Team } from "@/modules/teams/types"
 import { useTeamLookup } from "@/composables/useTeamLookup"
+import { groupLetter } from "@/engine"
 import { DrawList, type DrawItem } from "../draw"
 
 const props = defineProps<{
@@ -25,10 +26,6 @@ function slotsForGroup(g: number): number {
   const base = Math.floor(props.teams.length / props.groupCount)
   const extra = props.teams.length % props.groupCount
   return g < extra ? base + 1 : base
-}
-
-function groupLetter(g: number): string {
-  return String.fromCharCode(65 + g)
 }
 
 const pool = ref<string[]>(props.teams.map((tm) => tm.id))

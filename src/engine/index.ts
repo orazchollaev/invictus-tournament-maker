@@ -1,5 +1,14 @@
 // engine/index.ts
-export { uid, shuffle, shuffleWith, makeRng, randomSeed, getRoundName } from "./utils"
+export {
+  uid,
+  groupLetter,
+  groupName,
+  shuffle,
+  shuffleWith,
+  makeRng,
+  randomSeed,
+  getRoundName,
+} from "./utils"
 export {
   buildPots,
   buildPlayoffPots,

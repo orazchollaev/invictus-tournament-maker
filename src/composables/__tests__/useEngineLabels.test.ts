@@ -9,6 +9,11 @@ describe("createEngineLabel", () => {
     expect(label("Losers Round 10")).toBe("rounds.losersRound10")
   })
 
+  it("translates group names past Z", () => {
+    const named = createEngineLabel((key, params) => `${key}:${params?.name ?? ""}`)
+    expect(named("Group AB")).toBe("manualDraw.groupLabel:AB")
+  })
+
   it("leaves a name it does not know as it is", () => {
     expect(label("Division 1")).toBe("Division 1")
   })

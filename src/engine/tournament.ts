@@ -11,7 +11,7 @@ import type {
 } from "../modules/tournament/types"
 import { legModeToCount } from "./legs"
 export { legModeToCount }
-import { uid, shuffle } from "./utils"
+import { uid, shuffle, groupName } from "./utils"
 import { resolvePower } from "./power"
 import {
   buildBracketRounds,
@@ -115,7 +115,7 @@ function createGroupBracketTournament(
   const groups: Group[] = []
   for (let g = 0; g < groupCount; g++) {
     groups.push({
-      name: `Group ${String.fromCharCode(65 + g)}`,
+      name: groupName(g),
       teamIds: [],
       matches: [],
       standings: [],

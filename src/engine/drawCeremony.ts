@@ -10,7 +10,7 @@
 
 import type { Team } from "../modules/teams/types"
 import type { SwissConfig, Tournament } from "../modules/tournament/types"
-import { makeRng, shuffleWith } from "./utils"
+import { groupName, makeRng, shuffleWith } from "./utils"
 import { selectWildcards } from "./groups"
 import { crossPlayoffOrder } from "./tournament"
 import { resolvePower } from "./power"
@@ -43,10 +43,6 @@ export interface CeremonyContext {
   drawMode: DrawMode
   groupCount?: number // group kind only
   swiss?: SwissConfig // swiss kind only
-}
-
-function groupName(g: number): string {
-  return `Group ${String.fromCharCode(65 + g)}`
 }
 
 // ─── Pot building ────────────────────────────────────────────────

@@ -1,6 +1,6 @@
 // engine/utils.test.ts
 import { describe, expect, it } from "vitest"
-import { getRoundName, makeRng, shuffleWith } from "../utils"
+import { getRoundName, groupLetter, groupName, makeRng, shuffleWith } from "../utils"
 import { legModeToCount } from "../tournament"
 
 describe("getRoundName", () => {
@@ -64,5 +64,17 @@ describe("legModeToCount", () => {
     expect(legModeToCount("triple")).toBe(3)
     expect(legModeToCount("quadruple")).toBe(4)
     expect(legModeToCount("sextuple")).toBe(6)
+  })
+})
+
+describe("groupLetter / groupName", () => {
+  it("runs A…Z and then carries on AA, AB, … instead of punctuation", () => {
+    expect(groupLetter(0)).toBe("A")
+    expect(groupLetter(25)).toBe("Z")
+    expect(groupLetter(26)).toBe("AA")
+    expect(groupLetter(27)).toBe("AB")
+    expect(groupLetter(51)).toBe("AZ")
+    expect(groupLetter(52)).toBe("BA")
+    expect(groupName(26)).toBe("Group AA")
   })
 })
