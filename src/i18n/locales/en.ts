@@ -1799,4 +1799,26 @@
     oddsTitle: "Title odds",
     oddsRuns: "{n} simulations",
   },
+  calendar: {
+    title: "Fixture calendar",
+    settingsHint:
+      "Date every matchday from a start date and give each match a host stadium, used in turn.",
+    startDate: "Start date",
+    daysBetween: "Days between matchdays",
+    venues: "Host stadiums",
+    venuesHint: "One per line. Matches are spread over them in turn.",
+    venuesPlaceholder: "Estadio Azteca\nMetLife Stadium",
+    clear: "Remove calendar",
+    apply: "Apply",
+    date: "Date",
+    venue: "Venue",
+    editHint:
+      "Only this match changes. Use the schedule to go back to the automatic date and venue.",
+    useSchedule: "Use schedule",
+    noSchedule:
+      "No calendar yet. Pick a start date in the tournament settings, or tap a match to date it by hand.",
+    setUp: "Set up calendar",
+    undated: "{n} matches without a date",
+    leg2: "2nd leg",
+  },
 } as const

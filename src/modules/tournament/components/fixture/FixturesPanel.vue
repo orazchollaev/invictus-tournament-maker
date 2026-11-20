@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { computed } from "vue"
+import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { ChevronLeft, ChevronRight, Shuffle } from "@lucide/vue"
+import { CalendarDays, ChevronLeft, ChevronRight, Shuffle } from "@lucide/vue"
 import type { Tournament, GroupMatch } from "@/modules/tournament/types"
 import type { Team } from "@/modules/teams/types"
-import { getLeaguePlayoffData, isGroupFormat as isGroupFormatFn } from "@/engine"
+import { calendarByMatch, getLeaguePlayoffData, isGroupFormat as isGroupFormatFn } from "@/engine"
 import { useTournamentStore } from "@/modules/tournament/store"
 import { useSettingsStore } from "@/modules/settings/store"
 import { useGradualSim } from "@/modules/tournament/composables/useGradualSim"
@@ -17,6 +17,8 @@ import { AppSelect, AppButton, AppIcon } from "@/components/ui"
 import { LeagueMatchRow } from "@/modules/tournament/components/league"
 import FixtureMatchCard from "./FixtureMatchCard.vue"
 import FixtureTieCard from "./FixtureTieCard.vue"
+import FixtureCalendarLine from "./FixtureCalendarLine.vue"
+import FixtureCalendarSheet from "./FixtureCalendarSheet.vue"
 import type { FlatMatch } from "./types"
 
 const props = defineProps<{
@@ -42,6 +44,12 @@ const bracketActions = useBracketActions(
   () => props.tournament.id,
   () => props.phaseId
 )
+
+// A phase view carries the tournament id, but the calendar counts matchdays across
+// the whole tournament, so it reads the stored record.
+const fullTournament = computed(() => store.getById(props.tournament.id) ?? props.tournament)
+const calendar = computed(() => calendarByMatch(fullTournament.value))
+const showCalendar = ref(false)
 
 const isGroupFormat = computed(() => isGroupFormatFn(props.tournament))
 const leaguePlayoffData = computed(() => getLeaguePlayoffData(props.tournament))
@@ -389,6 +397,17 @@ async function simStage() {
       <AppSelect v-model="stageModel" class="fp-select" size="sm" :options="options" />
 
       <AppButton
+        icon-only
+        variant="outlined"
+        size="sm"
+        :aria-label="t('calendar.title')"
+        :title="t('calendar.title')"
+        @click="showCalendar = true"
+      >
+        <AppIcon :icon="CalendarDays" size="sm" />
+      </AppButton>
+
+      <AppButton
         v-if="!stageLocked && stageReady && !isManagerMode"
         icon-only
         variant="outlined"
@@ -428,19 +447,20 @@ async function simStage() {
         <div v-for="section in groupWeekSections" :key="section.groupIdx" class="fp-group-section">
           <div class="fp-group-label">{{ section.groupName }}</div>
           <div class="fp-rows">
-            <LeagueMatchRow
-              v-for="row in section.rows"
-              :key="row.match.id"
-              :home-team="teamById(row.match.homeId)"
-              :away-team="teamById(row.match.awayId)"
-              :result="row.match.result"
-              :match-id="row.match.id"
-              :label="section.groupName"
-              :locked="stageLocked || rowLocked(row.match.id)"
-              @save="(h, a) => setGroupRowResult(section.groupIdx, row.mi, h, a)"
-              @clear="clearGroupRowResult(section.groupIdx, row.mi)"
-              @sim="simGroupRow(section.groupIdx, row.mi)"
-            />
+            <template v-for="row in section.rows" :key="row.match.id">
+              <LeagueMatchRow
+                :home-team="teamById(row.match.homeId)"
+                :away-team="teamById(row.match.awayId)"
+                :result="row.match.result"
+                :match-id="row.match.id"
+                :label="section.groupName"
+                :locked="stageLocked || rowLocked(row.match.id)"
+                @save="(h, a) => setGroupRowResult(section.groupIdx, row.mi, h, a)"
+                @clear="clearGroupRowResult(section.groupIdx, row.mi)"
+                @sim="simGroupRow(section.groupIdx, row.mi)"
+              />
+              <FixtureCalendarLine :entry="calendar.get(row.match.id)" />
+            </template>
           </div>
         </div>
         <div v-if="!groupWeekSections.length" class="empty-inline">
@@ -450,19 +470,20 @@ async function simStage() {
 
       <template v-else-if="selectedStage.kind === 'league'">
         <div class="fp-rows">
-          <LeagueMatchRow
-            v-for="row in leagueRows"
-            :key="row.match.id"
-            :home-team="teamById(row.match.homeId)"
-            :away-team="teamById(row.match.awayId)"
-            :result="row.match.result"
-            :match-id="row.match.id"
-            :label="selectedStage.label"
-            :locked="stageLocked || rowLocked(row.match.id)"
-            @save="(h, a) => setLeagueRowResult(row.mi, h, a)"
-            @clear="clearLeagueRowResult(row.mi)"
-            @sim="simLeagueRow(row.mi)"
-          />
+          <template v-for="row in leagueRows" :key="row.match.id">
+            <LeagueMatchRow
+              :home-team="teamById(row.match.homeId)"
+              :away-team="teamById(row.match.awayId)"
+              :result="row.match.result"
+              :match-id="row.match.id"
+              :label="selectedStage.label"
+              :locked="stageLocked || rowLocked(row.match.id)"
+              @save="(h, a) => setLeagueRowResult(row.mi, h, a)"
+              @clear="clearLeagueRowResult(row.mi)"
+              @sim="simLeagueRow(row.mi)"
+            />
+            <FixtureCalendarLine :entry="calendar.get(row.match.id)" />
+          </template>
           <div v-if="!leagueRows.length" class="empty-inline">
             {{ t("tournament.noFixtures") }}
           </div>
@@ -494,6 +515,7 @@ async function simStage() {
               @clear-result="onClearResult"
               @sim="simKnockoutMatch"
             />
+            <FixtureCalendarLine :entry="calendar.get(match.id)" />
           </template>
           <div v-if="!knockoutMatches.length" class="empty-inline">
             {{ t("tournament.noFixtures") }}
@@ -501,6 +523,13 @@ async function simStage() {
         </div>
       </template>
     </div>
+
+    <FixtureCalendarSheet
+      v-if="showCalendar"
+      :tournament="fullTournament"
+      :teams="teams"
+      @close="showCalendar = false"
+    />
   </div>
 </template>
 

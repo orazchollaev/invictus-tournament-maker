@@ -396,3 +396,13 @@ export type {
   PendingStatsJob,
   StatsJobResult,
 } from "./events"
+export {
+  DEFAULT_MATCHDAY_GAP,
+  addDays,
+  isIsoDate,
+  buildCalendar,
+  calendarByMatch,
+  calendarDays,
+  normalizeSchedule,
+} from "./schedule"
+export type { CalendarEntry } from "./schedule"

@@ -1801,4 +1801,26 @@ export default {
     oddsTitle: "Chempionlik ehtimoli",
     oddsRuns: "{n} ta simulyatsiya",
   },
+  calendar: {
+    title: "O‘yinlar taqvimi",
+    settingsHint:
+      "Boshlanish sanasidan har bir turga sana bering va har bir o‘yinga navbat bilan mezbon stadion biriktiring.",
+    startDate: "Boshlanish sanasi",
+    daysBetween: "Turlar orasidagi kunlar",
+    venues: "Mezbon stadionlar",
+    venuesHint: "Har qatorda bittadan. O‘yinlar ularga navbat bilan taqsimlanadi.",
+    venuesPlaceholder: "Estadio Azteca\nMetLife Stadium",
+    clear: "Taqvimni o‘chirish",
+    apply: "Qo‘llash",
+    date: "Sana",
+    venue: "Stadion",
+    editHint:
+      "Faqat shu o‘yin o‘zgaradi. Avtomatik sana va stadionga qaytish uchun jadvaldan foydalaning.",
+    useSchedule: "Jadvalga qaytish",
+    noSchedule:
+      "Hali taqvim yo‘q. Turnir sozlamalarida boshlanish sanasini tanlang yoki o‘yinni bosib sanani qo‘lda kiriting.",
+    setUp: "Taqvimni sozlash",
+    undated: "Sanasiz o‘yinlar: {n}",
+    leg2: "Javob o‘yini",
+  },
 }

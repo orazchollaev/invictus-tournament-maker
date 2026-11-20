@@ -1795,4 +1795,26 @@ export default {
     oddsTitle: "Szanse na tytuł",
     oddsRuns: "Symulacje: {n}",
   },
+  calendar: {
+    title: "Terminarz",
+    settingsHint:
+      "Każda kolejka dostaje datę od dnia startu, a każdy mecz po kolei stadion gospodarza.",
+    startDate: "Data startu",
+    daysBetween: "Dni między kolejkami",
+    venues: "Stadiony gospodarza",
+    venuesHint: "Jeden w wierszu. Mecze są rozdzielane po kolei.",
+    venuesPlaceholder: "Estadio Azteca\nMetLife Stadium",
+    clear: "Usuń terminarz",
+    apply: "Zastosuj",
+    date: "Data",
+    venue: "Stadion",
+    editHint:
+      "Zmieni się tylko ten mecz. „Według terminarza” przywraca automatyczną datę i stadion.",
+    useSchedule: "Według terminarza",
+    noSchedule:
+      "Brak terminarza. Wybierz datę startu w ustawieniach turnieju albo stuknij mecz, by ustawić datę ręcznie.",
+    setUp: "Ustaw terminarz",
+    undated: "Mecze bez daty: {n}",
+    leg2: "Rewanż",
+  },
 }

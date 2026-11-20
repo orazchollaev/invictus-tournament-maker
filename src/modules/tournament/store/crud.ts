@@ -36,6 +36,7 @@ import {
   recalcStandings,
   recalcLeagueStandings,
   applyThirdPlaceLegMode,
+  addDays,
 } from "@/engine"
 import type { CreateSwissOptions } from "@/engine"
 
@@ -52,6 +53,9 @@ function carryOver(previous: Tournament, next: Tournament) {
   if (manager && next.teamIds.includes(manager.teamId)) next.manager = { ...manager }
   if (previous.autoTransfers) next.autoTransfers = true
   if (previous.awayGoals) applyAwayGoals(next, true)
+  // Same stadiums, a year on: 52 weeks keeps the weekday.
+  if (previous.schedule)
+    next.schedule = { ...previous.schedule, startDate: addDays(previous.schedule.startDate, 364) }
 }
 
 function deriveDrawType(seeded: boolean, orderedIds?: string[]): DrawType {

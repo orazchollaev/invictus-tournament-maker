@@ -23,6 +23,7 @@ import {
   AppPageHeader,
 } from "@/components/ui"
 import {
+  SettingsCalendarCard,
   SettingsDangerZone,
   SettingsFormatCard,
   SettingsTeamAdjustments,
@@ -209,6 +210,8 @@ function onLeaveClosed() {
             :show-points="draft.isLeagueFormat.value || draft.isGroupFormat.value"
           />
         </AppCard>
+
+        <SettingsCalendarCard :tournament="tournament" />
 
         <SettingsDangerZone :tournament-id="tournamentId" />
       </div>

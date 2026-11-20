@@ -1799,4 +1799,25 @@ export default {
     oddsTitle: "Probabilidades de título",
     oddsRuns: "{n} simulações",
   },
+  calendar: {
+    title: "Calendário de jogos",
+    settingsHint:
+      "Data cada jornada a partir de uma data de início e atribui a cada jogo um estádio anfitrião, à vez.",
+    startDate: "Data de início",
+    daysBetween: "Dias entre jornadas",
+    venues: "Estádios anfitriões",
+    venuesHint: "Um por linha. Os jogos são distribuídos por eles à vez.",
+    venuesPlaceholder: "Estadio Azteca\nMetLife Stadium",
+    clear: "Remover calendário",
+    apply: "Aplicar",
+    date: "Data",
+    venue: "Estádio",
+    editHint: "Só este jogo muda. Usa o calendário para voltar à data e ao estádio automáticos.",
+    useSchedule: "Usar calendário",
+    noSchedule:
+      "Ainda não há calendário. Escolhe uma data de início nas definições do torneio ou toca num jogo para o datar à mão.",
+    setUp: "Configurar calendário",
+    undated: "{n} jogos sem data",
+    leg2: "2.ª mão",
+  },
 }

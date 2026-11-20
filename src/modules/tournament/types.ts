@@ -156,6 +156,9 @@ export interface Match {
    * from the tournament's `awayGoals` setting.
    */
   awayGoals?: boolean
+  /** Hand-set calendar date (yyyy-mm-dd) and venue; unset follows the tournament schedule. */
+  date?: string
+  venue?: string
 }
 
 export interface Round {
@@ -169,6 +172,9 @@ export interface GroupMatch {
   homeId: string
   awayId: string
   result: MatchResult | null
+  /** Hand-set calendar date (yyyy-mm-dd) and venue; unset follows the tournament schedule. */
+  date?: string
+  venue?: string
 }
 
 export interface GroupStanding {
@@ -565,6 +571,9 @@ export interface Tournament {
   teamPointAdjustments?: Record<string, number> // +/- table points per team
   teamPowerAdjustments?: Record<string, number> // +/- power rating per team
 
+  /** Fixture calendar: matchday dates and host venues (engine/schedule.ts). */
+  schedule?: FixtureSchedule
+
   createdAt: number
 }
 
@@ -573,3 +582,12 @@ export type ShareImageKind = "poster" | "champion" | "odds"
 
 /** Standard (full poster, square card) or a 1080×1920 story for Shorts, Reels and TikTok. */
 export type ShareImageFormat = "standard" | "story"
+
+/** The tournament calendar: matchday N falls on startDate + N x daysBetween. */
+export interface FixtureSchedule {
+  /** yyyy-mm-dd */
+  startDate: string
+  daysBetween: number
+  /** Host stadiums, used in turn. */
+  venues?: string[]
+}

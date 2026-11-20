@@ -5,3 +5,4 @@ export { default as SettingsLeagueConfigModal } from "./SettingsLeagueConfigModa
 export { default as SettingsTeamAdjustments } from "./SettingsTeamAdjustments.vue"
 export { default as SettingsTeamsCard } from "./SettingsTeamsCard.vue"
 export { default as TspLockedCard } from "./TspLockedCard.vue"
+export { default as SettingsCalendarCard } from "./SettingsCalendarCard.vue"

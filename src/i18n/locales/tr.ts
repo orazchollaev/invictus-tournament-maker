@@ -1804,4 +1804,25 @@
     oddsTitle: "Şampiyonluk oranları",
     oddsRuns: "{n} simülasyon",
   },
+  calendar: {
+    title: "Fikstür takvimi",
+    settingsHint:
+      "Her maç gününe bir başlangıç tarihinden itibaren tarih ver ve her maça sırayla bir ev sahibi stadyum ata.",
+    startDate: "Başlangıç tarihi",
+    daysBetween: "Maç günleri arasındaki gün",
+    venues: "Ev sahibi stadyumlar",
+    venuesHint: "Her satıra bir tane. Maçlar sırayla bunlara dağıtılır.",
+    venuesPlaceholder: "Estadio Azteca\nMetLife Stadium",
+    clear: "Takvimi kaldır",
+    apply: "Uygula",
+    date: "Tarih",
+    venue: "Stadyum",
+    editHint: "Yalnızca bu maç değişir. Otomatik tarih ve stadyuma dönmek için takvimi kullan.",
+    useSchedule: "Takvimi kullan",
+    noSchedule:
+      "Henüz takvim yok. Turnuva ayarlarından bir başlangıç tarihi seç ya da bir maça dokunup elle tarih ver.",
+    setUp: "Takvimi ayarla",
+    undated: "Tarihi olmayan {n} maç",
+    leg2: "2. maç",
+  },
 } as const

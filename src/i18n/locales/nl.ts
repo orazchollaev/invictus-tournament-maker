@@ -1805,4 +1805,26 @@ export default {
     oddsTitle: "Titelkansen",
     oddsRuns: "{n} simulaties",
   },
+  calendar: {
+    title: "Wedstrijdkalender",
+    settingsHint:
+      "Geef elke speelronde een datum vanaf een startdatum en wijs elke wedstrijd om beurten een gaststadion toe.",
+    startDate: "Startdatum",
+    daysBetween: "Dagen tussen speelrondes",
+    venues: "Gaststadions",
+    venuesHint: "Eén per regel. Wedstrijden worden om beurten verdeeld.",
+    venuesPlaceholder: "Estadio Azteca\nMetLife Stadium",
+    clear: "Kalender verwijderen",
+    apply: "Toepassen",
+    date: "Datum",
+    venue: "Stadion",
+    editHint:
+      "Alleen deze wedstrijd verandert. Met ‘Schema volgen’ geldt weer de automatische datum en het stadion.",
+    useSchedule: "Schema volgen",
+    noSchedule:
+      "Nog geen kalender. Kies een startdatum in de toernooi-instellingen, of tik op een wedstrijd om hem met de hand te dateren.",
+    setUp: "Kalender instellen",
+    undated: "{n} wedstrijden zonder datum",
+    leg2: "Return",
+  },
 }

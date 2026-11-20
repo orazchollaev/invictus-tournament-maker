@@ -1796,4 +1796,26 @@ export default {
     oddsTitle: "Peluang juara",
     oddsRuns: "{n} simulasi",
   },
+  calendar: {
+    title: "Kalender pertandingan",
+    settingsHint:
+      "Beri tanggal setiap matchday mulai dari tanggal awal dan beri setiap laga stadion tuan rumah secara bergiliran.",
+    startDate: "Tanggal mulai",
+    daysBetween: "Hari antar matchday",
+    venues: "Stadion tuan rumah",
+    venuesHint: "Satu per baris. Laga dibagi ke stadion secara bergiliran.",
+    venuesPlaceholder: "Estadio Azteca\nMetLife Stadium",
+    clear: "Hapus kalender",
+    apply: "Terapkan",
+    date: "Tanggal",
+    venue: "Stadion",
+    editHint:
+      "Hanya laga ini yang berubah. Gunakan jadwal untuk kembali ke tanggal dan stadion otomatis.",
+    useSchedule: "Gunakan jadwal",
+    noSchedule:
+      "Belum ada kalender. Pilih tanggal mulai di pengaturan turnamen, atau ketuk laga untuk memberi tanggal manual.",
+    setUp: "Atur kalender",
+    undated: "{n} laga tanpa tanggal",
+    leg2: "Leg ke-2",
+  },
 }

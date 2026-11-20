@@ -1790,4 +1790,25 @@ export default {
     oddsTitle: "Tỷ lệ vô địch",
     oddsRuns: "{n} lần mô phỏng",
   },
+  calendar: {
+    title: "Lịch thi đấu",
+    settingsHint:
+      "Đặt ngày cho từng vòng đấu từ ngày bắt đầu và lần lượt gán sân vận động chủ nhà cho mỗi trận.",
+    startDate: "Ngày bắt đầu",
+    daysBetween: "Số ngày giữa các vòng",
+    venues: "Sân chủ nhà",
+    venuesHint: "Mỗi dòng một sân. Các trận được chia lần lượt cho từng sân.",
+    venuesPlaceholder: "Estadio Azteca\nMetLife Stadium",
+    clear: "Xóa lịch",
+    apply: "Áp dụng",
+    date: "Ngày",
+    venue: "Sân",
+    editHint: "Chỉ trận này thay đổi. Dùng lịch để quay về ngày và sân tự động.",
+    useSchedule: "Dùng lịch",
+    noSchedule:
+      "Chưa có lịch. Chọn ngày bắt đầu trong cài đặt giải, hoặc chạm vào một trận để đặt ngày thủ công.",
+    setUp: "Thiết lập lịch",
+    undated: "{n} trận chưa có ngày",
+    leg2: "Lượt về",
+  },
 }

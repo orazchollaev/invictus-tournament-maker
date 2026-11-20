@@ -1807,4 +1807,26 @@ export default {
     oddsTitle: "Titelchancen",
     oddsRuns: "{n} Simulationen",
   },
+  calendar: {
+    title: "Spielkalender",
+    settingsHint:
+      "Jeder Spieltag erhält ab einem Startdatum ein Datum, jedes Spiel der Reihe nach ein Gastgeberstadion.",
+    startDate: "Startdatum",
+    daysBetween: "Tage zwischen Spieltagen",
+    venues: "Gastgeberstadien",
+    venuesHint: "Eines pro Zeile. Die Spiele werden der Reihe nach verteilt.",
+    venuesPlaceholder: "Estadio Azteca\nMetLife Stadium",
+    clear: "Kalender entfernen",
+    apply: "Übernehmen",
+    date: "Datum",
+    venue: "Stadion",
+    editHint:
+      "Nur dieses Spiel ändert sich. Mit „Plan verwenden“ gelten wieder automatisches Datum und Stadion.",
+    useSchedule: "Plan verwenden",
+    noSchedule:
+      "Noch kein Kalender. Wähle in den Turniereinstellungen ein Startdatum oder tippe auf ein Spiel, um es von Hand zu datieren.",
+    setUp: "Kalender einrichten",
+    undated: "{n} Spiele ohne Datum",
+    leg2: "Rückspiel",
+  },
 }

@@ -1808,4 +1808,26 @@ export default {
     oddsTitle: "Chances de titre",
     oddsRuns: "{n} simulations",
   },
+  calendar: {
+    title: "Calendrier des matchs",
+    settingsHint:
+      "Datez chaque journée à partir d’une date de début et attribuez à chaque match un stade hôte, à tour de rôle.",
+    startDate: "Date de début",
+    daysBetween: "Jours entre les journées",
+    venues: "Stades hôtes",
+    venuesHint: "Un par ligne. Les matchs y sont répartis à tour de rôle.",
+    venuesPlaceholder: "Estadio Azteca\nMetLife Stadium",
+    clear: "Supprimer le calendrier",
+    apply: "Appliquer",
+    date: "Date",
+    venue: "Stade",
+    editHint:
+      "Seul ce match change. « Suivre le calendrier » rétablit la date et le stade automatiques.",
+    useSchedule: "Suivre le calendrier",
+    noSchedule:
+      "Pas encore de calendrier. Choisissez une date de début dans les réglages du tournoi, ou touchez un match pour le dater à la main.",
+    setUp: "Configurer le calendrier",
+    undated: "{n} matchs sans date",
+    leg2: "Match retour",
+  },
 }

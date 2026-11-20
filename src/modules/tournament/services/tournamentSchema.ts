@@ -48,6 +48,7 @@ import {
   groupName,
   normalizeTiebreaker,
 } from "@/engine"
+import { isIsoDate, normalizeSchedule } from "@/engine/schedule"
 import { packStats } from "@/engine/events/packStats"
 import type { TransferDeal } from "@/engine/transfers"
 import { reconcileLineupSlots } from "../utils/managerLineup"
@@ -130,6 +131,12 @@ export function repackedResultCount(): number {
   return repackedResults
 }
 
+/** A hand-set date and venue survive only when they are usable. */
+function readCalendar(value: Record<string, unknown>, match: { date?: string; venue?: string }) {
+  if (isIsoDate(value.date)) match.date = value.date
+  if (typeof value.venue === "string" && value.venue.trim()) match.venue = value.venue.slice(0, 80)
+}
+
 function normalizeGroupMatch(value: unknown): GroupMatch | null {
   if (!isObject(value)) return null
   const id = str(value.id)
@@ -138,7 +145,9 @@ function normalizeGroupMatch(value: unknown): GroupMatch | null {
   // A group match with a missing side is not a bye, it is corrupt — a group
   // fixture is always between two real teams.
   if (!id || !homeId || !awayId) return null
-  return { id, homeId, awayId, result: normalizeResult(value.result) }
+  const match: GroupMatch = { id, homeId, awayId, result: normalizeResult(value.result) }
+  readCalendar(value, match)
+  return match
 }
 
 function normalizeMatch(value: unknown): Match | null {
@@ -158,6 +167,7 @@ function normalizeMatch(value: unknown): Match | null {
     match.leg2Result = normalizeResult(value.leg2Result)
     if (value.awayGoals === true) match.awayGoals = true
   }
+  readCalendar(value, match)
   return match
 }
 
@@ -553,6 +563,8 @@ export function normalizeTournament(raw: unknown): Tournament | null {
   if (raw.neutralFinal === true) tournament.neutralFinal = true
   if (raw.autoTransfers === true) tournament.autoTransfers = true
   if (raw.awayGoals === true) tournament.awayGoals = true
+  const schedule = normalizeSchedule(raw.schedule)
+  if (schedule) tournament.schedule = schedule
   const transfers = normalizeTransfers(raw.transfers)
   if (transfers) tournament.transfers = transfers
 
