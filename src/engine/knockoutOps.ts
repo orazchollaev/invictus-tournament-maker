@@ -78,7 +78,8 @@ export function settleKnockout(host: KnockoutHost, teams: Team[]): string | null
 /** Everything a result in round `ri` invalidates, before re-settling. */
 function invalidateFrom(host: KnockoutHost, ri: number, mi: number) {
   clearDownstreamFrom(host, ri, mi)
-  if (!host.doubleElim && ri === host.rounds.length - 2) clearThirdPlaceTie(host)
+  // Any change up to the semifinals reaches them, so their losers may differ.
+  if (!host.doubleElim && ri <= host.rounds.length - 2) clearThirdPlaceTie(host)
 }
 
 /**
