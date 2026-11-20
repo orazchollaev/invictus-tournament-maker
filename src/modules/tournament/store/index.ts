@@ -503,7 +503,7 @@ export const useTournamentStore = defineStore(
     const draw = useDrawActions(working, getTeams)
     const leagueActions = useLeagueActions(working, getTeams)
     const leaguePlayoff = useLeaguePlayoffActions(working, getTeams)
-    const scoring = useScoringActions(working)
+    const scoring = useScoringActions(working, getTeams)
     const manager = useManagerActions(working, getTeams, getPlayers)
     const phases = usePhasesActions(working, getTeams)
 

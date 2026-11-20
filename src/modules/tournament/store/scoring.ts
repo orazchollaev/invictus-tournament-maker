@@ -10,8 +10,10 @@ import {
   getTiersWinner,
   getLeaguePlayoffData,
   clampHomeAdvantage,
+  syncPromotionPlayoffs,
 } from "@/engine"
-import { makeWithTournament } from "./helpers"
+import type { Team } from "@/modules/teams/types"
+import { adjustedTeams, makeWithTournament } from "./helpers"
 
 /**
  * Recompute every standings table in a tournament, then refresh the
@@ -47,13 +49,19 @@ export function recalcAllStandings(t: Tournament) {
   }
 }
 
-export function useScoringActions(tournaments: Ref<Tournament[]>) {
+export function useScoringActions(tournaments: Ref<Tournament[]>, getTeams: () => Team[]) {
   const withTournament = makeWithTournament(tournaments)
+
+  /** A re-ranked division table can change who plays its promotion play-off. */
+  function recalcAndSync(t: Tournament) {
+    recalcAllStandings(t)
+    syncPromotionPlayoffs(t, adjustedTeams(getTeams(), t))
+  }
 
   function setTiebreaker(tournamentId: string, tiebreaker: Tiebreaker) {
     withTournament(tournamentId, (t) => {
       t.tiebreaker = tiebreaker
-      recalcAllStandings(t)
+      recalcAndSync(t)
     })
   }
 
@@ -67,7 +75,7 @@ export function useScoringActions(tournaments: Ref<Tournament[]>) {
       t.winPoints = winPoints
       t.drawPoints = drawPoints
       t.lossPoints = lossPoints
-      recalcAllStandings(t)
+      recalcAndSync(t)
     })
   }
 
@@ -102,7 +110,7 @@ export function useScoringActions(tournaments: Ref<Tournament[]>) {
       } else {
         t.teamPointAdjustments[teamId] = value
       }
-      recalcAllStandings(t)
+      recalcAndSync(t)
     })
   }
 

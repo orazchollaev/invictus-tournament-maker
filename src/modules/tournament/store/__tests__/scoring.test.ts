@@ -1,7 +1,12 @@
 import { describe, it, expect } from "vitest"
 import { ref } from "vue"
 import type { Tournament } from "@/modules/tournament/types"
-import { createLeague } from "@/engine"
+import {
+  createLeague,
+  createMultiTierLeague,
+  promotionPlayoffOf,
+  syncPromotionPlayoffs,
+} from "@/engine"
 import { makeTeams, playLeagueByPower } from "@/engine/__tests__/helpers"
 import { useScoringActions } from "../scoring"
 
@@ -14,7 +19,7 @@ function playedLeague() {
 }
 
 function actionsFor(t: Tournament) {
-  return useScoringActions(ref([t]))
+  return useScoringActions(ref([t]), () => makeTeams(12))
 }
 
 describe("useScoringActions", () => {
@@ -62,5 +67,32 @@ describe("useScoringActions", () => {
     expect(t.teamPointAdjustments).toEqual({ t2: -3 })
     const t2 = t.league!.standings.find((s) => s.teamId === "t2")!
     expect(t2.pts).toBe(6 - 3)
+  })
+})
+
+describe("promotion play-offs follow the re-ranked table", () => {
+  it("redraws an unplayed play-off when a points adjustment reorders the division", () => {
+    const teams = makeTeams(12)
+    const t = createMultiTierLeague(
+      "P",
+      [
+        { name: "D1", teams: teams.slice(0, 6) },
+        { name: "D2", teams: teams.slice(6, 12) },
+      ],
+      1,
+      "single",
+      1,
+      2
+    )
+    for (const tier of t.tiers!) {
+      const lt = { ...t, league: tier.league, tiers: undefined } as Tournament
+      playLeagueByPower(lt, teams)
+    }
+    syncPromotionPlayoffs(t, teams)
+    expect(promotionPlayoffOf(t, 1)?.teamIds).toEqual(["t8", "t9"])
+
+    actionsFor(t).setTeamPointAdjustment(t.id, "t12", 100)
+    const ranks = t.tiers![1].league.standings.map((s) => s.teamId)
+    expect(promotionPlayoffOf(t, 1)?.teamIds).toEqual(ranks.slice(1, 3))
   })
 })
