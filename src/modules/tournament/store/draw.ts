@@ -9,6 +9,7 @@ import {
   clampSwissOpponentCount,
   isLeagueLike,
   isSwiss,
+  isCustomFormat,
   legModeToCount,
   randomSeed,
   buildEmptyBracketRounds,
@@ -29,6 +30,39 @@ export function useDrawActions(tournaments: Ref<Tournament[]>, getTeams: () => T
   function hasAnyResults(tournamentId: string): boolean {
     const t = tournaments.value.find((t) => t.id === tournamentId)
     return !!t && hasPlayedMatch(t)
+  }
+
+  /**
+   * Each division's line-up after the field changed: teams that stay keep
+   * their division, a removed team leaves it, and a newcomer joins the
+   * smallest division (the lowest one on a tie). If that leaves a division
+   * too small to play, the field is re-split by power, strongest on top.
+   */
+  function tierBuckets(t: Tournament, selected: Team[]): string[][] {
+    const tiers = t.tiers ?? []
+    const keep = new Set(selected.map((tm) => tm.id))
+    const buckets = tiers.map((tier) => tier.teamIds.filter((id) => keep.has(id)))
+    const placed = new Set(buckets.flat())
+    for (const tm of selected) {
+      if (placed.has(tm.id)) continue
+      let target = buckets.length - 1
+      buckets.forEach((b, i) => {
+        if (b.length < buckets[target].length) target = i
+      })
+      buckets[target].push(tm.id)
+    }
+    if (buckets.every((b) => b.length >= 2)) return buckets
+
+    const sorted = [...selected].sort((a, b) => b.power - a.power).map((tm) => tm.id)
+    const base = Math.floor(sorted.length / tiers.length)
+    const extra = sorted.length % tiers.length
+    let offset = 0
+    return tiers.map((_, i) => {
+      const size = base + (i < extra ? 1 : 0)
+      const ids = sorted.slice(offset, offset + size)
+      offset += size
+      return ids
+    })
   }
 
   function rebuildDraw(
@@ -63,15 +97,29 @@ export function useDrawActions(tournaments: Ref<Tournament[]>, getTeams: () => T
     }
 
     if (t.format === "league" && t.tiers?.length) {
-      for (const tier of t.tiers) {
+      const buckets = tierBuckets(t, selected)
+      t.tiers.forEach((tier, i) => {
+        tier.teamIds = buckets[i]
         tier.league.matchdays = buildLeagueMatchdays(
           tier.teamIds,
           legModeToCount(tier.league.legMode)
         )
-        for (const s of tier.league.standings) {
-          s.played = s.won = s.drawn = s.lost = s.gf = s.ga = s.gd = s.pts = 0
-        }
-      }
+        tier.league.standings = tier.teamIds.map((teamId) => ({
+          teamId,
+          played: 0,
+          won: 0,
+          drawn: 0,
+          lost: 0,
+          gf: 0,
+          ga: 0,
+          gd: 0,
+          pts: 0,
+        }))
+      })
+      t.teamIds = buckets.flat()
+      // Promotion play-offs are drawn from finished tables, which no longer exist.
+      t.phases = undefined
+      if (t.tiers[0].playoff) t.tiers[0].playoff.started = false
       t.winnerId = null
       return
     }
@@ -179,7 +227,8 @@ export function useDrawActions(tournaments: Ref<Tournament[]>, getTeams: () => T
 
   function addTeamToTournament(tournamentId: string, teamId: string) {
     const t = tournaments.value.find((t) => t.id === tournamentId)
-    if (!t || hasAnyResults(tournamentId)) return
+    // A custom field is sized by its phase graph; it is not edited team by team.
+    if (!t || isCustomFormat(t) || hasAnyResults(tournamentId)) return
     if (t.teamIds.includes(teamId)) return
     t.teamIds = [...t.teamIds, teamId]
     rebuildDraw(t)
@@ -187,8 +236,9 @@ export function useDrawActions(tournaments: Ref<Tournament[]>, getTeams: () => T
 
   function removeTeamFromTournament(tournamentId: string, teamId: string) {
     const t = tournaments.value.find((t) => t.id === tournamentId)
-    if (!t || hasAnyResults(tournamentId)) return
-    if (t.teamIds.length <= 2) return
+    if (!t || isCustomFormat(t) || hasAnyResults(tournamentId)) return
+    // Every division needs at least two teams to play a fixture.
+    if (t.teamIds.length <= Math.max(2, 2 * (t.tiers?.length ?? 0))) return
     t.teamIds = t.teamIds.filter((id) => id !== teamId)
     rebuildDraw(t)
   }

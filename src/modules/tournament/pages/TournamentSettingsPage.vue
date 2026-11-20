@@ -181,6 +181,7 @@ function onLeaveClosed() {
         </AppCard>
 
         <SettingsTeamsCard
+          v-if="tournament.format !== 'custom'"
           v-model:team-ids="draft.teamIds.value"
           :tournament="tournament"
           :all-teams="allTeams"
