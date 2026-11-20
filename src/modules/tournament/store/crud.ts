@@ -31,6 +31,7 @@ import {
   randomSeed,
   uid,
   updateThirdPlaceSlotsIn,
+  settleKnockout,
   recalcStandings,
   recalcLeagueStandings,
   applyThirdPlaceLegMode,
@@ -501,6 +502,10 @@ export function useCrudActions(
     }
     for (let r = 0; r < t.rounds.length; r++) {
       for (const match of t.rounds[r].matches) {
+        // A round-one bye is a walkover, not a played match: it keeps its
+        // result so the bye team still advances when the bracket is replayed.
+        const isBye = !match.homeId !== !match.awayId
+        if (r === 0 && t.format === "bracket" && isBye) continue
         match.result = null
         if (match.leg2Result !== undefined) match.leg2Result = null
         if (r > 0 || t.format === "group+bracket") {
@@ -513,7 +518,9 @@ export function useCrudActions(
       t.thirdPlaceMatch.homeId = null
       t.thirdPlaceMatch.awayId = null
       t.thirdPlaceMatch.result = null
+      if (t.thirdPlaceMatch.leg2Result !== undefined) t.thirdPlaceMatch.leg2Result = null
     }
+    if (t.format === "bracket") settleKnockout(t, getTeams())
     t.winnerId = null
   }
 

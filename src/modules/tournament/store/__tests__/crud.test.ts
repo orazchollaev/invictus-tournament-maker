@@ -130,6 +130,21 @@ describe("resetResults", () => {
     expect(t.thirdPlaceMatch!.result).toBeNull()
     expect(t.thirdPlaceMatch!.homeId).toBeNull()
   })
+
+  it("keeps byes resolved so the bracket can be played again", () => {
+    const { crud, bracket, third, ids } = setup(makeTeams(6))
+    const id = crud.create("Cup", ids, true)
+    const t = crud.getById(id)!
+    third.toggleThirdPlace(id)
+    third.setThirdPlaceLegMode(id, "double")
+    bracket.simulateAll(id)
+    expect(t.winnerId).not.toBeNull()
+
+    crud.resetResults(id)
+    expect(t.thirdPlaceMatch!.leg2Result).toBeNull()
+    bracket.simulateAll(id)
+    expect(t.winnerId).not.toBeNull()
+  })
 })
 
 describe("createLeagueTournament", () => {
