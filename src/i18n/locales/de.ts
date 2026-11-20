@@ -24,8 +24,6 @@ export default {
     speedNormal: "Normal",
     speedFast: "Schnell",
     settingsLabel: "Auslosung",
-    settingsDesc:
-      "Animierte Auslosung anzeigen, wenn Teams Gruppen oder dem K.-o.-Baum zugeordnet werden",
     errors: {
       unassigned: "Alle Teams müssen einem Lostopf zugewiesen werden.",
       duplicate: "Ein Team befindet sich in mehreren Lostöpfen.",
@@ -137,7 +135,6 @@ export default {
     pageOf: "{page}/{total}",
     remove: "Entfernen",
     simulate: "Simulieren",
-    info: "Info",
     pickColor: "Farbwähler öffnen",
     back: "Zurück",
     close: "Schließen",
@@ -521,7 +518,6 @@ export default {
     tabCommunity: "Community",
     fabLabel: "Market",
     settingsOpenLabel: "Datensätze durchsuchen",
-    settingsIntro: "Lade Teamlisten aus der Community herunter oder teile deine eigenen.",
     open: "Öffnen",
     account: "Konto",
     title: "Datensatz-Market",
@@ -611,19 +607,16 @@ export default {
     title: "Einstellungen",
     language: {
       label: "Sprache",
-      desc: "Anzeigesprache für die gesamte App",
     },
     appearance: {
       title: "Erscheinungsbild",
       theme: {
         label: "Design",
-        desc: "Farbschema für die gesamte App",
         light: "Hell",
         dark: "Dunkel",
       },
       primaryColor: {
         label: "Hauptfarbe",
-        desc: "Akzentfarbe, die in der gesamten App verwendet wird",
       },
     },
     tableRules: {
@@ -643,15 +636,12 @@ export default {
         "Standard-Spieleinstellungen beim Erstellen eines neuen Turniers. Du kannst sie pro Turnier weiterhin überschreiben.",
       groupStage: {
         label: "Gruppenphase",
-        desc: "{single} — ein Spiel pro Paarung · {double} — Hin- und Rückspiel, Gesamtergebnis",
       },
       knockoutRounds: {
         label: "K.-o.-Runden",
-        desc: "{single} — Sieger zieht weiter · {double} — Hin- und Rückspiel, Gesamtergebnis entscheidet",
       },
       final: {
         label: "Finale",
-        desc: "Kann unabhängig von den anderen K.-o.-Runden festgelegt werden",
       },
     },
     newTournament: {
@@ -660,15 +650,12 @@ export default {
         "Vorausgefüllte Werte im Dialog „Turnier erstellen“. Du kannst sie dort jederzeit ändern.",
       knockoutDraw: {
         label: "K.-o.-Auslosung",
-        desc: "Wie Teams in einem reinen K.-o.-Turnierbaum platziert werden",
       },
       groupDraw: {
         label: "Gruppenphasen-Auslosung",
-        desc: "Wie Teams auf Gruppen verteilt werden",
       },
       playoffSeeding: {
         label: "Playoff-Setzung",
-        desc: "Wie die Gruppen-Qualifikanten bei der Auslosung des K.-o.-Turnierbaums gepaart werden",
       },
       drawLegend: {
         draw: "{random} — nach Zufall · {seeded} — beste Teams getrennt · {manual} — du platzierst die Teams",
@@ -681,7 +668,6 @@ export default {
       },
       scoring: {
         title: "Standard-Punktevergabe",
-        desc: "Wird als Startwert beim Erstellen eines Gruppen-/Liga-Turniers verwendet",
         winPoints: "Sieg",
         drawPoints: "Unentschieden",
         lossPoints: "Niederlage",
@@ -691,7 +677,6 @@ export default {
       title: "Grafik",
       bracketQuality: {
         label: "Turnierbaum-Qualität",
-        desc: "Hoch — scharfe Darstellung bei jeder Zoomstufe · Niedrig — aktiviert GPU-Beschleunigung, kann beim Zoomen die Schärfe verringern",
         high: "Hoch",
         low: "Niedrig",
       },
@@ -703,7 +688,6 @@ export default {
       title: "Anzeige",
       teamAbbr: {
         label: "Team-Kürzel",
-        desc: "Kurzcode (z. B. {example}), der in Turnierbaum-Slots und engen Layouts angezeigt wird",
       },
       bracketStyle: {
         label: "Turnierbaum-Stil",
@@ -714,46 +698,36 @@ export default {
       },
       confetti: {
         label: "Meister-Konfetti",
-        desc: "Löst Konfetti in der Farbe des Siegers aus, wenn ein Turnier endet",
       },
       sound: {
         label: "Sieges-Sound",
-        desc: "Spielt einen Sound ab, wenn ein Turnier endet",
       },
       bracketHover: {
         label: "Turnierbaum-Pfad hervorheben",
-        desc: "Fahre über ein Team im Turnierbaum, um dessen Pfad hervorzuheben und alle anderen abzudunkeln",
       },
       bracketConnectorColors: {
         label: "Farben der Verbindungslinien",
-        desc: "Färbt die Verbindungslinien im Turnierbaum in der Farbe des jeweils weiterziehenden Teams",
       },
       gradualReveal: {
         label: "Schrittweise Ergebnisanzeige",
-        desc: "Zeigt Spielergebnisse nacheinander mit kurzer Verzögerung statt alle auf einmal",
       },
       autoAdvanceFixtureStage: {
         label: "Spielplan automatisch weiterschalten",
-        desc: "Nach der Simulation einer Phase im Spielplan-Tab automatisch zur nächsten wechseln",
       },
       liveEvents: {
         label: "Live-Spielereignisse",
-        desc: "Wähle, welche Ereignistypen im Live-Spielverlauf erscheinen",
       },
     },
     simulation: {
       redCardImpact: {
         label: "Wirkung der Roten Karte",
-        desc: "Ein Platzverweis schwächt das Team für den Rest des Spiels und wirkt sich leicht auf das nächste aus.",
       },
       injuries: {
         label: "Verletzungen",
-        desc: "Eine Verletzung kann einen Spieler für die nächsten paar Spiele seines Teams ausschalten, die Dauer ist zufällig.",
       },
       title: "Simulation",
       homeAdvantage: {
         label: "Heimvorteil",
-        desc: "Stärkebonus für die Heimmannschaft. {zero} = kein Vorteil · {default} = Standard · {max} = sehr starker Heimvorteil.",
         neutral: "Neutral",
         slight: "Leicht",
         moderate: "Mittel",
@@ -762,7 +736,6 @@ export default {
       },
       surpriseFactor: {
         label: "Überraschungsfaktor",
-        desc: "Wie sehr schwächere Teams stärkere überraschen können. {zero} = Stärke entscheidet vollständig · {max} = reiner Zufall.",
         predictable: "Vorhersehbar",
         pureLuck: "Reines Glück",
         mostlySkill: "Überwiegend Können",
@@ -771,23 +744,18 @@ export default {
       },
       formFactor: {
         label: "Formfaktor",
-        desc: "Passt die Teamstärke dynamisch anhand der letzten 5 Spielergebnisse an. Ein Team in einer Siegesserie gewinnt bis zu {plus} Stärke, ein Team in einer Verlustserie verliert bis zu {minus}.",
       },
       fatigueFactor: {
         label: "Spielermüdigkeit",
-        desc: "Spieler ermüden im Laufe der Spiele und erholen sich dazwischen nur teilweise. Eine müde Startelf schwächt ihr Team, wird individuell schlechter bewertet und von der KI seltener aufgestellt.",
       },
       moraleFactor: {
         label: "Teammoral",
-        desc: "Die aktuelle Sieges- oder Niederlagenserie eines Teams beeinflusst seine Stärke – unabhängig von der jüngsten Form.",
       },
       injuryFatigueImpact: {
         label: "Müdigkeit erhöht Verletzungsrisiko",
-        desc: "Ein müder Spieler verletzt sich eher. Erfordert aktivierte Verletzungen.",
       },
       usePlayerPower: {
         label: "Spielerstärke verwenden",
-        desc: "Vermischt die Stärke eines Teams mit der durchschnittlichen Spielerstärke seines Kaders. Aus = nur die eigene Stärke des Teams wird verwendet.",
       },
     },
     sampleData: {
@@ -818,11 +786,9 @@ export default {
       title: "Datenverwaltung",
       backup: {
         label: "Sicherung",
-        desc: "Speichere alle deine Teams und Turniere in einer Datei oder stelle sie daraus wieder her",
       },
       clearAll: {
         label: "Alle Daten löschen",
-        desc: "Löscht dauerhaft alle Teams und Turniere — kann nicht rückgängig gemacht werden",
         confirmMsg:
           "Möchtest du wirklich alle Daten löschen? Dies kann nicht rückgängig gemacht werden.",
         confirmLabel: "Alles löschen",
@@ -838,7 +804,6 @@ export default {
     resetSettings: {
       title: "Einstellungen zurücksetzen",
       label: "Auf Standardwerte zurücksetzen",
-      desc: "Setzt alle Einstellungen auf ihre ursprünglichen Werte zurück. Teams und Turniere sind davon nicht betroffen.",
       btn: "Zurücksetzen",
     },
     nav: {
@@ -855,7 +820,6 @@ export default {
     aboutBy: "von",
     winter: {
       label: "Wintereffekte",
-      desc: "Fallende Schneeflocken und Weihnachtslichter an der Menüleiste, bis zum 10. Januar",
       prompt: "Der Winter ist da! Schnee und Lichter anlassen?",
       keep: "Anlassen",
       turnOff: "Ausschalten",
@@ -1605,17 +1569,14 @@ export default {
       "Füge eigene Audiodateien hinzu, je bis zu {max} MB. Sie bleiben nur auf diesem Gerät.",
     addTrack: "Titel hinzufügen",
     manage: "Verwalten",
-    manageDesc: "Eigene Titel hinzufügen oder entfernen",
     invalidType: "Das ist keine Audiodatei.",
     tooLarge: "Diese Datei ist größer als {max} MB.",
     saveFailed: "Der Titel konnte nicht gespeichert werden.",
     enabled: {
       label: "Musik abspielen",
-      desc: "Eine ruhige Schleife, während du spielst. Standardmäßig an.",
     },
     volume: {
       label: "Lautstärke",
-      desc: "Wie laut die Musik unter der App liegt",
       silent: "Stumm",
       quiet: "Leise",
       gentle: "Sanft",
@@ -1623,11 +1584,9 @@ export default {
     },
     track: {
       label: "Titel",
-      desc: "Was läuft, während die App geöffnet ist",
     },
     loop: {
       label: "Einen Titel wiederholen",
-      desc: "Aus spielt stattdessen die ganze Liste der Reihe nach ab",
     },
   },
   liveMatch: {
@@ -1647,7 +1606,6 @@ export default {
     speedOption: "{value}x",
     useResult: "Ergebnis übernehmen",
     settingsLabel: "Tempo des Live-Spiels",
-    settingsDesc: "Wie schnell ein Spiel abläuft, wenn du es live verfolgst",
   },
   matchStats: {
     aetFull: "Nach Verlängerung · {home}–{away} nach 90 Minuten",

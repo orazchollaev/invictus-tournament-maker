@@ -39,7 +39,6 @@
     speedNormal: "Normal",
     speedFast: "Hızlı",
     settingsLabel: "Kura Çekimi",
-    settingsDesc: "Takımlar gruplara veya eşleşmelere çekilirken animasyonlu kura göster",
     errors: {
       unassigned: "Tüm takımlar bir torbaya yerleştirilmeli.",
       duplicate: "Bir takım birden fazla torbada görünüyor.",
@@ -151,7 +150,6 @@
     pageOf: "{page}/{total}",
     remove: "Kaldır",
     simulate: "Simüle Et",
-    info: "Bilgi",
     pickColor: "Renk seçiciyi aç",
     back: "Geri",
     close: "Kapat",
@@ -535,7 +533,6 @@
     tabCommunity: "Topluluk",
     fabLabel: "Market",
     settingsOpenLabel: "Veri setlerine göz at",
-    settingsIntro: "Topluluğun hazırladığı takım listelerini indir ya da kendininkini paylaş.",
     open: "Aç",
     account: "Hesap",
     title: "Veri Seti Marketi",
@@ -616,19 +613,16 @@
     title: "Ayarlar",
     language: {
       label: "Dil",
-      desc: "Uygulamanın görüntüleme dili",
     },
     appearance: {
       title: "Görünüm",
       theme: {
         label: "Tema",
-        desc: "Uygulamanın renk şeması",
         light: "Açık",
         dark: "Koyu",
       },
       primaryColor: {
         label: "Ana Renk",
-        desc: "Uygulamanın vurgu rengi",
       },
     },
     tableRules: {
@@ -648,15 +642,12 @@
         "Yeni turnuva oluştururken uygulanan varsayılan ayak ayarları. Turnuva başına her zaman değiştirebilirsiniz.",
       groupStage: {
         label: "Grup Aşaması",
-        desc: "{single} — çift başına bir maç · {double} — ev sahibi & deplasman, toplam skor",
       },
       knockoutRounds: {
         label: "Eleme Turları",
-        desc: "{single} — kazanan ilerler · {double} — 2 maçlık eleme, toplam skor belirler",
       },
       final: {
         label: "Final",
-        desc: "Diğer eleme turlarından ayrı ayarlanabilir",
       },
     },
     newTournament: {
@@ -665,15 +656,12 @@
         "Turnuva Oluştur penceresinde önceden doldurulmuş değerler. İstediğiniz zaman oradan değiştirebilirsiniz.",
       knockoutDraw: {
         label: "Eleme Kurası",
-        desc: "Takımların yalnızca eleme formatındaki brackete yerleştirilme şekli",
       },
       groupDraw: {
         label: "Grup Aşaması Kurası",
-        desc: "Takımların gruplara dağıtılma şekli",
       },
       playoffSeeding: {
         label: "Playoff Yerleşimi",
-        desc: "Eleme bracketi çekilişinde grup elemelerinin eşleşme şekli",
       },
       drawLegend: {
         draw: "{random} — şans eseri · {seeded} — en iyi takımlar ayrı · {manual} — siz yerleştirin",
@@ -686,7 +674,6 @@
       },
       scoring: {
         title: "Varsayılan Puanlama",
-        desc: "Grup/lig turnuvası oluştururken başlangıç değerleri olarak kullanılır",
         winPoints: "Galibiyet",
         drawPoints: "Beraberlik",
         lossPoints: "Mağlubiyet",
@@ -696,7 +683,6 @@
       title: "Grafik",
       bracketQuality: {
         label: "Bracket Kalitesi",
-        desc: "Yüksek — tüm yakınlaştırma seviyelerinde keskin görüntü · Düşük — GPU hızlandırmasını etkinleştirir, yakınlaştırmada netliği azaltabilir",
         high: "Yüksek",
         low: "Düşük",
       },
@@ -708,7 +694,6 @@
       title: "Görüntü",
       teamAbbr: {
         label: "Takım Kısaltmaları",
-        desc: "{example} gibi kısa kod — bracket slotlarında ve dar düzenlerde gösterilir",
       },
       bracketStyle: {
         label: "Bracket Stili",
@@ -719,46 +704,36 @@
       },
       confetti: {
         label: "Şampiyon Konfetisi",
-        desc: "Turnuva bittiğinde kazananın rengiyle konfeti fırlat",
       },
       sound: {
         label: "Kazanan Sesi",
-        desc: "Turnuva bittiğinde bir ses çal",
       },
       bracketHover: {
         label: "Bracket Yol Vurgusu",
-        desc: "Brackette bir takımın üzerine gelince yolu aydınlansın, diğerleri soluklaşsın",
       },
       bracketConnectorColors: {
         label: "Bracket Bağlantı Renkleri",
-        desc: "Bracket bağlantı çizgilerini ilerleyen takımların renkleriyle boyar",
       },
       gradualReveal: {
         label: "Kademeli Sonuç Açılımı",
-        desc: "Maç sonuçları hepsi birden değil, kısa gecikmelerle teker teker gösterilsin",
       },
       autoAdvanceFixtureStage: {
         label: "Fikstürde Otomatik İlerleme",
-        desc: "Fikstür sekmesinde bir aşamayı simüle ettikten sonra otomatik olarak sıradakine geç",
       },
       liveEvents: {
         label: "Canlı Maç Olayları",
-        desc: "Canlı maç akışında hangi olay türlerinin görüneceğini seç",
       },
     },
     simulation: {
       redCardImpact: {
         label: "Kırmızı Kart Etkisi",
-        desc: "Kırmızı kart gören takım maçın kalanında zayıflar ve sonraki maçta küçük bir dezavantaj taşır.",
       },
       injuries: {
         label: "Sakatlıklar",
-        desc: "Bir sakatlık, oyuncuyu takımının sonraki birkaç maçında rastgele bir süre kadro dışı bırakabilir.",
       },
       title: "Simülasyon",
       homeAdvantage: {
         label: "Ev Sahibi Avantajı",
-        desc: "Ev sahibi takıma verilen güç bonusu. {zero} = avantaj yok · {default} = varsayılan · {max} = çok güçlü ev avantajı.",
         neutral: "Tarafsız",
         slight: "Hafif",
         moderate: "Orta",
@@ -767,7 +742,6 @@
       },
       surpriseFactor: {
         label: "Sürpriz Faktörü",
-        desc: "Zayıf takımların güçlü takımları yenebileceği oran. {zero} = güç tamamen belirler · {max} = tamamen şans.",
         predictable: "Öngörülebilir",
         pureLuck: "Saf şans",
         mostlySkill: "Ağırlıklı beceri",
@@ -776,23 +750,18 @@
       },
       formFactor: {
         label: "Form Faktörü",
-        desc: "Son 5 maç sonucuna göre takım gücünü dinamik olarak ayarlar. Galibiyet serisi yapan takım {plus} güç kazanır, sürekli kaybeden takım {minus} düşer.",
       },
       fatigueFactor: {
         label: "Oyuncu Yorgunluğu",
-        desc: "Oyuncular maç oynadıkça yorulur ve maçlar arasında sadece kısmen toparlanır. Yorgun bir başlangıç 11'i takımı zayıflatır, bireysel olarak daha düşük puan alır ve yapay zeka tarafından daha az tercih edilir.",
       },
       moraleFactor: {
         label: "Takım Morali",
-        desc: "Takımın güncel galibiyet veya mağlubiyet serisi, son formundan bağımsız olarak gücünü küçük bir şekilde etkiler.",
       },
       injuryFatigueImpact: {
         label: "Yorgunluk Sakatlanma Riskini Artırır",
-        desc: "Yorgun bir oyuncunun sakatlanma ihtimali artar. Sakatlanmalar ayarının açık olmasını gerektirir.",
       },
       usePlayerPower: {
         label: "Oyuncu Gücünü Kullan",
-        desc: "Takımın gücünü, kadronun ortalama oyuncu gücüyle harmanlar. Kapalıysa sadece takımın kendi gücü kullanılır.",
       },
     },
     sampleData: {
@@ -822,11 +791,9 @@
       title: "Veri Yönetimi",
       backup: {
         label: "Yedekleme",
-        desc: "Tüm takım ve turnuvalarınızı bir dosyaya kaydedin veya bir dosyadan geri yükleyin",
       },
       clearAll: {
         label: "Tüm Verileri Temizle",
-        desc: "Tüm takımları ve turnuvaları kalıcı olarak sil — geri alınamaz",
         confirmMsg: "Tüm verileri silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
         confirmLabel: "Temizle",
         btn: "Temizle",
@@ -840,7 +807,6 @@
     resetSettings: {
       title: "Ayarları Sıfırla",
       label: "Varsayılana Sıfırla",
-      desc: "Tüm ayarları orijinal değerlerine geri yükleyin. Takımlar ve turnuvalar etkilenmez.",
       btn: "Sıfırla",
     },
     nav: {
@@ -857,7 +823,6 @@
     aboutBy: "geliştirici",
     winter: {
       label: "Kış efektleri",
-      desc: "Yağan kar taneleri ve menü çubuğunda yılbaşı ışıkları, 10 Ocak'a kadar",
       prompt: "Kış geldi! Kar ve ışıklar açık kalsın mı?",
       keep: "Açık kalsın",
       turnOff: "Kapat",
@@ -1601,17 +1566,14 @@
       "Kendi ses dosyalarını ekle, her biri en fazla {max} MB. Sadece bu cihazda saklanır.",
     addTrack: "Parça ekle",
     manage: "Yönet",
-    manageDesc: "Kendi parçalarını ekle veya kaldır",
     invalidType: "Bu bir ses dosyası değil.",
     tooLarge: "Bu dosya {max} MB sınırını aşıyor.",
     saveFailed: "Parça kaydedilemedi.",
     enabled: {
       label: "Müzik çal",
-      desc: "Oynarken arkada sakin bir döngü. Varsayılan olarak açık.",
     },
     volume: {
       label: "Ses seviyesi",
-      desc: "Müziğin uygulamanın altında ne kadar duyulacağı",
       silent: "Sessiz",
       quiet: "Kısık",
       gentle: "Yumuşak",
@@ -1619,11 +1581,9 @@
     },
     track: {
       label: "Parça",
-      desc: "Uygulama açıkken çalan parça",
     },
     loop: {
       label: "Tek parçayı tekrarla",
-      desc: "Kapalıyken listedeki tüm parçalar sırayla çalar",
     },
   },
   liveMatch: {
@@ -1643,7 +1603,6 @@
     speedOption: "{value}x",
     useResult: "Sonucu al",
     settingsLabel: "Canlı Maç Hızı",
-    settingsDesc: "Maçı canlı izlerken ne kadar hızlı oynandığı",
   },
   matchStats: {
     aetFull: "Uzatmalar sonunda · 90'da {home}–{away}",

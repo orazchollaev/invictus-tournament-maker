@@ -23,8 +23,6 @@ export default {
     speedNormal: "Normal",
     speedFast: "Rapide",
     settingsLabel: "Cérémonie du tirage",
-    settingsDesc:
-      "Afficher un tirage animé lorsque les équipes sont réparties dans les groupes ou le tableau",
     errors: {
       unassigned: "Toutes les équipes doivent être affectées à un chapeau.",
       duplicate: "Une équipe apparaît dans plusieurs chapeaux.",
@@ -136,7 +134,6 @@ export default {
     pageOf: "{page}/{total}",
     remove: "Retirer",
     simulate: "Simuler",
-    info: "Info",
     pickColor: "Ouvrir le sélecteur de couleur",
     back: "Retour",
     close: "Fermer",
@@ -520,8 +517,6 @@ export default {
     tabCommunity: "Communauté",
     fabLabel: "Market",
     settingsOpenLabel: "Parcourir les jeux de données",
-    settingsIntro:
-      "Téléchargez des listes d’équipes créées par la communauté, ou partagez les vôtres.",
     open: "Ouvrir",
     account: "Compte",
     title: "Market de jeux de données",
@@ -611,19 +606,16 @@ export default {
     title: "Paramètres",
     language: {
       label: "Langue",
-      desc: "Langue d'affichage pour toute l'application",
     },
     appearance: {
       title: "Apparence",
       theme: {
         label: "Thème",
-        desc: "Palette de couleurs pour toute l'application",
         light: "Clair",
         dark: "Sombre",
       },
       primaryColor: {
         label: "Couleur principale",
-        desc: "Couleur d'accent utilisée dans toute l'application",
       },
     },
     tableRules: {
@@ -643,15 +635,12 @@ export default {
         "Réglages de manches par défaut appliqués à la création d'un tournoi. Vous pouvez toujours les modifier par tournoi.",
       groupStage: {
         label: "Phase de groupes",
-        desc: "{single} — un match par paire · {double} — aller-retour, score cumulé",
       },
       knockoutRounds: {
         label: "Tours à élimination",
-        desc: "{single} — le vainqueur se qualifie · {double} — match aller-retour, le score cumulé décide",
       },
       final: {
         label: "Finale",
-        desc: "Peut être réglé indépendamment des autres tours à élimination",
       },
     },
     newTournament: {
@@ -660,15 +649,12 @@ export default {
         "Valeurs pré-remplies affichées dans la boîte de dialogue de création de tournoi. Modifiez-les à tout moment.",
       knockoutDraw: {
         label: "Tirage à élimination",
-        desc: "Comment les équipes sont placées dans un tableau à élimination directe",
       },
       groupDraw: {
         label: "Tirage de la phase de groupes",
-        desc: "Comment les équipes sont réparties dans les groupes",
       },
       playoffSeeding: {
         label: "Placement des séries",
-        desc: "Comment les qualifiés de groupe sont appariés lors du tirage du tableau à élimination",
       },
       drawLegend: {
         draw: "{random} — au hasard · {seeded} — meilleures équipes séparées · {manual} — vous placez les équipes",
@@ -681,7 +667,6 @@ export default {
       },
       scoring: {
         title: "Barème par défaut",
-        desc: "Utilisé comme valeurs de départ lors de la création d'un tournoi en groupes/championnat",
         winPoints: "Victoire",
         drawPoints: "Nul",
         lossPoints: "Défaite",
@@ -691,7 +676,6 @@ export default {
       title: "Graphismes",
       bracketQuality: {
         label: "Qualité du tableau",
-        desc: "Élevée — rendu net à tous les niveaux de zoom · Faible — active l'accélération GPU, peut réduire la netteté lors du zoom",
         high: "Élevée",
         low: "Faible",
       },
@@ -703,7 +687,6 @@ export default {
       title: "Affichage",
       teamAbbr: {
         label: "Abréviations d'équipe",
-        desc: "Code court (ex. {example}) affiché dans les emplacements du tableau et les mises en page compactes",
       },
       bracketStyle: {
         label: "Style de tableau",
@@ -714,46 +697,36 @@ export default {
       },
       confetti: {
         label: "Confettis du champion",
-        desc: "Déclenche des confettis aux couleurs du vainqueur à la fin d'un tournoi",
       },
       sound: {
         label: "Son de victoire",
-        desc: "Joue un son à la fin d'un tournoi",
       },
       bracketHover: {
         label: "Surlignage du parcours",
-        desc: "Survolez une équipe dans le tableau pour surligner son parcours et estomper les autres",
       },
       bracketConnectorColors: {
         label: "Couleurs des connecteurs",
-        desc: "Colore les lignes de connexion du tableau avec la couleur de chaque équipe qualifiée",
       },
       gradualReveal: {
         label: "Révélation progressive des résultats",
-        desc: "Affiche les résultats des matchs un par un avec un court délai au lieu de tous en même temps",
       },
       autoAdvanceFixtureStage: {
         label: "Avancement automatique du calendrier",
-        desc: "Après avoir simulé une étape dans l'onglet Calendrier, passer automatiquement à la suivante",
       },
       liveEvents: {
         label: "Événements du match en direct",
-        desc: "Choisissez les types d'événements affichés dans le fil du match en direct",
       },
     },
     simulation: {
       redCardImpact: {
         label: "Effet du carton rouge",
-        desc: "Une expulsion affaiblit l'équipe pour le reste du match et lui laisse un léger malus au match suivant.",
       },
       injuries: {
         label: "Blessures",
-        desc: "Une blessure peut écarter un joueur des prochains matchs de son équipe, pour une durée aléatoire.",
       },
       title: "Simulation",
       homeAdvantage: {
         label: "Avantage du terrain",
-        desc: "Bonus de puissance accordé à l'équipe recevant. {zero} = aucun avantage · {default} = par défaut · {max} = très fort avantage du terrain.",
         neutral: "Neutre",
         slight: "Léger",
         moderate: "Modéré",
@@ -762,7 +735,6 @@ export default {
       },
       surpriseFactor: {
         label: "Facteur surprise",
-        desc: "Dans quelle mesure les équipes plus faibles peuvent surprendre les plus fortes. {zero} = la puissance décide entièrement · {max} = pur hasard.",
         predictable: "Prévisible",
         pureLuck: "Pure chance",
         mostlySkill: "Surtout du talent",
@@ -771,23 +743,18 @@ export default {
       },
       formFactor: {
         label: "Facteur de forme",
-        desc: "Ajuste dynamiquement la force de l'équipe selon les 5 derniers résultats. Une équipe en série de victoires gagne jusqu'à {plus} de puissance, une équipe en série de défaites en perd jusqu'à {minus}.",
       },
       fatigueFactor: {
         label: "Fatigue des joueurs",
-        desc: "Les joueurs se fatiguent au fil des matchs et ne récupèrent que partiellement entre eux. Un onze de départ fatigué affaiblit son équipe, obtient de moins bonnes notes individuelles et est moins souvent aligné par l’IA.",
       },
       moraleFactor: {
         label: "Moral de l’équipe",
-        desc: "La série de victoires ou de défaites en cours d’une équipe influe sur sa puissance, indépendamment de sa forme récente.",
       },
       injuryFatigueImpact: {
         label: "La fatigue augmente le risque de blessure",
-        desc: "Un joueur fatigué se blesse plus facilement. Nécessite l’activation des Blessures.",
       },
       usePlayerPower: {
         label: "Utiliser la puissance des joueurs",
-        desc: "Combine la puissance d'une équipe avec la puissance moyenne des joueurs de son effectif. Désactivé = seule la puissance propre de l'équipe est utilisée.",
       },
     },
     sampleData: {
@@ -818,11 +785,9 @@ export default {
       title: "Gestion des données",
       backup: {
         label: "Sauvegarde",
-        desc: "Enregistrez toutes vos équipes et tournois dans un fichier, ou restaurez-les depuis un fichier",
       },
       clearAll: {
         label: "Effacer toutes les données",
-        desc: "Supprime définitivement toutes les équipes et tous les tournois — action irréversible",
         confirmMsg:
           "Voulez-vous vraiment effacer toutes les données ? Cette action est irréversible.",
         confirmLabel: "Tout effacer",
@@ -837,7 +802,6 @@ export default {
     resetSettings: {
       title: "Réinitialiser les paramètres",
       label: "Rétablir les valeurs par défaut",
-      desc: "Restaure tous les paramètres à leurs valeurs d'origine. Les équipes et tournois ne sont pas affectés.",
       btn: "Réinitialiser",
     },
     nav: {
@@ -854,7 +818,6 @@ export default {
     aboutBy: "par",
     winter: {
       label: "Effets d'hiver",
-      desc: "Flocons qui tombent et guirlande de Noël sur la barre de menu, jusqu'au 10 janvier",
       prompt: "L'hiver est là ! Garder la neige et les guirlandes ?",
       keep: "Garder",
       turnOff: "Désactiver",
@@ -1607,17 +1570,14 @@ export default {
       "Ajoutez vos propres fichiers audio, jusqu'à {max} Mo chacun. Ils restent uniquement sur cet appareil.",
     addTrack: "Ajouter une piste",
     manage: "Gérer",
-    manageDesc: "Ajoutez ou supprimez vos propres pistes",
     invalidType: "Ce n'est pas un fichier audio.",
     tooLarge: "Ce fichier dépasse {max} Mo.",
     saveFailed: "La piste n'a pas pu être enregistrée.",
     enabled: {
       label: "Jouer la musique",
-      desc: "Une boucle discrète pendant que vous jouez. Activée par défaut.",
     },
     volume: {
       label: "Volume",
-      desc: "À quel point la musique se fait entendre sous l'appli",
       silent: "Silencieux",
       quiet: "Faible",
       gentle: "Doux",
@@ -1625,11 +1585,9 @@ export default {
     },
     track: {
       label: "Piste",
-      desc: "Ce qui joue tant que l'appli est ouverte",
     },
     loop: {
       label: "Répéter une piste",
-      desc: "Désactivé fait défiler toute la liste à la place",
     },
   },
   liveMatch: {
@@ -1649,7 +1607,6 @@ export default {
     speedOption: "{value}x",
     useResult: "Utiliser le résultat",
     settingsLabel: "Vitesse du match en direct",
-    settingsDesc: "À quelle vitesse un match se déroule quand tu le suis en direct",
   },
   matchStats: {
     aetFull: "Après prolongations · {home}–{away} à la 90e",

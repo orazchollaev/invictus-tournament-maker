@@ -23,8 +23,6 @@ export default {
     speedNormal: "標準",
     speedFast: "高速",
     settingsLabel: "抽選会",
-    settingsDesc:
-      "チームがグループやトーナメント表に振り分けられる際に、アニメーションで抽選を表示します",
     errors: {
       unassigned: "すべてのチームをポットに割り当てる必要があります。",
       duplicate: "同じチームが複数のポットに存在しています。",
@@ -134,7 +132,6 @@ export default {
     pageOf: "{page}/{total}",
     remove: "削除",
     simulate: "シミュレート",
-    info: "情報",
     pickColor: "カラーピッカーを開く",
     back: "戻る",
     close: "閉じる",
@@ -518,8 +515,6 @@ export default {
     tabCommunity: "コミュニティ",
     fabLabel: "マーケット",
     settingsOpenLabel: "データセットを見る",
-    settingsIntro:
-      "コミュニティが作ったチームリストをダウンロードしたり、自分のリストを共有したりできます。",
     open: "開く",
     account: "アカウント",
     title: "データセットマーケット",
@@ -609,19 +604,16 @@ export default {
     title: "設定",
     language: {
       label: "言語",
-      desc: "アプリ全体の表示言語",
     },
     appearance: {
       title: "外観",
       theme: {
         label: "テーマ",
-        desc: "アプリ全体のカラースキーム",
         light: "ライト",
         dark: "ダーク",
       },
       primaryColor: {
         label: "メインカラー",
-        desc: "アプリ全体で使用されるアクセントカラー",
       },
     },
     tableRules: {
@@ -641,15 +633,12 @@ export default {
         "新しい大会を作成する際に適用されるデフォルトのレグ設定です。大会ごとに上書きすることができます。",
       groupStage: {
         label: "グループステージ",
-        desc: "{single} — 1回の対戦のみ · {double} — ホーム＆アウェイ、合計スコアで決定",
       },
       knockoutRounds: {
         label: "ノックアウトラウンド",
-        desc: "{single} — 勝者が進出 · {double} — 2戦行い、合計スコアで決定",
       },
       final: {
         label: "決勝戦",
-        desc: "他のノックアウトラウンドとは別に設定可能",
       },
     },
     newTournament: {
@@ -657,15 +646,12 @@ export default {
       intro: "大会作成ダイアログに事前入力される値です。作成時にいつでも変更できます。",
       knockoutDraw: {
         label: "ノックアウト抽選",
-        desc: "ノックアウト方式のトーナメント表への配置方法",
       },
       groupDraw: {
         label: "グループステージ抽選",
-        desc: "チームをグループに振り分ける方法",
       },
       playoffSeeding: {
         label: "プレーオフのシード",
-        desc: "ノックアウトステージの抽選時に、グループ通過チームをどう対戦させるか",
       },
       drawLegend: {
         draw: "{random} — 運による配置 · {seeded} — 強豪チームを分散 · {manual} — 自分で配置",
@@ -678,7 +664,6 @@ export default {
       },
       scoring: {
         title: "デフォルトの勝ち点設定",
-        desc: "グループ/リーグ方式の大会を作成する際の初期値として使用されます",
         winPoints: "勝利",
         drawPoints: "引き分け",
         lossPoints: "敗北",
@@ -688,7 +673,6 @@ export default {
       title: "グラフィック",
       bracketQuality: {
         label: "トーナメント表の描画品質",
-        desc: "高 — どのズームレベルでも鮮明に描画 · 低 — GPUアクセラレーションを有効化（ズーム時に鮮明さが低下する場合あり）",
         high: "高",
         low: "低",
       },
@@ -700,7 +684,6 @@ export default {
       title: "表示",
       teamAbbr: {
         label: "チームの略称",
-        desc: "トーナメント表の枠内や狭いレイアウトで表示される短いコード（例：{example}）",
       },
       bracketStyle: {
         label: "トーナメント表のスタイル",
@@ -711,46 +694,36 @@ export default {
       },
       confetti: {
         label: "優勝時の紙吹雪",
-        desc: "大会終了時に優勝チームのカラーで紙吹雪を舞わせる",
       },
       sound: {
         label: "優勝サウンド",
-        desc: "大会終了時にサウンドを再生する",
       },
       bracketHover: {
         label: "トーナメント表の経路ハイライト",
-        desc: "トーナメント表でチームにホバーした際、そのチームの経路を強調し、他を暗くする",
       },
       bracketConnectorColors: {
         label: "トーナメント表の接続線の色",
-        desc: "チームが勝ち進むごとに、トーナメント表の接続線をチームカラーで色付けする",
       },
       gradualReveal: {
         label: "結果の段階的な表示",
-        desc: "一度に全て表示するのではなく、短い遅延を挟んで試合結果を1つずつ表示する",
       },
       autoAdvanceFixtureStage: {
         label: "フィクスチャの自動進行",
-        desc: "フィクスチャタブでステージをシミュレートした後、自動的に次のステージへ進む",
       },
       liveEvents: {
         label: "ライブ試合のイベント",
-        desc: "ライブ試合のタイムラインに表示するイベントの種類を選択",
       },
     },
     simulation: {
       redCardImpact: {
         label: "レッドカードの影響",
-        desc: "退場するとその試合の残り時間はチームが弱くなり、次の試合にもわずかな影響が残ります。",
       },
       injuries: {
         label: "怪我",
-        desc: "怪我をすると、ランダムな期間、その選手はチームの次の数試合に出場できなくなることがあります。",
       },
       title: "シミュレーション",
       homeAdvantage: {
         label: "ホームアドバンテージ",
-        desc: "ホームチームに与えられるパワーのボーナス。{zero} = 有利なし · {default} = デフォルト · {max} = 非常に強いホーム有利。",
         neutral: "なし (中立)",
         slight: "わずか",
         moderate: "適度",
@@ -759,7 +732,6 @@ export default {
       },
       surpriseFactor: {
         label: "波乱（サプライズ）要素",
-        desc: "弱いチームが強いチームを番狂わせで破る度合い。{zero} = 完全にパワーで決まる · {max} = 完全に運。",
         predictable: "順当",
         pureLuck: "運任せ",
         mostlySkill: "ほぼ実力",
@@ -768,23 +740,18 @@ export default {
       },
       formFactor: {
         label: "好不調（フォーム）要素",
-        desc: "過去5試合の結果に基づいてチームの強さを動的に調整します。連勝中のチームは最大 {plus} パワーを得て、連敗中のチームは最大 {minus} パワーを失います。",
       },
       fatigueFactor: {
         label: "選手の疲労",
-        desc: "選手は試合に出るほど疲れ、試合間では一部しか回復しません。疲れた先発イレブンはチームを弱め、個人評価も下がり、AIに選ばれにくくなります。",
       },
       moraleFactor: {
         label: "チームの士気",
-        desc: "チーム自身の現在の連勝・連敗が、最近のフォームとは別にパワーを少し上下させます。",
       },
       injuryFatigueImpact: {
         label: "疲労で怪我のリスク増加",
-        desc: "疲れた選手は怪我をしやすくなります。「怪我」がオンである必要があります。",
       },
       usePlayerPower: {
         label: "選手のパワーを使用",
-        desc: "チームのパワーをスカッドの平均選手パワーと組み合わせます。オフ = チーム自身のパワーのみ使用します。",
       },
     },
     sampleData: {
@@ -814,11 +781,9 @@ export default {
       title: "データ管理",
       backup: {
         label: "バックアップ",
-        desc: "すべてのチームと大会をファイルに保存、またはファイルから復元します",
       },
       clearAll: {
         label: "全データをクリア",
-        desc: "すべてのチームと大会を完全に削除します — この操作は元に戻せません",
         confirmMsg: "本当にすべてのデータをクリアしますか？ この操作は元に戻せません。",
         confirmLabel: "すべてクリア",
         btn: "すべてクリア",
@@ -833,7 +798,6 @@ export default {
     resetSettings: {
       title: "設定をリセット",
       label: "デフォルトに戻す",
-      desc: "すべての設定を初期値に戻します。チームや大会のデータには影響しません。",
       btn: "リセット",
     },
     nav: {
@@ -850,7 +814,6 @@ export default {
     aboutBy: "開発:",
     winter: {
       label: "冬のエフェクト",
-      desc: "舞い落ちる雪の結晶とメニューバーのクリスマスライト(1月10日まで)",
       prompt: "冬がやってきました！雪とイルミネーションをオンのままにしますか？",
       keep: "オンのまま",
       turnOff: "オフにする",
@@ -1589,17 +1552,14 @@ export default {
       "自分の音声ファイルを追加できます（1つあたり最大{max}MB）。このデバイスにのみ保存されます。",
     addTrack: "トラックを追加",
     manage: "管理",
-    manageDesc: "自分のトラックを追加・削除する",
     invalidType: "これは音声ファイルではありません。",
     tooLarge: "このファイルは{max}MBを超えています。",
     saveFailed: "トラックを保存できませんでした。",
     enabled: {
       label: "音楽を再生",
-      desc: "プレー中に流れる静かなループ。デフォルトでオン。",
     },
     volume: {
       label: "音量",
-      desc: "アプリの下で音楽がどれくらいの大きさで鳴るか",
       silent: "無音",
       quiet: "静か",
       gentle: "穏やか",
@@ -1607,11 +1567,9 @@ export default {
     },
     track: {
       label: "トラック",
-      desc: "アプリを開いている間に流れる曲",
     },
     loop: {
       label: "1曲をリピート",
-      desc: "オフにするとリスト全体を順番に再生します",
     },
   },
   liveMatch: {
@@ -1631,7 +1589,6 @@ export default {
     speedOption: "{value}x",
     useResult: "結果を使う",
     settingsLabel: "ライブ観戦の速度",
-    settingsDesc: "ライブで観戦するときに試合が進む速さ",
   },
   matchStats: {
     aetFull: "延長の末 · 90分時点 {home}–{away}",

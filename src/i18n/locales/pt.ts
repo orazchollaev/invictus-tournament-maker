@@ -23,7 +23,6 @@ export default {
     speedNormal: "Normal",
     speedFast: "Rápida",
     settingsLabel: "Sorteio",
-    settingsDesc: "Mostrar um sorteio animado ao distribuir as equipes em grupos ou na chave",
     errors: {
       unassigned: "Todas as equipes devem ser atribuídas a um pote.",
       duplicate: "Uma equipe aparece em mais de um pote.",
@@ -136,7 +135,6 @@ export default {
     pageOf: "{page}/{total}",
     remove: "Remover",
     simulate: "Simular",
-    info: "Informação",
     pickColor: "Abrir seletor de cor",
     back: "Voltar",
     close: "Fechar",
@@ -520,7 +518,6 @@ export default {
     tabCommunity: "Comunidade",
     fabLabel: "Market",
     settingsOpenLabel: "Explorar conjuntos",
-    settingsIntro: "Descarregue listas de equipas criadas pela comunidade ou partilhe as suas.",
     open: "Abrir",
     account: "Conta",
     title: "Market de conjuntos",
@@ -610,19 +607,16 @@ export default {
     title: "Configurações",
     language: {
       label: "Idioma",
-      desc: "Idioma de exibição do aplicativo",
     },
     appearance: {
       title: "Aparência",
       theme: {
         label: "Tema",
-        desc: "Esquema de cores do aplicativo inteiro",
         light: "Claro",
         dark: "Escuro",
       },
       primaryColor: {
         label: "Cor primária",
-        desc: "Cor de destaque de todo o aplicativo",
       },
     },
     tableRules: {
@@ -642,15 +636,12 @@ export default {
         "Configurações de ida/volta aplicadas ao criar um novo torneio. Você ainda pode alterar por torneio.",
       groupStage: {
         label: "Fase de grupos",
-        desc: "{single} — uma partida por par · {double} — casa & fora, saldo de gols",
       },
       knockoutRounds: {
         label: "Rodadas eliminatórias",
-        desc: "{single} — vencedor avança · {double} — confronto de ida e volta, saldo decide",
       },
       final: {
         label: "Final",
-        desc: "Pode ser configurado separadamente das outras rodadas eliminatórias",
       },
     },
     newTournament: {
@@ -659,15 +650,12 @@ export default {
         "Valores preenchidos na janela Criar torneio. Você pode alterá-los lá a qualquer momento.",
       knockoutDraw: {
         label: "Sorteio eliminatório",
-        desc: "Como os times são colocados num chave somente eliminatório",
       },
       groupDraw: {
         label: "Sorteio de fase de grupos",
-        desc: "Como os times são distribuídos nos grupos",
       },
       playoffSeeding: {
         label: "Cabeça de chave no playoff",
-        desc: "Como os classificados dos grupos são emparelhados no sorteio do chave",
       },
       drawLegend: {
         draw: "{random} — por acaso · {seeded} — melhores times separados · {manual} — você posiciona",
@@ -680,7 +668,6 @@ export default {
       },
       scoring: {
         title: "Pontuação padrão",
-        desc: "Valores iniciais ao criar um torneio de grupos/liga",
         winPoints: "Vitória",
         drawPoints: "Empate",
         lossPoints: "Derrota",
@@ -690,7 +677,6 @@ export default {
       title: "Gráficos",
       bracketQuality: {
         label: "Qualidade do chave",
-        desc: "Alta — renderização nítida em todos os níveis de zoom · Baixa — ativa aceleração de GPU, pode reduzir a nitidez ao ampliar",
         high: "Alta",
         low: "Baixa",
       },
@@ -702,7 +688,6 @@ export default {
       title: "Exibição",
       teamAbbr: {
         label: "Abreviações de times",
-        desc: "Código curto (ex.: {example}) exibido nos slots do chave e layouts compactos",
       },
       bracketStyle: {
         label: "Estilo do chave",
@@ -713,46 +698,36 @@ export default {
       },
       confetti: {
         label: "Confete do campeão",
-        desc: "Lançar confetes na cor do vencedor quando um torneio terminar",
       },
       sound: {
         label: "Som do vencedor",
-        desc: "Reproduzir um som quando um torneio terminar",
       },
       bracketHover: {
         label: "Destaque de caminho no chave",
-        desc: "Passe o cursor sobre um time para destacar seu caminho e atenuar os outros",
       },
       bracketConnectorColors: {
         label: "Cores dos conectores",
-        desc: "Colore as linhas do chave com a cor de cada time à medida que avançam",
       },
       gradualReveal: {
         label: "Revelação gradual",
-        desc: "Os resultados aparecem um a um com uma breve pausa em vez de todos de uma vez",
       },
       autoAdvanceFixtureStage: {
         label: "Avanço automático do calendário",
-        desc: "Após simular uma etapa na aba Calendário, avançar automaticamente para a próxima",
       },
       liveEvents: {
         label: "Eventos do jogo ao vivo",
-        desc: "Escolha que tipos de evento aparecem na linha do tempo do jogo ao vivo",
       },
     },
     simulation: {
       redCardImpact: {
         label: "Impacto do cartão vermelho",
-        desc: "Uma expulsão enfraquece a equipa no resto do jogo e deixa uma pequena penalização no jogo seguinte.",
       },
       injuries: {
         label: "Lesões",
-        desc: "Uma lesão pode afastar um jogador dos próximos jogos da equipa, por uma duração aleatória.",
       },
       title: "Simulação",
       homeAdvantage: {
         label: "Vantagem em casa",
-        desc: "Bônus de força dado ao time da casa. {zero} = sem vantagem · {default} = padrão · {max} = vantagem em casa muito forte.",
         neutral: "Neutro",
         slight: "Leve",
         moderate: "Moderado",
@@ -761,7 +736,6 @@ export default {
       },
       surpriseFactor: {
         label: "Fator surpresa",
-        desc: "O quanto times fracos podem vencer times fortes. {zero} = força decide tudo · {max} = pura sorte.",
         predictable: "Previsível",
         pureLuck: "Pura sorte",
         mostlySkill: "Principalmente habilidade",
@@ -770,23 +744,18 @@ export default {
       },
       formFactor: {
         label: "Fator forma",
-        desc: "Ajusta dinamicamente a força do time com base nos últimos 5 resultados. Um time em sequência vitoriosa ganha até {plus} de força, um time perdendo consecutivamente perde até {minus}.",
       },
       fatigueFactor: {
         label: "Fadiga dos jogadores",
-        desc: "Os jogadores cansam-se à medida que jogam e só recuperam parcialmente entre partidas. Um onze inicial cansado enfraquece a equipa, recebe notas individuais piores e é escalado com menos frequência pela IA.",
       },
       moraleFactor: {
         label: "Moral da equipa",
-        desc: "A sequência atual de vitórias ou derrotas de uma equipa influencia a sua força, independentemente da forma recente.",
       },
       injuryFatigueImpact: {
         label: "A fadiga aumenta o risco de lesão",
-        desc: "Um jogador cansado lesiona-se mais facilmente. Requer que as Lesões estejam ativas.",
       },
       usePlayerPower: {
         label: "Usar poder dos jogadores",
-        desc: "Combina o poder de um time com o poder médio dos jogadores do elenco. Desativado = usa apenas o poder próprio do time.",
       },
     },
     sampleData: {
@@ -817,11 +786,9 @@ export default {
       title: "Gerenciamento de dados",
       backup: {
         label: "Backup",
-        desc: "Salve todos os seus times e torneios em um arquivo ou restaure a partir de um",
       },
       clearAll: {
         label: "Limpar todos os dados",
-        desc: "Excluir permanentemente todos os times e torneios — não pode ser desfeito",
         confirmMsg: "Tem certeza que deseja limpar todos os dados? Isso não pode ser desfeito.",
         confirmLabel: "Limpar tudo",
         btn: "Limpar tudo",
@@ -835,7 +802,6 @@ export default {
     resetSettings: {
       title: "Redefinir configurações",
       label: "Restaurar padrões",
-      desc: "Restaura todas as configurações para seus valores originais. Times e torneios não são afetados.",
       btn: "Redefinir",
     },
     nav: {
@@ -852,7 +818,6 @@ export default {
     aboutBy: "por",
     winter: {
       label: "Efeitos de inverno",
-      desc: "Flocos de neve a cair e luzes de Natal na barra de menu, até 10 de janeiro",
       prompt: "Chegou o inverno! Manter a neve e as luzes?",
       keep: "Manter",
       turnOff: "Desligar",
@@ -1595,17 +1560,14 @@ export default {
       "Adicione seus próprios arquivos de áudio, até {max} MB cada. Ficam salvos apenas neste dispositivo.",
     addTrack: "Adicionar faixa",
     manage: "Gerenciar",
-    manageDesc: "Adicione ou remova suas próprias faixas",
     invalidType: "Isso não é um arquivo de áudio.",
     tooLarge: "Esse arquivo é maior que {max} MB.",
     saveFailed: "Não foi possível salvar a faixa.",
     enabled: {
       label: "Tocar música",
-      desc: "Um loop tranquilo enquanto você joga. Ativado por padrão.",
     },
     volume: {
       label: "Volume",
-      desc: "Quão alto a música fica sob o app",
       silent: "Silencioso",
       quiet: "Baixo",
       gentle: "Suave",
@@ -1613,11 +1575,9 @@ export default {
     },
     track: {
       label: "Faixa",
-      desc: "O que toca enquanto o app está aberto",
     },
     loop: {
       label: "Repetir uma faixa",
-      desc: "Desativado reproduz a lista inteira em sequência",
     },
   },
   liveMatch: {
@@ -1637,7 +1597,6 @@ export default {
     speedOption: "{value}x",
     useResult: "Usar resultado",
     settingsLabel: "Velocidade do jogo ao vivo",
-    settingsDesc: "A que velocidade decorre um jogo quando o vês ao vivo",
   },
   matchStats: {
     aetFull: "Após prolongamento · {home}–{away} aos 90'",

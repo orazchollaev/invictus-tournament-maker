@@ -23,7 +23,6 @@ export default {
     speedNormal: "Bình thường",
     speedFast: "Nhanh",
     settingsLabel: "Lễ bốc thăm",
-    settingsDesc: "Hiển thị hoạt ảnh bốc thăm khi các đội được phân vào bảng hoặc nhánh đấu",
     errors: {
       unassigned: "Tất cả các đội phải được phân vào một nhóm hạt giống.",
       duplicate: "Một đội xuất hiện trong nhiều nhóm hạt giống.",
@@ -134,7 +133,6 @@ export default {
     pageOf: "{page}/{total}",
     remove: "Xóa",
     simulate: "Mô phỏng",
-    info: "Thông tin",
     pickColor: "Mở bảng chọn màu",
     back: "Quay lại",
     close: "Đóng",
@@ -518,7 +516,6 @@ export default {
     tabCommunity: "Cộng đồng",
     fabLabel: "Market",
     settingsOpenLabel: "Duyệt bộ dữ liệu",
-    settingsIntro: "Tải danh sách đội do cộng đồng tạo, hoặc chia sẻ danh sách của bạn.",
     open: "Mở",
     account: "Tài khoản",
     title: "Market bộ dữ liệu",
@@ -607,19 +604,16 @@ export default {
     title: "Cài đặt",
     language: {
       label: "Ngôn ngữ",
-      desc: "Ngôn ngữ hiển thị cho toàn bộ ứng dụng",
     },
     appearance: {
       title: "Giao diện",
       theme: {
         label: "Chủ đề",
-        desc: "Bảng màu cho toàn bộ ứng dụng",
         light: "Sáng",
         dark: "Tối",
       },
       primaryColor: {
         label: "Màu chính",
-        desc: "Màu nhấn được sử dụng trên toàn ứng dụng",
       },
     },
     tableRules: {
@@ -639,15 +633,12 @@ export default {
         "Thiết lập lượt đấu mặc định khi tạo giải đấu mới. Bạn vẫn có thể thay đổi cho từng giải đấu.",
       groupStage: {
         label: "Vòng bảng",
-        desc: "{single} — một trận mỗi cặp · {double} — sân nhà & sân khách, tính tổng tỷ số",
       },
       knockoutRounds: {
         label: "Các vòng loại trực tiếp",
-        desc: "{single} — đội thắng đi tiếp · {double} — đấu 2 lượt, quyết định bằng tổng tỷ số",
       },
       final: {
         label: "Chung kết",
-        desc: "Có thể thiết lập riêng với các vòng loại trực tiếp khác",
       },
     },
     newTournament: {
@@ -656,15 +647,12 @@ export default {
         "Các giá trị điền sẵn trong hộp thoại Tạo giải đấu. Bạn có thể thay đổi bất cứ lúc nào.",
       knockoutDraw: {
         label: "Bốc thăm loại trực tiếp",
-        desc: "Cách các đội được xếp vào nhánh loại trực tiếp",
       },
       groupDraw: {
         label: "Bốc thăm vòng bảng",
-        desc: "Cách các đội được phân vào các bảng",
       },
       playoffSeeding: {
         label: "Xếp hạt giống play-off",
-        desc: "Cách các đội vượt qua vòng bảng được ghép cặp khi bốc thăm nhánh loại trực tiếp",
       },
       drawLegend: {
         draw: "{random} — ngẫu nhiên · {seeded} — tách các đội mạnh · {manual} — bạn tự xếp đội",
@@ -677,7 +665,6 @@ export default {
       },
       scoring: {
         title: "Điểm mặc định",
-        desc: "Dùng làm giá trị ban đầu khi tạo giải đấu bảng/league",
         winPoints: "Thắng",
         drawPoints: "Hòa",
         lossPoints: "Thua",
@@ -687,7 +674,6 @@ export default {
       title: "Đồ họa",
       bracketQuality: {
         label: "Chất lượng nhánh đấu",
-        desc: "Cao — hiển thị sắc nét ở mọi mức thu phóng · Thấp — bật tăng tốc GPU, có thể giảm độ nét khi phóng to",
         high: "Cao",
         low: "Thấp",
       },
@@ -699,7 +685,6 @@ export default {
       title: "Hiển thị",
       teamAbbr: {
         label: "Viết tắt đội",
-        desc: "Mã ngắn (ví dụ {example}) hiển thị trong ô nhánh đấu và bố cục hẹp",
       },
       bracketStyle: {
         label: "Kiểu nhánh đấu",
@@ -710,46 +695,36 @@ export default {
       },
       confetti: {
         label: "Pháo giấy nhà vô địch",
-        desc: "Bắn pháo giấy theo màu của đội thắng khi giải đấu kết thúc",
       },
       sound: {
         label: "Âm thanh chiến thắng",
-        desc: "Phát âm thanh khi giải đấu kết thúc",
       },
       bracketHover: {
         label: "Làm nổi bật đường đi trên nhánh",
-        desc: "Di chuột lên một đội trong nhánh để làm nổi bật đường đi của đội đó và làm mờ các đội khác",
       },
       bracketConnectorColors: {
         label: "Màu đường nối nhánh",
-        desc: "Tô màu các đường nối nhánh theo màu của từng đội khi họ tiến lên",
       },
       gradualReveal: {
         label: "Hiển thị kết quả từng bước",
-        desc: "Hiển thị kết quả trận đấu lần lượt với một khoảng trễ ngắn thay vì cùng lúc",
       },
       autoAdvanceFixtureStage: {
         label: "Tự động chuyển lịch thi đấu",
-        desc: "Sau khi mô phỏng một giai đoạn trong tab Lịch thi đấu, tự động chuyển sang giai đoạn tiếp theo",
       },
       liveEvents: {
         label: "Sự kiện trận đấu trực tiếp",
-        desc: "Chọn loại sự kiện hiển thị trên dòng thời gian trận đấu trực tiếp",
       },
     },
     simulation: {
       redCardImpact: {
         label: "Ảnh hưởng của thẻ đỏ",
-        desc: "Một thẻ đỏ làm đội yếu đi trong phần còn lại của trận và để lại bất lợi nhỏ ở trận kế tiếp.",
       },
       injuries: {
         label: "Chấn thương",
-        desc: "Chấn thương có thể khiến cầu thủ vắng mặt trong vài trận đấu tiếp theo của đội, với thời gian ngẫu nhiên.",
       },
       title: "Mô phỏng",
       homeAdvantage: {
         label: "Lợi thế sân nhà",
-        desc: "Điểm sức mạnh cộng cho đội chủ nhà. {zero} = không có lợi thế · {default} = mặc định · {max} = lợi thế sân nhà rất lớn.",
         neutral: "Trung lập",
         slight: "Nhẹ",
         moderate: "Vừa",
@@ -758,7 +733,6 @@ export default {
       },
       surpriseFactor: {
         label: "Yếu tố bất ngờ",
-        desc: "Mức độ đội yếu có thể đánh bại đội mạnh. {zero} = sức mạnh quyết định hoàn toàn · {max} = hoàn toàn may rủi.",
         predictable: "Dễ đoán",
         pureLuck: "Hoàn toàn may rủi",
         mostlySkill: "Chủ yếu do kỹ năng",
@@ -767,23 +741,18 @@ export default {
       },
       formFactor: {
         label: "Yếu tố phong độ",
-        desc: "Điều chỉnh động sức mạnh đội dựa trên 5 trận gần nhất. Đội đang thắng liên tiếp có thể tăng tối đa {plus} sức mạnh, đội liên tục thua có thể giảm tối đa {minus}.",
       },
       fatigueFactor: {
         label: "Thể lực cầu thủ",
-        desc: "Cầu thủ mệt dần khi thi đấu và chỉ hồi phục một phần giữa các trận. Đội hình xuất phát mệt mỏi làm đội yếu đi, bị chấm điểm cá nhân thấp hơn và ít được AI chọn hơn.",
       },
       moraleFactor: {
         label: "Tinh thần đội",
-        desc: "Chuỗi thắng hoặc thua hiện tại của chính đội sẽ tác động nhẹ đến sức mạnh, tách biệt với phong độ gần đây.",
       },
       injuryFatigueImpact: {
         label: "Mệt mỏi tăng nguy cơ chấn thương",
-        desc: "Cầu thủ mệt mỏi dễ bị chấn thương hơn. Yêu cầu bật Chấn thương.",
       },
       usePlayerPower: {
         label: "Dùng sức mạnh cầu thủ",
-        desc: "Kết hợp sức mạnh của đội với sức mạnh trung bình của các cầu thủ. Tắt = chỉ dùng sức mạnh riêng của đội.",
       },
     },
     sampleData: {
@@ -814,11 +783,9 @@ export default {
       title: "Quản lý dữ liệu",
       backup: {
         label: "Sao lưu",
-        desc: "Lưu tất cả đội và giải đấu vào tệp hoặc khôi phục từ tệp",
       },
       clearAll: {
         label: "Xóa toàn bộ dữ liệu",
-        desc: "Xóa vĩnh viễn tất cả đội và giải đấu — không thể hoàn tác",
         confirmMsg: "Bạn có chắc muốn xóa toàn bộ dữ liệu không? Thao tác này không thể hoàn tác.",
         confirmLabel: "Xóa tất cả",
         btn: "Xóa tất cả",
@@ -832,7 +799,6 @@ export default {
     resetSettings: {
       title: "Đặt lại cài đặt",
       label: "Đặt lại về mặc định",
-      desc: "Khôi phục tất cả cài đặt về giá trị ban đầu. Đội và giải đấu không bị ảnh hưởng.",
       btn: "Đặt lại",
     },
     nav: {
@@ -849,7 +815,6 @@ export default {
     aboutBy: "bởi",
     winter: {
       label: "Hiệu ứng mùa đông",
-      desc: "Bông tuyết rơi và đèn Giáng sinh trên thanh menu, đến ngày 10 tháng 1",
       prompt: "Mùa đông đến rồi! Giữ tuyết và đèn trang trí?",
       keep: "Giữ",
       turnOff: "Tắt",
@@ -1587,17 +1552,14 @@ export default {
       "Thêm tệp âm thanh của riêng bạn, mỗi tệp tối đa {max} MB. Chỉ được lưu trên thiết bị này.",
     addTrack: "Thêm bản nhạc",
     manage: "Quản lý",
-    manageDesc: "Thêm hoặc xóa bản nhạc của riêng bạn",
     invalidType: "Đây không phải là tệp âm thanh.",
     tooLarge: "Tệp này lớn hơn {max} MB.",
     saveFailed: "Không thể lưu bản nhạc.",
     enabled: {
       label: "Phát nhạc",
-      desc: "Một vòng lặp nhẹ nhàng khi bạn chơi. Mặc định bật.",
     },
     volume: {
       label: "Âm lượng",
-      desc: "Nhạc phát to đến mức nào bên dưới ứng dụng",
       silent: "Im lặng",
       quiet: "Nhỏ",
       gentle: "Êm dịu",
@@ -1605,11 +1567,9 @@ export default {
     },
     track: {
       label: "Bản nhạc",
-      desc: "Bài đang phát khi ứng dụng mở",
     },
     loop: {
       label: "Lặp lại một bản nhạc",
-      desc: "Tắt sẽ phát toàn bộ danh sách theo thứ tự",
     },
   },
   liveMatch: {
@@ -1629,7 +1589,6 @@ export default {
     speedOption: "{value}x",
     useResult: "Dùng kết quả",
     settingsLabel: "Tốc độ trận đấu trực tiếp",
-    settingsDesc: "Trận đấu diễn ra nhanh thế nào khi bạn xem trực tiếp",
   },
   matchStats: {
     aetFull: "Sau hiệp phụ · {home}–{away} ở phút 90",

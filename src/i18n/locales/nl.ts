@@ -23,8 +23,6 @@ export default {
     speedNormal: "Normaal",
     speedFast: "Snel",
     settingsLabel: "Loting",
-    settingsDesc:
-      "Toon een geanimeerde loting wanneer teams in groepen of het schema worden geloot",
     errors: {
       unassigned: "Alle teams moeten aan een pot zijn toegewezen.",
       duplicate: "Een team staat in meer dan één pot.",
@@ -135,7 +133,6 @@ export default {
     pageOf: "{page}/{total}",
     remove: "Verwijderen",
     simulate: "Simuleren",
-    info: "Info",
     pickColor: "Kleurkiezer openen",
     back: "Terug",
     close: "Sluiten",
@@ -518,7 +515,6 @@ export default {
     tabCommunity: "Community",
     fabLabel: "Market",
     settingsOpenLabel: "Datasets bekijken",
-    settingsIntro: "Download teamlijsten van de community, of deel je eigen.",
     open: "Openen",
     account: "Account",
     title: "Dataset Market",
@@ -607,19 +603,16 @@ export default {
     title: "Instellingen",
     language: {
       label: "Taal",
-      desc: "Weergavetaal voor de hele app",
     },
     appearance: {
       title: "Uiterlijk",
       theme: {
         label: "Thema",
-        desc: "Kleurenschema voor de hele app",
         light: "Licht",
         dark: "Donker",
       },
       primaryColor: {
         label: "Hoofdkleur",
-        desc: "Accentkleur die in de hele app wordt gebruikt",
       },
     },
     tableRules: {
@@ -639,15 +632,12 @@ export default {
         "Standaardinstellingen voor wedstrijden bij het maken van een nieuw toernooi. Je kunt ze per toernooi nog aanpassen.",
       groupStage: {
         label: "Groepsfase",
-        desc: "{single} — één wedstrijd per duo · {double} — thuis & uit, totaalscore",
       },
       knockoutRounds: {
         label: "Knock-outrondes",
-        desc: "{single} — winnaar gaat door · {double} — twee wedstrijden, totaalscore beslist",
       },
       final: {
         label: "Finale",
-        desc: "Kan los van de andere knock-outrondes worden ingesteld",
       },
     },
     newTournament: {
@@ -656,15 +646,12 @@ export default {
         "Vooraf ingevulde waarden in het venster Toernooi maken. Je kunt ze daar altijd wijzigen.",
       knockoutDraw: {
         label: "Knock-outloting",
-        desc: "Hoe teams in een puur knock-outschema worden geplaatst",
       },
       groupDraw: {
         label: "Loting groepsfase",
-        desc: "Hoe teams over de groepen worden verdeeld",
       },
       playoffSeeding: {
         label: "Plaatsing play-offs",
-        desc: "Hoe groepswinnaars en -nummers aan elkaar worden gekoppeld bij de loting van het schema",
       },
       drawLegend: {
         draw: "{random} — door toeval · {seeded} — beste teams gescheiden · {manual} — jij plaatst de teams",
@@ -677,7 +664,6 @@ export default {
       },
       scoring: {
         title: "Standaard puntentelling",
-        desc: "Gebruikt als beginwaarden bij het maken van een groeps- of competitietoernooi",
         winPoints: "Winst",
         drawPoints: "Gelijk",
         lossPoints: "Verlies",
@@ -687,7 +673,6 @@ export default {
       title: "Grafische weergave",
       bracketQuality: {
         label: "Schemakwaliteit",
-        desc: "Hoog — scherpe weergave op elk zoomniveau · Laag — schakelt GPU-versnelling in, kan bij zoomen minder scherp zijn",
         high: "Hoog",
         low: "Laag",
       },
@@ -699,7 +684,6 @@ export default {
       title: "Weergave",
       teamAbbr: {
         label: "Teamafkortingen",
-        desc: "Korte code (bijv. {example}) in schemavakken en krappe lay-outs",
       },
       bracketStyle: {
         label: "Schemastijl",
@@ -710,46 +694,36 @@ export default {
       },
       confetti: {
         label: "Kampioensconfetti",
-        desc: "Confetti in de kleur van de winnaar wanneer een toernooi eindigt",
       },
       sound: {
         label: "Winstgeluid",
-        desc: "Speel een geluid af wanneer een toernooi eindigt",
       },
       bracketHover: {
         label: "Pad in schema markeren",
-        desc: "Wijs een team in het schema aan om zijn pad te markeren en de rest te dimmen",
       },
       bracketConnectorColors: {
         label: "Gekleurde schemalijnen",
-        desc: "Kleur de verbindingslijnen in de kleur van elk team naarmate het doorgaat",
       },
       gradualReveal: {
         label: "Uitslagen geleidelijk tonen",
-        desc: "Toon uitslagen één voor één met een korte pauze in plaats van allemaal tegelijk",
       },
       autoAdvanceFixtureStage: {
         label: "Programma automatisch doorzetten",
-        desc: "Spring na het simuleren van een fase in het tabblad Programma automatisch naar de volgende",
       },
       liveEvents: {
         label: "Live wedstrijdgebeurtenissen",
-        desc: "Kies welke gebeurtenissen in de live tijdlijn verschijnen",
       },
     },
     simulation: {
       redCardImpact: {
         label: "Invloed rode kaart",
-        desc: "Een rode kaart verzwakt het team voor de rest van de wedstrijd en laat een kleine straf na voor de volgende.",
       },
       injuries: {
         label: "Blessures",
-        desc: "Een tik kan een speler een paar wedstrijden aan de kant houden, voor een willekeurige periode.",
       },
       title: "Simulatie",
       homeAdvantage: {
         label: "Thuisvoordeel",
-        desc: "Sterktebonus voor het thuisteam. {zero} = geen voordeel · {default} = standaard · {max} = zeer sterk thuisvoordeel.",
         neutral: "Neutraal",
         slight: "Licht",
         moderate: "Gemiddeld",
@@ -758,7 +732,6 @@ export default {
       },
       surpriseFactor: {
         label: "Verrassingsfactor",
-        desc: "Hoe vaak zwakkere teams sterkere kunnen verrassen. {zero} = sterkte beslist alles · {max} = puur toeval.",
         predictable: "Voorspelbaar",
         pureLuck: "Puur geluk",
         mostlySkill: "Vooral kwaliteit",
@@ -767,23 +740,18 @@ export default {
       },
       formFactor: {
         label: "Vormfactor",
-        desc: "Past de teamsterkte aan op basis van de laatste 5 uitslagen. Een team in een winnende reeks wint tot {plus} sterkte, een team dat blijft verliezen zakt tot {minus}.",
       },
       fatigueFactor: {
         label: "Spelersvermoeidheid",
-        desc: "Spelers raken vermoeid naarmate ze wedstrijden spelen en herstellen daartussen slechts gedeeltelijk. Een vermoeide basiself verzwakt het team, krijgt lagere individuele beoordelingen en wordt minder vaak opgesteld door de AI.",
       },
       moraleFactor: {
         label: "Teammoraal",
-        desc: "De huidige reeks overwinningen of nederlagen van een team beïnvloedt de kracht, los van de recente vorm.",
       },
       injuryFatigueImpact: {
         label: "Vermoeidheid verhoogt blessurerisico",
-        desc: "Een vermoeide speler raakt sneller geblesseerd. Vereist dat Blessures aanstaat.",
       },
       usePlayerPower: {
         label: "Spelerssterkte gebruiken",
-        desc: "Combineer de sterkte van een team met de gemiddelde sterkte van zijn spelers. Uit = alleen de teamsterkte telt.",
       },
     },
     sampleData: {
@@ -814,11 +782,9 @@ export default {
       title: "Gegevensbeheer",
       backup: {
         label: "Back-up",
-        desc: "Sla al je teams en toernooien op in een bestand, of zet ze terug",
       },
       clearAll: {
         label: "Alle gegevens wissen",
-        desc: "Verwijder alle teams en toernooien definitief — kan niet ongedaan worden gemaakt",
         confirmMsg:
           "Weet je zeker dat je alle gegevens wilt wissen? Dit kan niet ongedaan worden gemaakt.",
         confirmLabel: "Alles wissen",
@@ -834,7 +800,6 @@ export default {
     resetSettings: {
       title: "Instellingen resetten",
       label: "Standaardwaarden herstellen",
-      desc: "Zet alle instellingen terug naar hun oorspronkelijke waarden. Teams en toernooien blijven behouden.",
       btn: "Resetten",
     },
     nav: {
@@ -851,7 +816,6 @@ export default {
     aboutBy: "door",
     winter: {
       label: "Wintereffecten",
-      desc: "Vallende sneeuwvlokken en kerstlichtjes op de menubalk, tot 10 januari",
       prompt: "De winter is er! Sneeuw en lichtjes aan laten?",
       keep: "Aan laten",
       turnOff: "Uitzetten",
@@ -1603,17 +1567,14 @@ export default {
       "Voeg je eigen audiobestanden toe, tot {max} MB per stuk. Ze blijven alleen op dit apparaat.",
     addTrack: "Nummer toevoegen",
     manage: "Beheren",
-    manageDesc: "Voeg je eigen nummers toe of verwijder ze",
     invalidType: "Dat is geen audiobestand.",
     tooLarge: "Dat bestand is groter dan {max} MB.",
     saveFailed: "Het nummer kon niet worden opgeslagen.",
     enabled: {
       label: "Muziek afspelen",
-      desc: "Een rustige loop terwijl je speelt. Standaard aan.",
     },
     volume: {
       label: "Volume",
-      desc: "Hoe hard de muziek onder de app klinkt",
       silent: "Stil",
       quiet: "Zacht",
       gentle: "Rustig",
@@ -1621,11 +1582,9 @@ export default {
     },
     track: {
       label: "Nummer",
-      desc: "Wat er speelt terwijl de app open is",
     },
     loop: {
       label: "Eén nummer herhalen",
-      desc: "Uit speelt in plaats daarvan de hele lijst af",
     },
   },
   liveMatch: {
@@ -1645,7 +1604,6 @@ export default {
     speedOption: "{value}x",
     useResult: "Uitslag gebruiken",
     settingsLabel: "Snelheid live wedstrijd",
-    settingsDesc: "Hoe snel een wedstrijd verloopt als je hem live bekijkt",
   },
   matchStats: {
     aetFull: "Na verlenging · {home}–{away} na 90'",

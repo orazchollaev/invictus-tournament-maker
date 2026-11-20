@@ -23,7 +23,6 @@ export default {
     speedNormal: "보통",
     speedFast: "빠르게",
     settingsLabel: "추첨식",
-    settingsDesc: "팀이 조 또는 대진표에 배정될 때 애니메이션 추첨을 표시합니다",
     errors: {
       unassigned: "모든 팀이 조에 배정되어야 합니다.",
       duplicate: "한 팀이 두 개 이상의 조에 있습니다.",
@@ -133,7 +132,6 @@ export default {
     pageOf: "{page}/{total}",
     remove: "제거",
     simulate: "시뮬레이션",
-    info: "정보",
     pickColor: "색상 선택기 열기",
     back: "뒤로",
     close: "닫기",
@@ -516,7 +514,6 @@ export default {
     tabCommunity: "커뮤니티",
     fabLabel: "마켓",
     settingsOpenLabel: "데이터셋 둘러보기",
-    settingsIntro: "커뮤니티가 만든 팀 목록을 다운로드하거나 직접 만든 목록을 공유하세요.",
     open: "열기",
     account: "계정",
     title: "데이터셋 마켓",
@@ -606,19 +603,16 @@ export default {
     title: "설정",
     language: {
       label: "언어",
-      desc: "앱 전체에 표시되는 언어",
     },
     appearance: {
       title: "외관",
       theme: {
         label: "테마",
-        desc: "앱 전체의 색상 구성",
         light: "라이트",
         dark: "다크",
       },
       primaryColor: {
         label: "기본 색상",
-        desc: "앱 전체에서 사용되는 강조 색상",
       },
     },
     tableRules: {
@@ -638,15 +632,12 @@ export default {
         "새 토너먼트를 만들 때 적용되는 기본 경기 설정입니다. 토너먼트별로 재정의할 수 있습니다.",
       groupStage: {
         label: "조별리그",
-        desc: "{single} — 조당 한 경기 · {double} — 홈&어웨이, 합산 점수",
       },
       knockoutRounds: {
         label: "토너먼트 라운드",
-        desc: "{single} — 승자 진출 · {double} — 2경기, 합산 점수로 결정",
       },
       final: {
         label: "결승",
-        desc: "다른 토너먼트 라운드와 별도로 설정할 수 있습니다",
       },
     },
     newTournament: {
@@ -655,15 +646,12 @@ export default {
         "새 토너먼트 만들기 대화상자에 미리 채워지는 값입니다. 언제든지 그곳에서 변경할 수 있습니다.",
       knockoutDraw: {
         label: "토너먼트 추첨",
-        desc: "토너먼트 전용 대진표에 팀을 배치하는 방법",
       },
       groupDraw: {
         label: "조별리그 추첨",
-        desc: "팀을 조에 배정하는 방법",
       },
       playoffSeeding: {
         label: "플레이오프 시드 배정",
-        desc: "조별리그 진출팀이 토너먼트 대진표 추첨 시 매치업되는 방법",
       },
       drawLegend: {
         draw: "{random} — 무작위 · {seeded} — 강팀 분리 · {manual} — 직접 배치",
@@ -676,7 +664,6 @@ export default {
       },
       scoring: {
         title: "기본 승점",
-        desc: "조별리그/리그 토너먼트를 만들 때 시작 값으로 사용됩니다",
         winPoints: "승",
         drawPoints: "무",
         lossPoints: "패",
@@ -686,7 +673,6 @@ export default {
       title: "그래픽",
       bracketQuality: {
         label: "대진표 품질",
-        desc: "높음 — 모든 확대 수준에서 선명하게 렌더링 · 낮음 — GPU 가속 활성화, 확대 시 선명도가 떨어질 수 있음",
         high: "높음",
         low: "낮음",
       },
@@ -698,7 +684,6 @@ export default {
       title: "표시",
       teamAbbr: {
         label: "팀 약어",
-        desc: "대진표 슬롯과 좁은 레이아웃에 표시되는 짧은 코드 (예: {example})",
       },
       bracketStyle: {
         label: "대진표 스타일",
@@ -709,46 +694,36 @@ export default {
       },
       confetti: {
         label: "우승 축하 색종이",
-        desc: "토너먼트가 끝나면 우승팀 색상의 색종이를 터뜨립니다",
       },
       sound: {
         label: "우승 사운드",
-        desc: "토너먼트가 끝나면 소리를 재생합니다",
       },
       bracketHover: {
         label: "대진표 경로 강조",
-        desc: "대진표에서 팀에 마우스를 올리면 해당 경로를 강조하고 나머지는 흐리게 표시합니다",
       },
       bracketConnectorColors: {
         label: "대진표 연결선 색상",
-        desc: "팀이 진출할 때 대진표 연결선을 각 팀의 색상으로 표시합니다",
       },
       gradualReveal: {
         label: "결과 순차 공개",
-        desc: "모든 경기 결과를 한 번에 보여주지 않고 짧은 지연 후 하나씩 표시합니다",
       },
       autoAdvanceFixtureStage: {
         label: "경기 일정 자동 진행",
-        desc: "경기 일정 탭에서 한 단계를 시뮬레이션한 후 자동으로 다음 단계로 이동합니다",
       },
       liveEvents: {
         label: "라이브 경기 이벤트",
-        desc: "라이브 경기 타임라인에 표시할 이벤트 종류를 선택하세요",
       },
     },
     simulation: {
       redCardImpact: {
         label: "레드카드 영향",
-        desc: "퇴장하면 남은 경기 동안 팀이 약해지고 다음 경기에도 약간의 불이익이 남습니다.",
       },
       injuries: {
         label: "부상",
-        desc: "부상을 당하면 선수가 팀의 다음 몇 경기에 무작위 기간 동안 결장할 수 있습니다.",
       },
       title: "시뮬레이션",
       homeAdvantage: {
         label: "홈 어드밴티지",
-        desc: "홈팀에게 주어지는 전력 보너스입니다. {zero} = 어드밴티지 없음 · {default} = 기본값 · {max} = 매우 강한 홈 어드밴티지.",
         neutral: "없음",
         slight: "약간",
         moderate: "보통",
@@ -757,7 +732,6 @@ export default {
       },
       surpriseFactor: {
         label: "이변 요소",
-        desc: "약팀이 강팀을 이길 수 있는 정도입니다. {zero} = 전력이 전적으로 결정 · {max} = 순수 운.",
         predictable: "예측 가능",
         pureLuck: "순수 운",
         mostlySkill: "대체로 실력",
@@ -766,23 +740,18 @@ export default {
       },
       formFactor: {
         label: "폼 요소",
-        desc: "최근 5경기 결과에 따라 팀 전력을 동적으로 조정합니다. 연승 중인 팀은 최대 {plus} 전력을 얻고, 연패 중인 팀은 최대 {minus} 전력을 잃습니다.",
       },
       fatigueFactor: {
         label: "선수 피로도",
-        desc: "선수는 경기를 뛸수록 지치고 경기 사이에 일부만 회복합니다. 지친 선발 11명은 팀을 약하게 만들고, 개인 평점이 낮아지며, AI가 덜 선택합니다.",
       },
       moraleFactor: {
         label: "팀 사기",
-        desc: "팀의 현재 연승 또는 연패가 최근 폼과는 별도로 전력에 약간 영향을 줍니다.",
       },
       injuryFatigueImpact: {
         label: "피로가 부상 위험 증가",
-        desc: "지친 선수는 부상당할 가능성이 더 높습니다. 부상 설정이 켜져 있어야 합니다.",
       },
       usePlayerPower: {
         label: "선수 전력 사용",
-        desc: "팀 전력과 선수단 평균 전력을 혼합합니다. 끄면 팀 고유 전력만 사용됩니다.",
       },
     },
     sampleData: {
@@ -812,11 +781,9 @@ export default {
       title: "데이터 관리",
       backup: {
         label: "백업",
-        desc: "모든 팀과 토너먼트를 파일로 저장하거나 파일에서 복원합니다",
       },
       clearAll: {
         label: "모든 데이터 지우기",
-        desc: "모든 팀과 토너먼트를 영구 삭제합니다 — 되돌릴 수 없습니다",
         confirmMsg: "모든 데이터를 지우시겠습니까? 이 작업은 되돌릴 수 없습니다.",
         confirmLabel: "모두 지우기",
         btn: "모두 지우기",
@@ -829,7 +796,6 @@ export default {
     resetSettings: {
       title: "설정 초기화",
       label: "기본값으로 초기화",
-      desc: "모든 설정을 원래 값으로 복원합니다. 팀과 토너먼트는 영향을 받지 않습니다.",
       btn: "초기화",
     },
     nav: {
@@ -846,7 +812,6 @@ export default {
     aboutBy: "제작",
     winter: {
       label: "겨울 효과",
-      desc: "내리는 눈송이와 메뉴 바의 크리스마스 조명, 1월 10일까지",
       prompt: "겨울이 왔어요! 눈과 조명을 계속 켜 둘까요?",
       keep: "켜 두기",
       turnOff: "끄기",
@@ -1580,17 +1545,14 @@ export default {
     tracksHint: "직접 오디오 파일을 추가하세요, 각 최대 {max}MB. 이 기기에만 저장됩니다.",
     addTrack: "트랙 추가",
     manage: "관리",
-    manageDesc: "직접 트랙을 추가하거나 삭제하기",
     invalidType: "오디오 파일이 아닙니다.",
     tooLarge: "파일이 {max}MB를 초과합니다.",
     saveFailed: "트랙을 저장할 수 없습니다.",
     enabled: {
       label: "음악 재생",
-      desc: "플레이하는 동안 흐르는 조용한 루프. 기본값은 켜짐.",
     },
     volume: {
       label: "음량",
-      desc: "앱 아래에서 음악이 얼마나 크게 들리는지",
       silent: "무음",
       quiet: "조용함",
       gentle: "은은함",
@@ -1598,11 +1560,9 @@ export default {
     },
     track: {
       label: "트랙",
-      desc: "앱이 열려 있는 동안 재생되는 곡",
     },
     loop: {
       label: "한 곡 반복",
-      desc: "끄면 목록 전체를 순서대로 재생합니다",
     },
   },
   liveMatch: {
@@ -1622,7 +1582,6 @@ export default {
     speedOption: "{value}x",
     useResult: "결과 사용",
     settingsLabel: "라이브 경기 속도",
-    settingsDesc: "라이브로 볼 때 경기가 진행되는 속도",
   },
   matchStats: {
     aetFull: "연장 접전 끝 · 90분 {home}–{away}",

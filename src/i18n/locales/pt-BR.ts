@@ -24,8 +24,6 @@ export default {
     speedNormal: "Normal",
     speedFast: "Rápida",
     settingsLabel: "Cerimônia de Sorteio",
-    settingsDesc:
-      "Mostra um sorteio animado quando os times são distribuídos em grupos ou no chaveamento",
     errors: {
       unassigned: "Todos os times precisam estar em algum pote.",
       duplicate: "Um time aparece em mais de um pote.",
@@ -136,7 +134,6 @@ export default {
     pageOf: "{page}/{total}",
     remove: "Remover",
     simulate: "Simular",
-    info: "Info",
     pickColor: "Abrir seletor de cores",
     back: "Voltar",
     close: "Fechar",
@@ -520,7 +517,6 @@ export default {
     tabCommunity: "Comunidade",
     fabLabel: "Market",
     settingsOpenLabel: "Explorar conjuntos",
-    settingsIntro: "Baixe listas de times criadas pela comunidade ou compartilhe as suas.",
     open: "Abrir",
     account: "Conta",
     title: "Market de conjuntos",
@@ -609,19 +605,16 @@ export default {
     title: "Configurações",
     language: {
       label: "Idioma",
-      desc: "Idioma de exibição para todo o aplicativo",
     },
     appearance: {
       title: "Aparência",
       theme: {
         label: "Tema",
-        desc: "Esquema de cores de todo o aplicativo",
         light: "Claro",
         dark: "Escuro",
       },
       primaryColor: {
         label: "Cor Principal",
-        desc: "Cor de destaque usada em todo o aplicativo",
       },
     },
     tableRules: {
@@ -641,15 +634,12 @@ export default {
         "Configurações padrão de jogos aplicadas ao criar um novo torneio. Você ainda pode alterá-las em cada torneio.",
       groupStage: {
         label: "Fase de Grupos",
-        desc: "{single} — um jogo por confronto · {double} — ida e volta, placar agregado",
       },
       knockoutRounds: {
         label: "Fases de Mata-Mata",
-        desc: "{single} — quem vence avança · {double} — confronto de ida e volta, decide o agregado",
       },
       final: {
         label: "Final",
-        desc: "Pode ser configurada separadamente das outras fases de mata-mata",
       },
     },
     newTournament: {
@@ -658,15 +648,12 @@ export default {
         "Valores pré-preenchidos exibidos na janela Criar Torneio. Você pode alterá-los lá a qualquer momento.",
       knockoutDraw: {
         label: "Sorteio do Mata-Mata",
-        desc: "Como os times são posicionados em um chaveamento apenas de mata-mata",
       },
       groupDraw: {
         label: "Sorteio da Fase de Grupos",
-        desc: "Como os times são distribuídos nos grupos",
       },
       playoffSeeding: {
         label: "Cabeças de Chave do Playoff",
-        desc: "Como os classificados dos grupos são combinados quando o chaveamento do mata-mata é sorteado",
       },
       drawLegend: {
         draw: "{random} — por sorte · {seeded} — melhores times separados · {manual} — você posiciona os times",
@@ -679,7 +666,6 @@ export default {
       },
       scoring: {
         title: "Pontuação Padrão",
-        desc: "Usada como valor inicial ao criar um torneio de grupos/pontos corridos",
         winPoints: "Vitória",
         drawPoints: "Empate",
         lossPoints: "Derrota",
@@ -689,7 +675,6 @@ export default {
       title: "Gráficos",
       bracketQuality: {
         label: "Qualidade do Chaveamento",
-        desc: "Alta — renderização nítida em qualquer nível de zoom · Baixa — ativa a aceleração por GPU, pode reduzir a nitidez ao ampliar",
         high: "Alta",
         low: "Baixa",
       },
@@ -701,7 +686,6 @@ export default {
       title: "Exibição",
       teamAbbr: {
         label: "Siglas dos Times",
-        desc: "Código curto (ex.: {example}) exibido nos espaços do chaveamento e em layouts compactos",
       },
       bracketStyle: {
         label: "Estilo do Chaveamento",
@@ -712,46 +696,36 @@ export default {
       },
       confetti: {
         label: "Confetes do Campeão",
-        desc: "Dispara confetes na cor do vencedor quando um torneio termina",
       },
       sound: {
         label: "Som de Vitória",
-        desc: "Toca um som quando um torneio termina",
       },
       bracketHover: {
         label: "Destaque de Caminho no Chaveamento",
-        desc: "Passe o mouse sobre um time no chaveamento para destacar o caminho dele e escurecer os demais",
       },
       bracketConnectorColors: {
         label: "Cores das Linhas do Chaveamento",
-        desc: "Colore as linhas de conexão do chaveamento com a cor de cada time conforme ele avança",
       },
       gradualReveal: {
         label: "Revelação Gradual de Resultados",
-        desc: "Mostra os resultados das partidas um a um com um pequeno atraso em vez de todos de uma vez",
       },
       autoAdvanceFixtureStage: {
         label: "Avanço Automático dos Jogos",
-        desc: "Depois de simular uma fase na aba Jogos, avança automaticamente para a próxima",
       },
       liveEvents: {
         label: "Eventos da Partida ao Vivo",
-        desc: "Escolha quais tipos de evento aparecem na linha do tempo da partida ao vivo",
       },
     },
     simulation: {
       redCardImpact: {
         label: "Impacto do Cartão Vermelho",
-        desc: "Uma expulsão enfraquece o time pelo restante da partida e deixa uma pequena penalidade na próxima.",
       },
       injuries: {
         label: "Lesões",
-        desc: "Uma pancada pode tirar um jogador das próximas partidas do time por um período de tempo aleatório.",
       },
       title: "Simulação",
       homeAdvantage: {
         label: "Vantagem de Jogar em Casa",
-        desc: "Bônus de força dado ao time mandante. {zero} = sem vantagem · {default} = padrão · {max} = vantagem de mandante muito forte.",
         neutral: "Neutra",
         slight: "Leve",
         moderate: "Moderada",
@@ -760,7 +734,6 @@ export default {
       },
       surpriseFactor: {
         label: "Fator Surpresa",
-        desc: "O quanto times mais fracos podem surpreender os mais fortes. {zero} = a força decide tudo · {max} = pura sorte.",
         predictable: "Previsível",
         pureLuck: "Pura sorte",
         mostlySkill: "Principalmente habilidade",
@@ -769,23 +742,18 @@ export default {
       },
       formFactor: {
         label: "Fator de Retrospecto",
-        desc: "Ajusta dinamicamente a força do time com base nos últimos 5 resultados. Um time em sequência de vitórias ganha até {plus} de força, um em sequência de derrotas perde até {minus}.",
       },
       fatigueFactor: {
         label: "Fadiga dos jogadores",
-        desc: "Os jogadores se cansam conforme jogam partidas e só se recuperam parcialmente entre elas. Um time titular cansado enfraquece a equipe, recebe notas individuais piores e é escalado com menos frequência pela IA.",
       },
       moraleFactor: {
         label: "Moral do time",
-        desc: "A sequência atual de vitórias ou derrotas de um time influencia sua força, independentemente da forma recente.",
       },
       injuryFatigueImpact: {
         label: "A fadiga aumenta o risco de lesão",
-        desc: "Um jogador cansado se lesiona com mais facilidade. Requer que as Lesões estejam ativadas.",
       },
       usePlayerPower: {
         label: "Usar Força dos Jogadores",
-        desc: "Combina a força de um time com a força média dos jogadores do elenco. Desativado = usa apenas a força própria do time.",
       },
     },
     sampleData: {
@@ -816,11 +784,9 @@ export default {
       title: "Gerenciamento de Dados",
       backup: {
         label: "Backup",
-        desc: "Salve todos os seus times e torneios em um arquivo, ou restaure a partir de um",
       },
       clearAll: {
         label: "Apagar Todos os Dados",
-        desc: "Exclui permanentemente todos os times e torneios — não pode ser desfeito",
         confirmMsg: "Tem certeza de que deseja apagar todos os dados? Isso não pode ser desfeito.",
         confirmLabel: "Apagar Tudo",
         btn: "Apagar Tudo",
@@ -834,7 +800,6 @@ export default {
     resetSettings: {
       title: "Redefinir Configurações",
       label: "Restaurar Padrões",
-      desc: "Restaura todas as configurações aos valores originais. Times e torneios não são afetados.",
       btn: "Redefinir",
     },
     nav: {
@@ -851,7 +816,6 @@ export default {
     aboutBy: "por",
     winter: {
       label: "Efeitos de inverno",
-      desc: "Flocos de neve caindo e luzes de Natal na barra de menu, até 10 de janeiro",
       prompt: "O inverno chegou! Manter a neve e as luzes?",
       keep: "Manter",
       turnOff: "Desligar",
@@ -1600,17 +1564,14 @@ export default {
       "Adicione seus próprios arquivos de áudio, até {max} MB cada. Eles ficam apenas neste dispositivo.",
     addTrack: "Adicionar faixa",
     manage: "Gerenciar",
-    manageDesc: "Adicione ou remova suas próprias faixas",
     invalidType: "Isso não é um arquivo de áudio.",
     tooLarge: "Esse arquivo é maior que {max} MB.",
     saveFailed: "Não foi possível salvar a faixa.",
     enabled: {
       label: "Tocar música",
-      desc: "Um som de fundo tranquilo enquanto você joga. Ativado por padrão.",
     },
     volume: {
       label: "Volume",
-      desc: "O quão alta a música fica embaixo do aplicativo",
       silent: "Silencioso",
       quiet: "Baixo",
       gentle: "Moderado",
@@ -1618,11 +1579,9 @@ export default {
     },
     track: {
       label: "Faixa",
-      desc: "O que toca enquanto o aplicativo está aberto",
     },
     loop: {
       label: "Repetir uma faixa",
-      desc: "Desativado toca a lista inteira em sequência",
     },
   },
   liveMatch: {
@@ -1642,7 +1601,6 @@ export default {
     speedOption: "{value}x",
     useResult: "Usar resultado",
     settingsLabel: "Velocidade da Partida ao Vivo",
-    settingsDesc: "A velocidade com que uma partida acontece quando você assiste ao vivo",
   },
   matchStats: {
     aetFull: "Após a prorrogação · {home}–{away} aos 90'",

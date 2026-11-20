@@ -23,7 +23,6 @@ export default {
     speedNormal: "Oddiy",
     speedFast: "Tez",
     settingsLabel: "Qur'a marosimi",
-    settingsDesc: "Jamoalar guruhlarga yoki setkaga taqsimlanganda animatsiyali qur'ani ko'rsatish",
     errors: {
       unassigned: "Barcha jamoalar savatga joylashtirilishi kerak.",
       duplicate: "Bitta jamoa bir nechta savatda turibdi.",
@@ -136,7 +135,6 @@ export default {
     pageOf: "{page}/{total}",
     remove: "O'chirish",
     simulate: "Simulyatsiya",
-    info: "Ma'lumot",
     pickColor: "Rang tanlagichni ochish",
     back: "Orqaga",
     close: "Yopish",
@@ -520,8 +518,6 @@ export default {
     tabCommunity: "Hamjamiyat",
     fabLabel: "Bozor",
     settingsOpenLabel: "Ma'lumotlar to'plamlarini ko'rish",
-    settingsIntro:
-      "Hamjamiyat tuzgan jamoa ro'yxatlarini yuklab oling yoki o'zingiznikini ulashing.",
     open: "Ochish",
     account: "Hisob",
     title: "Ma'lumotlar to'plami bozori",
@@ -610,19 +606,16 @@ export default {
     title: "Sozlamalar",
     language: {
       label: "Til",
-      desc: "Butun ilova uchun interfeys tili",
     },
     appearance: {
       title: "Tashqi ko'rinish",
       theme: {
         label: "Mavzu",
-        desc: "Butun ilova uchun rang sxemasi",
         light: "Yorug'",
         dark: "Qorong'i",
       },
       primaryColor: {
         label: "Asosiy rang",
-        desc: "Butun ilovada ishlatiladigan urg'u rangi",
       },
     },
     tableRules: {
@@ -642,15 +635,12 @@ export default {
         "Yangi turnir yaratishda qo'llaniladigan standart o'yin sozlamalari. Ularni har bir turnir uchun alohida o'zgartirish mumkin.",
       groupStage: {
         label: "Guruh bosqichi",
-        desc: "{single} — har juftlikka bitta o'yin · {double} — uy va mehmonda, umumiy hisob",
       },
       knockoutRounds: {
         label: "Pley-off bosqichlari",
-        desc: "{single} — g'olib o'tadi · {double} — ikki o'yinli juftlik, umumiy hisob hal qiladi",
       },
       final: {
         label: "Final",
-        desc: "Boshqa pley-off bosqichlaridan alohida sozlanishi mumkin",
       },
     },
     newTournament: {
@@ -659,15 +649,12 @@ export default {
         "Turnir yaratish oynasida oldindan to'ldirilgan qiymatlar. Ularni u yerda istalgan vaqtda o'zgartiring.",
       knockoutDraw: {
         label: "Pley-off qur'asi",
-        desc: "Jamoalar faqat pley-offdan iborat setkaga qanday joylashtiriladi",
       },
       groupDraw: {
         label: "Guruh bosqichi qur'asi",
-        desc: "Jamoalar guruhlarga qanday taqsimlanadi",
       },
       playoffSeeding: {
         label: "Pley-off saralash",
-        desc: "Pley-off setkasi tuzilganda guruhdan chiqqan jamoalar qanday juftlashadi",
       },
       drawLegend: {
         draw: "{random} — tasodifan · {seeded} — kuchli jamoalar ajratiladi · {manual} — jamoalarni siz joylashtirasiz",
@@ -680,7 +667,6 @@ export default {
       },
       scoring: {
         title: "Standart ochkolar",
-        desc: "Guruh/liga turniri yaratishda boshlang'ich qiymat sifatida ishlatiladi",
         winPoints: "G'alaba",
         drawPoints: "Durang",
         lossPoints: "Mag'lubiyat",
@@ -690,7 +676,6 @@ export default {
       title: "Grafika",
       bracketQuality: {
         label: "Setka sifati",
-        desc: "Yuqori — har qanday kattalashtirishda aniq tasvir · Past — GPU tezlashtirishni yoqadi, kattalashtirishda aniqlik pasayishi mumkin",
         high: "Yuqori",
         low: "Past",
       },
@@ -702,7 +687,6 @@ export default {
       title: "Ko'rinish",
       teamAbbr: {
         label: "Jamoa qisqartmalari",
-        desc: "Setka kataklari va tor joylarda ko'rsatiladigan qisqa kod (masalan, {example})",
       },
       bracketStyle: {
         label: "Setka uslubi",
@@ -713,46 +697,36 @@ export default {
       },
       confetti: {
         label: "Chempion konfettisi",
-        desc: "Turnir tugaganda g'olib rangidagi konfetti otish",
       },
       sound: {
         label: "G'alaba ovozi",
-        desc: "Turnir tugaganda ovoz chalish",
       },
       bracketHover: {
         label: "Setkada yo'lni ajratish",
-        desc: "Setkadagi jamoa ustiga kursorni olib borsangiz, uning yo'li ajratiladi, qolganlari xiralashadi",
       },
       bracketConnectorColors: {
         label: "Setka chiziqlari ranglari",
-        desc: "Jamoa oldinga o'tgani sari setka chiziqlarini uning rangiga bo'yash",
       },
       gradualReveal: {
         label: "Natijalarni asta-sekin ochish",
-        desc: "Natijalarni birdaniga emas, qisqa kechikish bilan birma-bir ko'rsatish",
       },
       autoAdvanceFixtureStage: {
         label: "Taqvimda avtomatik o'tish",
-        desc: "Taqvim bo'limida bosqichni simulyatsiya qilgach, avtomatik ravishda keyingisiga o'tish",
       },
       liveEvents: {
         label: "Jonli o'yin voqealari",
-        desc: "Jonli o'yin lentasida qaysi voqea turlari ko'rinishini tanlang",
       },
     },
     simulation: {
       redCardImpact: {
         label: "Qizil kartochka ta'siri",
-        desc: "Chetlatish jamoani o'yin oxirigacha zaiflashtiradi va keyingi o'yinga ham kichik jarima qoldiradi.",
       },
       injuries: {
         label: "Jarohatlar",
-        desc: "Zarba o'yinchini tasodifiy muddatga jamoasining keyingi bir necha o'yinidan chetlatishi mumkin.",
       },
       title: "Simulyatsiya",
       homeAdvantage: {
         label: "Uy maydoni ustunligi",
-        desc: "Mezbon jamoaga beriladigan qo'shimcha kuch. {zero} = ustunlik yo'q · {default} = standart · {max} = juda kuchli uy ustunligi.",
         neutral: "Neytral",
         slight: "Biroz",
         moderate: "O'rtacha",
@@ -761,7 +735,6 @@ export default {
       },
       surpriseFactor: {
         label: "Kutilmaganlik omili",
-        desc: "Zaif jamoalar kuchlilarni qanchalik ko'p yuta oladi. {zero} = kuch to'liq hal qiladi · {max} = sof omad.",
         predictable: "Oldindan aytsa bo'ladi",
         pureLuck: "Sof omad",
         mostlySkill: "Asosan mahorat",
@@ -770,23 +743,18 @@ export default {
       },
       formFactor: {
         label: "Forma omili",
-        desc: "Jamoa kuchini so'nggi 5 o'yin natijalariga qarab o'zgartiradi. G'alabalar seriyasidagi jamoa {plus} gacha kuch oladi, doimiy yutqazayotgan jamoa {minus} gacha pasayadi.",
       },
       fatigueFactor: {
         label: "O'yinchi charchog'i",
-        desc: "O'yinchilar o'yin o'ynagani sayin charchaydi va o'yinlar orasida faqat qisman tiklanadi. Charchagan asosiy tarkib jamoani zaiflashtiradi, individual bahosi pasayadi va sun'iy intellekt uni kamroq tanlaydi.",
       },
       moraleFactor: {
         label: "Jamoa ruhiyati",
-        desc: "Jamoaning joriy g'alaba yoki mag'lubiyat seriyasi, so'nggi o'yin ko'rsatkichidan alohida, uning kuchiga ta'sir qiladi.",
       },
       injuryFatigueImpact: {
         label: "Charchoq jarohat xavfini oshiradi",
-        desc: "Charchagan o'yinchi ko'proq jarohat oladi. Buning uchun Jarohatlar yoqilgan bo'lishi kerak.",
       },
       usePlayerPower: {
         label: "O'yinchilar kuchidan foydalanish",
-        desc: "Jamoa kuchini tarkibning o'rtacha o'yinchi kuchi bilan birlashtirish. O'ch = faqat jamoaning o'z kuchi ishlatiladi.",
       },
     },
     sampleData: {
@@ -817,11 +785,9 @@ export default {
       title: "Ma'lumotlarni boshqarish",
       backup: {
         label: "Zaxira nusxa",
-        desc: "Barcha jamoa va turnirlarni faylga saqlang yoki fayldan tiklang",
       },
       clearAll: {
         label: "Barcha ma'lumotlarni o'chirish",
-        desc: "Barcha jamoa va turnirlarni butunlay o'chirish — qaytarib bo'lmaydi",
         confirmMsg:
           "Haqiqatan ham barcha ma'lumotlarni o'chirmoqchimisiz? Buni qaytarib bo'lmaydi.",
         confirmLabel: "Hammasini o'chirish",
@@ -837,7 +803,6 @@ export default {
     resetSettings: {
       title: "Sozlamalarni tiklash",
       label: "Standartga qaytarish",
-      desc: "Barcha sozlamalarni boshlang'ich qiymatlariga qaytarish. Jamoa va turnirlarga ta'sir qilmaydi.",
       btn: "Tiklash",
     },
     nav: {
@@ -854,7 +819,6 @@ export default {
     aboutBy: "muallif",
     winter: {
       label: "Qishki effektlar",
-      desc: "Yog'ayotgan qor parchalari va menyu panelida yangi yil chiroqlari, 10-yanvargacha",
       prompt: "Qish keldi! Qor va chiroqlar qolsinmi?",
       keep: "Qolsin",
       turnOff: "O'chirish",
@@ -1599,17 +1563,14 @@ export default {
       "O'z audio fayllaringizni qo'shing, har biri {max} MB gacha. Ular faqat shu qurilmada saqlanadi.",
     addTrack: "Trek qo'shish",
     manage: "Boshqarish",
-    manageDesc: "O'z treklaringizni qo'shing yoki o'chiring",
     invalidType: "Bu audio fayl emas.",
     tooLarge: "Bu fayl {max} MB dan katta.",
     saveFailed: "Trekni saqlab bo'lmadi.",
     enabled: {
       label: "Musiqa chalish",
-      desc: "O'ynayotganingizda sokin takrorlanuvchi kuy. Standart holatda yoqilgan.",
     },
     volume: {
       label: "Ovoz balandligi",
-      desc: "Ilova fonida musiqa qanchalik baland yangraydi",
       silent: "Ovozsiz",
       quiet: "Past",
       gentle: "Mayin",
@@ -1617,11 +1578,9 @@ export default {
     },
     track: {
       label: "Trek",
-      desc: "Ilova ochiq paytda nima chalinadi",
     },
     loop: {
       label: "Bitta trekni takrorlash",
-      desc: "O'chirilganda butun ro'yxat navbatma-navbat chalinadi",
     },
   },
   liveMatch: {
@@ -1641,7 +1600,6 @@ export default {
     speedOption: "{value}x",
     useResult: "Natijadan foydalanish",
     settingsLabel: "Jonli o'yin tezligi",
-    settingsDesc: "Jonli tomosha qilganda o'yin qanchalik tez o'tadi",
   },
   matchStats: {
     aetFull: "Qo'shimcha vaqtdan so'ng · 90' da {home}–{away}",

@@ -40,7 +40,6 @@
     speedNormal: "Normal",
     speedFast: "Fast",
     settingsLabel: "Draw Ceremony",
-    settingsDesc: "Show an animated draw when teams are drawn into groups or the bracket",
     errors: {
       unassigned: "All teams must be assigned to a pot.",
       duplicate: "A team appears in more than one pot.",
@@ -150,7 +149,6 @@
     pageOf: "{page}/{total}",
     remove: "Remove",
     simulate: "Simulate",
-    info: "Info",
     pickColor: "Open color picker",
     back: "Back",
     close: "Close",
@@ -533,7 +531,6 @@
     tabCommunity: "Community",
     fabLabel: "Market",
     settingsOpenLabel: "Browse datasets",
-    settingsIntro: "Download team lists made by the community, or share your own.",
     open: "Open",
     account: "Account",
     title: "Dataset Market",
@@ -613,19 +610,16 @@
     title: "Settings",
     language: {
       label: "Language",
-      desc: "Display language for the entire app",
     },
     appearance: {
       title: "Appearance",
       theme: {
         label: "Theme",
-        desc: "Color scheme for the entire app",
         light: "Light",
         dark: "Dark",
       },
       primaryColor: {
         label: "Primary Color",
-        desc: "Accent color used across the whole app",
       },
     },
     tableRules: {
@@ -645,15 +639,12 @@
         "Default leg settings applied when creating a new tournament. You can still override these per tournament.",
       groupStage: {
         label: "Group Stage",
-        desc: "{single} — one match per pair · {double} — home & away, aggregate score",
       },
       knockoutRounds: {
         label: "Knockout Rounds",
-        desc: "{single} — winner advances · {double} — 2-legged tie, aggregate decides",
       },
       final: {
         label: "Final",
-        desc: "Can be set separately from other knockout rounds",
       },
     },
     newTournament: {
@@ -661,15 +652,12 @@
       intro: "Pre-filled values shown in the Create Tournament dialog. Change them there any time.",
       knockoutDraw: {
         label: "Knockout Draw",
-        desc: "How teams are placed into a Knockout-only bracket",
       },
       groupDraw: {
         label: "Group Stage Draw",
-        desc: "How teams are distributed into groups",
       },
       playoffSeeding: {
         label: "Playoff Seeding",
-        desc: "How group qualifiers are matched up when the knockout bracket is drawn",
       },
       drawLegend: {
         draw: "{random} — by chance · {seeded} — best teams separated · {manual} — you place teams",
@@ -682,7 +670,6 @@
       },
       scoring: {
         title: "Default Scoring",
-        desc: "Used as starting values when creating a group/league tournament",
         winPoints: "Win",
         drawPoints: "Draw",
         lossPoints: "Loss",
@@ -692,7 +679,6 @@
       title: "Graphics",
       bracketQuality: {
         label: "Bracket Quality",
-        desc: "High — sharp rendering at all zoom levels · Low — enables GPU acceleration, may reduce sharpness when zooming",
         high: "High",
         low: "Low",
       },
@@ -704,7 +690,6 @@
       title: "Display",
       teamAbbr: {
         label: "Team Abbreviations",
-        desc: "Short code (e.g. {example}) shown in bracket slots and tight layouts",
       },
       bracketStyle: {
         label: "Bracket Style",
@@ -715,46 +700,36 @@
       },
       confetti: {
         label: "Champion Confetti",
-        desc: "Fire confetti in the winner's color when a tournament ends",
       },
       sound: {
         label: "Winning Sound",
-        desc: "Play a sound when a tournament ends",
       },
       bracketHover: {
         label: "Bracket Path Highlight",
-        desc: "Hover a team in the bracket to highlight their path and dim all others",
       },
       bracketConnectorColors: {
         label: "Bracket Connector Colors",
-        desc: "Color the bracket connector lines with each team's color as they advance",
       },
       gradualReveal: {
         label: "Gradual Result Reveal",
-        desc: "Show match results one by one with a short delay instead of all at once",
       },
       autoAdvanceFixtureStage: {
         label: "Auto-Advance Fixtures",
-        desc: "After simulating a stage in the Fixtures tab, jump to the next one automatically",
       },
       liveEvents: {
         label: "Live Match Events",
-        desc: "Choose which event types appear in the live match timeline",
       },
     },
     simulation: {
       redCardImpact: {
         label: "Red Card Impact",
-        desc: "A sending-off weakens the team for the rest of the match, and leaves a small penalty on its next one.",
       },
       injuries: {
         label: "Injuries",
-        desc: "A knock can rule a player out of his team's next few matches, for a random length of time.",
       },
       title: "Simulation",
       homeAdvantage: {
         label: "Home Advantage",
-        desc: "Power bonus given to the home team. {zero} = no advantage · {default} = default · {max} = very strong home edge.",
         neutral: "Neutral",
         slight: "Slight",
         moderate: "Moderate",
@@ -763,7 +738,6 @@
       },
       surpriseFactor: {
         label: "Surprise Factor",
-        desc: "How much weaker teams can upset stronger ones. {zero} = power fully decides · {max} = pure chance.",
         predictable: "Predictable",
         pureLuck: "Pure luck",
         mostlySkill: "Mostly skill",
@@ -772,23 +746,18 @@
       },
       formFactor: {
         label: "Form Factor",
-        desc: "Dynamically adjusts team strength based on last 5 match results. A team on a winning streak gains up to {plus} power, a team losing consistently drops up to {minus}.",
       },
       fatigueFactor: {
         label: "Player Fatigue",
-        desc: "Players tire as they play matches and only partly recover between them. A tired starting XI weakens its team, rates worse individually, and is picked less often by the AI.",
       },
       moraleFactor: {
         label: "Team Morale",
-        desc: "A team's own current win or loss streak nudges its power, separately from its recent form.",
       },
       injuryFatigueImpact: {
         label: "Fatigue Raises Injury Risk",
-        desc: "A tired player is more likely to pick up an injury. Requires Injuries to be on.",
       },
       usePlayerPower: {
         label: "Use Player Power",
-        desc: "Blend a team's power with its squad's average player power. Off = only the team's own power is used.",
       },
     },
     sampleData: {
@@ -818,11 +787,9 @@
       title: "Data Management",
       backup: {
         label: "Backup",
-        desc: "Save all your teams and tournaments to a file, or restore from one",
       },
       clearAll: {
         label: "Clear All Data",
-        desc: "Permanently delete all teams and tournaments — cannot be undone",
         confirmMsg: "Are you sure you want to clear all data? This cannot be undone.",
         confirmLabel: "Clear All",
         btn: "Clear All",
@@ -836,7 +803,6 @@
     resetSettings: {
       title: "Reset Settings",
       label: "Reset to Defaults",
-      desc: "Restore all settings to their original values. Teams and tournaments are not affected.",
       btn: "Reset",
     },
     nav: {
@@ -853,7 +819,6 @@
     aboutBy: "by",
     winter: {
       label: "Winter effects",
-      desc: "Falling snowflakes and Christmas lights on the menu bar, until 10 January",
       prompt: "Winter is here! Keep the snow and lights on?",
       keep: "Keep on",
       turnOff: "Turn off",
@@ -1596,17 +1561,14 @@
     tracksHint: "Add your own audio files, up to {max} MB each. They are kept on this device only.",
     addTrack: "Add track",
     manage: "Manage",
-    manageDesc: "Add or remove your own tracks",
     invalidType: "That is not an audio file.",
     tooLarge: "That file is larger than {max} MB.",
     saveFailed: "The track could not be saved.",
     enabled: {
       label: "Play music",
-      desc: "A quiet loop while you play. On by default.",
     },
     volume: {
       label: "Volume",
-      desc: "How loud the music sits under the app",
       silent: "Silent",
       quiet: "Quiet",
       gentle: "Gentle",
@@ -1614,11 +1576,9 @@
     },
     track: {
       label: "Track",
-      desc: "What plays while the app is open",
     },
     loop: {
       label: "Repeat one track",
-      desc: "Off plays through everything in the list instead",
     },
   },
   liveMatch: {
@@ -1638,7 +1598,6 @@
     speedOption: "{value}x",
     useResult: "Use result",
     settingsLabel: "Live Match Speed",
-    settingsDesc: "How fast a match plays out when you watch it live",
   },
   matchStats: {
     aetFull: "After extra time · {home}–{away} at 90'",

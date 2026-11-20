@@ -24,7 +24,6 @@ export default {
     speedNormal: "Normal",
     speedFast: "Cepat",
     settingsLabel: "Upacara Undian",
-    settingsDesc: "Tampilkan animasi undian saat tim diundi ke dalam grup atau braket",
     errors: {
       unassigned: "Semua tim harus dimasukkan ke dalam pot.",
       duplicate: "Satu tim muncul di lebih dari satu pot.",
@@ -135,7 +134,6 @@ export default {
     pageOf: "{page}/{total}",
     remove: "Hapus",
     simulate: "Simulasikan",
-    info: "Info",
     pickColor: "Buka pemilih warna",
     back: "Kembali",
     close: "Tutup",
@@ -518,7 +516,6 @@ export default {
     tabCommunity: "Komunitas",
     fabLabel: "Market",
     settingsOpenLabel: "Jelajahi dataset",
-    settingsIntro: "Unduh daftar tim buatan komunitas, atau bagikan milik Anda.",
     open: "Buka",
     account: "Akun",
     title: "Market Dataset",
@@ -608,19 +605,16 @@ export default {
     title: "Pengaturan",
     language: {
       label: "Bahasa",
-      desc: "Bahasa tampilan untuk seluruh aplikasi",
     },
     appearance: {
       title: "Tampilan",
       theme: {
         label: "Tema",
-        desc: "Skema warna untuk seluruh aplikasi",
         light: "Terang",
         dark: "Gelap",
       },
       primaryColor: {
         label: "Warna Utama",
-        desc: "Warna aksen untuk seluruh aplikasi",
       },
     },
     tableRules: {
@@ -640,15 +634,12 @@ export default {
         "Pengaturan leg bawaan yang diterapkan saat membuat turnamen baru. Anda masih dapat mengubahnya untuk setiap turnamen.",
       groupStage: {
         label: "Fase Grup",
-        desc: "{single} — satu pertandingan per pasangan · {double} — kandang & tandang, skor agregat",
       },
       knockoutRounds: {
         label: "Babak Sistem Gugur",
-        desc: "{single} — pemenang lolos · {double} — 2 leg, diputuskan agregat",
       },
       final: {
         label: "Final",
-        desc: "Bisa diatur berbeda dari babak sistem gugur lainnya",
       },
     },
     newTournament: {
@@ -657,15 +648,12 @@ export default {
         "Nilai yang telah diisi sebelumnya pada dialog Buat Turnamen. Anda bisa mengubahnya di sana kapan saja.",
       knockoutDraw: {
         label: "Undian Sistem Gugur",
-        desc: "Bagaimana tim ditempatkan dalam braket khusus Sistem Gugur",
       },
       groupDraw: {
         label: "Undian Fase Grup",
-        desc: "Bagaimana tim didistribusikan ke dalam grup",
       },
       playoffSeeding: {
         label: "Penempatan Unggulan Playoff",
-        desc: "Bagaimana tim yang lolos grup dipasangkan saat braket sistem gugur diundi",
       },
       drawLegend: {
         draw: "{random} — secara kebetulan · {seeded} — tim terbaik dipisahkan · {manual} — Anda menempatkan tim",
@@ -678,7 +666,6 @@ export default {
       },
       scoring: {
         title: "Penilaian Bawaan",
-        desc: "Digunakan sebagai nilai awal saat membuat turnamen grup/liga",
         winPoints: "Menang",
         drawPoints: "Seri",
         lossPoints: "Kalah",
@@ -688,7 +675,6 @@ export default {
       title: "Grafis",
       bracketQuality: {
         label: "Kualitas Braket",
-        desc: "Tinggi — rendering tajam pada semua tingkat zoom · Rendah — mengaktifkan akselerasi GPU, mungkin mengurangi ketajaman saat zoom",
         high: "Tinggi",
         low: "Rendah",
       },
@@ -700,7 +686,6 @@ export default {
       title: "Tampilan",
       teamAbbr: {
         label: "Singkatan Tim",
-        desc: "Kode pendek (misal {example}) ditampilkan di slot braket dan tata letak sempit",
       },
       bracketStyle: {
         label: "Gaya Braket",
@@ -711,46 +696,36 @@ export default {
       },
       confetti: {
         label: "Konfeti Juara",
-        desc: "Tembakkan konfeti dengan warna pemenang saat turnamen berakhir",
       },
       sound: {
         label: "Suara Kemenangan",
-        desc: "Putar suara saat turnamen berakhir",
       },
       bracketHover: {
         label: "Sorotan Jalur Braket",
-        desc: "Arahkan kursor pada tim di braket untuk menyorot jalur mereka dan meredupkan yang lain",
       },
       bracketConnectorColors: {
         label: "Warna Garis Braket",
-        desc: "Warnai garis penghubung braket dengan warna masing-masing tim saat mereka maju",
       },
       gradualReveal: {
         label: "Pengungkapan Hasil Bertahap",
-        desc: "Tampilkan hasil pertandingan satu per satu dengan jeda singkat alih-alih semuanya sekaligus",
       },
       autoAdvanceFixtureStage: {
         label: "Lanjut Otomatis ke Jadwal Berikutnya",
-        desc: "Setelah mensimulasikan satu tahap di tab Jadwal, otomatis lanjut ke tahap berikutnya",
       },
       liveEvents: {
         label: "Kejadian Pertandingan Langsung",
-        desc: "Pilih jenis kejadian yang muncul di linimasa pertandingan langsung",
       },
     },
     simulation: {
       redCardImpact: {
         label: "Dampak Kartu Merah",
-        desc: "Kartu merah melemahkan tim untuk sisa pertandingan dan menyisakan penalti kecil di laga berikutnya.",
       },
       injuries: {
         label: "Cedera",
-        desc: "Cedera bisa membuat pemain absen di beberapa laga berikutnya timnya, dengan durasi acak.",
       },
       title: "Simulasi",
       homeAdvantage: {
         label: "Keuntungan Kandang",
-        desc: "Bonus kekuatan diberikan kepada tim kandang. {zero} = tidak ada keuntungan · {default} = bawaan · {max} = keunggulan kandang yang sangat kuat.",
         neutral: "Netral",
         slight: "Sedikit",
         moderate: "Sedang",
@@ -759,7 +734,6 @@ export default {
       },
       surpriseFactor: {
         label: "Faktor Kejutan",
-        desc: "Seberapa banyak tim yang lebih lemah bisa mengalahkan yang lebih kuat. {zero} = kekuatan yang sepenuhnya menentukan · {max} = murni keberuntungan.",
         predictable: "Dapat diprediksi",
         pureLuck: "Keberuntungan murni",
         mostlySkill: "Didominasi keahlian",
@@ -768,23 +742,18 @@ export default {
       },
       formFactor: {
         label: "Faktor Performa",
-        desc: "Secara dinamis menyesuaikan kekuatan tim berdasarkan 5 hasil pertandingan terakhir. Tim dengan rentetan kemenangan mendapat tambahan kekuatan hingga {plus}, tim yang terus kalah turun hingga {minus}.",
       },
       fatigueFactor: {
         label: "Kelelahan Pemain",
-        desc: "Pemain lelah saat bertanding dan hanya pulih sebagian di antara pertandingan. Starting XI yang lelah melemahkan timnya, mendapat rating individu lebih rendah, dan lebih jarang dipilih oleh AI.",
       },
       moraleFactor: {
         label: "Moral Tim",
-        desc: "Rentetan menang atau kalah tim saat ini sedikit memengaruhi kekuatannya, terpisah dari performa terkininya.",
       },
       injuryFatigueImpact: {
         label: "Kelelahan Menambah Risiko Cedera",
-        desc: "Pemain yang lelah lebih mungkin cedera. Memerlukan Cedera aktif.",
       },
       usePlayerPower: {
         label: "Gunakan Kekuatan Pemain",
-        desc: "Menggabungkan kekuatan tim dengan rata-rata kekuatan pemain skuadnya. Nonaktif = hanya kekuatan tim itu sendiri yang digunakan.",
       },
     },
     sampleData: {
@@ -815,11 +784,9 @@ export default {
       title: "Manajemen Data",
       backup: {
         label: "Cadangan",
-        desc: "Simpan semua tim dan turnamen Anda ke sebuah file, atau pulihkan dari file tersebut",
       },
       clearAll: {
         label: "Hapus Semua Data",
-        desc: "Hapus secara permanen semua tim dan turnamen — tidak bisa diurungkan",
         confirmMsg: "Apakah Anda yakin ingin menghapus semua data? Ini tidak dapat diurungkan.",
         confirmLabel: "Hapus Semua",
         btn: "Hapus Semua",
@@ -833,7 +800,6 @@ export default {
     resetSettings: {
       title: "Atur Ulang Pengaturan",
       label: "Kembalikan ke Bawaan",
-      desc: "Kembalikan semua pengaturan ke nilai aslinya. Tim dan turnamen tidak akan terpengaruh.",
       btn: "Atur Ulang",
     },
     nav: {
@@ -850,7 +816,6 @@ export default {
     aboutBy: "oleh",
     winter: {
       label: "Efek musim dingin",
-      desc: "Kepingan salju turun dan lampu Natal di bilah menu, hingga 10 Januari",
       prompt: "Musim dingin tiba! Biarkan salju dan lampunya menyala?",
       keep: "Biarkan",
       turnOff: "Matikan",
@@ -1593,17 +1558,14 @@ export default {
       "Tambahkan file audiomu sendiri, masing-masing hingga {max} MB. Hanya disimpan di perangkat ini.",
     addTrack: "Tambah trek",
     manage: "Kelola",
-    manageDesc: "Tambah atau hapus trekmu sendiri",
     invalidType: "Itu bukan file audio.",
     tooLarge: "File itu lebih besar dari {max} MB.",
     saveFailed: "Trek tidak dapat disimpan.",
     enabled: {
       label: "Putar musik",
-      desc: "Loop tenang saat kamu bermain. Aktif secara default.",
     },
     volume: {
       label: "Volume",
-      desc: "Seberapa keras musik terdengar di bawah aplikasi",
       silent: "Diam",
       quiet: "Pelan",
       gentle: "Lembut",
@@ -1611,11 +1573,9 @@ export default {
     },
     track: {
       label: "Trek",
-      desc: "Yang diputar selama aplikasi terbuka",
     },
     loop: {
       label: "Ulangi satu trek",
-      desc: "Nonaktif akan memutar seluruh daftar secara berurutan",
     },
   },
   liveMatch: {
@@ -1635,7 +1595,6 @@ export default {
     speedOption: "{value}x",
     useResult: "Pakai hasil",
     settingsLabel: "Kecepatan Pertandingan Langsung",
-    settingsDesc: "Seberapa cepat pertandingan berjalan saat ditonton langsung",
   },
   matchStats: {
     aetFull: "Setelah perpanjangan waktu · {home}–{away} di menit 90",

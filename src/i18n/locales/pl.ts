@@ -23,7 +23,6 @@ export default {
     speedNormal: "Normalna",
     speedFast: "Szybka",
     settingsLabel: "Ceremonia losowania",
-    settingsDesc: "Pokaż animowane losowanie, gdy drużyny są losowane do grup lub drabinki",
     errors: {
       unassigned: "Wszystkie drużyny muszą być przypisane do koszyka.",
       duplicate: "Drużyna pojawia się w więcej niż jednym koszyku.",
@@ -133,7 +132,6 @@ export default {
     pageOf: "{page}/{total}",
     remove: "Usuń",
     simulate: "Symuluj",
-    info: "Informacja",
     pickColor: "Otwórz próbnik kolorów",
     back: "Wstecz",
     close: "Zamknij",
@@ -517,7 +515,6 @@ export default {
     tabCommunity: "Społeczność",
     fabLabel: "Market",
     settingsOpenLabel: "Przeglądaj zestawy danych",
-    settingsIntro: "Pobieraj listy drużyn stworzone przez społeczność lub udostępniaj własne.",
     open: "Otwórz",
     account: "Konto",
     title: "Market zestawów danych",
@@ -607,19 +604,16 @@ export default {
     title: "Ustawienia",
     language: {
       label: "Język",
-      desc: "Język wyświetlania dla całej aplikacji",
     },
     appearance: {
       title: "Wygląd",
       theme: {
         label: "Motyw",
-        desc: "Schemat kolorów dla całej aplikacji",
         light: "Jasny",
         dark: "Ciemny",
       },
       primaryColor: {
         label: "Kolor podstawowy",
-        desc: "Kolor akcentu używany w całej aplikacji",
       },
     },
     tableRules: {
@@ -639,15 +633,12 @@ export default {
         "Domyślne ustawienia rund stosowane przy tworzeniu nowego turnieju. Możesz je nadal zmienić dla każdego turnieju osobno.",
       groupStage: {
         label: "Faza grupowa",
-        desc: "{single} — jeden mecz na parę · {double} — dom i wyjazd, wynik łączny",
       },
       knockoutRounds: {
         label: "Rundy pucharowe",
-        desc: "{single} — zwycięzca awansuje · {double} — dwumecz, decyduje wynik łączny",
       },
       final: {
         label: "Finał",
-        desc: "Można ustawić inaczej niż pozostałe rundy pucharowe",
       },
     },
     newTournament: {
@@ -656,15 +647,12 @@ export default {
         "Wartości wstępnie wypełnione w oknie tworzenia turnieju. Możesz je tam zmienić w dowolnym momencie.",
       knockoutDraw: {
         label: "Losowanie pucharowe",
-        desc: "Sposób rozmieszczania drużyn w drabince wyłącznie pucharowej",
       },
       groupDraw: {
         label: "Losowanie fazy grupowej",
-        desc: "Sposób rozdzielania drużyn do grup",
       },
       playoffSeeding: {
         label: "Rozstawienie play-off",
-        desc: "Sposób parowania drużyn z grup podczas losowania drabinki pucharowej",
       },
       drawLegend: {
         draw: "{random} — losowo · {seeded} — najlepsze drużyny rozdzielone · {manual} — ustawiasz drużyny sam",
@@ -677,7 +665,6 @@ export default {
       },
       scoring: {
         title: "Domyślna punktacja",
-        desc: "Używana jako wartości początkowe przy tworzeniu turnieju grupowego/ligowego",
         winPoints: "Zwycięstwo",
         drawPoints: "Remis",
         lossPoints: "Porażka",
@@ -687,7 +674,6 @@ export default {
       title: "Grafika",
       bracketQuality: {
         label: "Jakość drabinki",
-        desc: "Wysoka — ostre renderowanie na każdym poziomie powiększenia · Niska — włącza akcelerację GPU, może obniżyć ostrość przy powiększaniu",
         high: "Wysoka",
         low: "Niska",
       },
@@ -699,7 +685,6 @@ export default {
       title: "Wyświetlanie",
       teamAbbr: {
         label: "Skróty drużyn",
-        desc: "Krótki kod (np. {example}) wyświetlany w polach drabinki i w wąskich układach",
       },
       bracketStyle: {
         label: "Styl drabinki",
@@ -710,46 +695,36 @@ export default {
       },
       confetti: {
         label: "Konfetti mistrza",
-        desc: "Wystrzel konfetti w kolorze zwycięzcy po zakończeniu turnieju",
       },
       sound: {
         label: "Dźwięk zwycięstwa",
-        desc: "Odtwórz dźwięk po zakończeniu turnieju",
       },
       bracketHover: {
         label: "Podświetlenie ścieżki w drabince",
-        desc: "Najedź na drużynę w drabince, aby podświetlić jej ścieżkę i przyciemnić pozostałe",
       },
       bracketConnectorColors: {
         label: "Kolory łączników drabinki",
-        desc: "Koloruj linie łączące w drabince kolorem drużyny w miarę jej awansu",
       },
       gradualReveal: {
         label: "Stopniowe ujawnianie wyników",
-        desc: "Pokazuj wyniki meczów pojedynczo z krótkim opóźnieniem zamiast wszystkich naraz",
       },
       autoAdvanceFixtureStage: {
         label: "Automatyczne przechodzenie terminarza",
-        desc: "Po symulacji etapu w zakładce Terminarz automatycznie przejdź do następnego",
       },
       liveEvents: {
         label: "Zdarzenia meczu na żywo",
-        desc: "Wybierz, które typy zdarzeń pojawiają się na osi czasu meczu na żywo",
       },
     },
     simulation: {
       redCardImpact: {
         label: "Wpływ czerwonej kartki",
-        desc: "Wykluczenie osłabia drużynę do końca meczu i zostawia niewielką karę w następnym.",
       },
       injuries: {
         label: "Kontuzje",
-        desc: "Kontuzja może wykluczyć zawodnika z kilku najbliższych meczów drużyny, na losowy czas.",
       },
       title: "Symulacja",
       homeAdvantage: {
         label: "Przewaga własnego boiska",
-        desc: "Bonus siły dla drużyny gospodarzy. {zero} = brak przewagi · {default} = domyślnie · {max} = bardzo silna przewaga własnego boiska.",
         neutral: "Neutralnie",
         slight: "Niewielka",
         moderate: "Umiarkowana",
@@ -758,7 +733,6 @@ export default {
       },
       surpriseFactor: {
         label: "Czynnik niespodzianki",
-        desc: "Jak bardzo słabsze drużyny mogą zaskoczyć silniejsze. {zero} = o wszystkim decyduje siła · {max} = czysty przypadek.",
         predictable: "Przewidywalny",
         pureLuck: "Czysty przypadek",
         mostlySkill: "Głównie umiejętności",
@@ -767,23 +741,18 @@ export default {
       },
       formFactor: {
         label: "Czynnik formy",
-        desc: "Dynamicznie dostosowuje siłę drużyny na podstawie wyników ostatnich 5 meczów. Drużyna na fali zwycięstw zyskuje do {plus} siły, drużyna przegrywająca konsekwentnie traci do {minus}.",
       },
       fatigueFactor: {
         label: "Zmęczenie zawodników",
-        desc: "Zawodnicy męczą się w kolejnych meczach i tylko częściowo regenerują się między nimi. Zmęczona wyjściowa jedenastka osłabia drużynę, zawodnicy dostają gorsze oceny i są rzadziej wybierani przez AI.",
       },
       moraleFactor: {
         label: "Morale drużyny",
-        desc: "Aktualna seria zwycięstw lub porażek drużyny lekko wpływa na jej siłę, niezależnie od ostatniej formy.",
       },
       injuryFatigueImpact: {
         label: "Zmęczenie zwiększa ryzyko kontuzji",
-        desc: "Zmęczony zawodnik łatwiej doznaje kontuzji. Wymaga włączonych Kontuzji.",
       },
       usePlayerPower: {
         label: "Użyj siły zawodników",
-        desc: "Łączy siłę drużyny ze średnią siłą zawodników jej składu. Wyłączone = liczy się tylko własna siła drużyny.",
       },
     },
     sampleData: {
@@ -814,11 +783,9 @@ export default {
       title: "Zarządzanie danymi",
       backup: {
         label: "Kopia zapasowa",
-        desc: "Zapisz wszystkie drużyny i turnieje do pliku lub przywróć je z pliku",
       },
       clearAll: {
         label: "Wyczyść wszystkie dane",
-        desc: "Trwale usuwa wszystkie drużyny i turnieje — nie można cofnąć",
         confirmMsg: "Czy na pewno chcesz wyczyścić wszystkie dane? Nie można tego cofnąć.",
         confirmLabel: "Wyczyść wszystko",
         btn: "Wyczyść wszystko",
@@ -833,7 +800,6 @@ export default {
     resetSettings: {
       title: "Resetuj ustawienia",
       label: "Przywróć domyślne",
-      desc: "Przywraca wszystkie ustawienia do wartości pierwotnych. Nie wpływa na drużyny i turnieje.",
       btn: "Resetuj",
     },
     nav: {
@@ -850,7 +816,6 @@ export default {
     aboutBy: "autor",
     winter: {
       label: "Efekty zimowe",
-      desc: "Padające płatki śniegu i lampki choinkowe na pasku menu, do 10 stycznia",
       prompt: "Nadeszła zima! Zostawić śnieg i światełka?",
       keep: "Zostaw",
       turnOff: "Wyłącz",
@@ -1592,17 +1557,14 @@ export default {
       "Dodaj własne pliki audio, każdy do {max} MB. Są przechowywane tylko na tym urządzeniu.",
     addTrack: "Dodaj utwór",
     manage: "Zarządzaj",
-    manageDesc: "Dodawaj lub usuwaj własne utwory",
     invalidType: "To nie jest plik audio.",
     tooLarge: "Ten plik przekracza {max} MB.",
     saveFailed: "Nie udało się zapisać utworu.",
     enabled: {
       label: "Odtwarzaj muzykę",
-      desc: "Spokojna pętla w tle podczas gry. Domyślnie włączona.",
     },
     volume: {
       label: "Głośność",
-      desc: "Jak głośno muzyka gra pod aplikacją",
       silent: "Cisza",
       quiet: "Cicho",
       gentle: "Łagodnie",
@@ -1610,11 +1572,9 @@ export default {
     },
     track: {
       label: "Utwór",
-      desc: "Co gra, gdy aplikacja jest otwarta",
     },
     loop: {
       label: "Powtarzaj jeden utwór",
-      desc: "Wyłączone odtwarza całą listę po kolei",
     },
   },
   liveMatch: {
@@ -1634,7 +1594,6 @@ export default {
     speedOption: "{value}x",
     useResult: "Użyj wyniku",
     settingsLabel: "Szybkość meczu na żywo",
-    settingsDesc: "Jak szybko toczy się mecz, gdy oglądasz go na żywo",
   },
   matchStats: {
     aetFull: "Po dogrywce · {home}–{away} po 90 minutach",
