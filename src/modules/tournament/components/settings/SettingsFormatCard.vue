@@ -10,7 +10,7 @@ import { useI18n } from "vue-i18n"
 import { House, LayoutGrid, List, Shuffle, Trophy } from "@lucide/vue"
 import { AppCard, AppChip, AppConfigButton, AppIcon } from "@/components/ui"
 import { MAX_TIER_COUNT } from "@/constants"
-import { entryPhases } from "@/engine"
+import { entryPhases, maxPromotionCountFor } from "@/engine"
 import type { Tournament } from "@/modules/tournament/types"
 import type { TournamentSettingsDraft } from "@/modules/tournament/composables/useTournamentSettingsDraft"
 import { useSettingsFormatConfig } from "@/modules/tournament/composables/useSettingsFormatConfig"
@@ -65,9 +65,11 @@ const formatName = computed(() => {
 
 const totalTeams = computed(() => props.tournament.teamIds.length)
 const maxTierCount = computed(() => Math.min(MAX_TIER_COUNT, Math.floor(totalTeams.value / 2)))
-const maxPromotionCount = computed(() =>
-  Math.max(1, Math.floor(totalTeams.value / props.draft.tierCount.value) - 1)
-)
+const maxPromotionCount = computed(() => {
+  const tiers = props.draft.tierCount.value
+  const sizes = Array.from({ length: tiers }, () => Math.floor(totalTeams.value / tiers))
+  return Math.max(1, maxPromotionCountFor(sizes, props.draft.promotionPlayoffSize.value))
+})
 /** Room for a play-off between direct promotion and the division's own drop zone. */
 const maxPromotionPlayoffSize = computed(() =>
   Math.max(

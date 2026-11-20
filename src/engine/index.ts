@@ -319,6 +319,7 @@ export {
   PROMOTION_PLAYOFF_SIZES,
   promotionPlayoffRange,
   relegationCountFor,
+  maxPromotionCountFor,
   directPromotionCountFor,
   promotionPlayoffOf,
   syncPromotionPlayoffs,

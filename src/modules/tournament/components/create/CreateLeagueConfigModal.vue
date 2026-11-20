@@ -12,6 +12,7 @@ import {
 } from "@/modules/tournament/components/config"
 import { TeamBadge } from "@/modules/teams/components"
 import { MAX_TIER_COUNT } from "@/constants"
+import { maxPromotionCountFor } from "@/engine"
 
 export interface LeagueConfigPayload {
   leagueLegMode: LegMode
@@ -66,7 +67,13 @@ const teamsPerTier = computed(() => {
 
 const maxPromotionCount = computed(() => {
   if (tierCount.value <= 1) return 0
-  return Math.max(0, Math.min(...teamsPerTier.value.map((b) => b.length)) - 1)
+  return maxPromotionCountFor(
+    teamsPerTier.value.map((b) => b.length),
+    promotionPlayoffSize.value
+  )
+})
+watch(maxPromotionCount, (max) => {
+  if (promotionCount.value > max) promotionCount.value = max
 })
 
 /** The play-off sits below direct promotion and above the division's own drop zone. */

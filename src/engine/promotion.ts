@@ -59,6 +59,23 @@ export function promotionPlayoffRange(
   return toRank - fromRank + 1 >= 2 ? { fromRank, toRank } : null
 }
 
+/**
+ * The most direct promotion places the settings may offer for divisions of
+ * these sizes. A middle division sends teams both ways, so its promoted and
+ * relegated places (plus the extra one a play-off below sends down) must not
+ * overlap — otherwise one team would end up in two divisions.
+ */
+export function maxPromotionCountFor(tierSizes: number[], playoffSize = 0): number {
+  if (tierSizes.length <= 1) return 0
+  let max = Math.min(...tierSizes) - 1
+  const middle = tierSizes.slice(1, -1)
+  if (middle.length) {
+    const extra = playoffSize >= 2 ? 1 : 0
+    max = Math.min(max, Math.floor((Math.min(...middle) - extra) / 2))
+  }
+  return Math.max(0, max)
+}
+
 /** How many of division `tierIdx` go down at season end. */
 export function relegationCountFor(t: Tournament, tierIdx: number): number {
   const tiers = t.tiers ?? []
@@ -179,8 +196,11 @@ export function computeSeasonMoves(t: Tournament): SeasonMoves {
         playoffWinners.add(winner)
       }
     }
-    const count = Math.min(goingUp.length, upper.length)
-    const goingDown = upper.slice(upper.length - count).map((s) => s.teamId)
+    // A team already going up out of this division cannot also go down.
+    const goingUpFromUpper = new Set(up[i - 1] ?? [])
+    const candidates = upper.map((s) => s.teamId).filter((id) => !goingUpFromUpper.has(id))
+    const count = Math.min(goingUp.length, candidates.length)
+    const goingDown = candidates.slice(candidates.length - count)
     up[i] = goingUp.slice(0, count)
     down[i] = goingDown
     up[i].forEach((id) => promoted.add(id))

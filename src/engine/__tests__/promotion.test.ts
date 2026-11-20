@@ -9,6 +9,7 @@ import { createCustomTournament, createPhase } from "../phaseFactory"
 import {
   computeSeasonMoves,
   customRelegatedIds,
+  maxPromotionCountFor,
   promotionPlayoffOf,
   promotionPlayoffRange,
   promotionPlayoffsDone,
@@ -138,6 +139,30 @@ describe("computeSeasonMoves", () => {
     // Nobody is in two divisions.
     const all = moves.nextTierTeamIds.flat()
     expect(new Set(all).size).toBe(24)
+  })
+
+  it("never puts a middle-division team in two divisions", () => {
+    const teams = makeTeams(9)
+    const t = createMultiTierLeague(
+      "Small",
+      [0, 1, 2].map((i) => ({ name: `D${i + 1}`, teams: teams.slice(i * 3, i * 3 + 3) })),
+      1,
+      "single",
+      2
+    )
+    t.tiers!.forEach((_, i) => playTier(t, i, teams))
+    const moves = computeSeasonMoves(t)
+    const all = moves.nextTierTeamIds.flat()
+    expect(all).toHaveLength(9)
+    expect(new Set(all).size).toBe(9)
+  })
+
+  it("offers only as many promotion places as a middle division can swap both ways", () => {
+    expect(maxPromotionCountFor([8, 8])).toBe(7)
+    expect(maxPromotionCountFor([3, 3, 3])).toBe(1)
+    expect(maxPromotionCountFor([8, 8, 8])).toBe(4)
+    expect(maxPromotionCountFor([8, 8, 8], 2)).toBe(3)
+    expect(maxPromotionCountFor([10])).toBe(0)
   })
 
   it("promotes nobody through an unfinished play-off", () => {
