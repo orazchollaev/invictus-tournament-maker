@@ -174,6 +174,16 @@ describe("createLeagueTournament", () => {
     expect(t.league!.standings.every((s) => s.played === 0 && s.pts === 0)).toBe(true)
     expect(t.winnerId).toBeNull()
   })
+
+  it("keeps point adjustments in the table after a reset", () => {
+    const { crud, ids } = setup()
+    const id = crud.createLeagueTournament("League", ids.slice(0, 4))
+    const t = crud.getById(id)!
+    t.teamPointAdjustments = { t2: -3 }
+
+    crud.resetResults(id)
+    expect(t.league!.standings.find((s) => s.teamId === "t2")!.pts).toBe(-3)
+  })
 })
 
 /**

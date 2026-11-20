@@ -465,12 +465,13 @@ export function useCrudActions(
       const winPts = t.winPoints ?? 3
       const drawPts = t.drawPoints ?? 1
       const lossPts = t.lossPoints ?? 0
+      const adj = t.teamPointAdjustments
       if (t.tiers?.length) {
         for (const tier of t.tiers) {
           for (const matchday of tier.league.matchdays) {
             matchday.matches.forEach((m) => (m.result = null))
           }
-          recalcLeagueStandings(tier.league, t.tiebreaker, winPts, drawPts, lossPts)
+          recalcLeagueStandings(tier.league, t.tiebreaker, winPts, drawPts, lossPts, adj)
         }
         if (t.tiers[0].playoff) t.tiers[0].playoff.started = false
         // Promotion play-offs were drawn from tables that no longer exist.
@@ -483,7 +484,7 @@ export function useCrudActions(
         for (const matchday of t.league.matchdays) {
           matchday.matches.forEach((m) => (m.result = null))
         }
-        recalcLeagueStandings(t.league, t.tiebreaker, winPts, drawPts, lossPts)
+        recalcLeagueStandings(t.league, t.tiebreaker, winPts, drawPts, lossPts, adj)
         if (t.leaguePlayoff) t.leaguePlayoff.started = false
         t.rounds = []
         t.winnerId = null
@@ -494,9 +495,10 @@ export function useCrudActions(
       const winPts = t.winPoints ?? 3
       const drawPts = t.drawPoints ?? 1
       const lossPts = t.lossPoints ?? 0
+      const adj = t.teamPointAdjustments
       for (const group of t.groups) {
         group.matches.forEach((m) => (m.result = null))
-        recalcStandings(group, t.tiebreaker, winPts, drawPts, lossPts)
+        recalcStandings(group, t.tiebreaker, winPts, drawPts, lossPts, adj)
       }
       t.groupsDone = false
     }
