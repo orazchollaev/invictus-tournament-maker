@@ -152,6 +152,27 @@ describe("recalcStandings", () => {
     return g.standings
   }
 
+  /**
+   * t1, t2 and t3 finish level on points. Their mini-table drops t3 to third
+   * on goals scored but leaves t1 and t2 level, so it is applied again to just
+   * those two: t1 beat t2, which outranks t2's better overall goal difference.
+   */
+  it("re-applies head-to-head among the teams a mini-table leaves level", () => {
+    const standings = applyResults(
+      makeTeams(4),
+      {
+        "t1|t2": [2, 1],
+        "t1|t3": [0, 1],
+        "t2|t3": [1, 0],
+        "t1|t4": [1, 0],
+        "t2|t4": [5, 0],
+        "t3|t4": [1, 0],
+      },
+      "head-to-head"
+    )
+    expect(standings.map((s) => s.teamId)).toEqual(["t1", "t2", "t3", "t4"])
+  })
+
   it("computes points, goals and orders by pts → gd → gf", () => {
     const standings = applyResults(makeTeams(4), {
       "t1|t2": [2, 0], // t1 beats t2

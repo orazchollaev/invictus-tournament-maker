@@ -9,44 +9,10 @@ import type {
   Tournament,
 } from "../modules/tournament/types"
 import type { LeagueHost } from "./hosts"
-import { buildGroupFixture } from "./groups"
+import { buildGroupFixture, sortTiedByHeadToHead } from "./groups"
 import { simulateMatch } from "./simulation"
 import { fixtureAdjustments } from "./form"
 import { getTiebreaker } from "./tableConfig"
-
-function h2hLeagueStats(
-  ids: Set<string>,
-  matchdays: League["matchdays"],
-  winPts = 3,
-  drawPts = 1,
-  lossPts = 0
-): Map<string, { pts: number; gd: number; gf: number }> {
-  const stats = new Map<string, { pts: number; gd: number; gf: number }>()
-  for (const id of ids) stats.set(id, { pts: 0, gd: 0, gf: 0 })
-  for (const md of matchdays) {
-    for (const m of md.matches) {
-      if (!m.result || !ids.has(m.homeId) || !ids.has(m.awayId)) continue
-      const { home, away } = m.result
-      const h = stats.get(m.homeId)!
-      const a = stats.get(m.awayId)!
-      h.gf += home
-      h.gd += home - away
-      a.gf += away
-      a.gd += away - home
-      if (home > away) {
-        h.pts += winPts
-        a.pts += lossPts
-      } else if (away > home) {
-        a.pts += winPts
-        h.pts += lossPts
-      } else {
-        h.pts += drawPts
-        a.pts += drawPts
-      }
-    }
-  }
-  return stats
-}
 
 function sortLeagueStandings(
   standings: GroupStanding[],
@@ -60,23 +26,13 @@ function sortLeagueStandings(
 
   if ((tiebreaker ?? getTiebreaker()) !== "head-to-head") return
 
-  let i = 0
-  while (i < standings.length) {
-    let j = i + 1
-    while (j < standings.length && standings[j].pts === standings[i].pts) j++
-    if (j - i > 1) {
-      const group = standings.slice(i, j)
-      const ids = new Set(group.map((s) => s.teamId))
-      const h2h = h2hLeagueStats(ids, matchdays, winPts, drawPts, lossPts)
-      group.sort((a, b) => {
-        const ha = h2h.get(a.teamId)!
-        const hb = h2h.get(b.teamId)!
-        return hb.pts - ha.pts || hb.gd - ha.gd || hb.gf - ha.gf || b.gd - a.gd || b.gf - a.gf
-      })
-      standings.splice(i, j - i, ...group)
-    }
-    i = j
-  }
+  sortTiedByHeadToHead(
+    standings,
+    matchdays.flatMap((md) => md.matches),
+    winPts,
+    drawPts,
+    lossPts
+  )
 }
 
 export function buildLeagueMatchdays(teamIds: string[], legs = 1): League["matchdays"] {

@@ -57,24 +57,67 @@ function sortStandings(
 
   if ((tiebreaker ?? getTiebreaker()) !== "head-to-head") return
 
-  // Re-sort within tied-points groups using H2H
+  sortTiedByHeadToHead(standings, matches, winPts, drawPts, lossPts)
+}
+
+/**
+ * Re-orders every run of teams level on points by their results against each
+ * other. A mini-table that only splits some of them is applied again to the
+ * ones still level, among just those teams (the UEFA rule); when it no longer
+ * separates anyone, overall goal difference, goals scored and finally the team
+ * id decide, so the order never depends on the order rows happened to be in.
+ * Shared by group and league tables.
+ */
+export function sortTiedByHeadToHead(
+  standings: GroupStanding[],
+  matches: GroupMatch[],
+  winPts = 3,
+  drawPts = 1,
+  lossPts = 0
+) {
   let i = 0
   while (i < standings.length) {
     let j = i + 1
     while (j < standings.length && standings[j].pts === standings[i].pts) j++
     if (j - i > 1) {
-      const group = standings.slice(i, j)
-      const ids = new Set(group.map((s) => s.teamId))
-      const h2h = h2hStats(ids, matches, winPts, drawPts, lossPts)
-      group.sort((a, b) => {
-        const ha = h2h.get(a.teamId)!
-        const hb = h2h.get(b.teamId)!
-        return hb.pts - ha.pts || hb.gd - ha.gd || hb.gf - ha.gf || b.gd - a.gd || b.gf - a.gf
-      })
-      standings.splice(i, j - i, ...group)
+      const tied = headToHeadOrder(standings.slice(i, j), matches, winPts, drawPts, lossPts)
+      standings.splice(i, j - i, ...tied)
     }
     i = j
   }
+}
+
+function headToHeadOrder(
+  tied: GroupStanding[],
+  matches: GroupMatch[],
+  winPts: number,
+  drawPts: number,
+  lossPts: number
+): GroupStanding[] {
+  const h2h = h2hStats(new Set(tied.map((s) => s.teamId)), matches, winPts, drawPts, lossPts)
+  const cmp = (a: GroupStanding, b: GroupStanding) => {
+    const ha = h2h.get(a.teamId)!
+    const hb = h2h.get(b.teamId)!
+    return hb.pts - ha.pts || hb.gd - ha.gd || hb.gf - ha.gf
+  }
+  const sorted = [...tied].sort(cmp)
+  const out: GroupStanding[] = []
+  let i = 0
+  while (i < sorted.length) {
+    let j = i + 1
+    while (j < sorted.length && cmp(sorted[i], sorted[j]) === 0) j++
+    const level = sorted.slice(i, j)
+    if (level.length === 1) out.push(level[0])
+    else if (level.length < tied.length) {
+      out.push(...headToHeadOrder(level, matches, winPts, drawPts, lossPts))
+    } else {
+      out.push(
+        ...level.sort((a, b) => b.gd - a.gd || b.gf - a.gf || a.teamId.localeCompare(b.teamId))
+      )
+    }
+    i = j
+  }
+  return out
 }
 
 // ─── Round-robin fixture builder (circle method, Berger venues) ─
