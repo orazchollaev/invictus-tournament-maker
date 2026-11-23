@@ -1873,6 +1873,8 @@ export default {
     loaded: "Sjabloon voor {n} teams geladen",
     title: "Formaatsjablonen",
     hint: "Bekende competitieformaten. Kies er een en selecteer dan precies zoveel teams.",
+    replaceConfirm: "De fases die je hebt bewerkt vervangen door deze sjabloon?",
+    replace: "Vervangen",
     items: {
       wc1930: {
         name: "WK in 1930-stijl",

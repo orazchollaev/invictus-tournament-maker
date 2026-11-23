@@ -1856,6 +1856,8 @@ export default {
     loaded: "Đã tải mẫu {n} đội",
     title: "Mẫu thể thức",
     hint: "Thể thức của các giải nổi tiếng. Chọn một mẫu, rồi chọn đúng số đội đó.",
+    replaceConfirm: "Thay các giai đoạn bạn đã sửa bằng mẫu này?",
+    replace: "Thay thế",
     items: {
       wc1930: {
         name: "World Cup kiểu 1930",

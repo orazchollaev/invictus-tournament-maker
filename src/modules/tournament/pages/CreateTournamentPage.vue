@@ -53,6 +53,7 @@ import {
 } from "@/components/ui"
 import { useI18n } from "vue-i18n"
 import { useRouter } from "vue-router"
+import { showConfirm } from "@/composables/useDialog"
 
 const router = useRouter()
 const settingsStore = useSettingsStore()
@@ -142,11 +143,29 @@ const showVenueModal = ref(false)
 // Format templates: a famous competition shape, loaded as a custom format.
 const showTemplates = ref(false)
 const templateTeams = ref<number | null>(null)
-function applyTemplate(f: PortableFormat) {
+/** The phase graph holds the user's own edits, which a template would throw away. */
+const graphEdited = ref(false)
+
+async function applyTemplate(f: PortableFormat) {
+  showTemplates.value = false
+  if (graphEdited.value && phaseGraph.value.phases.length) {
+    const replace = await showConfirm(t("templates.replaceConfirm"), {
+      confirmLabel: t("templates.replace"),
+      dangerous: true,
+    })
+    if (!replace) return
+  }
   format.value = "custom"
   phaseGraph.value = { phases: f.phases, phaseEdges: f.phaseEdges }
   templateTeams.value = f.teamCount
-  showTemplates.value = false
+  graphEdited.value = false
+}
+
+/** A graph saved from the editor is the user's own: the template it came from no longer describes it. */
+function savePhaseGraph(graph: typeof phaseGraph.value) {
+  phaseGraph.value = graph
+  graphEdited.value = true
+  templateTeams.value = null
 }
 const templateSummary = computed(() =>
   templateTeams.value && format.value === "custom"
@@ -428,7 +447,7 @@ function onCeremonyComplete(orderedIds: string[]) {
         v-if="showPhasesModal"
         :draft="phaseGraph"
         :team-count="selected.length"
-        @save="phaseGraph = $event"
+        @save="savePhaseGraph"
         @close="showPhasesModal = false"
       />
 

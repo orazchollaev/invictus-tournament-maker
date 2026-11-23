@@ -1862,6 +1862,8 @@ export default {
     loaded: "Wczytano szablon na {n} drużyn",
     title: "Szablony formatów",
     hint: "Formaty słynnych rozgrywek. Wybierz jeden, a potem dokładnie tyle drużyn.",
+    replaceConfirm: "Zastąpić edytowane fazy tym szablonem?",
+    replace: "Zastąp",
     items: {
       wc1930: {
         name: "Mundial w stylu 1930",

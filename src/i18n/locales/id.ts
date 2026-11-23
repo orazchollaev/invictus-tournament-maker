@@ -1864,6 +1864,8 @@ export default {
     loaded: "Templat {n} tim dimuat",
     title: "Templat format",
     hint: "Format kompetisi terkenal. Pilih satu, lalu pilih tepat sebanyak itu tim.",
+    replaceConfirm: "Ganti fase yang sudah kamu ubah dengan templat ini?",
+    replace: "Ganti",
     items: {
       wc1930: {
         name: "Piala Dunia gaya 1930",

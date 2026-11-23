@@ -1871,6 +1871,8 @@ export default {
     loaded: "{n} jamoalik shablon yuklandi",
     title: "Format shablonlari",
     hint: "Mashhur musobaqalar formatlari. Birini tanlang, so‘ng aynan shuncha jamoa tanlang.",
+    replaceConfirm: "Tahrirlagan bosqichlaringiz shu shablon bilan almashtirilsinmi?",
+    replace: "Almashtirish",
     items: {
       wc1930: {
         name: "1930-yilgi JCh uslubi",

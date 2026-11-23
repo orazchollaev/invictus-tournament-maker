@@ -1847,6 +1847,8 @@ export default {
     loaded: "{n}개 팀 템플릿을 불러왔습니다",
     title: "대회 형식 템플릿",
     hint: "유명 대회의 형식입니다. 하나를 고른 뒤 정확히 그 수만큼 팀을 선택하세요.",
+    replaceConfirm: "편집한 단계를 이 템플릿으로 바꿀까요?",
+    replace: "바꾸기",
     items: {
       wc1930: {
         name: "1930 월드컵 방식",

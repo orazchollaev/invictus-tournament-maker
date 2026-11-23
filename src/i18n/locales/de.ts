@@ -1875,6 +1875,8 @@ export default {
     loaded: "Vorlage für {n} Teams geladen",
     title: "Formatvorlagen",
     hint: "Bekannte Wettbewerbsformate. Wähle eines und dann genau so viele Teams.",
+    replaceConfirm: "Die bearbeiteten Phasen durch diese Vorlage ersetzen?",
+    replace: "Ersetzen",
     items: {
       wc1930: {
         name: "WM im Stil von 1930",

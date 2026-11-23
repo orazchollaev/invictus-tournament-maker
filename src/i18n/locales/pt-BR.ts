@@ -1870,6 +1870,8 @@ export default {
     loaded: "Modelo de {n} times carregado",
     title: "Modelos de formato",
     hint: "Formatos de competições famosas. Escolha um e selecione exatamente esse número de times.",
+    replaceConfirm: "Substituir as fases que você editou por este modelo?",
+    replace: "Substituir",
     items: {
       wc1930: {
         name: "Copa do Mundo estilo 1930",

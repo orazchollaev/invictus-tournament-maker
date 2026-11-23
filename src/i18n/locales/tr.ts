@@ -1848,6 +1848,8 @@
     loaded: "{n} takımlık şablon yüklendi",
     title: "Format şablonları",
     hint: "Ünlü turnuva formatları. Birini seç, sonra tam o sayıda takım seç.",
+    replaceConfirm: "Düzenlediğin aşamalar bu şablonla değiştirilsin mi?",
+    replace: "Değiştir",
     items: {
       wc1930: {
         name: "1930 Dünya Kupası tarzı",

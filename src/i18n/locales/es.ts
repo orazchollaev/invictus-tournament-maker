@@ -1867,6 +1867,8 @@ export default {
     loaded: "Plantilla de {n} equipos cargada",
     title: "Plantillas de formato",
     hint: "Formatos de competiciones famosas. Elige uno y selecciona exactamente esos equipos.",
+    replaceConfirm: "¿Reemplazar las fases que editaste con esta plantilla?",
+    replace: "Reemplazar",
     items: {
       wc1930: {
         name: "Mundial estilo 1930",

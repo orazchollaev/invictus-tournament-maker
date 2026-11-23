@@ -1845,6 +1845,8 @@
     loaded: "{n}-team template loaded",
     title: "Format templates",
     hint: "Famous competition formats. Pick one, then select exactly that many teams.",
+    replaceConfirm: "Replace the phases you edited with this template?",
+    replace: "Replace",
     items: {
       wc1930: {
         name: "World Cup 1930 style",

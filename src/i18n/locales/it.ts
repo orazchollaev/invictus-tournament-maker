@@ -1869,6 +1869,8 @@ export default {
     loaded: "Modello da {n} squadre caricato",
     title: "Modelli di formato",
     hint: "Formati di competizioni famose. Scegline uno, poi seleziona esattamente quel numero di squadre.",
+    replaceConfirm: "Sostituire le fasi che hai modificato con questo modello?",
+    replace: "Sostituisci",
     items: {
       wc1930: {
         name: "Mondiale stile 1930",

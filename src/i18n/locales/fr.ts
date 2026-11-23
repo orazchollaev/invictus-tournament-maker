@@ -1877,6 +1877,8 @@ export default {
     loaded: "Modèle à {n} équipes chargé",
     title: "Modèles de format",
     hint: "Formats de compétitions célèbres. Choisissez-en un, puis sélectionnez exactement ce nombre d’équipes.",
+    replaceConfirm: "Remplacer les phases que vous avez modifiées par ce modèle ?",
+    replace: "Remplacer",
     items: {
       wc1930: {
         name: "Coupe du monde façon 1930",
