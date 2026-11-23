@@ -31,6 +31,7 @@ import {
   Store,
   Swords,
   Trash2,
+  TrendingUp,
   Users,
 } from "@lucide/vue"
 import { useI18n } from "vue-i18n"
@@ -134,6 +135,14 @@ const pagedTeams = computed(() => {
         <span class="count">{{ store.teams.length }}</span>
       </h2>
       <div class="page-top-actions">
+        <AppButton
+          v-if="store.teams.length > 1"
+          :title="t('ranking.title')"
+          @click="router.push('/teams/ranking')"
+        >
+          <AppIcon :icon="TrendingUp" size="xs" />
+          {{ t("ranking.entry") }}
+        </AppButton>
         <AppButton
           v-if="store.teams.length > 1"
           icon-only

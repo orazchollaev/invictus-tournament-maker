@@ -77,6 +77,7 @@ const TRACKED_SETTINGS_KEYS = [
   "moraleFactorEnabled",
   "injuryFatigueImpact",
   "usePlayerPower",
+  "dynamicPower",
   "bracketStyle",
   "bracketQuality",
   "bracketHighlightOnHover",

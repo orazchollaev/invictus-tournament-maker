@@ -1936,4 +1936,20 @@ export default {
     guideDesc:
       "Zet in de knock-outopties “Elke ronde loten” aan om elke volgende ronde, net als in de beker, via een nieuwe loting onder de winnaars te koppelen. Met de lotingsceremonie aan wordt elke loting live getoond.",
   },
+  ranking: {
+    title: "Krachtranglijst",
+    entry: "Ranglijst",
+    subtitle: "Elo-ratings uit elke wedstrijd van alle toernooien",
+    dynamicPower: "Dynamische kracht (Elo)",
+    dynamicPowerHint:
+      "Simulaties gebruiken de huidige rating van elk team: per 10 ratingpunten boven of onder het begin verandert de kracht 1 punt.",
+    lastChange: "Verandering na de laatste wedstrijd",
+    noMatches: "Nog geen wedstrijden gespeeld.",
+    season: "Seizoen {n}",
+    seed: "Begonnen op {n} vanuit zijn kracht · {played} wedstrijden",
+    empty: "Voeg teams toe om ze gerangschikt te zien.",
+    guideTitle: "Volg de krachtranglijst",
+    guideDesc:
+      "Elke uitslag verschuift een Elo-rating over al je toernooien heen. Open Teams → Ranglijst om te zien wie stijgt, en zet daar of in Instellingen → Simulatie “Dynamische kracht” aan zodat simulaties de vorm volgen.",
+  },
 }

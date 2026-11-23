@@ -1918,4 +1918,20 @@ export default {
     guideDesc:
       "Trong tùy chọn vòng loại trực tiếp, bật “Bốc thăm mỗi vòng” để mỗi vòng sau được ghép cặp bằng một lần bốc thăm mới giữa các đội thắng, như ở các giải cúp. Khi bật lễ bốc thăm, mỗi lần bốc thăm được trình chiếu trực tiếp.",
   },
+  ranking: {
+    title: "Bảng xếp hạng sức mạnh",
+    entry: "Xếp hạng",
+    subtitle: "Điểm Elo từ mọi trận đấu trong tất cả giải đấu",
+    dynamicPower: "Sức mạnh động (Elo)",
+    dynamicPowerHint:
+      "Mô phỏng dùng điểm hiện tại của mỗi đội: sức mạnh thay đổi 1 điểm cho mỗi 10 điểm Elo cao hơn hoặc thấp hơn lúc bắt đầu.",
+    lastChange: "Thay đổi sau trận gần nhất",
+    noMatches: "Chưa có trận nào.",
+    season: "Mùa {n}",
+    seed: "Bắt đầu ở {n} theo sức mạnh · {played} trận",
+    empty: "Thêm đội để xem bảng xếp hạng.",
+    guideTitle: "Theo dõi bảng xếp hạng sức mạnh",
+    guideDesc:
+      "Mỗi kết quả làm thay đổi điểm Elo trên tất cả giải đấu của bạn. Mở Đội → Xếp hạng để xem đội nào đang đi lên, và bật “Sức mạnh động” tại đó hoặc trong Cài đặt → Mô phỏng để mô phỏng bám theo phong độ.",
+  },
 }

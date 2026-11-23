@@ -1938,4 +1938,20 @@ export default {
     guideDesc:
       "Schalte in den K.-o.-Optionen „Jede Runde neu auslosen“ ein, damit jede weitere Runde wie im Pokal in einer neuen Auslosung unter den Siegern gepaart wird. Mit aktivierter Auslosungszeremonie wird jede Auslosung live gezeigt.",
   },
+  ranking: {
+    title: "Stärke-Ranking",
+    entry: "Ranking",
+    subtitle: "Elo-Wertungen aus jedem Spiel aller Turniere",
+    dynamicPower: "Dynamische Stärke (Elo)",
+    dynamicPowerHint:
+      "Simulationen nutzen die aktuelle Wertung jedes Teams: Je 10 Wertungspunkte über oder unter dem Start ändern die Stärke um 1.",
+    lastChange: "Veränderung im letzten Spiel",
+    noMatches: "Noch keine Spiele gespielt.",
+    season: "Saison {n}",
+    seed: "Start bei {n} aus der Stärke · {played} Spiele",
+    empty: "Füge Teams hinzu, um sie im Ranking zu sehen.",
+    guideTitle: "Das Stärke-Ranking verfolgen",
+    guideDesc:
+      "Jedes Ergebnis bewegt eine Elo-Wertung über all deine Turniere hinweg. Öffne Teams → Ranking, um zu sehen, wer aufsteigt, und schalte dort oder unter Einstellungen → Simulation „Dynamische Stärke“ ein, damit Simulationen der Form folgen.",
+  },
 }

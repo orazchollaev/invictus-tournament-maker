@@ -100,5 +100,13 @@ const surpriseFactorLabel = computed(() => {
         :aria-label="t('settings.simulation.usePlayerPower.label')"
       />
     </AppField>
+
+    <AppField
+      layout="split"
+      :label="t('ranking.dynamicPower')"
+      :hint="t('ranking.dynamicPowerHint')"
+    >
+      <AppToggle v-model="settings.dynamicPower" :aria-label="t('ranking.dynamicPower')" />
+    </AppField>
   </AppCard>
 </template>

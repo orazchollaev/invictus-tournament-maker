@@ -1911,4 +1911,20 @@
     guideDesc:
       "Eleme seçeneklerinde “Her tur kura çek”i açın; sonraki her tur kazananlar arasında yeni bir kurayla eşleşir, tıpkı kupalardaki gibi. Kura töreni açıksa her kura canlı gösterilir.",
   },
+  ranking: {
+    title: "Güç Sıralaması",
+    entry: "Sıralama",
+    subtitle: "Tüm turnuvalardaki her maçtan Elo puanları",
+    dynamicPower: "Dinamik güç (Elo)",
+    dynamicPowerHint:
+      "Simülasyonlar her takımın güncel puanını kullanır: başlangıca göre her 10 puanlık fark gücü 1 puan değiştirir.",
+    lastChange: "Son maçtaki değişim",
+    noMatches: "Henüz maç oynanmadı.",
+    season: "Sezon {n}",
+    seed: "Gücünden {n} ile başladı · {played} maç",
+    empty: "Sıralamayı görmek için takım ekleyin.",
+    guideTitle: "Güç sıralamasını takip edin",
+    guideDesc:
+      "Her sonuç, tüm turnuvalarınız boyunca bir Elo puanını değiştirir. Kimin yükseldiğini görmek için Takımlar → Sıralama'yı açın; simülasyonların formu izlemesi için orada ya da Ayarlar → Simülasyon'da “Dinamik güç”ü açın.",
+  },
 } as const

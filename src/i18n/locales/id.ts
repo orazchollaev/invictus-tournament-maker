@@ -1926,4 +1926,20 @@ export default {
     guideDesc:
       "Di opsi babak gugur, aktifkan “Undian setiap babak” agar setiap babak berikutnya dipasangkan lewat undian baru di antara para pemenang, seperti di piala. Jika upacara undian aktif, setiap undian ditampilkan langsung.",
   },
+  ranking: {
+    title: "Peringkat Kekuatan",
+    entry: "Peringkat",
+    subtitle: "Rating Elo dari setiap pertandingan di semua turnamen",
+    dynamicPower: "Kekuatan dinamis (Elo)",
+    dynamicPowerHint:
+      "Simulasi memakai rating terkini tiap tim: kekuatan berubah 1 poin untuk setiap 10 poin rating di atas atau di bawah titik awalnya.",
+    lastChange: "Perubahan dari pertandingan terakhir",
+    noMatches: "Belum ada pertandingan.",
+    season: "Musim {n}",
+    seed: "Mulai dari {n} sesuai kekuatannya · {played} pertandingan",
+    empty: "Tambahkan tim untuk melihat peringkatnya.",
+    guideTitle: "Pantau peringkat kekuatan",
+    guideDesc:
+      "Setiap hasil menggeser rating Elo di semua turnamen Anda. Buka Tim → Peringkat untuk melihat siapa yang naik, lalu aktifkan “Kekuatan dinamis” di sana atau di Pengaturan → Simulasi agar simulasi mengikuti performa.",
+  },
 }

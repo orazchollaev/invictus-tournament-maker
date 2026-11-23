@@ -7,11 +7,13 @@ import {
   setSimConfig,
   setTableConfig,
   setPowerResolver,
+  dynamicPower as withRating,
 } from "@/engine"
 import type { Tiebreaker } from "@/modules/tournament/types"
 import { detectLocale, i18n, isRtl, loadLocale } from "@/i18n"
 import type { Locale } from "@/i18n"
 import { usePlayersStore } from "@/modules/players/store"
+import { useRankingStore } from "@/modules/ranking/store"
 
 export type Theme = "light" | "dark"
 export type DrawType = "random" | "seeded" | "manual"
@@ -63,6 +65,8 @@ export const useSettingsStore = defineStore("settings", () => {
   const moraleFactorEnabled = ref(false)
   const injuryFatigueImpact = ref(true)
   const usePlayerPower = ref(true)
+  /** Simulations read each team's Elo rating on top of its static power (engine/elo.ts). */
+  const dynamicPower = ref(false)
   const bracketStyle = ref<BracketStyle>("auto")
   const bracketQuality = ref<BracketQuality>("high")
   const bracketHighlightOnHover = ref(true)
@@ -156,17 +160,25 @@ export const useSettingsStore = defineStore("settings", () => {
 
   const playersStore = usePlayersStore()
   watch(
-    usePlayerPower,
-    (enabled) => {
-      if (!enabled) {
+    [usePlayerPower, dynamicPower],
+    ([players, dynamic]) => {
+      if (!players && !dynamic) {
         setPowerResolver(null)
         return
       }
+      // The rating moves the power the squad gives, not the bare static number,
+      // so the two settings stack rather than one silently replacing the other.
+      const ranking = dynamic ? useRankingStore() : null
       setPowerResolver((team) => {
-        const squad = playersStore.byTeam(team.id)
-        if (!squad.length) return team.power
-        const avgSquadPower = squad.reduce((sum, p) => sum + p.power, 0) / squad.length
-        return Math.round((team.power + avgSquadPower) / 2)
+        let power = team.power
+        if (players) {
+          const squad = playersStore.byTeam(team.id)
+          if (squad.length) {
+            const avgSquadPower = squad.reduce((sum, p) => sum + p.power, 0) / squad.length
+            power = Math.round((team.power + avgSquadPower) / 2)
+          }
+        }
+        return ranking ? withRating(power, ranking.rowOf(team.id)) : power
       })
     },
     { immediate: true }
@@ -198,6 +210,7 @@ export const useSettingsStore = defineStore("settings", () => {
     moraleFactorEnabled.value = false
     injuryFatigueImpact.value = true
     usePlayerPower.value = true
+    dynamicPower.value = false
     bracketStyle.value = "auto"
     bracketQuality.value = "high"
     bracketHighlightOnHover.value = true
@@ -247,6 +260,7 @@ export const useSettingsStore = defineStore("settings", () => {
     moraleFactorEnabled,
     injuryFatigueImpact,
     usePlayerPower,
+    dynamicPower,
     bracketStyle,
     bracketQuality,
     bracketHighlightOnHover,

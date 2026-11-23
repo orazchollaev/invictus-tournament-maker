@@ -1931,4 +1931,20 @@ export default {
     guideDesc:
       "En las opciones de la eliminatoria, activa “Sorteo en cada ronda” para emparejar cada ronda posterior con un nuevo sorteo entre los ganadores, como en las copas. Con la ceremonia de sorteo activada, cada sorteo se muestra en directo.",
   },
+  ranking: {
+    title: "Ranking de poder",
+    entry: "Ranking",
+    subtitle: "Puntuaciones Elo de cada partido de todos los torneos",
+    dynamicPower: "Poder dinámico (Elo)",
+    dynamicPowerHint:
+      "Las simulaciones usan la puntuación actual de cada equipo: el poder cambia 1 punto por cada 10 puntos de puntuación por encima o por debajo de su inicio.",
+    lastChange: "Cambio en el último partido",
+    noMatches: "Aún no se ha jugado ningún partido.",
+    season: "Temporada {n}",
+    seed: "Empezó en {n} según su poder · {played} partidos",
+    empty: "Añade equipos para verlos en el ranking.",
+    guideTitle: "Sigue el ranking de poder",
+    guideDesc:
+      "Cada resultado mueve una puntuación Elo en todos tus torneos. Abre Equipos → Ranking para ver quién sube y activa allí o en Ajustes → Simulación el “Poder dinámico” para que las simulaciones sigan la forma.",
+  },
 }

@@ -1932,4 +1932,20 @@ export default {
     guideDesc:
       "Nelle opzioni dell'eliminazione diretta, attiva “Sorteggio a ogni turno” per accoppiare ogni turno successivo con un nuovo sorteggio tra le vincenti, come nelle coppe. Con la cerimonia del sorteggio attiva, ogni sorteggio viene mostrato dal vivo.",
   },
+  ranking: {
+    title: "Ranking di forza",
+    entry: "Ranking",
+    subtitle: "Punteggi Elo da ogni partita di tutti i tornei",
+    dynamicPower: "Forza dinamica (Elo)",
+    dynamicPowerHint:
+      "Le simulazioni usano il punteggio attuale di ogni squadra: la forza cambia di 1 punto ogni 10 punti di punteggio sopra o sotto la partenza.",
+    lastChange: "Variazione nell'ultima partita",
+    noMatches: "Nessuna partita giocata finora.",
+    season: "Stagione {n}",
+    seed: "Partita da {n} in base alla forza · {played} partite",
+    empty: "Aggiungi squadre per vederle in classifica.",
+    guideTitle: "Segui il ranking di forza",
+    guideDesc:
+      "Ogni risultato muove un punteggio Elo in tutti i tuoi tornei. Apri Squadre → Ranking per vedere chi sale, e attiva lì o in Impostazioni → Simulazione la “Forza dinamica” perché le simulazioni seguano la forma.",
+  },
 }

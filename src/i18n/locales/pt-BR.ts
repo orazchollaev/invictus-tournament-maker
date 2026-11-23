@@ -1933,4 +1933,20 @@ export default {
     guideDesc:
       "Nas opções do mata-mata, ative “Sorteio a cada fase” para definir os confrontos de cada fase seguinte em um novo sorteio entre os vencedores, como nas copas. Com a cerimônia de sorteio ativada, cada sorteio é revelado ao vivo.",
   },
+  ranking: {
+    title: "Ranking de força",
+    entry: "Ranking",
+    subtitle: "Pontuações Elo de cada partida em todos os torneios",
+    dynamicPower: "Força dinâmica (Elo)",
+    dynamicPowerHint:
+      "As simulações usam a pontuação atual de cada time: a força muda 1 ponto a cada 10 pontos de pontuação acima ou abaixo do início.",
+    lastChange: "Variação na última partida",
+    noMatches: "Nenhuma partida jogada ainda.",
+    season: "Temporada {n}",
+    seed: "Começou em {n} pela força · {played} partidas",
+    empty: "Adicione times para vê-los no ranking.",
+    guideTitle: "Acompanhe o ranking de força",
+    guideDesc:
+      "Cada resultado muda uma pontuação Elo em todos os seus torneios. Abra Times → Ranking para ver quem está subindo e ative ali ou em Configurações → Simulação a “Força dinâmica” para as simulações seguirem a fase.",
+  },
 }

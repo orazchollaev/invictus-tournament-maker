@@ -1908,4 +1908,20 @@
     guideDesc:
       "In a knockout's options, turn on “Draw each round” to pair every later round in a fresh draw among the winners, cup style. With the draw ceremony on, each draw is revealed live.",
   },
+  ranking: {
+    title: "Power Ranking",
+    entry: "Ranking",
+    subtitle: "Elo ratings from every match in every tournament",
+    dynamicPower: "Dynamic power (Elo)",
+    dynamicPowerHint:
+      "Simulations use each team's current rating: power moves 1 point for every 10 rating points above or below where it started.",
+    lastChange: "Change from the last match",
+    noMatches: "No matches played yet.",
+    season: "Season {n}",
+    seed: "Started at {n} from its power · {played} matches",
+    empty: "Add teams to see them ranked.",
+    guideTitle: "Follow the power ranking",
+    guideDesc:
+      "Every result moves an Elo rating, across all your tournaments. Open Teams → Ranking to see who is rising, and turn on “Dynamic power” there or in Settings → Simulation to make simulations follow form.",
+  },
 } as const

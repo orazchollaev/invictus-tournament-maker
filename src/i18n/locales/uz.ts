@@ -1934,4 +1934,20 @@ export default {
     guideDesc:
       "Pley-off sozlamalarida “Har bir raund uchun qur'a”ni yoqing — har bir keyingi raund kubok musobaqalaridagidek g'oliblar orasidagi yangi qur'a bilan juftlanadi. Qur'a marosimi yoqilgan bo'lsa, har bir qur'a jonli ko'rsatiladi.",
   },
+  ranking: {
+    title: "Kuch reytingi",
+    entry: "Reyting",
+    subtitle: "Barcha turnirlardagi har bir o'yindan Elo reytinglari",
+    dynamicPower: "Dinamik kuch (Elo)",
+    dynamicPowerHint:
+      "Simulyatsiyalar har bir jamoaning joriy reytingidan foydalanadi: boshlanishdan har 10 reyting balli yuqori yoki past bo'lsa, kuch 1 ballga o'zgaradi.",
+    lastChange: "Oxirgi o'yindagi o'zgarish",
+    noMatches: "Hali o'yin o'tkazilmagan.",
+    season: "{n}-mavsum",
+    seed: "Kuchiga ko'ra {n} dan boshlagan · {played} o'yin",
+    empty: "Reytingni ko'rish uchun jamoalar qo'shing.",
+    guideTitle: "Kuch reytingini kuzating",
+    guideDesc:
+      "Har bir natija barcha turnirlaringiz bo'ylab Elo reytingini o'zgartiradi. Kim ko'tarilayotganini ko'rish uchun Jamoalar → Reytingni oching va simulyatsiyalar formani hisobga olishi uchun o'sha yerda yoki Sozlamalar → Simulyatsiyada “Dinamik kuch”ni yoqing.",
+  },
 }

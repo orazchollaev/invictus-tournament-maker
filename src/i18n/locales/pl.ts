@@ -1925,4 +1925,20 @@ export default {
     guideDesc:
       "W opcjach fazy pucharowej włącz „Losowanie przed każdą rundą”, aby każda kolejna runda była parowana w nowym losowaniu spośród zwycięzców, jak w pucharach. Przy włączonej ceremonii losowania każde losowanie jest pokazywane na żywo.",
   },
+  ranking: {
+    title: "Ranking siły",
+    entry: "Ranking",
+    subtitle: "Rankingi Elo z każdego meczu wszystkich turniejów",
+    dynamicPower: "Dynamiczna siła (Elo)",
+    dynamicPowerHint:
+      "Symulacje używają aktualnego rankingu drużyny: siła zmienia się o 1 punkt na każde 10 punktów rankingu powyżej lub poniżej startu.",
+    lastChange: "Zmiana po ostatnim meczu",
+    noMatches: "Nie rozegrano jeszcze meczów.",
+    season: "Sezon {n}",
+    seed: "Start z {n} według siły · meczów: {played}",
+    empty: "Dodaj drużyny, aby zobaczyć ranking.",
+    guideTitle: "Śledź ranking siły",
+    guideDesc:
+      "Każdy wynik zmienia ranking Elo we wszystkich twoich turniejach. Otwórz Drużyny → Ranking, aby zobaczyć, kto rośnie, i włącz tam lub w Ustawienia → Symulacja „Dynamiczną siłę”, by symulacje uwzględniały formę.",
+  },
 }

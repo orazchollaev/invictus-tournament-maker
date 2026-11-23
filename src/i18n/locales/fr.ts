@@ -1941,4 +1941,20 @@ export default {
     guideDesc:
       "Dans les options de la phase à élimination, active « Tirage à chaque tour » pour que chaque tour suivant soit formé par un nouveau tirage entre les vainqueurs, comme en coupe. Avec la cérémonie de tirage activée, chaque tirage est dévoilé en direct.",
   },
+  ranking: {
+    title: "Classement de force",
+    entry: "Classement",
+    subtitle: "Cotes Elo issues de chaque match de tous les tournois",
+    dynamicPower: "Force dynamique (Elo)",
+    dynamicPowerHint:
+      "Les simulations utilisent la cote actuelle de chaque équipe : la force change d'1 point par tranche de 10 points de cote au-dessus ou en dessous du départ.",
+    lastChange: "Variation au dernier match",
+    noMatches: "Aucun match joué pour l'instant.",
+    season: "Saison {n}",
+    seed: "Départ à {n} selon sa force · {played} matchs",
+    empty: "Ajoute des équipes pour les voir classées.",
+    guideTitle: "Suivre le classement de force",
+    guideDesc:
+      "Chaque résultat fait bouger une cote Elo sur l'ensemble de tes tournois. Ouvre Équipes → Classement pour voir qui progresse, et active « Force dynamique » là ou dans Paramètres → Simulation pour que les simulations suivent la forme.",
+  },
 }

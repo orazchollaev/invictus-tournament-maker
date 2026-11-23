@@ -1,6 +1,16 @@
 <script setup lang="ts">
 import { useRouter } from "vue-router"
-import { Users, UserRound, Trophy, Play, BarChart3, History, Settings, Shuffle } from "@lucide/vue"
+import {
+  Users,
+  UserRound,
+  Trophy,
+  Play,
+  BarChart3,
+  History,
+  Settings,
+  Shuffle,
+  TrendingUp,
+} from "@lucide/vue"
 import { useI18n } from "vue-i18n"
 import { AppCard, AppPageHeader } from "@/components/ui"
 
@@ -14,6 +24,7 @@ const STEPS: { key: string; icon: typeof Users; title?: string; desc?: string }[
   { key: "create", icon: Trophy },
   { key: "redraw", icon: Shuffle, title: "redraw.guideTitle", desc: "redraw.guideDesc" },
   { key: "play", icon: Play },
+  { key: "ranking", icon: TrendingUp, title: "ranking.guideTitle", desc: "ranking.guideDesc" },
   { key: "simulate", icon: BarChart3 },
   { key: "seasons", icon: History },
   { key: "settings", icon: Settings },

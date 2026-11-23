@@ -36,6 +36,10 @@ const router = createRouter({
       path: "/teams/compare",
       component: () => import("../modules/teams/pages/TeamComparePage.vue"),
     },
+    {
+      path: "/teams/ranking",
+      component: () => import("../modules/ranking/pages/RankingPage.vue"),
+    },
     { path: "/teams/:id", component: () => import("../modules/teams/pages/TeamDetailPage.vue") },
 
     { path: "/players", component: () => import("../modules/players/pages/PlayersPage.vue") },

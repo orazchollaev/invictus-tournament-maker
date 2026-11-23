@@ -1928,4 +1928,20 @@ export default {
     guideDesc:
       "Nas opções da fase a eliminar, ativa “Sorteio em cada eliminatória” para emparelhar cada eliminatória seguinte num novo sorteio entre os vencedores, como nas taças. Com a cerimónia de sorteio ativa, cada sorteio é revelado ao vivo.",
   },
+  ranking: {
+    title: "Ranking de força",
+    entry: "Ranking",
+    subtitle: "Pontuações Elo de cada jogo em todos os torneios",
+    dynamicPower: "Força dinâmica (Elo)",
+    dynamicPowerHint:
+      "As simulações usam a pontuação atual de cada equipa: a força muda 1 ponto por cada 10 pontos de pontuação acima ou abaixo do início.",
+    lastChange: "Variação no último jogo",
+    noMatches: "Ainda não foram jogados jogos.",
+    season: "Época {n}",
+    seed: "Começou em {n} pela sua força · {played} jogos",
+    empty: "Adiciona equipas para as ver no ranking.",
+    guideTitle: "Acompanha o ranking de força",
+    guideDesc:
+      "Cada resultado altera uma pontuação Elo em todos os teus torneios. Abre Equipas → Ranking para ver quem sobe e ativa aí ou em Definições → Simulação a “Força dinâmica” para as simulações seguirem a forma.",
+  },
 }
