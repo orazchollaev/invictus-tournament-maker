@@ -4,7 +4,7 @@ import { useSettingsStore, type LiveMatchSpeed } from "../store"
 import { useI18n } from "vue-i18n"
 import { PartyPopper } from "@lucide/vue"
 import { AppCard, AppField, AppIcon, AppButtonGroup, AppToggle } from "@/components/ui"
-import { useWinter } from "@/composables/useWinter"
+import { markWinterAnswered, useWinter } from "@/composables/useWinter"
 
 const { t } = useI18n()
 const settings = useSettingsStore()
@@ -27,7 +27,11 @@ const speedOptions = computed(() =>
     </template>
 
     <AppField v-if="inSeason" layout="split" :label="t('settings.winter.label')">
-      <AppToggle v-model="settings.winterEffects" :aria-label="t('settings.winter.label')" />
+      <AppToggle
+        v-model="settings.winterEffects"
+        :aria-label="t('settings.winter.label')"
+        @update:model-value="markWinterAnswered"
+      />
     </AppField>
 
     <AppField layout="split" :label="t('settings.display.confetti.label')">

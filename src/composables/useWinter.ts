@@ -38,6 +38,25 @@ export function useWinter() {
 const ASKED_KEY = "invictus_winter_asked"
 const PROMPT_DELAY_MS = 4_000
 
+/** Unreadable storage counts as asked: an answer could not be kept anyway. */
+function askedThisSeason(): boolean {
+  try {
+    return (Number(localStorage.getItem(ASKED_KEY)) || 0) >= winterSeasonYear(new Date())
+  } catch {
+    return true
+  }
+}
+
+/**
+ * The user set the switch themselves: that is this season's answer, so the
+ * launch prompt neither asks again nor turns the effects back on.
+ */
+export function markWinterAnswered() {
+  try {
+    localStorage.setItem(ASKED_KEY, String(winterSeasonYear(new Date())))
+  } catch {}
+}
+
 /**
  * Once a season, on the first launch from 20 November, turns the effects back on
  * (a switch turned off last winter would otherwise hide them for good) and asks
@@ -47,18 +66,13 @@ const PROMPT_DELAY_MS = 4_000
 export function scheduleWinterPrompt() {
   if (!inSeason) return
   const year = winterSeasonYear(new Date())
-  let asked = 0
-  try {
-    asked = Number(localStorage.getItem(ASKED_KEY)) || 0
-  } catch {
-    return
-  }
-  if (asked >= year) return
+  if (askedThisSeason()) return
   const settings = useSettingsStore()
   settings.winterEffects = true
 
   setTimeout(async () => {
     if (
+      askedThisSeason() ||
       dialogState.visible ||
       supportOpen.value ||
       currentAnnouncement.value !== null ||
