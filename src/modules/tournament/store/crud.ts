@@ -58,9 +58,17 @@ function carryOver(previous: Tournament, next: Tournament, linked: string[] = []
   // Same stadiums, a year on: 52 weeks keeps the weekday.
   if (previous.schedule)
     next.schedule = { ...previous.schedule, startDate: addDays(previous.schedule.startDate, 364) }
-  // Links feed every season, and the new field remembers who came in through them.
+  // Links feed every season, and the new field remembers who came in through
+  // them — only them: a regular member who also qualified through a link is
+  // still a regular member, and must not be dropped when the link moves on.
   if (previous.links?.length) next.links = previous.links.map((l) => ({ ...l }))
-  const viaLinks = linked.filter((id) => next.teamIds.includes(id))
+  const previousLinked = new Set(previous.linkedTeamIds ?? [])
+  const regulars = new Set(
+    (isCustomFormat(previous) ? entryFieldIds(previous) : previous.teamIds).filter(
+      (id) => !previousLinked.has(id)
+    )
+  )
+  const viaLinks = linked.filter((id) => next.teamIds.includes(id) && !regulars.has(id))
   if (viaLinks.length) next.linkedTeamIds = viaLinks
 }
 

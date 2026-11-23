@@ -249,3 +249,23 @@ describe("newSeason keeps a double-elimination playoff", () => {
     expect(next.doubleElim).toBeFalsy()
   })
 })
+
+describe("newSeason with links", () => {
+  it("records only the teams the links brought in, not regulars who also qualified", () => {
+    const { crud, tournaments } = setup()
+    const leagueId = crud.createLeagueTournament("L", ["t1", "t5", "t6", "t7"])
+    const league = tournaments.value.find((t) => t.id === leagueId)!
+    league.winnerId = "t1"
+    const cupId = crud.create("Cup", ["t1", "t2", "t3", "t4"])
+    const cup = tournaments.value.find((t) => t.id === cupId)!
+    cup.links = [{ id: "a", source: "L", fromRank: 1, toRank: 2 }]
+    cup.winnerId = "t1"
+
+    const nextId = crud.newSeason(cupId)!
+    const next = tournaments.value.find((t) => t.id === nextId)!
+    expect(next.teamIds).toContain("t1")
+    expect(next.teamIds).toHaveLength(5)
+    expect(next.linkedTeamIds).toHaveLength(1)
+    expect(next.linkedTeamIds).not.toContain("t1")
+  })
+})
