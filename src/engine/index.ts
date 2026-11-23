@@ -159,6 +159,15 @@ export {
 export { isFinalRound, knockoutHomeAdvantage, matchHomeAdvantage, phaseVenue } from "./venue"
 export { setPowerResolver, resolvePower } from "./power"
 export {
+  computeEloRatings,
+  dynamicPower,
+  eloDelta,
+  eloPowerShift,
+  seedRating,
+  type EloChange,
+  type EloRow,
+} from "./elo"
+export {
   planTransferWindow,
   applyTransferDeals,
   type TransferDeal,
