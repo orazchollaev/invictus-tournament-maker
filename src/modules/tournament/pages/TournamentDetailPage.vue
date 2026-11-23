@@ -1,26 +1,22 @@
 <script setup lang="ts">
-import { computed, ref, watch } from "vue"
+import { computed, defineAsyncComponent, ref, watch } from "vue"
 import { useRoute, useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
 
-import { BracketPanel } from "@/modules/tournament/components/bracket"
-import { GroupStage, GroupDraw, WildcardRankings } from "@/modules/tournament/components/group"
-import { LeagueView } from "@/modules/tournament/components/league"
-import { FixturesPanel } from "@/modules/tournament/components/fixture"
-import { ParticipantsTable } from "@/modules/tournament/components/participants"
-import { ManualDraw, PlayoffManualDraw } from "@/modules/tournament/components/draw"
-import { TournamentStats } from "@/modules/tournament/components/stats"
-import { DrawCeremony } from "@/modules/tournament/components/draw-ceremony"
-import { NewSeasonRelegationModal } from "@/modules/tournament/components/new-season"
+// Single files, not the folder barrels: a barrel pulls in everything it
+// lists (the phases one brings the whole @vue-flow graph editor), and this page
+// is opened for every tournament. What only opens on a tap loads on that tap.
+import BracketPanel from "@/modules/tournament/components/bracket/BracketPanel.vue"
+import GroupStage from "@/modules/tournament/components/group/GroupStage.vue"
+import WildcardRankings from "@/modules/tournament/components/group/WildcardRankings.vue"
+import LeagueView from "@/modules/tournament/components/league/LeagueView.vue"
+import FixturesPanel from "@/modules/tournament/components/fixture/FixturesPanel.vue"
+import ParticipantsTable from "@/modules/tournament/components/participants/ParticipantsTable.vue"
+import TournamentStats from "@/modules/tournament/components/stats/TournamentStats.vue"
 import { AppCard, AppModal, AppSubTabBar, AppSwipeView } from "@/components/ui"
-import {
-  DetailHeader,
-  DetailPhaseTabs,
-  DetailMultiTierModal,
-  MonteCarloSheet,
-  phaseIdOf,
-  type MainTab,
-} from "../components/detail"
+import DetailHeader from "../components/detail/DetailHeader.vue"
+import DetailPhaseTabs from "../components/detail/DetailPhaseTabs.vue"
+import { phaseIdOf, type MainTab } from "../components/detail/types"
 import {
   advancablePhases,
   directPromotionCountFor,
@@ -29,12 +25,9 @@ import {
   relegationCountFor,
 } from "@/engine"
 import { phaseTournamentView } from "../utils/phaseView"
-import { ManagerTeamPanel, ManagerTeamPickerModal } from "../components/manager"
-import { PhaseEntrantsModal, PhasePanel } from "../components/phases"
-import { ShareImageSheet, TournamentPosterExport } from "../components/poster"
-import { PredictionsPanel } from "../components/predictions"
+import ManagerTeamPanel from "../components/manager/ManagerTeamPanel.vue"
+import PhasePanel from "../components/phases/PhasePanel.vue"
 import type { ShareImageFormat, ShareImageKind } from "../types"
-import { TransfersSheet } from "../components/transfers"
 import { hasPendingManagedFixture } from "../utils/managerFixtures"
 import { useTournamentDetail } from "../composables/useTournamentDetail"
 import { useTournamentTabs } from "../composables/useTournamentTabs"
@@ -43,6 +36,46 @@ import { useFillViewportHeight } from "@/composables/useFillViewportHeight"
 import { provideManagedTeam } from "@/composables/useManagedTeam"
 import { showAlert } from "@/composables/useDialog"
 import { useTournamentEnd } from "../composables/useTournamentEnd"
+
+const GroupDraw = defineAsyncComponent(
+  () => import("@/modules/tournament/components/group/GroupDraw.vue")
+)
+const ManualDraw = defineAsyncComponent(
+  () => import("@/modules/tournament/components/draw/ManualDraw.vue")
+)
+const PlayoffManualDraw = defineAsyncComponent(
+  () => import("@/modules/tournament/components/draw/PlayoffManualDraw.vue")
+)
+const DrawCeremony = defineAsyncComponent(
+  () => import("@/modules/tournament/components/draw-ceremony/DrawCeremony.vue")
+)
+const NewSeasonRelegationModal = defineAsyncComponent(
+  () => import("@/modules/tournament/components/new-season/NewSeasonRelegationModal.vue")
+)
+const DetailMultiTierModal = defineAsyncComponent(
+  () => import("../components/detail/DetailMultiTierModal.vue")
+)
+const MonteCarloSheet = defineAsyncComponent(
+  () => import("../components/detail/MonteCarloSheet.vue")
+)
+const ManagerTeamPickerModal = defineAsyncComponent(
+  () => import("../components/manager/ManagerTeamPickerModal.vue")
+)
+const PhaseEntrantsModal = defineAsyncComponent(
+  () => import("../components/phases/PhaseEntrantsModal.vue")
+)
+const ShareImageSheet = defineAsyncComponent(
+  () => import("../components/poster/ShareImageSheet.vue")
+)
+const TournamentPosterExport = defineAsyncComponent(
+  () => import("../components/poster/TournamentPosterExport.vue")
+)
+const PredictionsPanel = defineAsyncComponent(
+  () => import("../components/predictions/PredictionsPanel.vue")
+)
+const TransfersSheet = defineAsyncComponent(
+  () => import("../components/transfers/TransfersSheet.vue")
+)
 
 const { t: trns } = useI18n()
 const router = useRouter()

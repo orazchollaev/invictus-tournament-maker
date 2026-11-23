@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue"
+import { computed, defineAsyncComponent, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { CalendarDays, ChevronLeft, ChevronRight, Shuffle } from "@lucide/vue"
 import type { Tournament, GroupMatch } from "@/modules/tournament/types"
@@ -18,7 +18,6 @@ import { LeagueMatchRow } from "@/modules/tournament/components/league"
 import FixtureMatchCard from "./FixtureMatchCard.vue"
 import FixtureTieCard from "./FixtureTieCard.vue"
 import FixtureCalendarLine from "./FixtureCalendarLine.vue"
-import FixtureCalendarSheet from "./FixtureCalendarSheet.vue"
 import type { FlatMatch } from "./types"
 
 const props = defineProps<{
@@ -33,6 +32,9 @@ const props = defineProps<{
    */
   phaseId?: string
 }>()
+
+// Opened from a button, so it loads on the tap rather than with every fixture list.
+const FixtureCalendarSheet = defineAsyncComponent(() => import("./FixtureCalendarSheet.vue"))
 
 const { t } = useI18n()
 const { engineLabel } = useEngineLabels()
