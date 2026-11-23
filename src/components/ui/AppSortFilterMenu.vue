@@ -12,10 +12,11 @@
  * tells the truth -- that is what PlayersFilterMenu does with its team
  * picker.
  */
-import { computed } from "vue"
+import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import AppButton from "./AppButton.vue"
 import AppIcon from "./AppIcon.vue"
+import { useBackHandler } from "@/composables/useBackStack"
 import {
   PopoverRoot,
   PopoverTrigger,
@@ -50,6 +51,12 @@ const sortAsc = defineModel<boolean>("sortAsc", { required: true })
 const { t } = useI18n()
 
 const defaultVal = computed(() => props.defaultValue ?? ("default" as T))
+const open = ref(false)
+useBackHandler(
+  () => (open.value = false),
+  () => open.value
+)
+
 const filterActive = computed(() => sortKey.value !== defaultVal.value || !!props.extraActive)
 
 function onSortSelect(key: unknown) {
@@ -65,7 +72,7 @@ function onDirSelect(dir: unknown) {
 </script>
 
 <template>
-  <PopoverRoot>
+  <PopoverRoot v-model:open="open">
     <PopoverTrigger as-child>
       <AppButton
         type="button"

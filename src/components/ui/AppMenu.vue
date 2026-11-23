@@ -9,7 +9,7 @@
  * `active` marks the current item, for a menu that navigates between views;
  * `block` opens the list at the trigger's full width.
  */
-import type { Component } from "vue"
+import { ref, type Component } from "vue"
 import {
   DropdownMenuRoot,
   DropdownMenuTrigger,
@@ -20,6 +20,7 @@ import {
 import { Ellipsis } from "@lucide/vue"
 import AppButton from "./AppButton.vue"
 import AppIcon from "./AppIcon.vue"
+import { useBackHandler } from "@/composables/useBackStack"
 
 export interface AppMenuItem<Key extends string = string> {
   key: Key
@@ -41,10 +42,16 @@ defineProps<{
 }>()
 
 const emit = defineEmits<{ select: [key: K] }>()
+
+const open = ref(false)
+useBackHandler(
+  () => (open.value = false),
+  () => open.value
+)
 </script>
 
 <template>
-  <DropdownMenuRoot>
+  <DropdownMenuRoot v-model:open="open">
     <DropdownMenuTrigger as-child>
       <slot name="trigger">
         <AppButton icon-only variant="outlined" :aria-label="label" :title="label">

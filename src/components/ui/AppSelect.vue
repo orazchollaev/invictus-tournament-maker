@@ -38,6 +38,7 @@ import {
 import { ChevronDown, Check } from "@lucide/vue"
 import AppIcon from "./AppIcon.vue"
 import AppSearchInput from "./AppSearchInput.vue"
+import { useBackHandler } from "@/composables/useBackStack"
 
 const props = withDefaults(
   defineProps<{
@@ -72,10 +73,16 @@ const visibleOptions = computed(() => {
 function onOpenChange(open: boolean) {
   if (!open) search.value = ""
 }
+
+const open = ref(false)
+useBackHandler(
+  () => (open.value = false),
+  () => open.value
+)
 </script>
 
 <template>
-  <SelectRoot v-model="model" @update:open="onOpenChange">
+  <SelectRoot v-model="model" v-model:open="open" @update:open="onOpenChange">
     <SelectTrigger class="asel-trigger" :class="{ 'asel-trigger--sm': size === 'sm' }">
       <SelectValue class="asel-value" :placeholder="placeholder">
         <slot v-if="$slots.value" name="value" :option="selectedOption" />

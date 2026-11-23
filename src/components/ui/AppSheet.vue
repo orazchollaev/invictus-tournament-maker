@@ -22,6 +22,7 @@ import { computed, onUnmounted, ref } from "vue"
 import { DialogRoot, DialogPortal, DialogOverlay, DialogContent, DialogTitle } from "reka-ui"
 import { X } from "@lucide/vue"
 import { useI18n } from "vue-i18n"
+import { useBackHandler } from "@/composables/useBackStack"
 
 const props = withDefaults(
   defineProps<{
@@ -82,6 +83,8 @@ function close(then?: () => void) {
 onUnmounted(() => {
   if (closeTimer !== null) clearTimeout(closeTimer)
 })
+
+useBackHandler(() => close())
 
 defineExpose({ close })
 </script>

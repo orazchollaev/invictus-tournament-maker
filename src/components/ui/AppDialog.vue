@@ -10,6 +10,7 @@ import {
 } from "reka-ui"
 import { dialogState, resolveDialog } from "@/composables/useDialog"
 import { useHaptic } from "@/composables/useHaptic"
+import { useBackHandler } from "@/composables/useBackStack"
 
 const { tap: hapticTap, warning: hapticWarning } = useHaptic()
 
@@ -28,6 +29,12 @@ function onKeydown(e: KeyboardEvent) {
   if (!dialogState.visible) return
   if (e.key === "Enter") resolveDialog(true)
 }
+
+// Back answers the dialog the way tapping past it does.
+useBackHandler(
+  () => resolveDialog(dialogState.dismissValue),
+  () => dialogState.visible
+)
 
 onMounted(() => window.addEventListener("keydown", onKeydown))
 onUnmounted(() => window.removeEventListener("keydown", onKeydown))

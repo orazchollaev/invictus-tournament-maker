@@ -17,6 +17,7 @@ import { scheduleSupportPrompt, supportOpen } from "@/composables/useSupport"
 import { scheduleOtherAppPrompt } from "@/composables/useOtherApp"
 import { scheduleWinterPrompt, useWinter } from "@/composables/useWinter"
 import { logEvent } from "@/composables/useAnalytics"
+import { handleBackButton } from "@/composables/useBackStack"
 import { flushPendingSaves } from "@/modules/tournament/services/persistence"
 import {
   currentAnnouncement,
@@ -103,6 +104,8 @@ onMounted(async () => {
   initAnnouncements(router)
 
   const backHandle = await App.addListener("backButton", () => {
+    // An open sheet, dialog or menu closes first; only then does back navigate.
+    if (handleBackButton()) return
     const currentPath = router.currentRoute.value.path
     if (ROOT_PATHS.includes(currentPath)) {
       App.exitApp()

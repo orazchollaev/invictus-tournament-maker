@@ -11,6 +11,7 @@ import {
   VisuallyHidden,
 } from "reka-ui"
 import { X } from "@lucide/vue"
+import { useBackHandler } from "@/composables/useBackStack"
 
 const props = withDefaults(
   defineProps<{
@@ -68,6 +69,12 @@ function close(then?: () => void) {
 
 onUnmounted(() => {
   if (closeTimer !== null) clearTimeout(closeTimer)
+})
+
+// Back closes the drawer like its close button; one that cannot be closed
+// that way still takes the press, so it does not leave the page underneath.
+useBackHandler(() => {
+  if (props.closable) close()
 })
 
 defineExpose({ close })
