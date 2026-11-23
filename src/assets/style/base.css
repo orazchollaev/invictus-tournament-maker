@@ -89,3 +89,18 @@ a:hover {
 :lang(fa)::after {
   letter-spacing: normal !important;
 }
+
+/* Icons that point along the line (back, next, more, skip) turn round with it. */
+[dir="rtl"]
+  :is(
+    .lucide-chevron-left,
+    .lucide-chevron-right,
+    .lucide-arrow-left,
+    .lucide-arrow-right,
+    .lucide-skip-forward,
+    .lucide-fast-forward,
+    .lucide-undo-2,
+    .lucide-send
+  ) {
+  transform: scaleX(-1);
+}
