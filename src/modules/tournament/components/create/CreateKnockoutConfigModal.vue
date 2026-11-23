@@ -17,7 +17,7 @@ import type {
 } from "@/modules/tournament/types"
 import { DOUBLE_ELIM_MIN_TEAMS } from "@/engine"
 import { useLegOptions } from "@/modules/tournament/composables/useLegOptions"
-import { AwayGoalsOption } from "@/modules/tournament/components/config"
+import { AwayGoalsOption, RedrawRoundsOption } from "@/modules/tournament/components/config"
 import {
   knockoutStagesForRoundCount,
   totalRoundsForSize,
@@ -59,6 +59,7 @@ export interface KnockoutConfigPayload {
   finalLegMode: LegMode
   thirdPlaceLegMode: LegMode
   awayGoals: boolean
+  redrawRounds: boolean
   playoffQualifierCount: number
   leaguePlayoffSeedMode: LeaguePlayoffSeedMode
   groupPlayoffSeedMode: PlayoffSeedMode
@@ -75,6 +76,7 @@ const roundLegModes = ref<Record<KnockoutStage, LegMode>>({ ...props.roundLegMod
 const finalLegMode = ref(props.finalLegMode)
 const thirdPlaceLegMode = ref(props.thirdPlaceLegMode)
 const awayGoals = ref(props.awayGoals)
+const redrawRounds = ref(props.redrawRounds)
 const playoffQualifierCount = ref(props.playoffQualifierCount)
 const leaguePlayoffSeedMode = ref(props.leaguePlayoffSeedMode)
 const groupPlayoffSeedMode = ref(props.groupPlayoffSeedMode)
@@ -113,6 +115,7 @@ function handleSave() {
     finalLegMode: finalLegMode.value,
     thirdPlaceLegMode: thirdPlaceLegMode.value,
     awayGoals: awayGoals.value,
+    redrawRounds: redrawRounds.value && !doubleElim.value,
     playoffQualifierCount: playoffQualifierCount.value,
     leaguePlayoffSeedMode: leaguePlayoffSeedMode.value,
     groupPlayoffSeedMode: groupPlayoffSeedMode.value,
@@ -231,6 +234,7 @@ function handleSave() {
         </AppCard>
 
         <AwayGoalsOption v-model="awayGoals" />
+        <RedrawRoundsOption v-if="!doubleElim" v-model="redrawRounds" />
       </template>
 
       <template v-else>
@@ -289,6 +293,7 @@ function handleSave() {
         </AppCard>
 
         <AwayGoalsOption v-model="awayGoals" />
+        <RedrawRoundsOption v-if="!doubleElim" v-model="redrawRounds" />
       </template>
     </div>
 

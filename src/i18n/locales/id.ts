@@ -1918,4 +1918,12 @@ export default {
     intake: "Dari {name}, musim {n}",
     unfinished: "Musim {n} dari {name} belum selesai, jadi musim {last} yang dipakai.",
   },
+  redraw: {
+    label: "Undian setiap babak",
+    hint: "Setelah setiap babak, babak berikutnya diundi ulang dari para pemenang alih-alih mengikuti jalur bagan. Babak yang sudah dipasangkan tetap seperti itu.",
+    badge: "Undian setiap babak",
+    guideTitle: "Undian setiap babak",
+    guideDesc:
+      "Di opsi babak gugur, aktifkan “Undian setiap babak” agar setiap babak berikutnya dipasangkan lewat undian baru di antara para pemenang, seperti di piala. Jika upacara undian aktif, setiap undian ditampilkan langsung.",
+  },
 }

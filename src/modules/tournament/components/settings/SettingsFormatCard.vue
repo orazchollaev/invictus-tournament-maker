@@ -190,6 +190,7 @@ const teamCount = computed(() => props.draft.teamIds.value.length)
     :third-place-leg-mode="draft.thirdPlaceLegMode.value"
     :final-leg-mode="draft.finalLegMode.value"
     :away-goals="draft.awayGoals.value"
+    :redraw-rounds="draft.redrawRounds.value"
     :playoff-enabled="draft.playoffEnabled.value"
     :playoff-qualifier-count="draft.playoffQualifierCount.value"
     :playoff-seed-mode="draft.leaguePlayoffSeedMode.value"

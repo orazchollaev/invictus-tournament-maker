@@ -1923,4 +1923,12 @@ export default {
     unfinished:
       "La temporada {n} de {name} aún no ha terminado, así que se usa la temporada {last}.",
   },
+  redraw: {
+    label: "Sorteo en cada ronda",
+    hint: "Tras cada ronda, la siguiente se sortea de nuevo entre los ganadores en lugar de seguir el cuadro. Las rondas ya emparejadas conservan sus cruces.",
+    badge: "Sorteo en cada ronda",
+    guideTitle: "Sorteo en cada ronda",
+    guideDesc:
+      "En las opciones de la eliminatoria, activa “Sorteo en cada ronda” para emparejar cada ronda posterior con un nuevo sorteo entre los ganadores, como en las copas. Con la ceremonia de sorteo activada, cada sorteo se muestra en directo.",
+  },
 }

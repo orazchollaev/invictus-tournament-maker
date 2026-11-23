@@ -1903,4 +1903,12 @@
     intake: "{name}, {n}. sezondan",
     unfinished: "{name} {n}. sezonu henüz bitmedi, bu yüzden {last}. sezon kullanılıyor.",
   },
+  redraw: {
+    label: "Her tur kura çek",
+    hint: "Her turdan sonra bir sonraki tur, ağaç yolunu izlemek yerine kazananlar arasından yeniden kurayla belirlenir. Eşleşmesi çıkmış turlar eşleşmesini korur.",
+    badge: "Her tur kura",
+    guideTitle: "Her tur kura çek",
+    guideDesc:
+      "Eleme seçeneklerinde “Her tur kura çek”i açın; sonraki her tur kazananlar arasında yeni bir kurayla eşleşir, tıpkı kupalardaki gibi. Kura töreni açıksa her kura canlı gösterilir.",
+  },
 } as const

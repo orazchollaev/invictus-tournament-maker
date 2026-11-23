@@ -137,6 +137,7 @@ const knockoutSeedMode = ref<PhaseSeedMode>(
 const doubleElim = ref(cfg.kind === "knockout" ? !!cfg.knockout.doubleElim : false)
 const hasThirdPlace = ref(cfg.kind === "knockout" ? cfg.knockout.hasThirdPlace : false)
 const neutralFinal = ref(cfg.kind === "knockout" ? !!cfg.knockout.neutralFinal : false)
+const redrawRounds = ref(cfg.kind === "knockout" ? !!cfg.knockout.redrawRounds : false)
 const knockoutLegMode = ref<LegMode>(
   cfg.kind === "knockout" ? cfg.knockout.knockoutLegMode : "single"
 )
@@ -317,6 +318,7 @@ function build(): PhaseConfig {
       finalLegMode: finalLegMode.value,
       thirdPlaceLegMode: thirdPlaceLegMode.value,
       ...(neutralFinal.value ? { neutralFinal: true } : {}),
+      ...(redrawRounds.value && !doubleElim.value ? { redrawRounds: true } : {}),
     },
   }
 }
@@ -536,6 +538,13 @@ function handleSave() {
                 {{ t("tournament.venue.neutralFinal") }}
               </span>
               <AppToggle v-model="neutralFinal" :aria-label="t('tournament.venue.neutralFinal')" />
+            </div>
+            <div v-if="!doubleElim" class="form-option">
+              <div class="form-option-text">
+                <span class="form-option-label">{{ t("redraw.label") }}</span>
+                <span class="form-option-hint">{{ t("redraw.hint") }}</span>
+              </div>
+              <AppToggle v-model="redrawRounds" :aria-label="t('redraw.label')" />
             </div>
           </div>
         </AppCard>

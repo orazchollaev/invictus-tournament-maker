@@ -50,6 +50,7 @@ export function phaseTournamentView(t: Tournament, phase: TournamentPhase): Tour
     league: phase.league,
     rounds: phase.rounds ?? [],
     doubleElim: phase.config.kind === "knockout" && !!phase.config.knockout.doubleElim,
+    redrawRounds: phase.config.kind === "knockout" && !!phase.config.knockout.redrawRounds,
     thirdPlaceMatch: phase.thirdPlaceMatch,
     hasThirdPlace: !!phase.thirdPlaceMatch,
     teamIds: phase.teamIds,

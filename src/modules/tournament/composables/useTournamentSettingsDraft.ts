@@ -97,6 +97,7 @@ export function useTournamentSettingsDraft(
   )
   const thirdPlaceLegMode = ref<LegMode>(t0?.thirdPlaceLegMode ?? DEFAULTS.legMode)
   const awayGoals = ref(!!t0?.awayGoals)
+  const redrawRounds = ref(!!t0?.redrawRounds)
 
   const tiebreaker = ref<Tiebreaker>(t0?.tiebreaker ?? DEFAULTS.tiebreaker)
   const promotionCount = ref(t0?.promotionCount ?? DEFAULTS.promotionCount)
@@ -205,6 +206,7 @@ export function useTournamentSettingsDraft(
       (isSwissFormat.value && swissChanged.value) ||
       !sameTiebreaker(tiebreaker.value, orig.tiebreaker ?? DEFAULTS.tiebreaker) ||
       awayGoals.value !== !!orig.awayGoals ||
+      redrawRounds.value !== !!orig.redrawRounds ||
       venueChanged.value ||
       (usesStandings.value && pointsChanged.value) ||
       (usesStandings.value &&
@@ -332,6 +334,7 @@ export function useTournamentSettingsDraft(
       store.setTiebreaker(id, tiebreaker.value)
     }
     if (awayGoals.value !== !!orig.awayGoals) store.setAwayGoals(id, awayGoals.value)
+    if (redrawRounds.value !== !!orig.redrawRounds) store.setRedrawRounds(id, redrawRounds.value)
     if (venueChanged.value) {
       store.setVenue(id, homeAdvantage.value, hasFinal.value && neutralFinal.value)
     }
@@ -365,6 +368,7 @@ export function useTournamentSettingsDraft(
     roundLegModes,
     thirdPlaceLegMode,
     awayGoals,
+    redrawRounds,
     finalLegMode,
     leagueLegMode,
     tiebreaker,

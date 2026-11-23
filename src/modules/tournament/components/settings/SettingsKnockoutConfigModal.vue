@@ -12,7 +12,7 @@ import type {
 } from "@/modules/tournament/types"
 import { AppModal, AppButton, AppStepper, AppButtonGroup, AppToggle } from "@/components/ui"
 import TspLockedCard from "./TspLockedCard.vue"
-import { AwayGoalsOption } from "@/modules/tournament/components/config"
+import { AwayGoalsOption, RedrawRoundsOption } from "@/modules/tournament/components/config"
 import { showConfirm } from "@/composables/useDialog"
 import { useLegOptions } from "@/modules/tournament/composables/useLegOptions"
 import {
@@ -52,6 +52,7 @@ export interface KnockoutConfigPayload {
   finalLegMode: LegMode
   thirdPlaceLegMode: LegMode
   awayGoals: boolean
+  redrawRounds: boolean
   playoffEnabled: boolean
   playoffQualifierCount: number
   playoffSeedMode: LeaguePlayoffSeedMode
@@ -69,6 +70,7 @@ const roundLegModes = ref<Record<KnockoutStage, LegMode>>({ ...props.roundLegMod
 const finalLegMode = ref(props.finalLegMode)
 const thirdPlaceLegMode = ref(props.thirdPlaceLegMode)
 const awayGoals = ref(props.awayGoals)
+const redrawRounds = ref(props.redrawRounds)
 const playoffEnabled = ref(props.playoffEnabled)
 const playoffQualifierCount = ref(props.playoffQualifierCount)
 const playoffSeedMode = ref(props.playoffSeedMode)
@@ -123,6 +125,7 @@ function handleSave() {
     finalLegMode: finalLegMode.value,
     thirdPlaceLegMode: thirdPlaceLegMode.value,
     awayGoals: awayGoals.value,
+    redrawRounds: redrawRounds.value && !props.tournament.doubleElim,
     playoffEnabled: playoffEnabled.value,
     playoffQualifierCount: playoffQualifierCount.value,
     playoffSeedMode: playoffSeedMode.value,
@@ -207,6 +210,7 @@ function handleSave() {
         </TspLockedCard>
 
         <AwayGoalsOption v-model="awayGoals" />
+        <RedrawRoundsOption v-if="!props.tournament.doubleElim" v-model="redrawRounds" />
       </template>
 
       <template v-else>
@@ -249,6 +253,10 @@ function handleSave() {
         </TspLockedCard>
 
         <AwayGoalsOption v-if="playoffEnabled" v-model="awayGoals" />
+        <RedrawRoundsOption
+          v-if="playoffEnabled && !props.tournament.doubleElim"
+          v-model="redrawRounds"
+        />
       </template>
     </div>
 

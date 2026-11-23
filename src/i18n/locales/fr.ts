@@ -1933,4 +1933,12 @@ export default {
     unfinished:
       "La saison {n} de {name} n'est pas encore terminée : la saison {last} est utilisée.",
   },
+  redraw: {
+    label: "Tirage à chaque tour",
+    hint: "Après chaque tour, le suivant est tiré au sort à nouveau parmi les vainqueurs au lieu de suivre le tableau. Les tours déjà tirés gardent leurs affiches.",
+    badge: "Tirage à chaque tour",
+    guideTitle: "Tirage à chaque tour",
+    guideDesc:
+      "Dans les options de la phase à élimination, active « Tirage à chaque tour » pour que chaque tour suivant soit formé par un nouveau tirage entre les vainqueurs, comme en coupe. Avec la cérémonie de tirage activée, chaque tirage est dévoilé en direct.",
+  },
 }

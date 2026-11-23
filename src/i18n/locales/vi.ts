@@ -1910,4 +1910,12 @@ export default {
     intake: "Từ {name}, mùa {n}",
     unfinished: "Mùa {n} của {name} chưa kết thúc nên dùng mùa {last}.",
   },
+  redraw: {
+    label: "Bốc thăm mỗi vòng",
+    hint: "Sau mỗi vòng, vòng tiếp theo được bốc thăm lại giữa các đội thắng thay vì đi theo nhánh đấu. Các vòng đã có cặp đấu giữ nguyên.",
+    badge: "Bốc thăm mỗi vòng",
+    guideTitle: "Bốc thăm mỗi vòng",
+    guideDesc:
+      "Trong tùy chọn vòng loại trực tiếp, bật “Bốc thăm mỗi vòng” để mỗi vòng sau được ghép cặp bằng một lần bốc thăm mới giữa các đội thắng, như ở các giải cúp. Khi bật lễ bốc thăm, mỗi lần bốc thăm được trình chiếu trực tiếp.",
+  },
 }

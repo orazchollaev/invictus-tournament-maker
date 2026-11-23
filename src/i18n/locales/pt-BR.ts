@@ -1925,4 +1925,12 @@ export default {
     intake: "De {name}, temporada {n}",
     unfinished: "A temporada {n} de {name} ainda não terminou, então a temporada {last} é usada.",
   },
+  redraw: {
+    label: "Sorteio a cada fase",
+    hint: "Após cada fase, a próxima é sorteada novamente entre os vencedores em vez de seguir o chaveamento. Fases já emparelhadas mantêm seus confrontos.",
+    badge: "Sorteio a cada fase",
+    guideTitle: "Sorteio a cada fase",
+    guideDesc:
+      "Nas opções do mata-mata, ative “Sorteio a cada fase” para definir os confrontos de cada fase seguinte em um novo sorteio entre os vencedores, como nas copas. Com a cerimônia de sorteio ativada, cada sorteio é revelado ao vivo.",
+  },
 }

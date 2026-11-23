@@ -1926,4 +1926,12 @@ export default {
     intake: "{name}, {n}-mavsumdan",
     unfinished: "{name} {n}-mavsumi hali tugamagan, shuning uchun {last}-mavsum olinadi.",
   },
+  redraw: {
+    label: "Har bir raund uchun qur'a",
+    hint: "Har bir raunddan so'ng keyingi raund setka yo'lidan emas, g'oliblar orasida qaytadan qur'a bilan aniqlanadi. Juftliklari aniqlangan raundlar o'zgarmaydi.",
+    badge: "Har raund qur'a",
+    guideTitle: "Har bir raund uchun qur'a",
+    guideDesc:
+      "Pley-off sozlamalarida “Har bir raund uchun qur'a”ni yoqing — har bir keyingi raund kubok musobaqalaridagidek g'oliblar orasidagi yangi qur'a bilan juftlanadi. Qur'a marosimi yoqilgan bo'lsa, har bir qur'a jonli ko'rsatiladi.",
+  },
 }

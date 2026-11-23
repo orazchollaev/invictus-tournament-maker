@@ -1,4 +1,4 @@
-import { ref, computed, type ComputedRef } from "vue"
+import { ref, computed, watch, toRaw, type ComputedRef } from "vue"
 import { useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
 import { useEngineLabels } from "@/composables/useEngineLabels"
@@ -25,9 +25,10 @@ import {
   nextSeasonField,
   applyLinkedEntrants,
   linkedEntrants,
+  roundPairs,
 } from "@/engine"
 import type { CeremonyContext, DrawMode, DrawPlan, Pot } from "@/engine"
-import type { PlayoffSeedMode, Tournament } from "@/modules/tournament/types"
+import type { PlayoffSeedMode, Round, Tournament } from "@/modules/tournament/types"
 import type { Team } from "@/modules/teams/types"
 import type { Qualifier } from "../components/draw"
 import { logEvent } from "@/composables/useAnalytics"
@@ -73,7 +74,7 @@ export function useTournamentCeremonies(
   const ceremonyPots = ref<Pot[] | undefined>(undefined)
   const ceremonyFixedPlan = ref<DrawPlan | undefined>(undefined)
   const ceremonyAction = ref<
-    "playoff" | "season" | "leaguePlayoff" | "swissSeason" | "phase" | null
+    "playoff" | "season" | "leaguePlayoff" | "swissSeason" | "phase" | "redraw" | null
   >(null)
   /** Which phase the running ceremony is drawing, for the "phase" action. */
   const ceremonyPhaseId = ref<string | null>(null)
@@ -407,6 +408,67 @@ export function useTournamentCeremonies(
         )
       : teamIds
     startNewLeagueSeason(field)
+  }
+
+  /**
+   * Drawing each round: the engine draws the next round the moment the last
+   * tie of the one before is settled. With the ceremony on, that draw is
+   * revealed the way every other draw is — the pairing is already stored, so
+   * the reveal replays it and closing it changes nothing. A bulk simulation
+   * that draws several rounds at once has nothing to stop for, so only a
+   * single fresh round, still unplayed, is revealed.
+   */
+  function drawnRounds(t: Tournament): Map<string, Round> {
+    const out = new Map<string, Round>()
+    const add = (key: string, rounds?: Round[]) =>
+      rounds?.forEach((r, i) => {
+        if (r.drawn) out.set(`${key}:${i}`, r)
+      })
+    add("t", t.rounds)
+    for (const p of t.phases ?? []) add(p.id, p.rounds)
+    return out
+  }
+
+  let seenTournament: string | null = null
+  let seenDrawn = new Set<string>()
+  watch(
+    () => (tournament.value ? [tournament.value.id, store.revision(tournament.value.id)] : null),
+    () => {
+      const t = tournament.value ? toRaw(tournament.value) : undefined
+      if (!t) return
+      const drawn = drawnRounds(t)
+      const fresh = [...drawn.keys()].filter((k) => !seenDrawn.has(k))
+      const same = seenTournament === t.id
+      seenTournament = t.id
+      seenDrawn = new Set(drawn.keys())
+      if (!same || fresh.length !== 1 || !settings.drawCeremony || showCeremony.value) return
+      const round = drawn.get(fresh[0])!
+      if (round.matches.length < 2 || round.matches.some((m) => m.result)) return
+      openRedrawCeremony(round)
+    },
+    { immediate: true }
+  )
+
+  function openRedrawCeremony(round: Round) {
+    const pairs = roundPairs(round)
+    const ids = pairs.flat()
+    ceremonyContext.value = {
+      kind: "playoff",
+      teams: allTeams.value.filter((tm) => ids.includes(tm.id)),
+      drawMode: "random",
+    }
+    ceremonyPots.value = [{ label: engineLabel(round.name), teamIds: ids }]
+    ceremonyFixedPlan.value = {
+      orderedIds: ids,
+      sequence: pairs.flatMap(([home, away], i) => [
+        { teamId: home, potIdx: 0, targetLabel: `Match ${i + 1}` },
+        { teamId: away, potIdx: 0, targetLabel: `Match ${i + 1}` },
+      ]),
+    }
+    ceremonySeasonOpts.value = undefined
+    ceremonyAction.value = "redraw"
+    showCeremony.value = true
+    void logEvent("draw_ceremony_viewed", { action: "redraw", kind: "playoff" })
   }
 
   function handleMultiTierSeasonConfirm() {

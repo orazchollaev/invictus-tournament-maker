@@ -1924,4 +1924,12 @@ export default {
     intake: "Da {name}, stagione {n}",
     unfinished: "La stagione {n} di {name} non è ancora finita, quindi si usa la stagione {last}.",
   },
+  redraw: {
+    label: "Sorteggio a ogni turno",
+    hint: "Dopo ogni turno, il successivo viene sorteggiato di nuovo tra le vincenti invece di seguire il tabellone. I turni già sorteggiati mantengono i loro accoppiamenti.",
+    badge: "Sorteggio a ogni turno",
+    guideTitle: "Sorteggio a ogni turno",
+    guideDesc:
+      "Nelle opzioni dell'eliminazione diretta, attiva “Sorteggio a ogni turno” per accoppiare ogni turno successivo con un nuovo sorteggio tra le vincenti, come nelle coppe. Con la cerimonia del sorteggio attiva, ogni sorteggio viene mostrato dal vivo.",
+  },
 }

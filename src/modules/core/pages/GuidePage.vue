@@ -1,21 +1,23 @@
 <script setup lang="ts">
 import { useRouter } from "vue-router"
-import { Users, UserRound, Trophy, Play, BarChart3, History, Settings } from "@lucide/vue"
+import { Users, UserRound, Trophy, Play, BarChart3, History, Settings, Shuffle } from "@lucide/vue"
 import { useI18n } from "vue-i18n"
 import { AppCard, AppPageHeader } from "@/components/ui"
 
 const { t } = useI18n()
 const router = useRouter()
 
-const STEPS = [
+// Steps added with a feature keep their text next to the feature's own strings.
+const STEPS: { key: string; icon: typeof Users; title?: string; desc?: string }[] = [
   { key: "teams", icon: Users },
   { key: "players", icon: UserRound },
   { key: "create", icon: Trophy },
+  { key: "redraw", icon: Shuffle, title: "redraw.guideTitle", desc: "redraw.guideDesc" },
   { key: "play", icon: Play },
   { key: "simulate", icon: BarChart3 },
   { key: "seasons", icon: History },
   { key: "settings", icon: Settings },
-] as const
+]
 </script>
 
 <template>
@@ -31,9 +33,9 @@ const STEPS = [
           <div class="step-body">
             <div class="step-title">
               <component :is="step.icon" :size="16" class="step-icon" />
-              {{ t(`guide.steps.${step.key}.title`) }}
+              {{ t(step.title ?? `guide.steps.${step.key}.title`) }}
             </div>
-            <p class="step-desc">{{ t(`guide.steps.${step.key}.desc`) }}</p>
+            <p class="step-desc">{{ t(step.desc ?? `guide.steps.${step.key}.desc`) }}</p>
           </div>
         </li>
       </ol>

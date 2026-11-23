@@ -76,6 +76,7 @@ export function useSettingsFormatConfig(draft: TournamentSettingsDraft) {
     draft.roundLegModes.value = payload.roundLegModes
     draft.thirdPlaceLegMode.value = payload.thirdPlaceLegMode
     draft.awayGoals.value = payload.awayGoals
+    draft.redrawRounds.value = payload.redrawRounds
     draft.finalLegMode.value = payload.finalLegMode
     draft.playoffEnabled.value = payload.playoffEnabled
     draft.playoffQualifierCount.value = payload.playoffQualifierCount

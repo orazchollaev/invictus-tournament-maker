@@ -1900,4 +1900,12 @@
     intake: "From {name}, season {n}",
     unfinished: "{name} season {n} is not finished yet, so season {last} is used.",
   },
+  redraw: {
+    label: "Draw each round",
+    hint: "After every round, the next one is drawn afresh from the winners instead of following the bracket path. Rounds already paired keep their pairing.",
+    badge: "Drawn each round",
+    guideTitle: "Draw each round",
+    guideDesc:
+      "In a knockout's options, turn on “Draw each round” to pair every later round in a fresh draw among the winners, cup style. With the draw ceremony on, each draw is revealed live.",
+  },
 } as const

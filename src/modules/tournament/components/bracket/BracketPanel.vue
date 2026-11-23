@@ -16,7 +16,7 @@ import { useBracketExport, canNativeShare } from "@/modules/tournament/composabl
 import { useBracketViewport } from "@/modules/tournament/composables/useBracketViewport"
 import { useBracketZoomHint } from "@/modules/tournament/composables/useBracketZoomHint"
 import { provideBracketTeams } from "@/modules/tournament/composables/useBracketTeams"
-import { Download, Maximize2, Share2 } from "@lucide/vue"
+import { Download, Maximize2, Shuffle, Share2 } from "@lucide/vue"
 
 const props = defineProps<{
   tournament: Tournament
@@ -139,6 +139,14 @@ const { isExporting, exportPng } = useBracketExport({
 <template>
   <div class="bracket-panel">
     <div class="bracket-header">
+      <span
+        v-if="tournament.redrawRounds && !tournament.doubleElim"
+        class="bracket-redraw"
+        :title="t('redraw.hint')"
+      >
+        <AppIcon :icon="Shuffle" size="sm" />
+        {{ t("redraw.badge") }}
+      </span>
       <div class="bracket-header-right">
         <AppButton variant="outlined" size="xs" :disabled="isExporting" @click="exportPng">
           <AppIcon :icon="canNativeShare ? Share2 : Download" size="sm" />
@@ -225,6 +233,15 @@ const { isExporting, exportPng } = useBracketExport({
   padding-inline-start: 0;
   padding-inline-end: 0;
   background: transparent;
+}
+
+.bracket-redraw {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-inline-end: auto;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
 }
 
 .bracket-header-right {

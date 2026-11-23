@@ -1930,4 +1930,12 @@ export default {
     intake: "Aus {name}, Saison {n}",
     unfinished: "Saison {n} von {name} ist noch nicht beendet, daher wird Saison {last} verwendet.",
   },
+  redraw: {
+    label: "Jede Runde neu auslosen",
+    hint: "Nach jeder Runde wird die nächste unter den Siegern neu ausgelost, statt dem Turnierbaum zu folgen. Bereits ausgeloste Runden behalten ihre Paarungen.",
+    badge: "Jede Runde ausgelost",
+    guideTitle: "Jede Runde neu auslosen",
+    guideDesc:
+      "Schalte in den K.-o.-Optionen „Jede Runde neu auslosen“ ein, damit jede weitere Runde wie im Pokal in einer neuen Auslosung unter den Siegern gepaart wird. Mit aktivierter Auslosungszeremonie wird jede Auslosung live gezeigt.",
+  },
 }

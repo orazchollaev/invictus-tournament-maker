@@ -1920,4 +1920,12 @@ export default {
     intake: "De {name}, época {n}",
     unfinished: "A época {n} de {name} ainda não terminou, por isso é usada a época {last}.",
   },
+  redraw: {
+    label: "Sorteio em cada eliminatória",
+    hint: "Após cada eliminatória, a seguinte é sorteada de novo entre os vencedores em vez de seguir o quadro. As eliminatórias já emparelhadas mantêm os seus jogos.",
+    badge: "Sorteio em cada eliminatória",
+    guideTitle: "Sorteio em cada eliminatória",
+    guideDesc:
+      "Nas opções da fase a eliminar, ativa “Sorteio em cada eliminatória” para emparelhar cada eliminatória seguinte num novo sorteio entre os vencedores, como nas taças. Com a cerimónia de sorteio ativa, cada sorteio é revelado ao vivo.",
+  },
 }

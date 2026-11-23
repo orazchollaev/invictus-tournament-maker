@@ -1917,4 +1917,12 @@ export default {
     intake: "Z {name}, sezon {n}",
     unfinished: "Sezon {n} rozgrywek {name} jeszcze się nie zakończył, więc użyto sezonu {last}.",
   },
+  redraw: {
+    label: "Losowanie przed każdą rundą",
+    hint: "Po każdej rundzie następna jest losowana na nowo spośród zwycięzców, zamiast podążać drabinką. Rundy już rozlosowane zachowują swoje pary.",
+    badge: "Losowanie co rundę",
+    guideTitle: "Losowanie przed każdą rundą",
+    guideDesc:
+      "W opcjach fazy pucharowej włącz „Losowanie przed każdą rundą”, aby każda kolejna runda była parowana w nowym losowaniu spośród zwycięzców, jak w pucharach. Przy włączonej ceremonii losowania każde losowanie jest pokazywane na żywo.",
+  },
 }

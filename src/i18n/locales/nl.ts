@@ -1928,4 +1928,12 @@ export default {
     intake: "Uit {name}, seizoen {n}",
     unfinished: "Seizoen {n} van {name} is nog niet klaar, dus seizoen {last} wordt gebruikt.",
   },
+  redraw: {
+    label: "Elke ronde loten",
+    hint: "Na elke ronde wordt de volgende opnieuw geloot onder de winnaars in plaats van het schema te volgen. Rondes die al geloot zijn, houden hun duels.",
+    badge: "Elke ronde geloot",
+    guideTitle: "Elke ronde loten",
+    guideDesc:
+      "Zet in de knock-outopties “Elke ronde loten” aan om elke volgende ronde, net als in de beker, via een nieuwe loting onder de winnaars te koppelen. Met de lotingsceremonie aan wordt elke loting live getoond.",
+  },
 }

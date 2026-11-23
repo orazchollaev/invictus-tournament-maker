@@ -63,6 +63,7 @@ export function useCreateTournamentDraft() {
   )
   const thirdPlaceLegMode = ref<LegMode>(settingsStore.knockoutLegMode)
   const awayGoals = ref(false)
+  const redrawRounds = ref(false)
   const finalLegMode = ref<LegMode>(settingsStore.finalLegMode)
 
   const leagueLegMode = ref<LegMode>("single")
@@ -263,6 +264,7 @@ export function useCreateTournamentDraft() {
     roundLegModes.value = payload.roundLegModes
     thirdPlaceLegMode.value = payload.thirdPlaceLegMode
     awayGoals.value = payload.awayGoals
+    redrawRounds.value = payload.redrawRounds
     finalLegMode.value = payload.finalLegMode
     playoffQualifierCount.value = payload.playoffQualifierCount
     leaguePlayoffSeedMode.value = payload.leaguePlayoffSeedMode
@@ -370,6 +372,7 @@ export function useCreateTournamentDraft() {
     roundLegModes,
     thirdPlaceLegMode,
     awayGoals,
+    redrawRounds,
     finalLegMode,
     leagueLegMode,
     tierCount,
