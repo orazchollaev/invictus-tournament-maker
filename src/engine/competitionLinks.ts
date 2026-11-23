@@ -9,7 +9,7 @@
 // Modelled on the custom format's phase entrants: a rank range out of one
 // finished standing, carried into a field that is drawn afterwards.
 import type { CompetitionLink, Tournament, TournamentPhase } from "../modules/tournament/types"
-import { phaseStandingIds, topoOrder } from "./customPhases"
+import { entryFieldIds, phaseStandingIds, topoOrder } from "./customPhases"
 
 /** Places a single link may carry; a fixed cap keeps a typo from flooding a field. */
 export const MAX_LINK_PLACES = 64
@@ -103,6 +103,19 @@ export function applyLinkedEntrants(
   const dropped = new Set(previousLinked ?? [])
   const base = currentIds.filter((id) => !dropped.has(id))
   return [...base, ...linked.filter((id) => !base.includes(id))]
+}
+
+/**
+ * The field next season starts from: this season's (a custom tournament's
+ * entry field), with the links applied when there are any. Every new-season
+ * flow reads it, so the ceremony, a hand-picked list and an automatic draw
+ * all start from the same teams.
+ */
+export function nextSeasonField(t: Tournament, tournaments: Tournament[]): string[] {
+  const base = t.format === "custom" ? entryFieldIds(t) : [...t.teamIds]
+  if (!t.links?.length) return base
+  const others = tournaments.filter((x) => x.name !== t.name)
+  return applyLinkedEntrants(base, t.linkedTeamIds, linkedEntrants(t.links, others))
 }
 
 /** Links read from storage or a form: broken ranges dropped, ranges ordered and capped. */

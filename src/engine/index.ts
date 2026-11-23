@@ -426,5 +426,6 @@ export {
   latestFinishedSeason,
   linkedEntrants,
   applyLinkedEntrants,
+  nextSeasonField,
   normalizeLinks,
 } from "./competitionLinks"

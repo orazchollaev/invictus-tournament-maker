@@ -37,8 +37,8 @@ import {
   recalcLeagueStandings,
   applyThirdPlaceLegMode,
   addDays,
-  applyLinkedEntrants,
   linkedEntrants,
+  nextSeasonField,
 } from "@/engine"
 import type { CreateSwissOptions } from "@/engine"
 
@@ -218,14 +218,7 @@ export function useCrudActions(
         )
       : []
     const overrideTeamIds =
-      requestedTeamIds ??
-      (t.links?.length
-        ? applyLinkedEntrants(
-            isCustomFormat(t) ? entryFieldIds(t) : t.teamIds,
-            t.linkedTeamIds,
-            linked
-          )
-        : undefined)
+      requestedTeamIds ?? (t.links?.length ? nextSeasonField(t, tournaments.value) : undefined)
     // A custom tournament's list also holds the teams that joined a later phase
     // directly. They are not part of next season's starting field — their phase
     // asks for its entrants again when it starts — so only the field carries on.

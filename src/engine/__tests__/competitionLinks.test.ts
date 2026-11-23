@@ -12,6 +12,7 @@ import {
   finalRanking,
   latestFinishedSeason,
   linkedEntrants,
+  nextSeasonField,
   normalizeLinks,
 } from "../competitionLinks"
 import { makeTeams, playLeagueByPower } from "./helpers"
@@ -67,6 +68,22 @@ describe("linkedEntrants", () => {
 describe("applyLinkedEntrants", () => {
   it("drops last season's link entrants and adds the new ones once", () => {
     expect(applyLinkedEntrants(["a", "b", "x"], ["x"], ["y", "a"])).toEqual(["a", "b", "y"])
+  })
+})
+
+describe("nextSeasonField", () => {
+  it("applies the links to this season's field", () => {
+    const source = finishedLeague("L", 1)
+    const cupTeams = makeTeams(4).map((tm) => ({ ...tm, id: `c${tm.id}` }))
+    const cup = createTournament("Cup", cupTeams)
+    cup.links = [{ id: "a", source: "L", fromRank: 1, toRank: 2 }]
+    const top2 = finalRanking(source).slice(0, 2)
+    expect(nextSeasonField(cup, [source, cup])).toEqual([...cup.teamIds, ...top2])
+  })
+
+  it("is this season's field when there are no links", () => {
+    const cup = createTournament("Cup", makeTeams(4))
+    expect(nextSeasonField(cup, [cup])).toEqual(cup.teamIds)
   })
 })
 

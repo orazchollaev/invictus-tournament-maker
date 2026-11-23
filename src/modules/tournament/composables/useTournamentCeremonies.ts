@@ -6,7 +6,6 @@ import { useTournamentStore } from "@/modules/tournament/store"
 import { useSettingsStore } from "@/modules/settings/store"
 import {
   isCustomFormat,
-  entryFieldIds,
   entryPhases,
   entryPhaseDrawOrder,
   buildPots,
@@ -23,6 +22,9 @@ import {
   randomSeed,
   computeSeasonMoves,
   customRelegatedIds,
+  nextSeasonField,
+  applyLinkedEntrants,
+  linkedEntrants,
 } from "@/engine"
 import type { CeremonyContext, DrawMode, DrawPlan, Pot } from "@/engine"
 import type { PlayoffSeedMode, Tournament } from "@/modules/tournament/types"
@@ -90,16 +92,26 @@ export function useTournamentCeremonies(
   })
 
   /**
-   * The field a new season starts from. For a custom tournament that leaves out
-   * the teams that joined a later phase directly — that phase picks its own
-   * entrants again when it starts.
+   * The field a new season starts from, worked out once and handed to every
+   * flow below: links applied, and for a custom tournament without the teams
+   * that joined a later phase directly — that phase picks its own entrants
+   * again when it starts.
    */
+  const seasonFieldIds = computed(() =>
+    tournament.value ? nextSeasonField(tournament.value, store.tournaments) : []
+  )
+
   const tournamentTeams = computed(() => {
-    const t = tournament.value
-    if (!t) return []
-    const ids = new Set(isCustomFormat(t) ? entryFieldIds(t) : t.teamIds)
+    const ids = new Set(seasonFieldIds.value)
     return allTeams.value.filter((tm) => ids.has(tm.id))
   })
+
+  /** Last season's order kept for the teams still in, newcomers from links after them. */
+  function fitToField(order: string[]): string[] {
+    const field = seasonFieldIds.value
+    const kept = order.filter((id) => field.includes(id))
+    return [...kept, ...field.filter((id) => !kept.includes(id))]
+  }
 
   const manualSeasonTeams = computed(() => {
     if (pendingOverrideTeamIds.value) {
@@ -179,7 +191,7 @@ export function useTournamentCeremonies(
       if (settings.drawCeremony) {
         openSwissSeasonCeremony(t)
       } else {
-        startNewLeagueSeason(t.teamIds)
+        startNewLeagueSeason(seasonFieldIds.value)
       }
       return
     }
@@ -199,7 +211,7 @@ export function useTournamentCeremonies(
       if (settings.drawCeremony && entryKind && entryKind !== "league" && entryKind !== "playoff") {
         openSeasonCeremony("seeded", false)
       } else {
-        startNewLeagueSeason(entryFieldIds(t))
+        startNewLeagueSeason(seasonFieldIds.value)
       }
       return
     }
@@ -212,7 +224,7 @@ export function useTournamentCeremonies(
 
     // Single-tier league
     if (t.format === "league") {
-      startNewLeagueSeason(t.teamIds)
+      startNewLeagueSeason(seasonFieldIds.value)
       return
     }
 
@@ -228,9 +240,9 @@ export function useTournamentCeremonies(
     if ((drawType === "random" || drawType === "seeded") && settings.drawCeremony) {
       openSeasonCeremony(drawType, thirdPlace, playoffSeedMode)
     } else if (drawType === "random") {
-      startNewSeason(false, undefined, thirdPlace, playoffSeedMode)
+      startNewSeason(false, undefined, thirdPlace, playoffSeedMode, seasonFieldIds.value)
     } else if (drawType === "seeded") {
-      startNewSeason(true, undefined, thirdPlace, playoffSeedMode)
+      startNewSeason(true, undefined, thirdPlace, playoffSeedMode, seasonFieldIds.value)
     } else {
       pendingOverrideTeamIds.value = null
       showManualSeason.value = true
@@ -281,7 +293,7 @@ export function useTournamentCeremonies(
 
   function openSwissSeasonCeremony(t: Tournament) {
     if (!t.swiss) {
-      startNewLeagueSeason(t.teamIds)
+      startNewLeagueSeason(seasonFieldIds.value)
       return
     }
     ceremonyContext.value = {
@@ -308,8 +320,10 @@ export function useTournamentCeremonies(
     const opts = ceremonySeasonOpts.value
     // Custom: reproducing the draw means reproducing the entry phase's own
     // layout, not just the team list — see entryPhaseDrawOrder.
-    const order = isCustomFormat(t) ? entryPhaseDrawOrder(t) : [...t.teamIds]
-    startNewSeason(false, order, opts?.thirdPlace ?? false, opts?.playoffSeedMode)
+    // Teams the links swapped in or out change the field, so the old order is
+    // kept for whoever stays and the newcomers fill in after them.
+    const order = fitToField(isCustomFormat(t) ? entryPhaseDrawOrder(t) : [...t.teamIds])
+    startNewSeason(false, order, opts?.thirdPlace ?? false, opts?.playoffSeedMode, order)
     ceremonyAction.value = null
   }
 
@@ -357,7 +371,7 @@ export function useTournamentCeremonies(
     } else if (ceremonyAction.value === "playoff") {
       store.advanceToBracketManual(t.id, orderedIds)
     } else if (ceremonyAction.value === "swissSeason") {
-      startNewLeagueSeason(t.teamIds)
+      startNewLeagueSeason(seasonFieldIds.value)
     } else if (ceremonyAction.value === "leaguePlayoff") {
       store.startLeaguePlayoffBracket(t.id, "manual", orderedIds)
     } else if (ceremonyAction.value === "season") {
@@ -380,7 +394,19 @@ export function useTournamentCeremonies(
    */
   function handleRelegationSeasonConfirm(teamIds: string[]) {
     showRelegationModal.value = false
-    startNewLeagueSeason(teamIds)
+    const t = tournament.value
+    // The relegation picks replace the relegated; the links still bring theirs.
+    const field = t?.links?.length
+      ? applyLinkedEntrants(
+          teamIds,
+          t.linkedTeamIds,
+          linkedEntrants(
+            t.links,
+            store.tournaments.filter((x) => x.name !== t.name)
+          )
+        )
+      : teamIds
+    startNewLeagueSeason(field)
   }
 
   function handleMultiTierSeasonConfirm() {
