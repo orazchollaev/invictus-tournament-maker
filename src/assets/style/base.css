@@ -66,3 +66,16 @@ a:hover {
     scroll-behavior: auto !important;
   }
 }
+
+/* ── Arabic and Persian script ──
+   Any letter-spacing makes Chromium (the Android WebView) draw Arabic letters
+   apart in their isolated forms instead of joined, so words read as broken. The
+   tracking on labels and headings is only a Latin nicety; drop it for both. */
+:lang(ar),
+:lang(fa),
+:lang(ar)::before,
+:lang(fa)::before,
+:lang(ar)::after,
+:lang(fa)::after {
+  letter-spacing: normal !important;
+}
