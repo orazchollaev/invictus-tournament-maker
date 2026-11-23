@@ -138,7 +138,7 @@ const rows = computed(() =>
   color: var(--text-muted);
 }
 /* The arrow points the way the move reads. */
-:global([dir="rtl"]) .ts-arrow {
+[dir="rtl"] .ts-arrow {
   transform: scaleX(-1);
 }
 </style>
