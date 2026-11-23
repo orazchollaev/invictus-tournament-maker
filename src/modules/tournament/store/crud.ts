@@ -11,7 +11,7 @@ import type {
 } from "../types"
 import type { Team } from "@/modules/teams/types"
 import { dropSimResult } from "../utils/simulationCache"
-import { applyAwayGoals } from "./scoring"
+import { applyAwayGoals, applyRedrawRounds } from "./scoring"
 import {
   createTournament,
   createLeague,
@@ -55,6 +55,7 @@ function carryOver(previous: Tournament, next: Tournament, linked: string[] = []
   if (manager && next.teamIds.includes(manager.teamId)) next.manager = { ...manager }
   if (previous.autoTransfers) next.autoTransfers = true
   if (previous.awayGoals) applyAwayGoals(next, true)
+  if (previous.redrawRounds) applyRedrawRounds(next, true, [])
   // Same stadiums, a year on: 52 weeks keeps the weekday.
   if (previous.schedule)
     next.schedule = { ...previous.schedule, startDate: addDays(previous.schedule.startDate, 364) }

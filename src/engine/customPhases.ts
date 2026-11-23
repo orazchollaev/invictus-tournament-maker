@@ -535,6 +535,7 @@ export function knockoutHostOf(phase: TournamentPhase, venue?: VenueHost): Knock
     // safe without quietly giving the phase a container it has not earned.
     rounds: phase.rounds ?? [],
     doubleElim: phase.config.kind === "knockout" ? !!phase.config.knockout.doubleElim : false,
+    redrawRounds: phase.config.kind === "knockout" ? !!phase.config.knockout.redrawRounds : false,
     hasThirdPlace: phase.config.kind === "knockout" ? phase.config.knockout.hasThirdPlace : false,
     thirdPlaceMatch: phase.thirdPlaceMatch,
   }
@@ -671,6 +672,7 @@ function buildKnockoutPhase(
       roundLegModes: cfg.roundLegModes,
       finalLegMode: cfg.finalLegMode,
       doubleElim,
+      redrawRounds: !!cfg.redrawRounds,
     },
     teams
   )

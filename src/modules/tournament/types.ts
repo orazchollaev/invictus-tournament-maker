@@ -164,6 +164,8 @@ export interface Match {
 export interface Round {
   name: string
   matches: Match[]
+  /** Paired by a draw among the previous round's winners (see engine/redraw.ts). */
+  drawn?: boolean
 }
 
 // ─── Group Stage ────────────────────────────────────────────────
@@ -347,6 +349,8 @@ export interface PhaseKnockoutConfig {
   thirdPlaceLegMode: LegMode
   /** A one-off final is played on neutral ground: no home edge for either side. */
   neutralFinal?: boolean
+  /** Each round after the first is drawn afresh from the winners (engine/redraw.ts). */
+  redrawRounds?: boolean
 }
 
 /**
@@ -501,6 +505,12 @@ export interface Tournament {
    * final and reset flat (see engine/doubleElim.ts). Never with a third-place tie.
    */
   doubleElim?: boolean
+  /**
+   * Every knockout round after the first is drawn afresh from the previous
+   * round's winners instead of following the bracket path (engine/redraw.ts).
+   * Bracket, group+bracket knockout and the league play-off. Never with doubleElim.
+   */
+  redrawRounds?: boolean
 
   groupLegMode?: LegMode
   knockoutLegMode?: LegMode // fallback default for any stage not overridden in roundLegModes

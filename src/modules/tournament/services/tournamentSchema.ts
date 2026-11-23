@@ -245,7 +245,11 @@ function normalizeRound(value: unknown, idx: number): Round | null {
     .map(normalizeMatch)
     .filter((m): m is Match => m !== null)
   if (!matches.length) return null
-  return { name: str(value.name) ?? `Round ${idx + 1}`, matches }
+  return {
+    name: str(value.name) ?? `Round ${idx + 1}`,
+    matches,
+    ...(value.drawn === true ? { drawn: true } : {}),
+  }
 }
 
 function normalizeRounds(value: unknown): Round[] {
@@ -566,6 +570,8 @@ export function normalizeTournament(raw: unknown): Tournament | null {
   if (raw.neutralFinal === true) tournament.neutralFinal = true
   if (raw.autoTransfers === true) tournament.autoTransfers = true
   if (raw.awayGoals === true) tournament.awayGoals = true
+  // Drawing each round arrived in 4.4; older records follow the bracket path.
+  if (raw.redrawRounds === true && !tournament.doubleElim) tournament.redrawRounds = true
   const schedule = normalizeSchedule(raw.schedule)
   if (schedule) tournament.schedule = schedule
   const predictions = readPredictions(raw.predictions, tournament.teamIds)

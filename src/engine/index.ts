@@ -208,7 +208,9 @@ export {
   simulateKnockoutAll,
   simulateThirdPlaceTie,
   hasTieFrom,
+  propagateHost,
 } from "./knockoutOps"
+export { propagateRedraw, roundDecided, roundIsDrawn, roundPairs } from "./redraw"
 export type { SimulateAllOptions } from "./knockoutOps"
 export type { ScoringHost, GroupHost, LeagueHost, KnockoutHost } from "./hosts"
 export {

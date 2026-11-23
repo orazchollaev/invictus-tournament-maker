@@ -24,11 +24,12 @@ import {
   resolveRoundLegMode,
 } from "./bracket"
 import { uid } from "./utils"
+import { propagateRedraw } from "./redraw"
 
 /** Two teams make one tie, which is not a bracket with a second chance in it. */
 export const DOUBLE_ELIM_MIN_TEAMS = 3
 
-type RoundsHost = { doubleElim?: boolean }
+type RoundsHost = { doubleElim?: boolean; redrawRounds?: boolean }
 
 export interface DoubleElimLayout {
   /** Winners rounds; the whole bracket is 3 × this many rounds. */
@@ -303,7 +304,8 @@ export function finalizeBracket(
 ): Round[] {
   if (!t.doubleElim || winners.length < 2) {
     applyLegModes(winners, t)
-    propagateWinners(winners, teams)
+    if (t.redrawRounds) propagateRedraw(winners)
+    else propagateWinners(winners, teams)
     return winners
   }
   propagateWinners(winners, teams)

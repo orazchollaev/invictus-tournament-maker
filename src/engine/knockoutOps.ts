@@ -17,6 +17,7 @@ import { decideKnockoutResult, leg2Offset } from "./knockout"
 import { simulateMatch } from "./simulation"
 import { doubleElimWinnerId, reconcileDoubleElim } from "./doubleElim"
 import { knockoutHomeAdvantage } from "./venue"
+import { propagateRedraw } from "./redraw"
 
 /** Points the third-place tie at whoever just lost the semifinals. */
 export function updateThirdPlaceSlotsIn(host: KnockoutHost) {
@@ -50,6 +51,8 @@ export function clearThirdPlaceTie(host: KnockoutHost) {
 export function clearDownstreamFrom(host: KnockoutHost, fromRound: number, fromMatch: number) {
   // A double bracket drops exactly the ties whose teams changed, in reconcile.
   if (host.doubleElim) return
+  // A redrawn bracket is reordered into a tree as it is drawn, so the fixed
+  // path below is the drawn path — clearing along it is exactly right.
   let matchIdx = fromMatch
   for (let r = fromRound + 1; r < host.rounds.length; r++) {
     matchIdx = Math.floor(matchIdx / 2)
@@ -62,10 +65,16 @@ export function clearDownstreamFrom(host: KnockoutHost, fromRound: number, fromM
   }
 }
 
-/** Pushes results forward: winners up a single bracket, or the double layout's wiring. */
-function propagateHost(host: KnockoutHost, teams: Team[]) {
+/**
+ * Pushes results forward: winners up a single bracket, the double layout's
+ * wiring, or — drawing each round — a fresh draw once a round is complete.
+ * Returns the rounds a redraw paired just now.
+ */
+export function propagateHost(host: KnockoutHost, teams: Team[]): number[] {
   if (host.doubleElim) reconcileDoubleElim(host.rounds)
+  else if (host.redrawRounds) return propagateRedraw(host.rounds)
   else propagateWinners(host.rounds, teams)
+  return []
 }
 
 /** Re-propagate, re-point the third-place tie, and report the winner. */

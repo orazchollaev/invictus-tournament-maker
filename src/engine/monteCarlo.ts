@@ -4,6 +4,7 @@ import type { Tournament } from "../modules/tournament/types"
 import { simulateMatch } from "./simulation"
 import { decideKnockoutResult, leg2Offset } from "./knockout"
 import { getWinnerId, propagateWinners } from "./bracket"
+import { propagateRedraw } from "./redraw"
 import { doubleElimPlacements, doubleElimWinnerId, reconcileDoubleElim } from "./doubleElim"
 import { simulateAllGroups } from "./groups"
 import { seedBracketFromGroups } from "./tournament"
@@ -168,8 +169,12 @@ function simBracketInPlace(
   adjustments: Adjustments
 ): { winnerId: string | null; runnerUpId: string | null; top4Ids: string[] } {
   const rounds = t.rounds
-  const propagate = () =>
-    t.doubleElim ? reconcileDoubleElim(rounds) : propagateWinners(rounds, teams)
+  // Drawing each round, every run draws its own pairings.
+  const propagate = () => {
+    if (t.doubleElim) reconcileDoubleElim(rounds)
+    else if (t.redrawRounds) propagateRedraw(rounds)
+    else propagateWinners(rounds, teams)
+  }
   for (let r = 0; r < rounds.length; r++) {
     propagate()
     rounds[r].matches.forEach((match) => {
@@ -217,6 +222,8 @@ function resetForRun(t: Tournament) {
           m.awayId = null
           m.result = null
           if (m.leg2Result !== undefined) m.leg2Result = null
+          // A drawn round is drawn again in every run.
+          delete t.rounds[r].drawn
         } else {
           const isBye = (m.homeId && !m.awayId) || (!m.homeId && m.awayId)
           if (!isBye) {
@@ -396,6 +403,7 @@ function buildTemplate(tournament: Tournament): Tournament {
           m.awayId = null
           m.result = null
           if (m.leg2Result !== undefined) m.leg2Result = null
+          delete clone.rounds[r].drawn
         } else {
           const isBye = (m.homeId && !m.awayId) || (!m.homeId && m.awayId)
           if (!isBye) {

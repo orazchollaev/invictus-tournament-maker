@@ -55,6 +55,8 @@ export type KnockoutHost = VenueHost & {
   rounds: Round[]
   /** `rounds` is a double-elimination layout, see engine/doubleElim.ts. */
   doubleElim?: boolean
+  /** Later rounds are drawn from the winners, see engine/redraw.ts. */
+  redrawRounds?: boolean
   hasThirdPlace?: boolean
   thirdPlaceMatch?: Match
 }

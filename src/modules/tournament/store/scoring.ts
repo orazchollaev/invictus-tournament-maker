@@ -12,6 +12,8 @@ import {
   clampHomeAdvantage,
   syncPromotionPlayoffs,
   setAwayGoalsRule,
+  propagateHost,
+  knockoutWinnerId,
 } from "@/engine"
 import type { Team } from "@/modules/teams/types"
 import { adjustedTeams, makeWithTournament } from "./helpers"
@@ -34,6 +36,19 @@ export function applyAwayGoals(t: Tournament, on: boolean) {
   if (on) t.awayGoals = true
   else delete t.awayGoals
   setAwayGoalsRule([...t.rounds.flatMap((r) => r.matches), t.thirdPlaceMatch], on)
+}
+
+/**
+ * Drawing each round, on or off. A round already paired — drawn or played —
+ * keeps its pairing; only rounds still waiting follow the new rule. Never on a
+ * double bracket, whose losers side is wired to the winners path.
+ */
+export function applyRedrawRounds(t: Tournament, on: boolean, teams: Team[]) {
+  if (on && !t.doubleElim) t.redrawRounds = true
+  else delete t.redrawRounds
+  if (!t.rounds.length || t.doubleElim) return
+  propagateHost(t, teams)
+  t.winnerId = knockoutWinnerId(t)
 }
 
 export function recalcAllStandings(t: Tournament) {
@@ -79,6 +94,10 @@ export function useScoringActions(tournaments: Ref<Tournament[]>, getTeams: () =
 
   function setAwayGoals(tournamentId: string, on: boolean) {
     withTournament(tournamentId, (t) => applyAwayGoals(t, on))
+  }
+
+  function setRedrawRounds(tournamentId: string, on: boolean) {
+    withTournament(tournamentId, (t) => applyRedrawRounds(t, on, adjustedTeams(getTeams(), t)))
   }
 
   function setPointsConfig(
@@ -145,6 +164,7 @@ export function useScoringActions(tournaments: Ref<Tournament[]>, getTeams: () =
   return {
     setTiebreaker,
     setAwayGoals,
+    setRedrawRounds,
     setPointsConfig,
     setVenue,
     setAutoTransfers,
