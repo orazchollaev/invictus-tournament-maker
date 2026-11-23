@@ -1,6 +1,7 @@
 import { computed } from "vue"
 import { useSettingsStore } from "@/modules/settings/store"
 import { dialogState, showConfirm } from "@/composables/useDialog"
+import { hasOpenOverlay } from "@/composables/useBackStack"
 import { supportOpen } from "@/composables/useSupport"
 import { i18n } from "@/i18n"
 import { currentAnnouncement } from "@/modules/announcements/composables/useAnnouncements"
@@ -74,6 +75,7 @@ export function scheduleWinterPrompt() {
     if (
       askedThisSeason() ||
       dialogState.visible ||
+      hasOpenOverlay() ||
       supportOpen.value ||
       currentAnnouncement.value !== null ||
       !settings.onboardingSeen

@@ -22,6 +22,14 @@ export function pushBackHandler(close: () => void): () => void {
 }
 
 /**
+ * Whether any overlay is open, so a prompt that pops up on its own can wait its
+ * turn instead of landing on top of one.
+ */
+export function hasOpenOverlay(): boolean {
+  return stack.length > 0
+}
+
+/**
  * Closes the top overlay. False when nothing is open, which leaves the back
  * button to navigate as usual.
  */

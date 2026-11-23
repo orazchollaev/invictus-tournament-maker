@@ -1,4 +1,5 @@
 import { dialogState, showConfirm } from "@/composables/useDialog"
+import { hasOpenOverlay } from "@/composables/useBackStack"
 import { logEvent } from "@/composables/useAnalytics"
 import { supportOpen } from "@/composables/useSupport"
 import { OTHER_APP, OTHER_APP_PROMPT as P, otherAppPromptDue } from "@/constants"
@@ -51,7 +52,8 @@ export function scheduleOtherAppPrompt() {
   if (Date.now() - read(LAST_PROMPT_KEY) < P.cooldownMs) return
 
   setTimeout(async () => {
-    if (dialogState.visible || supportOpen.value || currentAnnouncement.value) return
+    if (dialogState.visible || hasOpenOverlay() || supportOpen.value || currentAnnouncement.value)
+      return
     if (!write(LAST_PROMPT_KEY, Date.now())) return
     const t = i18n.global.t
     void logEvent("other_app_prompt_shown", { launch: launches })

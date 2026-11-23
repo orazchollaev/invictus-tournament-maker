@@ -1,5 +1,6 @@
 import { ref } from "vue"
 import { showConfirm } from "@/composables/useDialog"
+import { hasOpenOverlay } from "@/composables/useBackStack"
 import { logEvent } from "@/composables/useAnalytics"
 import { i18n } from "@/i18n"
 
@@ -87,5 +88,8 @@ export function scheduleSupportPrompt() {
     launches >= FIRST_PROMPT_LAUNCH && (launches - FIRST_PROMPT_LAUNCH) % PROMPT_EVERY === 0
   if (!due || !promptCooledDown()) return
 
-  setTimeout(() => void askForSupport("launch", { launch: launches }), PROMPT_DELAY_MS)
+  setTimeout(() => {
+    // Never on top of a sheet or prompt that is already open.
+    if (!hasOpenOverlay()) void askForSupport("launch", { launch: launches })
+  }, PROMPT_DELAY_MS)
 }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, ref, watch } from "vue"
+import { computed, defineAsyncComponent, onBeforeUnmount, ref, watch } from "vue"
 import { useRoute, useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
 
@@ -36,6 +36,7 @@ import { useTournamentCeremonies } from "../composables/useTournamentCeremonies"
 import { useFillViewportHeight } from "@/composables/useFillViewportHeight"
 import { provideManagedTeam } from "@/composables/useManagedTeam"
 import { showAlert } from "@/composables/useDialog"
+import { hasOpenOverlay } from "@/composables/useBackStack"
 import { useTournamentEnd } from "../composables/useTournamentEnd"
 
 const GroupDraw = defineAsyncComponent(
@@ -120,10 +121,14 @@ const { onTournamentFinished } = useTournamentEnd()
 // nor switching to a finished season (the page is reused across ids).
 watch([() => tournament.value?.id, isFinished], ([id, done], [oldId, wasDone]) => {
   if (id === oldId && done && !wasDone) {
-    onTournamentFinished()
+    endPending = true
     // The awards follow the celebration, once the confetti has had its moment.
+    // Something else already on screen keeps them for the header button
+    // rather than stacking a second sheet on top of it.
     setTimeout(() => {
-      if (tournament.value?.id === id && isFinished.value) showAwards.value = true
+      if (tournament.value?.id === id && isFinished.value && !hasOpenOverlay())
+        showAwards.value = true
+      else runTournamentEnd()
     }, AWARDS_DELAY_MS)
   }
 })
@@ -162,6 +167,26 @@ function onShareAwards() {
   shareInitialKind.value = "awards"
   showShareSheet.value = true
 }
+
+/**
+ * One auto-popup at a time: the review ask, support prompt or ad that closes a
+ * season waits until the awards sheet (and the awards share it can lead to) is
+ * closed or skipped, so it never lands on top of it.
+ */
+let endPending = false
+function runTournamentEnd() {
+  if (!endPending) return
+  endPending = false
+  onTournamentFinished()
+}
+watch(
+  () => showAwards.value || showShareSheet.value,
+  (open) => {
+    if (!open) runTournamentEnd()
+  }
+)
+onBeforeUnmount(runTournamentEnd)
+
 const shareFormat = ref<ShareImageFormat>("standard")
 function onShareImage(kind: ShareImageKind, format: ShareImageFormat) {
   shareKind.value = kind
