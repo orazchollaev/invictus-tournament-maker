@@ -92,7 +92,7 @@ function sideClass(m: PosterMatch, teamId: string) {
 }
 .pr-home {
   justify-content: flex-end;
-  text-align: right;
+  text-align: end;
 }
 .is-winner {
   font-weight: 700;

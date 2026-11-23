@@ -143,7 +143,7 @@ const top = computed(() => Math.max(...rows.value.map((r) => r.pct), 1))
   min-width: 120px;
   font-size: 32px;
   font-weight: 800;
-  text-align: right;
+  text-align: end;
   font-variant-numeric: tabular-nums;
 }
 .odds-foot {

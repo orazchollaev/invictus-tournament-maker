@@ -61,6 +61,6 @@ const { t } = useI18n()
 }
 
 .fit-btn {
-  margin-left: 2px;
+  margin-inline-start: 2px;
 }
 </style>

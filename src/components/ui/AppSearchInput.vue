@@ -44,14 +44,15 @@ const model = defineModel<string>({ required: true })
 
 .search-field-icon {
   position: absolute;
-  left: var(--sp-3);
+  inset-inline-start: var(--sp-3);
   color: var(--text-muted);
   pointer-events: none;
 }
 
 .search-field-input {
   width: 100%;
-  padding: var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-6);
+  padding-block: var(--sp-2);
+  padding-inline: var(--sp-6) var(--sp-3);
   font-size: var(--fs-base);
   font-family: var(--font-ui);
   /* A capsule; the fill and focus state come from the global field rule. */

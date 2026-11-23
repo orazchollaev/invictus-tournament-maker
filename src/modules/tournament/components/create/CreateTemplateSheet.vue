@@ -68,7 +68,7 @@ function apply(id: string) {
   background: var(--surface);
   color: inherit;
   font: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 .tpl-row:hover {

@@ -142,7 +142,7 @@ defineExpose({ close })
 
 @keyframes drawer-in {
   from {
-    transform: translateX(100%);
+    transform: translateX(calc(100% * var(--dir-x)));
   }
   to {
     transform: translateX(0);
@@ -154,7 +154,7 @@ defineExpose({ close })
     transform: translateX(0);
   }
   to {
-    transform: translateX(100%);
+    transform: translateX(calc(100% * var(--dir-x)));
   }
 }
 

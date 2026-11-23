@@ -203,7 +203,7 @@ const activeTab = ref<ReportTab>("timeline")
   display: flex;
   justify-content: flex-end;
   width: fit-content;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .score-mid {

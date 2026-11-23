@@ -74,11 +74,11 @@ const { t } = useI18n()
   flex-direction: column;
   align-items: center;
   padding: var(--sp-3) var(--sp-5);
-  border-right: 1px solid var(--border-light);
+  border-inline-end: 1px solid var(--border-light);
   min-width: 80px;
 }
 .stat-cell:last-child {
-  border-right: none;
+  border-inline-end: none;
 }
 
 .stat-value {

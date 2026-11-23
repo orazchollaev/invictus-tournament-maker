@@ -227,7 +227,7 @@ const chartTitle = computed(() => {
 .stats-table .col-team::before {
   content: "";
   position: absolute;
-  left: 2px;
+  inset-inline-start: 2px;
   top: 3px;
   bottom: 3px;
   width: 3px;

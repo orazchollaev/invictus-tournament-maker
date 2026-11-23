@@ -301,7 +301,7 @@ function selectCategory(id: Category) {
   text-align: start;
   padding: var(--sp-2) var(--sp-3);
   border: none;
-  border-left: 3px solid transparent;
+  border-inline-start: 3px solid transparent;
   border-radius: var(--radius);
   background: none;
   color: var(--text-muted);

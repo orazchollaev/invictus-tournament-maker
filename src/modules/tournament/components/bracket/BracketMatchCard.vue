@@ -388,7 +388,7 @@ const wentToExtraTime = computed(() =>
 .mc-edit-hint {
   position: absolute;
   top: 2px;
-  right: 2px;
+  inset-inline-end: 2px;
   color: var(--text-muted);
   opacity: 0.5;
   pointer-events: none;
@@ -399,7 +399,7 @@ const wentToExtraTime = computed(() =>
 .mc-aet {
   position: absolute;
   top: 1px;
-  right: 2px;
+  inset-inline-end: 2px;
   font-size: 8px;
   line-height: 1;
   letter-spacing: 0.02em;

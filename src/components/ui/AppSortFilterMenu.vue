@@ -155,7 +155,7 @@ function onDirSelect(dir: unknown) {
 .filter-dot {
   position: absolute;
   top: 4px;
-  right: 4px;
+  inset-inline-end: 4px;
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -207,7 +207,7 @@ function onDirSelect(dir: unknown) {
   cursor: pointer;
   outline: none;
   user-select: none;
-  text-align: left;
+  text-align: start;
 }
 
 .sort-filter-item:hover,
@@ -228,7 +228,7 @@ function onDirSelect(dir: unknown) {
 }
 
 .sort-filter-item-check {
-  margin-left: auto;
+  margin-inline-start: auto;
   display: flex;
   color: var(--accent);
   flex-shrink: 0;

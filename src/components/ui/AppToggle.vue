@@ -60,7 +60,7 @@ function onUpdate(value: boolean) {
 .toggle-knob {
   position: absolute;
   top: 50%;
-  left: 2px;
+  inset-inline-start: 2px;
   width: 27px;
   height: 27px;
   border-radius: 50%;
@@ -70,7 +70,7 @@ function onUpdate(value: boolean) {
   transition: transform var(--dur-fast) var(--ease);
 }
 .toggle-switch[data-state="checked"] .toggle-knob {
-  transform: translate(20px, -50%);
+  transform: translate(calc(20px * var(--dir-x)), -50%);
 }
 
 @media (prefers-reduced-motion: reduce) {

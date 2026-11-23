@@ -67,6 +67,16 @@ a:hover {
   }
 }
 
+/* ── Reading direction ──
+   +1 left to right, -1 right to left. Sideways motion (slide-ins, drawers, the
+   toggle knob) multiplies by it so it moves the way the page reads. */
+:root {
+  --dir-x: 1;
+}
+:root[dir="rtl"] {
+  --dir-x: -1;
+}
+
 /* ── Arabic and Persian script ──
    Any letter-spacing makes Chromium (the Android WebView) draw Arabic letters
    apart in their isolated forms instead of joined, so words read as broken. The

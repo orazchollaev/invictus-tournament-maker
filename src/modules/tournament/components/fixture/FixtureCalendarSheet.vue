@@ -175,7 +175,7 @@ function openSettings() {
   background: var(--surface);
   color: inherit;
   font: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 .cal-row:disabled {

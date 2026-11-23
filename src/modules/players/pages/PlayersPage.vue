@@ -286,7 +286,7 @@ async function handleDeleteAll() {
 
 .delete-all-fab {
   position: fixed;
-  right: calc(var(--safe-right) + var(--sp-4));
+  inset-inline-end: calc(var(--safe-right) + var(--sp-4));
   bottom: calc(var(--safe-bottom) + var(--sp-4));
   width: 42px;
   height: 42px;

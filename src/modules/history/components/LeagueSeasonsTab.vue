@@ -68,7 +68,7 @@ const rows = computed(() => [...props.seasons].reverse())
 .pts-label {
   font-size: var(--fs-xs);
   font-family: var(--font-ui);
-  margin-left: var(--sp-1);
+  margin-inline-start: var(--sp-1);
 }
 .pts-badge {
   display: inline-flex;

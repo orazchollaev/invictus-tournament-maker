@@ -155,10 +155,10 @@
   justify-content: center;
 }
 .stepper button:first-child {
-  border-right: 1px solid var(--border);
+  border-inline-end: 1px solid var(--border);
 }
 .stepper button:last-child {
-  border-left: 1px solid var(--border);
+  border-inline-start: 1px solid var(--border);
 }
 .stepper-val {
   width: 40px;

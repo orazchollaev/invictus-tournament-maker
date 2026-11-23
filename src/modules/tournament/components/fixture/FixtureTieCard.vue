@@ -143,7 +143,7 @@ function onSim(leg: 1 | 2) {
 }
 
 .tie-agg-badge.home:deep(.name) {
-  text-align: right;
+  text-align: end;
 }
 .tie-agg-badge {
   flex: 0 0 130px;

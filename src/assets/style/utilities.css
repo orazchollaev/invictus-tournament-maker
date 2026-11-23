@@ -120,7 +120,7 @@
 @keyframes banner-slide {
   from {
     opacity: 0;
-    transform: translateX(-14px);
+    transform: translateX(calc(-14px * var(--dir-x)));
   }
   to {
     opacity: 1;
@@ -211,19 +211,19 @@
 }
 .slide-left-enter-from {
   opacity: 0;
-  transform: translateX(24px);
+  transform: translateX(calc(24px * var(--dir-x)));
 }
 .slide-left-leave-to {
   opacity: 0;
-  transform: translateX(-24px);
+  transform: translateX(calc(-24px * var(--dir-x)));
 }
 .slide-right-enter-from {
   opacity: 0;
-  transform: translateX(-24px);
+  transform: translateX(calc(-24px * var(--dir-x)));
 }
 .slide-right-leave-to {
   opacity: 0;
-  transform: translateX(24px);
+  transform: translateX(calc(24px * var(--dir-x)));
 }
 
 .fade-enter-active,
@@ -243,11 +243,11 @@
 }
 .tab-enter-from {
   opacity: 0;
-  transform: translateX(10px);
+  transform: translateX(calc(10px * var(--dir-x)));
 }
 .tab-leave-to {
   opacity: 0;
-  transform: translateX(-10px);
+  transform: translateX(calc(-10px * var(--dir-x)));
 }
 
 .list-enter-active {

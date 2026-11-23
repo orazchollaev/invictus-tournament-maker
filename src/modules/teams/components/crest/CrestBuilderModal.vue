@@ -334,7 +334,7 @@ function apply() {
 
 .stage-roll {
   position: absolute;
-  right: var(--sp-2);
+  inset-inline-end: var(--sp-2);
   bottom: var(--sp-2);
 }
 

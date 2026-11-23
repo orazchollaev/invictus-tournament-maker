@@ -212,10 +212,10 @@ function onInputFocus(e: FocusEvent) {
 }
 
 .num-btn:first-child {
-  border-right: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  border-inline-end: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
 }
 .num-btn:last-child {
-  border-left: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  border-inline-start: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
 }
 
 .num-btn:hover:not(:disabled) {
@@ -282,10 +282,10 @@ function onInputFocus(e: FocusEvent) {
   color: var(--text-muted);
 }
 .num--sm.num--row .num-btn:first-child {
-  border-right-color: var(--border-light);
+  border-inline-end-color: var(--border-light);
 }
 .num--sm.num--row .num-btn:last-child {
-  border-left-color: var(--border-light);
+  border-inline-start-color: var(--border-light);
 }
 .num--sm .num-value {
   font-size: var(--fs-sm);
@@ -304,7 +304,7 @@ function onInputFocus(e: FocusEvent) {
   flex-direction: column;
   flex-shrink: 0;
   align-self: stretch;
-  border-left: 1px solid var(--border);
+  border-inline-start: 1px solid var(--border);
 }
 /* Stacked halves are height-capped by the match-card row they sit in, so the
    extra target area has to come from the width. */
@@ -322,7 +322,7 @@ function onInputFocus(e: FocusEvent) {
 }
 
 .num--sm.num--stack .num-stack {
-  border-left-color: var(--border-light);
+  border-inline-start-color: var(--border-light);
 }
 /* Halves sized against the 34px match-card rows (15 + 1 + 15 + the control's
    own 2px border = 33). Anything smaller was not a tap target. */

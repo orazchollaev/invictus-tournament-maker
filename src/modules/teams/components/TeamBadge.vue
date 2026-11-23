@@ -72,7 +72,7 @@ watch(
   flex-direction: row-reverse;
 }
 .team-badge.reverse .name {
-  text-align: right;
+  text-align: end;
 }
 .dot {
   width: 12px;

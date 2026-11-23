@@ -90,7 +90,7 @@ function clear() {
 .npick-value {
   flex: 1;
   min-width: 0;
-  text-align: left;
+  text-align: start;
   font-family: var(--font-mono);
   font-weight: 700;
 }

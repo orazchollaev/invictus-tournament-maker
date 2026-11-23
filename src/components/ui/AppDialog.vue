@@ -142,7 +142,7 @@ watch(
   color: var(--accent);
 }
 .dialog-actions > button + button {
-  border-left: 0.5px solid var(--border);
+  border-inline-start: 0.5px solid var(--border);
   font-weight: 600;
 }
 /* Qualified by the container so it outranks the plain button rule above. */

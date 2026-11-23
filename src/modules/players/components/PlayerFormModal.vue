@@ -315,7 +315,7 @@ function submit() {
 }
 .avatar-clear {
   top: -5px;
-  right: -5px;
+  inset-inline-end: -5px;
   width: 18px;
   height: 18px;
   padding: 0;
@@ -327,7 +327,7 @@ function submit() {
   border-color: var(--danger);
 }
 .avatar-edit {
-  right: -5px;
+  inset-inline-end: -5px;
   bottom: -5px;
   width: 20px;
   height: 20px;
@@ -402,7 +402,7 @@ function submit() {
 
 .btn-random {
   position: absolute;
-  right: var(--sp-1);
+  inset-inline-end: var(--sp-1);
 }
 
 /* ── Power slider ─────────────────────────────────────────────── */
