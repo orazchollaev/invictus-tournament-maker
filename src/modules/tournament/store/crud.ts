@@ -72,7 +72,13 @@ function deriveDrawType(seeded: boolean, orderedIds?: string[]): DrawType {
 export function useCrudActions(
   tournaments: Ref<Tournament[]>,
   active: Ref<string | null>,
-  getTeams: () => Team[]
+  getTeams: () => Team[],
+  /**
+   * Called for every tournament an action changed besides the one it was
+   * called on. The store only tracks (and so only persists) that one, so a
+   * change reaching further has to say so.
+   */
+  touchedOther: (id: string) => void = () => {}
 ) {
   function create(
     name: string,
@@ -447,13 +453,21 @@ export function useCrudActions(
     const t = tournaments.value.find((t) => t.id === tournamentId)
     if (!t) return
     const oldName = t.name
-    tournaments.value.filter((tr) => tr.name === oldName).forEach((tr) => (tr.name = trimmed))
-    // Links name their source competition, so they follow it to its new name.
+    const touched = new Set<string>()
     for (const tr of tournaments.value) {
+      if (tr.name === oldName) {
+        tr.name = trimmed
+        touched.add(tr.id)
+      }
+      // Links name their source competition, so they follow it to its new name.
       tr.links?.forEach((l) => {
-        if (l.source === oldName) l.source = trimmed
+        if (l.source !== oldName) return
+        l.source = trimmed
+        touched.add(tr.id)
       })
     }
+    touched.delete(tournamentId)
+    touched.forEach(touchedOther)
   }
 
   function remove(id: string) {

@@ -500,7 +500,12 @@ export const useTournamentStore = defineStore(
     }
 
     const thirdPlace = useThirdPlaceActions(working, getTeams)
-    const crud = useCrudActions(working, active, getTeams)
+    // Renaming reaches every season and every link naming the competition;
+    // those other records are written straight away, as nothing else would.
+    const crud = useCrudActions(working, active, getTeams, (id) => {
+      revisions.set(id, revision(id) + 1)
+      if (hydrated.value) void saveNow(id)
+    })
     const bracket = useBracketActions(working, getTeams, thirdPlace.simulateThirdPlace)
     const groups = useGroupActions(working, getTeams)
     const draw = useDrawActions(working, getTeams)
