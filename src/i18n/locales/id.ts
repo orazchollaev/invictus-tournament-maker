@@ -1967,4 +1967,29 @@ export default {
     guideDesc:
       "Beri tim kategori seperti Konfederasi, lalu buka “Aturan undian” saat membuat turnamen: batasi berapa tim sejenis dalam satu grup dan pisahkan mereka di babak gugur pertama. Setiap undian, termasuk upacara, mengikutinya.",
   },
+  awards: {
+    title: "Penghargaan",
+    champion: "Juara",
+    bestAttack: "Serangan terbaik",
+    bestDefence: "Pertahanan terbaik",
+    biggestWin: "Kemenangan terbesar",
+    fairPlay: "Fair play",
+    topScorer: "Pencetak gol terbanyak",
+    bestPlayer: "Pemain terbaik",
+    goldenGlove: "Sarung tangan emas",
+    teamOfTournament: "Tim terbaik turnamen",
+    goals: "Gol: {n}",
+    concededPerMatch: "{n} kebobolan per laga",
+    winOver: "{score} atas {team}",
+    cards: "Kuning {yellow} · Merah {red}",
+    rating: "Rating {n}",
+    cleanSheets: "Clean sheet: {n}",
+    noPlayers:
+      "Beri tim skuad di tab Pemain untuk menambah penghargaan individu dan tim terbaik turnamen.",
+    share: "Bagikan gambar",
+    view: "Lihat penghargaan",
+    guideTitle: "Rayakan dengan penghargaan",
+    guideDesc:
+      "Saat musim berakhir, penghargaannya terbuka: serangan dan pertahanan terbaik, kemenangan terbesar, fair play, dan dengan skuad, pencetak gol terbanyak, pemain terbaik serta tim terbaik turnamen. Bagikan sebagai gambar, dan temukan penghargaan setiap musim di Riwayat.",
+  },
 }

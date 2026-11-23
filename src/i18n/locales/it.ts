@@ -1974,4 +1974,29 @@ export default {
     guideDesc:
       "Dai alle squadre una categoria come Confederazione, poi apri “Regole del sorteggio” quando crei un torneo: limita quante squadre dello stesso tipo stanno in un girone e separale nel primo turno a eliminazione. Ogni sorteggio, cerimonia compresa, le rispetta.",
   },
+  awards: {
+    title: "Premi",
+    champion: "Campione",
+    bestAttack: "Miglior attacco",
+    bestDefence: "Miglior difesa",
+    biggestWin: "Vittoria più larga",
+    fairPlay: "Fair play",
+    topScorer: "Capocannoniere",
+    bestPlayer: "Miglior giocatore",
+    goldenGlove: "Guanto d'oro",
+    teamOfTournament: "Squadra del torneo",
+    goals: "Gol: {n}",
+    concededPerMatch: "{n} subiti a partita",
+    winOver: "{score} contro {team}",
+    cards: "Gialli {yellow} · Rossi {red}",
+    rating: "Voto {n}",
+    cleanSheets: "Porta inviolata: {n}",
+    noPlayers:
+      "Dai una rosa alle squadre nella scheda Giocatori per aggiungere i premi individuali e la squadra del torneo.",
+    share: "Condividi immagine",
+    view: "Vedi premi",
+    guideTitle: "Festeggia con i premi",
+    guideDesc:
+      "Quando una stagione finisce si aprono i suoi premi: miglior attacco e difesa, vittoria più larga, fair play e, con le rose, capocannoniere, miglior giocatore e squadra del torneo. Condividili come immagine e trova i premi di ogni stagione nella Cronologia.",
+  },
 }

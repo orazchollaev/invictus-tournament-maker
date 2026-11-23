@@ -1978,4 +1978,29 @@ export default {
     guideDesc:
       "Geef teams een categorie zoals Confederatie en open bij het maken van een toernooi “Lotingsregels”: beperk hoeveel teams van één soort een groep delen en houd ze gescheiden in de eerste knock-outronde. Elke loting, ook de ceremonie, volgt ze.",
   },
+  awards: {
+    title: "Prijzen",
+    champion: "Kampioen",
+    bestAttack: "Beste aanval",
+    bestDefence: "Beste verdediging",
+    biggestWin: "Grootste overwinning",
+    fairPlay: "Fair play",
+    topScorer: "Topscorer",
+    bestPlayer: "Beste speler",
+    goldenGlove: "Gouden handschoen",
+    teamOfTournament: "Elftal van het toernooi",
+    goals: "Goals: {n}",
+    concededPerMatch: "{n} tegengoals per wedstrijd",
+    winOver: "{score} tegen {team}",
+    cards: "Geel {yellow} · Rood {red}",
+    rating: "Cijfer {n}",
+    cleanSheets: "Nul gehouden: {n}",
+    noPlayers:
+      "Geef de teams selecties op het tabblad Spelers om individuele prijzen en een elftal van het toernooi toe te voegen.",
+    share: "Afbeelding delen",
+    view: "Prijzen bekijken",
+    guideTitle: "Vier het met prijzen",
+    guideDesc:
+      "Als een seizoen eindigt, openen de prijzen: beste aanval en verdediging, grootste overwinning, fair play en met selecties ook topscorer, beste speler en het elftal van het toernooi. Deel ze als afbeelding en vind de prijzen van elk seizoen onder Geschiedenis.",
+  },
 }

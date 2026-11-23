@@ -1,7 +1,8 @@
 import { ref, computed, watch, type ComputedRef } from "vue"
 import { useRoute } from "vue-router"
 
-export type HistoryTab = "champions" | "finals" | "alltime" | "stats" | "teams" | "players"
+export type HistoryTab =
+  "champions" | "finals" | "awards" | "alltime" | "stats" | "teams" | "players"
 
 export function useHistoryTabs(isLeagueSeries: ComputedRef<boolean>) {
   const route = useRoute()
@@ -13,7 +14,7 @@ export function useHistoryTabs(isLeagueSeries: ComputedRef<boolean>) {
   }
 
   const visibleTabs = computed<HistoryTab[]>(() => {
-    const tabs: HistoryTab[] = ["champions", "finals"]
+    const tabs: HistoryTab[] = ["champions", "finals", "awards"]
     if (isLeagueSeries.value) tabs.push("alltime")
     tabs.push("stats", "teams", "players")
     return tabs

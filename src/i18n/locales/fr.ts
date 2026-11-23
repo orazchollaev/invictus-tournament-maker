@@ -1984,4 +1984,29 @@ export default {
     guideDesc:
       "Donne aux équipes une catégorie comme Confédération, puis ouvre « Règles du tirage » à la création d'un tournoi : limite le nombre d'équipes d'un même type par groupe et sépare-les au premier tour à élimination. Chaque tirage, cérémonie comprise, les respecte.",
   },
+  awards: {
+    title: "Récompenses",
+    champion: "Champion",
+    bestAttack: "Meilleure attaque",
+    bestDefence: "Meilleure défense",
+    biggestWin: "Plus large victoire",
+    fairPlay: "Fair-play",
+    topScorer: "Meilleur buteur",
+    bestPlayer: "Meilleur joueur",
+    goldenGlove: "Gant d'or",
+    teamOfTournament: "Équipe type du tournoi",
+    goals: "Buts : {n}",
+    concededPerMatch: "{n} encaissés par match",
+    winOver: "{score} contre {team}",
+    cards: "Jaunes {yellow} · Rouges {red}",
+    rating: "Note {n}",
+    cleanSheets: "Clean sheets : {n}",
+    noPlayers:
+      "Donne des effectifs aux équipes dans l'onglet Joueurs pour ajouter les récompenses individuelles et une équipe type du tournoi.",
+    share: "Partager l'image",
+    view: "Voir les récompenses",
+    guideTitle: "Fêter avec des récompenses",
+    guideDesc:
+      "À la fin d'une saison, ses récompenses s'ouvrent : meilleure attaque et défense, plus large victoire, fair-play et, avec des effectifs, meilleur buteur, meilleur joueur et équipe type du tournoi. Partage-les en image et retrouve les récompenses de chaque saison dans l'Historique.",
+  },
 }

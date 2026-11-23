@@ -11,6 +11,7 @@ import {
   Shuffle,
   TrendingUp,
   Scale,
+  Award,
 } from "@lucide/vue"
 import { useI18n } from "vue-i18n"
 import { AppCard, AppPageHeader } from "@/components/ui"
@@ -28,6 +29,7 @@ const STEPS: { key: string; icon: typeof Users; title?: string; desc?: string }[
   { key: "play", icon: Play },
   { key: "ranking", icon: TrendingUp, title: "ranking.guideTitle", desc: "ranking.guideDesc" },
   { key: "simulate", icon: BarChart3 },
+  { key: "awards", icon: Award, title: "awards.guideTitle", desc: "awards.guideDesc" },
   { key: "seasons", icon: History },
   { key: "settings", icon: Settings },
 ]

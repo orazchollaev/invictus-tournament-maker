@@ -1969,4 +1969,29 @@ export default {
     guideDesc:
       "Dá às equipas uma categoria como Confederação e abre “Regras do sorteio” ao criar um torneio: limita quantas do mesmo tipo partilham um grupo e separa-as na primeira eliminatória. Todos os sorteios, incluindo a cerimónia, seguem-nas.",
   },
+  awards: {
+    title: "Prémios",
+    champion: "Campeão",
+    bestAttack: "Melhor ataque",
+    bestDefence: "Melhor defesa",
+    biggestWin: "Maior goleada",
+    fairPlay: "Fair play",
+    topScorer: "Melhor marcador",
+    bestPlayer: "Melhor jogador",
+    goldenGlove: "Luva de ouro",
+    teamOfTournament: "Equipa do torneio",
+    goals: "Golos: {n}",
+    concededPerMatch: "{n} sofridos por jogo",
+    winOver: "{score} frente a {team}",
+    cards: "Amarelos {yellow} · Vermelhos {red}",
+    rating: "Nota {n}",
+    cleanSheets: "Jogos sem sofrer: {n}",
+    noPlayers:
+      "Dá plantéis às equipas no separador Jogadores para juntar prémios individuais e uma equipa do torneio.",
+    share: "Partilhar imagem",
+    view: "Ver prémios",
+    guideTitle: "Celebra com prémios",
+    guideDesc:
+      "Quando uma época termina, abrem-se os seus prémios: melhor ataque e defesa, maior goleada, fair play e, com plantéis, melhor marcador, melhor jogador e uma equipa do torneio. Partilha-os como imagem e encontra os prémios de cada época no Histórico.",
+  },
 }

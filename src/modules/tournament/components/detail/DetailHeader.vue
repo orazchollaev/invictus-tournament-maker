@@ -14,6 +14,7 @@ import { computed } from "vue"
 import {
   ArrowLeftRight,
   ArrowRight,
+  Award,
   BarChart2,
   ImageDown,
   RefreshCw,
@@ -81,6 +82,7 @@ const emit = defineEmits<{
   openManagerPicker: []
   predict: []
   shareImage: []
+  openAwards: []
   showTransfers: []
   save: []
   switchSeason: [id: string]
@@ -116,7 +118,14 @@ const nextStep = computed(() => {
 })
 
 type MenuKey =
-  "simulateAll" | "undo" | "predict" | "transfers" | "shareImage" | "manager" | "settings"
+  | "simulateAll"
+  | "undo"
+  | "predict"
+  | "transfers"
+  | "awards"
+  | "shareImage"
+  | "manager"
+  | "settings"
 
 const menuItems = computed(() => {
   const items: AppMenuItem<MenuKey>[] = []
@@ -141,6 +150,9 @@ const menuItems = computed(() => {
   if (props.hasTransfers) {
     items.push({ key: "transfers", label: t("tournament.transfers.title"), icon: ArrowLeftRight })
   }
+  if (props.isFinished) {
+    items.push({ key: "awards", label: t("awards.title"), icon: Award })
+  }
   items.push({
     key: "shareImage",
     label: t("tournament.shareImage"),
@@ -160,6 +172,7 @@ function onMenu(key: MenuKey) {
   else if (key === "predict") emit("predict")
   else if (key === "transfers") emit("showTransfers")
   else if (key === "shareImage") emit("shareImage")
+  else if (key === "awards") emit("openAwards")
   else if (key === "manager") emit("openManagerPicker")
   else emit("openSettings")
 }
@@ -187,6 +200,16 @@ function onMenu(key: MenuKey) {
         @click="emit('save')"
       >
         <AppIcon :icon="Save" size="md" />
+      </AppButton>
+      <AppButton
+        v-if="isFinished"
+        icon-only
+        variant="tonal"
+        :title="t('awards.title')"
+        :aria-label="t('awards.title')"
+        @click="emit('openAwards')"
+      >
+        <AppIcon :icon="Award" size="md" />
       </AppButton>
       <AppButton
         v-if="nextStep"

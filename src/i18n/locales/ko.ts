@@ -1948,4 +1948,28 @@ export default {
     guideDesc:
       "팀에 ‘연맹’ 같은 카테고리를 지정한 뒤 대회를 만들 때 ‘추첨 규칙’을 여세요. 같은 종류의 팀이 한 조에 몇 팀까지 들어갈지 제한하고 첫 토너먼트 라운드에서 분리할 수 있습니다. 추첨식을 포함한 모든 추첨이 이를 따릅니다.",
   },
+  awards: {
+    title: "시상",
+    champion: "우승",
+    bestAttack: "최다 득점 팀",
+    bestDefence: "최소 실점 팀",
+    biggestWin: "최다 점수 차 승리",
+    fairPlay: "페어플레이",
+    topScorer: "득점왕",
+    bestPlayer: "최우수 선수",
+    goldenGlove: "골든 글러브",
+    teamOfTournament: "대회 베스트 11",
+    goals: "득점: {n}",
+    concededPerMatch: "경기당 실점 {n}",
+    winOver: "{team} 상대 {score}",
+    cards: "경고 {yellow} · 퇴장 {red}",
+    rating: "평점 {n}",
+    cleanSheets: "무실점 경기: {n}",
+    noPlayers: "선수 탭에서 팀에 선수단을 등록하면 개인상과 대회 베스트 11이 추가됩니다.",
+    share: "이미지 공유",
+    view: "시상 보기",
+    guideTitle: "시상으로 마무리하기",
+    guideDesc:
+      "시즌이 끝나면 시상이 열립니다. 최다 득점·최소 실점 팀, 최다 점수 차 승리, 페어플레이, 선수단이 있으면 득점왕, 최우수 선수, 대회 베스트 11까지. 이미지로 공유하고 시즌별 시상은 기록에서 확인하세요.",
+  },
 }

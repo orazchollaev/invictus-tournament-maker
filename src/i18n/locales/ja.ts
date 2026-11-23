@@ -1957,4 +1957,28 @@ export default {
     guideDesc:
       "チームに「連盟」などのカテゴリーを付け、大会作成時に「抽選ルール」を開きます。同じ種類のチームが1グループに入れる数を制限し、最初のノックアウトラウンドで分けられます。セレモニーを含むすべての抽選がこれに従います。",
   },
+  awards: {
+    title: "アワード",
+    champion: "優勝",
+    bestAttack: "最多得点チーム",
+    bestDefence: "最少失点チーム",
+    biggestWin: "最大得点差勝利",
+    fairPlay: "フェアプレー",
+    topScorer: "得点王",
+    bestPlayer: "最優秀選手",
+    goldenGlove: "ゴールデングローブ",
+    teamOfTournament: "大会ベストイレブン",
+    goals: "得点：{n}",
+    concededPerMatch: "1試合平均失点 {n}",
+    winOver: "{score}（対{team}）",
+    cards: "警告 {yellow} · 退場 {red}",
+    rating: "評価 {n}",
+    cleanSheets: "無失点試合：{n}",
+    noPlayers: "選手タブでチームに選手を登録すると、個人賞と大会ベストイレブンが追加されます。",
+    share: "画像を共有",
+    view: "アワードを見る",
+    guideTitle: "アワードで締めくくる",
+    guideDesc:
+      "シーズンが終わるとアワードが開きます。最多得点・最少失点チーム、最大得点差勝利、フェアプレー、さらに選手がいれば得点王、最優秀選手、大会ベストイレブン。画像で共有でき、各シーズンのアワードは履歴で見られます。",
+  },
 }

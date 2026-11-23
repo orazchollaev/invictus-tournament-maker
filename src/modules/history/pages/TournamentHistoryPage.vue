@@ -3,7 +3,7 @@ import { computed, ref } from "vue"
 import { useRoute, useRouter } from "vue-router"
 import { useTournamentStore } from "@/modules/tournament/store"
 import { isLeagueLike } from "@/engine"
-import { Trophy, Medal, BarChart3, Table2, Users, Goal } from "@lucide/vue"
+import { Trophy, Medal, BarChart3, Table2, Users, Goal, Award } from "@lucide/vue"
 import { useI18n } from "vue-i18n"
 import {
   AppCard,
@@ -22,7 +22,9 @@ import {
   StatisticsTab,
   TeamStatsTab,
   PlayersTab,
+  AwardsTab,
 } from "@/modules/history/components"
+import { useTeamsStore } from "@/modules/teams/store"
 import { useTournamentHistoryStats } from "../composables/useTournamentHistoryStats"
 import { useHistoryPlayerStats } from "../composables/useHistoryPlayerStats"
 import { useHistoryTabs, type HistoryTab } from "../composables/useHistoryTabs"
@@ -32,6 +34,7 @@ const route = useRoute()
 const router = useRouter()
 const store = useTournamentStore()
 const { t } = useI18n()
+const teamsStore = useTeamsStore()
 
 const name = computed(() => decodeURIComponent(route.params.name as string))
 
@@ -86,6 +89,10 @@ const tabValue = computed({
           <AppIcon :icon="Medal" />
           {{ isLeagueSeries ? t("history.tabs.allSeasons") : t("history.tabs.allFinals") }}
         </AppTab>
+        <AppTab value="awards">
+          <AppIcon :icon="Award" />
+          {{ t("awards.title") }}
+        </AppTab>
         <AppTab v-if="isLeagueSeries" value="alltime">
           <AppIcon :icon="Table2" />
           {{ t("history.tabs.allTimeTable") }}
@@ -118,6 +125,11 @@ const tabValue = computed({
                 :seasons="leagueSeasons"
               />
               <AllFinalsTab v-else-if="tab === 'finals'" :finals="finals" />
+              <AwardsTab
+                v-else-if="tab === 'awards'"
+                :seasons="completedSeasons"
+                :teams="teamsStore.teams"
+              />
               <LeagueAllTimeTab v-else-if="tab === 'alltime'" :rows="allTimeRows" />
               <StatisticsTab v-else-if="tab === 'stats'" :stats="stats" />
               <TeamStatsTab v-else-if="tab === 'teams'" :teams="teamStats" />

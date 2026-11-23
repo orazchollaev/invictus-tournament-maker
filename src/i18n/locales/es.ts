@@ -1974,4 +1974,29 @@ export default {
     guideDesc:
       "Asigna a los equipos una categoría como Confederación y abre “Reglas del sorteo” al crear un torneo: limita cuántos del mismo tipo comparten grupo y sepáralos en la primera ronda eliminatoria. Todos los sorteos, ceremonia incluida, las respetan.",
   },
+  awards: {
+    title: "Premios",
+    champion: "Campeón",
+    bestAttack: "Mejor ataque",
+    bestDefence: "Mejor defensa",
+    biggestWin: "Mayor goleada",
+    fairPlay: "Juego limpio",
+    topScorer: "Máximo goleador",
+    bestPlayer: "Mejor jugador",
+    goldenGlove: "Guante de oro",
+    teamOfTournament: "Equipo del torneo",
+    goals: "Goles: {n}",
+    concededPerMatch: "{n} encajados por partido",
+    winOver: "{score} ante {team}",
+    cards: "Amarillas {yellow} · Rojas {red}",
+    rating: "Nota {n}",
+    cleanSheets: "Porterías a cero: {n}",
+    noPlayers:
+      "Dales plantilla a los equipos en la pestaña Jugadores para añadir premios individuales y un equipo del torneo.",
+    share: "Compartir imagen",
+    view: "Ver premios",
+    guideTitle: "Celebra con premios",
+    guideDesc:
+      "Al terminar una temporada se abren sus premios: mejor ataque y defensa, mayor goleada, juego limpio y, con plantillas, máximo goleador, mejor jugador y un equipo del torneo. Compártelos como imagen y encuentra los premios de cada temporada en Historial.",
+  },
 }

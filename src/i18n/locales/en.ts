@@ -1950,4 +1950,29 @@
     guideDesc:
       "Give teams a category such as Confederation, then open “Draw rules” when creating a tournament: cap how many of a kind share a group and keep them apart in the first knockout round. Every draw, the ceremony included, follows them.",
   },
+  awards: {
+    title: "Awards",
+    champion: "Champion",
+    bestAttack: "Best attack",
+    bestDefence: "Best defence",
+    biggestWin: "Biggest win",
+    fairPlay: "Fair play",
+    topScorer: "Top scorer",
+    bestPlayer: "Best player",
+    goldenGlove: "Golden glove",
+    teamOfTournament: "Team of the Tournament",
+    goals: "Goals: {n}",
+    concededPerMatch: "{n} conceded per match",
+    winOver: "{score} v {team}",
+    cards: "Yellow {yellow} · Red {red}",
+    rating: "Rating {n}",
+    cleanSheets: "Clean sheets: {n}",
+    noPlayers:
+      "Give the teams squads on the Players tab to add individual awards and a Team of the Tournament.",
+    share: "Share image",
+    view: "View awards",
+    guideTitle: "Celebrate with awards",
+    guideDesc:
+      "When a season ends, its awards open: best attack and defence, biggest win, fair play and, with squads, the top scorer, best player and a Team of the Tournament. Share them as an image, and find every season's awards under History.",
+  },
 } as const

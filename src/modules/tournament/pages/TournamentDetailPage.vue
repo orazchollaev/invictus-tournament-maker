@@ -74,6 +74,7 @@ const TournamentPosterExport = defineAsyncComponent(
 const PredictionsPanel = defineAsyncComponent(
   () => import("../components/predictions/PredictionsPanel.vue")
 )
+const AwardsSheet = defineAsyncComponent(() => import("../components/awards/AwardsSheet.vue"))
 const TransfersSheet = defineAsyncComponent(
   () => import("../components/transfers/TransfersSheet.vue")
 )
@@ -118,7 +119,13 @@ const { onTournamentFinished } = useTournamentEnd()
 // Only the moment it flips to finished, not opening one that was already done,
 // nor switching to a finished season (the page is reused across ids).
 watch([() => tournament.value?.id, isFinished], ([id, done], [oldId, wasDone]) => {
-  if (id === oldId && done && !wasDone) onTournamentFinished()
+  if (id === oldId && done && !wasDone) {
+    onTournamentFinished()
+    // The awards follow the celebration, once the confetti has had its moment.
+    setTimeout(() => {
+      if (tournament.value?.id === id && isFinished.value) showAwards.value = true
+    }, AWARDS_DELAY_MS)
+  }
 })
 
 /**
@@ -146,6 +153,15 @@ const showPrediction = ref(false)
 const sharingImage = ref(false)
 const showShareSheet = ref(false)
 const shareKind = ref<ShareImageKind>("poster")
+/** The kind the share sheet opens on: the awards image when asked from the awards sheet. */
+const shareInitialKind = ref<ShareImageKind | undefined>()
+const showAwards = ref(false)
+const AWARDS_DELAY_MS = 1_500
+function onShareAwards() {
+  showAwards.value = false
+  shareInitialKind.value = "awards"
+  showShareSheet.value = true
+}
 const shareFormat = ref<ShareImageFormat>("standard")
 function onShareImage(kind: ShareImageKind, format: ShareImageFormat) {
   shareKind.value = kind
@@ -341,7 +357,13 @@ const showStartPlayoffButton = computed(
         :sharing-image="sharingImage"
         :has-transfers="!!tournament.transfers?.length"
         @save="onSave"
-        @share-image="showShareSheet = true"
+        @share-image="
+          () => {
+            shareInitialKind = undefined
+            showShareSheet = true
+          }
+        "
+        @open-awards="showAwards = true"
         @show-transfers="showTransfers = true"
         @back="router.push('/tournaments')"
         @open-new-season="openNewSeason"
@@ -541,6 +563,15 @@ const showStartPlayoffButton = computed(
       </div>
     </template>
 
+    <AwardsSheet
+      v-if="showAwards && tournament"
+      :tournament="tournament"
+      :teams="allTeams"
+      shareable
+      @share="onShareAwards"
+      @close="showAwards = false"
+    />
+
     <TransfersSheet
       v-if="showTransfers && tournament?.transfers?.length"
       :deals="tournament.transfers"
@@ -550,8 +581,9 @@ const showStartPlayoffButton = computed(
 
     <ShareImageSheet
       v-if="showShareSheet && tournament"
-      :kinds="['poster', 'champion']"
-      :disabled-kinds="tournament.winnerId ? [] : ['champion']"
+      :kinds="['poster', 'champion', 'awards']"
+      :disabled-kinds="tournament.winnerId ? [] : ['champion', 'awards']"
+      :initial-kind="shareInitialKind"
       @close="showShareSheet = false"
       @create="onShareImage"
     />

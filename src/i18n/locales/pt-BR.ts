@@ -1975,4 +1975,29 @@ export default {
     guideDesc:
       "Dê aos times uma categoria como Confederação e abra “Regras do sorteio” ao criar um torneio: limite quantos do mesmo tipo ficam no mesmo grupo e separe-os na primeira fase do mata-mata. Todos os sorteios, inclusive a cerimônia, seguem essas regras.",
   },
+  awards: {
+    title: "Prêmios",
+    champion: "Campeão",
+    bestAttack: "Melhor ataque",
+    bestDefence: "Melhor defesa",
+    biggestWin: "Maior goleada",
+    fairPlay: "Fair play",
+    topScorer: "Artilheiro",
+    bestPlayer: "Melhor jogador",
+    goldenGlove: "Luva de ouro",
+    teamOfTournament: "Seleção do torneio",
+    goals: "Gols: {n}",
+    concededPerMatch: "{n} sofridos por jogo",
+    winOver: "{score} contra {team}",
+    cards: "Amarelos {yellow} · Vermelhos {red}",
+    rating: "Nota {n}",
+    cleanSheets: "Jogos sem sofrer gol: {n}",
+    noPlayers:
+      "Dê elencos aos times na aba Jogadores para incluir prêmios individuais e uma seleção do torneio.",
+    share: "Compartilhar imagem",
+    view: "Ver prêmios",
+    guideTitle: "Comemore com prêmios",
+    guideDesc:
+      "Quando uma temporada termina, os prêmios dela se abrem: melhor ataque e defesa, maior goleada, fair play e, com elencos, artilheiro, melhor jogador e a seleção do torneio. Compartilhe como imagem e encontre os prêmios de cada temporada no Histórico.",
+  },
 }

@@ -14,6 +14,8 @@ const props = defineProps<{
   kinds: ShareImageKind[]
   /** Kinds shown but not ready yet (no champion so far). */
   disabledKinds?: ShareImageKind[]
+  /** The kind picked when the sheet opens, e.g. from the awards sheet. */
+  initialKind?: ShareImageKind
 }>()
 
 const emit = defineEmits<{
@@ -23,20 +25,25 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 
-const kind = ref<string>(props.kinds.find((k) => !props.disabledKinds?.includes(k)) ?? "poster")
+const kind = ref<string>(
+  props.initialKind ?? props.kinds.find((k) => !props.disabledKinds?.includes(k)) ?? "poster"
+)
 const format = ref<string>("standard")
 
 const kindOptions = computed(() =>
   props.kinds.map((k) => ({
     value: k,
-    label: t(`shareImage.kinds.${k}`),
+    label: k === "awards" ? t("awards.title") : t(`shareImage.kinds.${k}`),
     disabled: props.disabledKinds?.includes(k),
   }))
 )
 const formatOptions = computed(() => [
   {
     value: "standard",
-    label: kind.value === "poster" ? t("shareImage.full") : t("shareImage.square"),
+    label:
+      kind.value === "poster" || kind.value === "awards"
+        ? t("shareImage.full")
+        : t("shareImage.square"),
   },
   { value: "story", label: t("shareImage.story") },
 ])

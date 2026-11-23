@@ -11,6 +11,7 @@ import PosterCapture from "./PosterCapture.vue"
 import PosterStoryFrame from "./PosterStoryFrame.vue"
 import TournamentPoster from "./TournamentPoster.vue"
 import ChampionPoster from "./ChampionPoster.vue"
+import AwardsPoster from "./AwardsPoster.vue"
 
 const props = defineProps<{
   tournament: Tournament
@@ -30,7 +31,7 @@ const champion = computed(() =>
 const filename = computed(
   () =>
     `${props.tournament.name}-S${props.tournament.season}` +
-    (props.kind === "champion" ? "-champion" : "") +
+    (props.kind === "champion" ? "-champion" : props.kind === "awards" ? "-awards" : "") +
     (story.value ? "-story" : "")
 )
 </script>
@@ -48,6 +49,12 @@ const filename = computed(
       :champion="champion"
       :story="story"
     />
+    <template v-else-if="kind === 'awards'">
+      <PosterStoryFrame v-if="story">
+        <AwardsPoster :tournament="tournament" :teams="teams" />
+      </PosterStoryFrame>
+      <AwardsPoster v-else :tournament="tournament" :teams="teams" />
+    </template>
     <PosterStoryFrame v-else-if="story">
       <TournamentPoster :tournament="tournament" :teams="teams" story />
     </PosterStoryFrame>

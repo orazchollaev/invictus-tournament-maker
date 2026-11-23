@@ -1981,4 +1981,29 @@ export default {
     guideDesc:
       "Gib Teams eine Kategorie wie „Verband“ und öffne beim Erstellen eines Turniers „Auslosungsregeln“: Begrenze, wie viele Teams einer Art sich eine Gruppe teilen, und trenne sie in der ersten K.-o.-Runde. Jede Auslosung, auch die Zeremonie, hält sich daran.",
   },
+  awards: {
+    title: "Auszeichnungen",
+    champion: "Meister",
+    bestAttack: "Bester Angriff",
+    bestDefence: "Beste Abwehr",
+    biggestWin: "Höchster Sieg",
+    fairPlay: "Fairplay",
+    topScorer: "Torschützenkönig",
+    bestPlayer: "Bester Spieler",
+    goldenGlove: "Goldener Handschuh",
+    teamOfTournament: "Elf des Turniers",
+    goals: "Tore: {n}",
+    concededPerMatch: "{n} Gegentore pro Spiel",
+    winOver: "{score} gegen {team}",
+    cards: "Gelb {yellow} · Rot {red}",
+    rating: "Note {n}",
+    cleanSheets: "Zu-null-Spiele: {n}",
+    noPlayers:
+      "Gib den Teams auf dem Tab „Spieler“ Kader, um Einzelauszeichnungen und eine Elf des Turniers zu erhalten.",
+    share: "Bild teilen",
+    view: "Auszeichnungen ansehen",
+    guideTitle: "Mit Auszeichnungen feiern",
+    guideDesc:
+      "Endet eine Saison, öffnen sich ihre Auszeichnungen: bester Angriff und beste Abwehr, höchster Sieg, Fairplay und mit Kadern Torschützenkönig, bester Spieler und die Elf des Turniers. Teile sie als Bild; die Auszeichnungen jeder Saison findest du unter Verlauf.",
+  },
 }

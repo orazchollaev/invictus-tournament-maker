@@ -1976,4 +1976,29 @@ export default {
     guideDesc:
       "Jamoalarga Konfederatsiya kabi toifa bering, so'ng turnir yaratishda “Qur'a qoidalari”ni oching: bir turdagi nechta jamoa bitta guruhda bo'lishini cheklang va ularni birinchi pley-off raundida ajrating. Har bir qur'a, marosim ham, ularga amal qiladi.",
   },
+  awards: {
+    title: "Mukofotlar",
+    champion: "Chempion",
+    bestAttack: "Eng yaxshi hujum",
+    bestDefence: "Eng yaxshi himoya",
+    biggestWin: "Eng yirik g'alaba",
+    fairPlay: "Fair play",
+    topScorer: "To'purar",
+    bestPlayer: "Eng yaxshi o'yinchi",
+    goldenGlove: "Oltin qo'lqop",
+    teamOfTournament: "Turnir terma jamoasi",
+    goals: "Gollar: {n}",
+    concededPerMatch: "Har o'yinda {n} ta o'tkazib yuborilgan",
+    winOver: "{team} ustidan {score}",
+    cards: "Sariq {yellow} · Qizil {red}",
+    rating: "Baho {n}",
+    cleanSheets: "Quruq o'yinlar: {n}",
+    noPlayers:
+      "Shaxsiy mukofotlar va turnir terma jamoasi uchun O'yinchilar bo'limida jamoalarga tarkib bering.",
+    share: "Rasmni ulashish",
+    view: "Mukofotlarni ko'rish",
+    guideTitle: "Mukofotlar bilan nishonlang",
+    guideDesc:
+      "Mavsum tugaganda uning mukofotlari ochiladi: eng yaxshi hujum va himoya, eng yirik g'alaba, fair play va tarkiblar bo'lsa — to'purar, eng yaxshi o'yinchi hamda turnir terma jamoasi. Ularni rasm sifatida ulashing, har bir mavsum mukofotlarini Tarix bo'limida toping.",
+  },
 }

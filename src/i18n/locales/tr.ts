@@ -1952,4 +1952,29 @@
     guideDesc:
       "Takımlara Konfederasyon gibi bir kategori verin, ardından turnuva oluştururken “Kura kuralları”nı açın: aynı türden kaç takımın bir grupta olabileceğini sınırlayın ve ilk eleme turunda ayrı tutun. Tören dahil her kura bunlara uyar.",
   },
+  awards: {
+    title: "Ödüller",
+    champion: "Şampiyon",
+    bestAttack: "En iyi hücum",
+    bestDefence: "En iyi savunma",
+    biggestWin: "En farklı galibiyet",
+    fairPlay: "Fair play",
+    topScorer: "Gol kralı",
+    bestPlayer: "En iyi oyuncu",
+    goldenGlove: "Altın eldiven",
+    teamOfTournament: "Turnuvanın takımı",
+    goals: "Gol: {n}",
+    concededPerMatch: "Maç başına {n} gol yedi",
+    winOver: "{score}, rakip {team}",
+    cards: "Sarı {yellow} · Kırmızı {red}",
+    rating: "Puan {n}",
+    cleanSheets: "Gol yememe: {n}",
+    noPlayers:
+      "Bireysel ödüller ve turnuvanın takımı için Oyuncular sekmesinden takımlara kadro verin.",
+    share: "Görsel paylaş",
+    view: "Ödülleri gör",
+    guideTitle: "Ödüllerle kutlayın",
+    guideDesc:
+      "Bir sezon bittiğinde ödülleri açılır: en iyi hücum ve savunma, en farklı galibiyet, fair play ve kadrolar varsa gol kralı, en iyi oyuncu ile turnuvanın takımı. Görsel olarak paylaşın; her sezonun ödüllerini Geçmiş bölümünde bulun.",
+  },
 } as const

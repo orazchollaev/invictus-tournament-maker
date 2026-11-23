@@ -1959,4 +1959,28 @@ export default {
     guideDesc:
       "Gán cho các đội một hạng mục như Liên đoàn, rồi mở “Luật bốc thăm” khi tạo giải: giới hạn số đội cùng loại trong một bảng và tách họ ở vòng loại trực tiếp đầu tiên. Mọi lần bốc thăm, kể cả lễ bốc thăm, đều tuân theo.",
   },
+  awards: {
+    title: "Giải thưởng",
+    champion: "Vô địch",
+    bestAttack: "Hàng công tốt nhất",
+    bestDefence: "Hàng thủ tốt nhất",
+    biggestWin: "Chiến thắng đậm nhất",
+    fairPlay: "Fair play",
+    topScorer: "Vua phá lưới",
+    bestPlayer: "Cầu thủ xuất sắc nhất",
+    goldenGlove: "Găng tay vàng",
+    teamOfTournament: "Đội hình tiêu biểu",
+    goals: "Bàn thắng: {n}",
+    concededPerMatch: "{n} bàn thua mỗi trận",
+    winOver: "{score} trước {team}",
+    cards: "Vàng {yellow} · Đỏ {red}",
+    rating: "Điểm {n}",
+    cleanSheets: "Giữ sạch lưới: {n}",
+    noPlayers: "Thêm đội hình cho các đội ở tab Cầu thủ để có giải cá nhân và đội hình tiêu biểu.",
+    share: "Chia sẻ ảnh",
+    view: "Xem giải thưởng",
+    guideTitle: "Ăn mừng với giải thưởng",
+    guideDesc:
+      "Khi một mùa kết thúc, giải thưởng sẽ mở ra: hàng công và hàng thủ tốt nhất, chiến thắng đậm nhất, fair play và nếu có đội hình thì vua phá lưới, cầu thủ xuất sắc nhất cùng đội hình tiêu biểu. Chia sẻ dưới dạng ảnh và xem giải thưởng mỗi mùa trong Lịch sử.",
+  },
 }

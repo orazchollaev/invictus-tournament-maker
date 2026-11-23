@@ -1967,4 +1967,29 @@ export default {
     guideDesc:
       "Nadaj drużynom kategorię, np. Konfederację, a przy tworzeniu turnieju otwórz „Zasady losowania”: ogranicz liczbę drużyn jednego rodzaju w grupie i rozdziel je w pierwszej rundzie pucharowej. Każde losowanie, także ceremonia, się do nich stosuje.",
   },
+  awards: {
+    title: "Nagrody",
+    champion: "Mistrz",
+    bestAttack: "Najlepszy atak",
+    bestDefence: "Najlepsza obrona",
+    biggestWin: "Najwyższe zwycięstwo",
+    fairPlay: "Fair play",
+    topScorer: "Król strzelców",
+    bestPlayer: "Najlepszy zawodnik",
+    goldenGlove: "Złota rękawica",
+    teamOfTournament: "Jedenastka turnieju",
+    goals: "Gole: {n}",
+    concededPerMatch: "{n} straconych na mecz",
+    winOver: "{score} z {team}",
+    cards: "Żółte {yellow} · Czerwone {red}",
+    rating: "Ocena {n}",
+    cleanSheets: "Czyste konta: {n}",
+    noPlayers:
+      "Dodaj drużynom składy na karcie Zawodnicy, aby pojawiły się nagrody indywidualne i jedenastka turnieju.",
+    share: "Udostępnij obraz",
+    view: "Zobacz nagrody",
+    guideTitle: "Świętuj z nagrodami",
+    guideDesc:
+      "Gdy sezon się kończy, otwierają się jego nagrody: najlepszy atak i obrona, najwyższe zwycięstwo, fair play, a przy składach król strzelców, najlepszy zawodnik i jedenastka turnieju. Udostępnij je jako obraz, a nagrody każdego sezonu znajdziesz w Historii.",
+  },
 }
