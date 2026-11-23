@@ -17,7 +17,7 @@
  * Children that scroll sideways keep their gesture: an ancestor that can
  * still scroll in the drag direction wins, and `.no-swipe` opts out outright.
  */
-import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue"
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue"
 
 const props = withDefaults(
   defineProps<{
@@ -57,7 +57,21 @@ const armed = ref(false)
 
 const settledIdx = computed(() => props.tabs.indexOf(settled.value))
 
-/** +1 when the target sits right of the settled pane, -1 when left. */
+/**
+ * +1 left to right, -1 right to left. Slots and gestures work in reading order
+ * (the next tab is "forward"); this turns them into screen x, so in Arabic or
+ * Persian the next pane comes in from the left, the same side as its tab.
+ */
+const flip = ref(1)
+
+function readDirection() {
+  const el = viewport.value
+  if (el) flip.value = getComputedStyle(el).direction === "rtl" ? -1 : 1
+}
+
+onMounted(readDirection)
+
+/** +1 when the target comes after the settled pane, -1 when before. */
 const direction = computed(() => {
   if (target.value === null) return 0
   return props.tabs.indexOf(target.value) > settledIdx.value ? 1 : -1
@@ -103,7 +117,7 @@ function paneStyle(tab: T) {
   // page turns white on Android, so neighbours only paint once a touch starts.
   // (The parked transform is 2D, which does not promote a layer.)
   if (target.value === null && !armed.value) return PARKED
-  return { transform: `translate3d(calc(${slot} * (100% + ${props.gap}px)), 0, 0)` }
+  return { transform: slotTransform(slot) }
 }
 
 // ---- track motion --------------------------------------------------------
@@ -125,7 +139,7 @@ function setTrack(transform: string, ms = 0) {
 }
 
 function slotTransform(slots: number) {
-  return `translate3d(calc(${slots} * (100% + ${props.gap}px)), 0, 0)`
+  return `translate3d(calc(${slots * flip.value} * (100% + ${props.gap}px)), 0, 0)`
 }
 
 /** Moves the track, then runs `done` — on transitionend, or a timer if none comes. */
@@ -191,6 +205,7 @@ function snapToTarget() {
 }
 
 async function slideTo(tab: T) {
+  readDirection()
   snapToTarget()
   if (tab === settled.value) return
   target.value = tab
@@ -254,6 +269,7 @@ function onTouchStart(e: TouchEvent) {
   }
   const node = e.target as Element | null
   if (node?.closest(".no-swipe")) return
+  readDirection()
   snapToTarget()
   mountNeighboursNow()
   armed.value = true
@@ -290,8 +306,11 @@ function onTouchMove(e: TouchEvent) {
   g.samples.push({ x: t.clientX, t: e.timeStamp })
   if (g.samples.length > 5) g.samples.shift()
 
+  // In reading order: a positive drag heads back towards the first tab.
+  const forwardDx = dx * flip.value
   const atEdge =
-    (dx > 0 && settledIdx.value === 0) || (dx < 0 && settledIdx.value === props.tabs.length - 1)
+    (forwardDx > 0 && settledIdx.value === 0) ||
+    (forwardDx < 0 && settledIdx.value === props.tabs.length - 1)
   g.dx = atEdge ? dx * EDGE_RESISTANCE : dx
 
   if (!dragFrame) {
@@ -315,14 +334,16 @@ function onTouchEnd(e: TouchEvent) {
   const first = g.samples[0]
   const last = g.samples[g.samples.length - 1]
   const dt = Math.max(1, (e.timeStamp || last.t) - first.t)
-  const velocity = (last.x - first.x) / dt
+  // Both in reading order, like `forwardDx` in onTouchMove.
+  const velocity = ((last.x - first.x) / dt) * flip.value
+  const dx = g.dx * flip.value
 
   let step = 0
-  if (Math.abs(g.dx) > g.width * DISTANCE_RATIO || Math.abs(velocity) > FLICK_VELOCITY) {
-    step = (Math.abs(velocity) > FLICK_VELOCITY ? velocity : g.dx) < 0 ? 1 : -1
+  if (Math.abs(dx) > g.width * DISTANCE_RATIO || Math.abs(velocity) > FLICK_VELOCITY) {
+    step = (Math.abs(velocity) > FLICK_VELOCITY ? velocity : dx) < 0 ? 1 : -1
   }
   // A flick against the drag direction settles back instead of reversing.
-  if (step !== 0 && Math.sign(-g.dx) !== step) step = 0
+  if (step !== 0 && Math.sign(-dx) !== step) step = 0
 
   const next = props.tabs[settledIdx.value + step]
   const width = g.width + props.gap
@@ -364,7 +385,11 @@ function innerScrollerTakes(origin: EventTarget | null, dx: number) {
       const overflowX = getComputedStyle(el).overflowX
       if (overflowX === "auto" || overflowX === "scroll") {
         const max = el.scrollWidth - el.clientWidth
-        if (dx < 0 ? el.scrollLeft < max - 1 : el.scrollLeft > 1) return true
+        // Right to left, scrollLeft runs from 0 at the start down to -max.
+        const rtl = getComputedStyle(el).direction === "rtl"
+        const pos = rtl ? -el.scrollLeft : el.scrollLeft
+        const forward = rtl ? dx > 0 : dx < 0
+        if (forward ? pos < max - 1 : pos > 1) return true
       }
     }
     el = el.parentElement
