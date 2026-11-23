@@ -159,6 +159,15 @@ export {
 export { isFinalRound, knockoutHomeAdvantage, matchHomeAdvantage, phaseVenue } from "./venue"
 export { setPowerResolver, resolvePower } from "./power"
 export {
+  applyDrawRules,
+  drawGroupsWithRules,
+  enforceFirstRound,
+  groupRulesFeasible,
+  pairApart,
+  type DrawRules,
+  type DrawRulesOutcome,
+} from "./drawRules"
+export {
   computeEloRatings,
   dynamicPower,
   eloDelta,

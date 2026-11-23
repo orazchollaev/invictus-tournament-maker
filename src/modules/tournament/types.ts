@@ -1,6 +1,7 @@
 // modules/tournament/types.ts
 import type { PlayerPosition } from "@/modules/players/types"
 import type { TransferDeal } from "@/engine/transfers"
+import type { DrawRules } from "@/engine/drawRules"
 import type { Formation, PlayStyle } from "@/modules/teams/types"
 
 export type LegMode = "single" | "double" | "triple" | "quadruple" | "sextuple"
@@ -580,6 +581,12 @@ export interface Tournament {
   // per-team adjustments for this season only (reset on new season)
   teamPointAdjustments?: Record<string, number> // +/- table points per team
   teamPowerAdjustments?: Record<string, number> // +/- power rating per team
+
+  /**
+   * Category caps for group draws and keeping a category apart in the first
+   * knockout round (engine/drawRules.ts). Carried from season to season.
+   */
+  drawRules?: DrawRules
 
   /** Fixture calendar: matchday dates and host venues (engine/schedule.ts). */
   schedule?: FixtureSchedule

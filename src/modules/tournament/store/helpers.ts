@@ -1,6 +1,7 @@
-import type { Ref } from "vue"
+import { ref, type Ref } from "vue"
 import type { Tournament } from "../types"
 import type { Team } from "@/modules/teams/types"
+import { applyDrawRules, type DrawRulesOutcome } from "@/engine"
 
 /**
  * `find the tournament, bail if it's gone` — the opening two lines of
@@ -48,4 +49,20 @@ export function adjustedTeams(teams: Team[], t: Tournament): Team[] {
     const delta = adj[team.id] ?? 0
     return delta === 0 ? team : { ...team, power: Math.max(1, Math.min(100, team.power + delta)) }
   })
+}
+
+/**
+ * The tournament whose draw rules could not all be met by the last automatic
+ * draw, for the detail page to say so once. A plain ref beside the store
+ * rather than store state: it is a one-off notice, never persisted, and the
+ * slices that draw have no other channel back to the page.
+ */
+export const drawRulesNotice = ref<string | null>(null)
+
+/** Bring an automatic draw in line with the tournament's draw rules, noting when it can't be. */
+export function enforceDrawRules(t: Tournament, teams: Team[]): DrawRulesOutcome {
+  if (!t.drawRules) return "ok"
+  const outcome = applyDrawRules(t, teams)
+  if (outcome === "impossible") drawRulesNotice.value = t.id
+  return outcome
 }

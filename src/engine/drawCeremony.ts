@@ -15,6 +15,7 @@ import { selectWildcards } from "./groups"
 import { crossPlayoffOrder } from "./tournament"
 import { resolvePower } from "./power"
 import { buildSwissPairings, buildSwissPots } from "./swiss"
+import { drawGroupsWithRules, pairApart, type DrawRules } from "./drawRules"
 
 export type DrawMode = "random" | "seeded"
 export type CeremonyKind = "bracket" | "group" | "playoff" | "swiss"
@@ -35,6 +36,8 @@ export interface DrawStep {
 export interface DrawPlan {
   sequence: DrawStep[]
   orderedIds: string[]
+  /** The draw rules could not all be met, so this draw was made without them. */
+  rulesIgnored?: boolean
 }
 
 export interface CeremonyContext {
@@ -43,6 +46,8 @@ export interface CeremonyContext {
   drawMode: DrawMode
   groupCount?: number // group kind only
   swiss?: SwissConfig // swiss kind only
+  /** Category caps for a group draw; keeping a category apart in a bracket draw. */
+  drawRules?: DrawRules
 }
 
 // ─── Pot building ────────────────────────────────────────────────
@@ -126,12 +131,82 @@ export function validatePots(pots: Pot[], expectedTeamCount: number): string[] {
 
 export function computeDrawPlan(pots: Pot[], ctx: CeremonyContext, rng: () => number): DrawPlan {
   if (ctx.kind === "group") {
-    return groupPlan(pots, Math.max(2, ctx.groupCount ?? 2), rng)
+    const gc = Math.max(2, ctx.groupCount ?? 2)
+    if (ctx.drawRules) {
+      const ruled = ruledGroupPlan(pots, gc, ctx, rng)
+      if (ruled) return ruled
+      return { ...groupPlan(pots, gc, rng), rulesIgnored: true }
+    }
+    return groupPlan(pots, gc, rng)
   }
   if (ctx.kind === "swiss") {
     return swissPlan(pots, ctx.swiss?.opponentCount ?? 0, ctx.swiss?.seed ?? 0)
   }
-  return bracketPlan(pots, ctx.drawMode, rng)
+  const plan = bracketPlan(pots, ctx.drawMode, rng)
+  return ctx.drawRules?.separateFirstRound ? separatePlan(plan, ctx, pots, rng) : plan
+}
+
+/**
+ * A group draw under the category caps: the search places every team, then
+ * the reveal goes pot by pot exactly as an ordinary draw does. Null when the
+ * caps cannot be met with these pots.
+ */
+function ruledGroupPlan(
+  pots: Pot[],
+  gc: number,
+  ctx: CeremonyContext,
+  rng: () => number
+): DrawPlan | null {
+  const groups = drawGroupsWithRules(
+    pots.map((p) => p.teamIds),
+    gc,
+    ctx.drawRules!,
+    ctx.teams,
+    rng
+  )
+  if (!groups) return null
+  const groupOf = new Map<string, number>()
+  groups.forEach((ids, g) => ids.forEach((id) => groupOf.set(id, g)))
+  const sequence: DrawStep[] = pots.flatMap((pot, potIdx) =>
+    shuffleWith(pot.teamIds, rng).map((teamId) => ({
+      teamId,
+      potIdx,
+      targetLabel: groupName(groupOf.get(teamId) ?? 0),
+    }))
+  )
+  // Slot by slot across groups, the layout the engine reads back (i → group i % gc).
+  const maxSlots = Math.max(0, ...groups.map((g) => g.length))
+  const orderedIds: string[] = []
+  for (let slot = 0; slot < maxSlots; slot++) {
+    for (let g = 0; g < gc; g++) {
+      const id = groups[g][slot]
+      if (id) orderedIds.push(id)
+    }
+  }
+  return { sequence, orderedIds }
+}
+
+/** Re-deals a bracket plan's away sides so no first-round tie shares a category. */
+function separatePlan(plan: DrawPlan, ctx: CeremonyContext, pots: Pot[], rng: () => number) {
+  const ids = plan.orderedIds
+  const count = ids.length
+  const size = Math.pow(2, Math.ceil(Math.log2(Math.max(count, 2))))
+  const byes = size - count
+  const pairs: [string, string][] = []
+  for (let i = byes; i + 1 < count; i += 2) pairs.push([ids[i], ids[i + 1]])
+  const apart = pairApart(pairs, ctx.drawRules!, ctx.teams, rng)
+  if (!apart) return { ...plan, rulesIgnored: true }
+  const potOf = new Map<string, number>()
+  pots.forEach((p, i) => p.teamIds.forEach((id) => potOf.set(id, i)))
+  const orderedIds = [...ids.slice(0, byes), ...apart.flat()]
+  const sequence: DrawStep[] = [
+    ...plan.sequence.slice(0, byes),
+    ...apart.flatMap(([home, away], i) => [
+      { teamId: home, potIdx: potOf.get(home) ?? 0, targetLabel: `Match ${byes + i + 1}` },
+      { teamId: away, potIdx: potOf.get(away) ?? 0, targetLabel: `Match ${byes + i + 1}` },
+    ]),
+  ]
+  return { sequence, orderedIds }
 }
 
 /**

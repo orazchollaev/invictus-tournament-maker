@@ -12,7 +12,7 @@ import {
   allGroupsDone,
   seedBracketFromGroups,
 } from "@/engine"
-import { adjustedTeams } from "./helpers"
+import { adjustedTeams, enforceDrawRules } from "./helpers"
 
 export function useGroupActions(tournaments: Ref<Tournament[]>, getTeams: () => Team[]) {
   function setGroupResult(
@@ -68,6 +68,7 @@ export function useGroupActions(tournaments: Ref<Tournament[]>, getTeams: () => 
     if (!t || !t.groups) return
     if (!allGroupsDone(t)) return
     seedBracketFromGroups(t, getTeams(), t.playoffSeedMode ?? "cross")
+    enforceDrawRules(t, getTeams())
   }
 
   function advanceToBracketManual(tournamentId: string, orderedIds: string[]) {

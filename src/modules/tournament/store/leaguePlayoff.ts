@@ -7,6 +7,7 @@ import {
   canStartLeaguePlayoff,
   seedLeaguePlayoffBracket,
 } from "@/engine"
+import { enforceDrawRules } from "./helpers"
 
 export function useLeaguePlayoffActions(tournaments: Ref<Tournament[]>, getTeams: () => Team[]) {
   function getT(id: string) {
@@ -65,6 +66,7 @@ export function useLeaguePlayoffActions(tournaments: Ref<Tournament[]>, getTeams
     const t = getT(tournamentId)
     if (!t) return
     seedLeaguePlayoffBracket(t, getTeams(), mode, orderedTeamIds)
+    if (mode === "random") enforceDrawRules(t, getTeams())
   }
 
   function canStartPlayoff(tournamentId: string): boolean {

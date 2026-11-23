@@ -52,7 +52,7 @@ import {
   topoOrder,
   tournamentAdjustments,
 } from "@/engine"
-import { adjustedTeams } from "./helpers"
+import { adjustedTeams, enforceDrawRules } from "./helpers"
 
 export function usePhasesActions(tournaments: Ref<Tournament[]>, getTeams: () => Team[]) {
   function getT(tournamentId: string) {
@@ -468,6 +468,7 @@ export function usePhasesActions(tournaments: Ref<Tournament[]>, getTeams: () =>
     const seeded = seedPhaseFrom(t, phaseId, adjustedTeams(getTeams(), t))
     if (seeded) {
       refreshPhaseStatuses(t)
+      enforceDrawRules(t, getTeams())
       t.winnerId = customWinnerId(t)
     }
     return seeded

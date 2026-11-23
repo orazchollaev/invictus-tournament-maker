@@ -12,6 +12,7 @@ import type {
 import type { Team } from "@/modules/teams/types"
 import { dropSimResult } from "../utils/simulationCache"
 import { applyAwayGoals, applyRedrawRounds } from "./scoring"
+import { enforceDrawRules } from "./helpers"
 import {
   createTournament,
   createLeague,
@@ -56,6 +57,11 @@ function carryOver(previous: Tournament, next: Tournament, linked: string[] = []
   if (previous.autoTransfers) next.autoTransfers = true
   if (previous.awayGoals) applyAwayGoals(next, true)
   if (previous.redrawRounds) applyRedrawRounds(next, true, [])
+  if (previous.drawRules)
+    next.drawRules = {
+      ...previous.drawRules,
+      ...(previous.drawRules.limits ? { limits: { ...previous.drawRules.limits } } : {}),
+    }
   // Same stadiums, a year on: 52 weeks keeps the weekday.
   if (previous.schedule)
     next.schedule = { ...previous.schedule, startDate: addDays(previous.schedule.startDate, 364) }
@@ -260,6 +266,7 @@ export function useCrudActions(
       })
       if (!newT) return
       carryOver(t, newT, linked)
+      if (!orderedIds) enforceDrawRules(newT, allTeams)
       tournaments.value.push(newT)
       active.value = newT.id
       return newT.id
@@ -357,6 +364,7 @@ export function useCrudActions(
       updateThirdPlaceSlotsIn(newT)
     }
     carryOver(t, newT, linked)
+    if (!orderedIds) enforceDrawRules(newT, allTeams)
     tournaments.value.push(newT)
     active.value = newT.id
     return newT.id

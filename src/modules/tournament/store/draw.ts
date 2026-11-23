@@ -15,7 +15,10 @@ import {
   buildEmptyBracketRounds,
   finalizeBracket,
   hasPlayedMatch,
+  type DrawRules,
+  type DrawRulesOutcome,
 } from "@/engine"
+import { enforceDrawRules } from "./helpers"
 
 export function useDrawActions(tournaments: Ref<Tournament[]>, getTeams: () => Team[]) {
   /**
@@ -163,6 +166,8 @@ export function useDrawActions(tournaments: Ref<Tournament[]>, getTeams: () => T
       t.qualifiersPerGroup = fresh.qualifiersPerGroup
       t.wildcardCount = fresh.wildcardCount
     }
+    // A hand-placed or ceremony order already is the draw; anything drawn here follows the rules.
+    if (!orderedIds) enforceDrawRules(t, allTeams)
   }
 
   // Re-derives the empty knockout-bracket placeholder (round count/size only — no
@@ -246,8 +251,27 @@ export function useDrawActions(tournaments: Ref<Tournament[]>, getTeams: () => T
   function redrawTournament(tournamentId: string, seeded = false, orderedIds?: string[]) {
     const t = tournaments.value.find((t) => t.id === tournamentId)
     if (!t || hasAnyResults(tournamentId)) return
-    rebuildDraw(t, seeded, orderedIds)
     t.drawType = orderedIds ? "manual" : seeded ? "seeded" : "random"
+    rebuildDraw(t, seeded, orderedIds)
+  }
+
+  /**
+   * Sets (or clears) the draw rules. With `enforce`, an unplayed automatic
+   * draw is brought in line straight away; the outcome says whether it could be.
+   */
+  function setDrawRules(
+    tournamentId: string,
+    rules: DrawRules | null,
+    enforce = true
+  ): DrawRulesOutcome {
+    const t = tournaments.value.find((t) => t.id === tournamentId)
+    if (!t) return "ok"
+    if (!rules) {
+      delete t.drawRules
+      return "ok"
+    }
+    t.drawRules = { ...rules, ...(rules.limits ? { limits: { ...rules.limits } } : {}) }
+    return enforce ? enforceDrawRules(t, getTeams()) : "ok"
   }
 
   function setDrawType(tournamentId: string, type: "random" | "seeded" | "manual") {
@@ -301,6 +325,7 @@ export function useDrawActions(tournaments: Ref<Tournament[]>, getTeams: () => T
     addTeamToTournament,
     removeTeamFromTournament,
     redrawTournament,
+    setDrawRules,
     setDrawType,
     setPlayoffSeedMode,
   }

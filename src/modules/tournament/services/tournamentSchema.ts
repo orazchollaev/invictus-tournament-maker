@@ -572,6 +572,8 @@ export function normalizeTournament(raw: unknown): Tournament | null {
   if (raw.awayGoals === true) tournament.awayGoals = true
   // Drawing each round arrived in 4.4; older records follow the bracket path.
   if (raw.redrawRounds === true && !tournament.doubleElim) tournament.redrawRounds = true
+  const drawRules = normalizeDrawRules(raw.drawRules)
+  if (drawRules) tournament.drawRules = drawRules
   const schedule = normalizeSchedule(raw.schedule)
   if (schedule) tournament.schedule = schedule
   const predictions = readPredictions(raw.predictions, tournament.teamIds)
@@ -592,6 +594,25 @@ export function normalizeTournament(raw: unknown): Tournament | null {
   if (manager) tournament.manager = manager
 
   return tournament
+}
+
+/** Draw rules arrived in 4.4; a record without a category to read has none. */
+function normalizeDrawRules(value: unknown): Tournament["drawRules"] {
+  if (!isObject(value)) return undefined
+  const categoryKey = str(value.categoryKey)
+  if (!categoryKey) return undefined
+  const limits = numberRecord(value.limits)
+  const cleanLimits = limits
+    ? Object.fromEntries(
+        Object.entries(limits).map(([k, v]) => [k, Math.max(1, Math.round(v))] as const)
+      )
+    : undefined
+  return {
+    categoryKey,
+    maxPerGroup: Math.max(1, Math.round(num(value.maxPerGroup, 1))),
+    ...(cleanLimits && Object.keys(cleanLimits).length ? { limits: cleanLimits } : {}),
+    ...(value.separateFirstRound === true ? { separateFirstRound: true } : {}),
+  }
 }
 
 /** Picks naming teams outside the tournament lose those teams; empty friends are dropped. */
