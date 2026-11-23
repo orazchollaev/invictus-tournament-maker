@@ -11,7 +11,7 @@ import { AppIcon } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"
 import type { Team } from "@/modules/teams/types"
 import type { PredictionPicks } from "@/modules/tournament/types"
-import { reachSize, type PredictionShape } from "@/engine"
+import { reachCount, type PredictionShape } from "@/engine"
 import { useEngineLabels } from "@/composables/useEngineLabels"
 
 const props = defineProps<{
@@ -55,7 +55,7 @@ function reachPool(d: number): string[] {
   const outer = d + 1
   if (props.shape.reach.includes(outer)) {
     const prev = reachPicks(outer)
-    if (prev.length === reachSize(outer)) return prev
+    if (prev.length === reachCount(props.shape, outer)) return prev
   }
   return props.allTeamIds
 }
@@ -70,7 +70,7 @@ function toggleReach(d: number, teamId: string) {
   const current = reachPicks(d)
   let next: string[]
   if (current.includes(teamId)) next = current.filter((id) => id !== teamId)
-  else if (current.length < reachSize(d)) next = [...current, teamId]
+  else if (current.length < reachCount(props.shape, d)) next = [...current, teamId]
   else return
   // Taking a team out of a round takes it out of every later round and the title.
   const reach: Record<string, string[]> = { ...props.picks.reach, [d]: next }
@@ -93,7 +93,7 @@ function pickChampion(teamId: string) {
 }
 
 function reachLabel(d: number) {
-  return t(`predictions.reach.${d}`, { n: reachSize(d) })
+  return t(`predictions.reach.${d}`, { n: reachCount(props.shape, d) })
 }
 </script>
 
@@ -128,7 +128,7 @@ function reachLabel(d: number) {
     <section v-for="d in shape.reach" :key="`r${d}`" class="pp-section">
       <h3 class="pp-title">
         {{ reachLabel(d) }}
-        <span class="pp-count">{{ reachPicks(d).length }}/{{ reachSize(d) }}</span>
+        <span class="pp-count">{{ reachPicks(d).length }}/{{ reachCount(shape, d) }}</span>
       </h3>
       <div class="pp-chips">
         <button
@@ -138,7 +138,7 @@ function reachLabel(d: number) {
           class="pp-chip"
           :class="{ 'pp-chip--on': reachPicks(d).includes(id) }"
           :disabled="
-            locked || (!reachPicks(d).includes(id) && reachPicks(d).length >= reachSize(d))
+            locked || (!reachPicks(d).includes(id) && reachPicks(d).length >= reachCount(shape, d))
           "
           @click="toggleReach(d, id)"
         >

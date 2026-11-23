@@ -25,6 +25,8 @@ export interface PredictionShape {
    * finalists, 1 = the four semifinalists, 2 = the eight quarterfinalists.
    */
   reach: number[]
+  /** Teams entering the knockout: caps a round's picks when byes leave it short. */
+  bracketSize: number
   champion: boolean
 }
 
@@ -47,9 +49,24 @@ export const PREDICTION_POINTS = {
   champion: 10,
 } as const
 
-/** How many teams reach round `distance` from the final. */
+/** How many teams reach round `distance` from the final in a full bracket. */
 export function reachSize(distance: number): number {
   return 2 ** (distance + 1)
+}
+
+/**
+ * How many teams to call for round `distance`: a full round's worth, or the
+ * whole knockout field when byes leave the first round short of one.
+ */
+export function reachCount(shape: PredictionShape, distance: number): number {
+  return Math.min(reachSize(distance), shape.bracketSize)
+}
+
+function bracketSize(t: Tournament, rounds: number): number {
+  if (t.format === "bracket") return t.teamIds.length
+  if (t.format === "group+bracket" && t.groups?.length)
+    return t.groups.length * (t.qualifiersPerGroup ?? 2) + (t.wildcardCount ?? 0)
+  return t.leaguePlayoff?.qualifierCount ?? 2 ** rounds
 }
 
 function bracketRoundCount(t: Tournament): number {
@@ -81,7 +98,7 @@ export function predictionShape(t: Tournament): PredictionShape | null {
   const deepest = Math.min(2, rounds - (t.format === "bracket" ? 2 : 1))
   for (let d = deepest; d >= 0; d--) reach.push(d)
 
-  return { tables, reach, champion: true }
+  return { tables, reach, bracketSize: bracketSize(t, rounds), champion: true }
 }
 
 function tableDone(t: Tournament, key: string): string[] | null {
@@ -95,13 +112,23 @@ function tableDone(t: Tournament, key: string): string[] | null {
   return group.standings.map((s) => s.teamId)
 }
 
-/** Teams that reached the round `distance` from the final, once all of them are known. */
+/**
+ * Teams that reached the round `distance` from the final, once all of them are
+ * known. In the first round a match with one side is a bye, and the team that
+ * has it reached the round as surely as anyone playing in it; an empty slot
+ * there, or a missing side in any later round, is still to be decided.
+ */
 function reachedRound(t: Tournament, distance: number): Set<string> | null {
-  const round = t.rounds[t.rounds.length - 1 - distance]
-  if (!round) return null
-  const ids = round.matches.flatMap((m) => [m.homeId, m.awayId])
-  if (!ids.length || ids.some((id) => !id)) return null
-  return new Set(ids as string[])
+  const index = t.rounds.length - 1 - distance
+  const round = t.rounds[index]
+  if (!round?.matches.length) return null
+  const ids: string[] = []
+  for (const m of round.matches) {
+    const sides = [m.homeId, m.awayId].filter((id): id is string => !!id)
+    if (sides.length < (index === 0 ? 1 : 2)) return null
+    ids.push(...sides)
+  }
+  return new Set(ids)
 }
 
 /** Score picks against the results so far. Undecided parts count toward `max` only. */

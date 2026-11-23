@@ -410,6 +410,7 @@ export type { CalendarEntry } from "./schedule"
 export {
   PREDICTION_POINTS,
   reachSize,
+  reachCount,
   predictionShape,
   scorePredictions,
   hasPicks,

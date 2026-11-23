@@ -13,6 +13,7 @@ import {
   normalizePicks,
   predictionShape,
   PREDICTION_POINTS,
+  reachCount,
   scorePredictions,
 } from "../predictions"
 import { makeTeams } from "./helpers"
@@ -20,7 +21,12 @@ import { makeTeams } from "./helpers"
 describe("predictionShape", () => {
   it("offers semis and final for an 8-team bracket, not the first round", () => {
     const t = createTournament("cup", makeTeams(8))
-    expect(predictionShape(t)).toEqual({ tables: [], reach: [1, 0], champion: true })
+    expect(predictionShape(t)).toEqual({
+      tables: [],
+      reach: [1, 0],
+      bracketSize: 8,
+      champion: true,
+    })
   })
 
   it("offers each group's order and the knockout for groups + bracket", () => {
@@ -29,6 +35,28 @@ describe("predictionShape", () => {
     expect(shape.tables).toHaveLength(4)
     expect(shape.tables[0].qualify).toBe(2)
     expect(shape.reach).toEqual([2, 1, 0])
+  })
+
+  it("scores a first round with byes and caps its picks at the real field", () => {
+    const t = createTournament("wc", makeTeams(12), 1, false, undefined, 3)
+    const shape = predictionShape(t)!
+    expect(shape.reach).toEqual([2, 1, 0])
+    expect(reachCount(shape, 2)).toBe(6)
+    // Six qualifiers in an eight-slot round: two of them have a bye.
+    const ids = ["t1", "t2", "t3", "t4", "t5", "t6"]
+    const slots = [
+      ["t1", null],
+      ["t2", "t3"],
+      ["t4", null],
+      ["t5", "t6"],
+    ]
+    t.rounds[0].matches.forEach((m, i) => {
+      m.homeId = slots[i][0]
+      m.awayId = slots[i][1]
+    })
+    const score = scorePredictions(t, { reach: { 2: ids } })
+    expect(score.reach).toBe(6 * PREDICTION_POINTS.reach[2])
+    expect(score.max).toBe(score.reach)
   })
 
   it("has nothing for a double-elimination bracket", () => {
