@@ -4,10 +4,17 @@ import { useI18n } from "vue-i18n"
 import { CalendarDays, ChevronLeft, ChevronRight, Shuffle } from "@lucide/vue"
 import type { Tournament, GroupMatch } from "@/modules/tournament/types"
 import type { Team } from "@/modules/teams/types"
-import { calendarByMatch, getLeaguePlayoffData, isGroupFormat as isGroupFormatFn } from "@/engine"
+import {
+  calendarByMatch,
+  forEachMatch,
+  getLeaguePlayoffData,
+  isGroupFormat as isGroupFormatFn,
+  type CalendarEntry,
+} from "@/engine"
 import { useTournamentStore } from "@/modules/tournament/store"
 import { useSettingsStore } from "@/modules/settings/store"
 import { useGradualSim } from "@/modules/tournament/composables/useGradualSim"
+import { useRawTournament } from "@/modules/tournament/composables/useRawTournament"
 import { useBracketActions } from "@/modules/tournament/composables/useBracketActions"
 import { useFixtureStages } from "@/modules/tournament/composables/useFixtureStages"
 import { useTeamLookup } from "@/composables/useTeamLookup"
@@ -50,7 +57,25 @@ const bracketActions = useBracketActions(
 // A phase view carries the tournament id, but the calendar counts matchdays across
 // the whole tournament, so it reads the stored record.
 const fullTournament = computed(() => store.getById(props.tournament.id) ?? props.tournament)
-const calendar = computed(() => calendarByMatch(fullTournament.value))
+const rawOf = useRawTournament()
+const NO_CALENDAR = new Map<string, CalendarEntry>()
+
+/** Whether any match carries a date or venue set by hand. */
+function hasHandSetCalendar(t: Tournament): boolean {
+  let found = false
+  forEachMatch(t, ({ match }) => {
+    if (!found && (match.date || match.venue)) found = true
+  })
+  return found
+}
+
+// Rebuilt per store revision from the plain object, not per field through the
+// proxies; and not at all for the common tournament with no dates anywhere.
+const calendar = computed(() => {
+  const t = rawOf(fullTournament.value)
+  if (!t.schedule && !hasHandSetCalendar(t)) return NO_CALENDAR
+  return calendarByMatch(t)
+})
 const showCalendar = ref(false)
 
 const isGroupFormat = computed(() => isGroupFormatFn(props.tournament))
