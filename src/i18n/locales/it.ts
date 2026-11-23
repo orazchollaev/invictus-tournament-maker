@@ -1948,4 +1948,30 @@ export default {
     guideDesc:
       "Ogni risultato muove un punteggio Elo in tutti i tuoi tornei. Apri Squadre → Ranking per vedere chi sale, e attiva lì o in Impostazioni → Simulazione la “Forza dinamica” perché le simulazioni seguano la forma.",
   },
+  drawRules: {
+    title: "Regole del sorteggio",
+    enable: "Usa regole del sorteggio",
+    hint: "Distribuisci le squadre in base a una loro categoria, come la confederazione, quando si sorteggiano i gironi e il primo turno a eliminazione.",
+    noCategories:
+      "Nessuna squadra ha ancora una categoria. Aggiungine una, come Confederazione, nel modulo di una squadra nella scheda Squadre.",
+    category: "Categoria",
+    perGroup: "Per girone",
+    maxPerGroup: "Massimo per girone",
+    maxPerGroupHint: "Il limite per ogni valore; modifica sotto il limite di un singolo valore.",
+    noValues: "Nessuna squadra di questo lotto ha un valore per questa categoria.",
+    separate: "Separa nel primo turno a eliminazione",
+    separateHint:
+      "Le squadre con lo stesso valore non possono affrontarsi nel primo turno a eliminazione.",
+    infeasible:
+      "Queste squadre non si possono sorteggiare con questi limiti. Il sorteggio procederà senza e lo segnalerà.",
+    impossible:
+      "Non è stato possibile rispettare tutte le regole del sorteggio con queste squadre, quindi il sorteggio è stato fatto senza.",
+    applied: "Regole del sorteggio attive: {category}",
+    off: "Disattivato",
+    maxShort: "max {n} per girone",
+    separateShort: "separate al 1° turno",
+    guideTitle: "Imposta le regole del sorteggio",
+    guideDesc:
+      "Dai alle squadre una categoria come Confederazione, poi apri “Regole del sorteggio” quando crei un torneo: limita quante squadre dello stesso tipo stanno in un girone e separale nel primo turno a eliminazione. Ogni sorteggio, cerimonia compresa, le rispetta.",
+  },
 }

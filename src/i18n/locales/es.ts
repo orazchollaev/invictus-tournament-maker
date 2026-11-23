@@ -1947,4 +1947,31 @@ export default {
     guideDesc:
       "Cada resultado mueve una puntuación Elo en todos tus torneos. Abre Equipos → Ranking para ver quién sube y activa allí o en Ajustes → Simulación el “Poder dinámico” para que las simulaciones sigan la forma.",
   },
+  drawRules: {
+    title: "Reglas del sorteo",
+    enable: "Usar reglas del sorteo",
+    hint: "Reparte los equipos según una de sus categorías, como la confederación, al sortear los grupos y la primera ronda eliminatoria.",
+    noCategories:
+      "Ningún equipo tiene categoría todavía. Añade una, como Confederación, en el formulario de un equipo en la pestaña Equipos.",
+    category: "Categoría",
+    perGroup: "Por grupo",
+    maxPerGroup: "Máximo por grupo",
+    maxPerGroupHint:
+      "El límite para cada valor; cambia abajo el límite propio de un valor concreto.",
+    noValues: "Ningún equipo de este grupo de participantes tiene valor en esta categoría.",
+    separate: "Separar en la primera ronda eliminatoria",
+    separateHint:
+      "Los equipos que comparten un valor no pueden enfrentarse en la primera ronda eliminatoria.",
+    infeasible:
+      "Estos equipos no se pueden sortear con estos límites. El sorteo se hará sin ellos y se avisará.",
+    impossible:
+      "No se pudieron cumplir todas las reglas del sorteo con estos equipos, así que este sorteo se hizo sin ellas.",
+    applied: "Se aplican reglas del sorteo: {category}",
+    off: "Desactivado",
+    maxShort: "máx. {n} por grupo",
+    separateShort: "separados en la 1.ª ronda",
+    guideTitle: "Define reglas del sorteo",
+    guideDesc:
+      "Asigna a los equipos una categoría como Confederación y abre “Reglas del sorteo” al crear un torneo: limita cuántos del mismo tipo comparten grupo y sepáralos en la primera ronda eliminatoria. Todos los sorteos, ceremonia incluida, las respetan.",
+  },
 }

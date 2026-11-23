@@ -2,7 +2,7 @@ import { ref, computed, watch } from "vue"
 import { useI18n } from "vue-i18n"
 import { useTeamsStore } from "@/modules/teams/store"
 import { useSettingsStore } from "@/modules/settings/store"
-import { topoOrder, validatePhaseGraph, validateSwissConfig } from "@/engine"
+import { topoOrder, validatePhaseGraph, validateSwissConfig, type DrawRules } from "@/engine"
 import type {
   KnockoutStage,
   LegMode,
@@ -17,6 +17,7 @@ import type {
   VenueConfigPayload,
 } from "../components/config"
 import { useVenueSummary } from "./useVenueSummary"
+import { useDrawRulesSummary } from "./useDrawRulesSummary"
 import type { KnockoutConfigPayload } from "../components/create/CreateKnockoutConfigModal.vue"
 import type { LeagueConfigPayload } from "../components/create/CreateLeagueConfigModal.vue"
 import type { PhaseGraphDraft } from "./useCustomPhaseGraph"
@@ -97,6 +98,8 @@ export function useCreateTournamentDraft() {
   const neutralFinal = ref(false)
   /** A transfer window before every new season; see engine/transfers.ts. */
   const autoTransfers = ref(false)
+  /** Category caps for the group draw and the first knockout round (engine/drawRules.ts). */
+  const drawRules = ref<DrawRules | null>(null)
 
   const teamPointAdjustments = ref<Record<string, number>>({})
   const teamPowerAdjustments = ref<Record<string, number>>({})
@@ -235,6 +238,15 @@ export function useCreateTournamentDraft() {
   })
 
   const venueConfigSummary = useVenueSummary(homeAdvantage, neutralFinal, hasFinal)
+
+  /** Formats with a draw the rules can shape: groups, or a bracket drawn from the field. */
+  const hasDrawRules = computed(() => ["bracket", "group+bracket", "custom"].includes(format.value))
+  const drawRulesGroups = computed(
+    () =>
+      format.value === "group+bracket" ||
+      (format.value === "custom" && phaseGraph.value.phases.some((p) => p.kind === "group"))
+  )
+  const drawRulesSummary = useDrawRulesSummary(drawRules, drawRulesGroups)
 
   const leagueConfigSummary = computed(() =>
     tierCount.value > 1
@@ -397,6 +409,10 @@ export function useCreateTournamentDraft() {
     autoTransfers,
     hasFinal,
     venueConfigSummary,
+    drawRules,
+    hasDrawRules,
+    drawRulesGroups,
+    drawRulesSummary,
     teamPointAdjustments,
     teamPowerAdjustments,
     allTeams,

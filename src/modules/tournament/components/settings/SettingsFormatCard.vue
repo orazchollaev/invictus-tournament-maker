@@ -7,14 +7,16 @@
  */
 import { computed, defineAsyncComponent, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { House, LayoutGrid, List, Shuffle, Trophy } from "@lucide/vue"
+import { House, LayoutGrid, List, Scale, Shuffle, Trophy } from "@lucide/vue"
 import { AppCard, AppChip, AppConfigButton, AppIcon } from "@/components/ui"
 import { MAX_TIER_COUNT } from "@/constants"
 import { entryPhases, maxPromotionCountFor } from "@/engine"
 import type { Tournament } from "@/modules/tournament/types"
 import type { TournamentSettingsDraft } from "@/modules/tournament/composables/useTournamentSettingsDraft"
 import { useSettingsFormatConfig } from "@/modules/tournament/composables/useSettingsFormatConfig"
-import { GroupConfigModal, SwissConfigModal, VenueConfigModal } from "../config"
+import { DrawRulesModal, GroupConfigModal, SwissConfigModal, VenueConfigModal } from "../config"
+import { useTeamsStore } from "@/modules/teams/store"
+import { useDrawRulesSummary } from "@/modules/tournament/composables/useDrawRulesSummary"
 import SettingsKnockoutConfigModal from "./SettingsKnockoutConfigModal.vue"
 import SettingsLeagueConfigModal from "./SettingsLeagueConfigModal.vue"
 
@@ -28,10 +30,17 @@ const PhaseGraphCanvas = defineAsyncComponent(() => import("../phases/PhaseGraph
 const PhaseConfigSheet = defineAsyncComponent(() => import("../phases/PhaseConfigSheet.vue"))
 
 const { t } = useI18n()
-const { summaries, applyGroup, applyKnockout, applySwiss, applyLeague, applyVenue } =
-  useSettingsFormatConfig(props.draft)
+const {
+  summaries,
+  applyGroup,
+  applyKnockout,
+  applySwiss,
+  applyLeague,
+  applyVenue,
+  applyDrawRules,
+} = useSettingsFormatConfig(props.draft)
 
-type ConfigModal = "group" | "knockout" | "league" | "swiss" | "venue"
+type ConfigModal = "group" | "knockout" | "league" | "swiss" | "venue" | "drawRules"
 const openModal = ref<ConfigModal | null>(null)
 
 const configuringPhaseId = ref<string | null>(null)
@@ -81,6 +90,26 @@ const maxPromotionPlayoffSize = computed(() =>
 )
 
 const teamCount = computed(() => props.draft.teamIds.value.length)
+
+// Draw rules shape the group draw and a bracket drawn from the field.
+const teamsStore = useTeamsStore()
+const hasDrawRules = computed(() =>
+  ["bracket", "group+bracket", "custom"].includes(props.tournament.format)
+)
+/** Groups the rules are checked against: the group stage, or the first group phase. */
+const drawRulesGroupCount = computed(() => {
+  if (props.draft.isGroupFormat.value) return props.draft.groupCount.value
+  const phase = props.tournament.phases?.find((p) => p.kind === "group")
+  return phase?.config.kind === "group" ? phase.config.group.groupCount : undefined
+})
+const drawRulesSummary = useDrawRulesSummary(
+  props.draft.drawRules,
+  computed(() => drawRulesGroupCount.value !== undefined)
+)
+const drawRulesTeams = computed(() => {
+  const ids = new Set(props.draft.teamIds.value)
+  return teamsStore.teams.filter((tm) => ids.has(tm.id))
+})
 </script>
 
 <template>
@@ -134,6 +163,13 @@ const teamCount = computed(() => props.draft.teamIds.value.length)
         @click="openModal = 'knockout'"
       />
       <AppConfigButton
+        v-if="hasDrawRules"
+        :icon="Scale"
+        :label="t('drawRules.title')"
+        :summary="drawRulesSummary"
+        @click="openModal = 'drawRules'"
+      />
+      <AppConfigButton
         :icon="House"
         :label="t('tournament.venue.title')"
         :summary="summaries.venue.value"
@@ -157,6 +193,17 @@ const teamCount = computed(() => props.draft.teamIds.value.length)
     :neutral-final="draft.neutralFinal.value"
     :show-neutral-final="draft.hasFinal.value"
     @save="applyVenue"
+    @close="openModal = null"
+  />
+
+  <DrawRulesModal
+    v-if="openModal === 'drawRules'"
+    :rules="draft.drawRules.value"
+    :teams="drawRulesTeams"
+    :group-count="drawRulesGroupCount"
+    has-knockout
+    :seeded="draft.drawType.value === 'seeded'"
+    @save="applyDrawRules"
     @close="openModal = null"
   />
 

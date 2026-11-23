@@ -10,6 +10,7 @@ import {
   Settings,
   Shuffle,
   TrendingUp,
+  Scale,
 } from "@lucide/vue"
 import { useI18n } from "vue-i18n"
 import { AppCard, AppPageHeader } from "@/components/ui"
@@ -22,6 +23,7 @@ const STEPS: { key: string; icon: typeof Users; title?: string; desc?: string }[
   { key: "teams", icon: Users },
   { key: "players", icon: UserRound },
   { key: "create", icon: Trophy },
+  { key: "drawRules", icon: Scale, title: "drawRules.guideTitle", desc: "drawRules.guideDesc" },
   { key: "redraw", icon: Shuffle, title: "redraw.guideTitle", desc: "redraw.guideDesc" },
   { key: "play", icon: Play },
   { key: "ranking", icon: TrendingUp, title: "ranking.guideTitle", desc: "ranking.guideDesc" },

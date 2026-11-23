@@ -1949,4 +1949,30 @@ export default {
     guideDesc:
       "Cada resultado muda uma pontuação Elo em todos os seus torneios. Abra Times → Ranking para ver quem está subindo e ative ali ou em Configurações → Simulação a “Força dinâmica” para as simulações seguirem a fase.",
   },
+  drawRules: {
+    title: "Regras do sorteio",
+    enable: "Usar regras do sorteio",
+    hint: "Distribua os times por uma de suas categorias, como a confederação, ao sortear os grupos e a primeira fase do mata-mata.",
+    noCategories:
+      "Nenhum time tem categoria ainda. Adicione uma, como Confederação, no formulário de um time na aba Times.",
+    category: "Categoria",
+    perGroup: "Por grupo",
+    maxPerGroup: "Máximo por grupo",
+    maxPerGroupHint: "O limite para cada valor; altere abaixo o limite próprio de um valor.",
+    noValues: "Nenhum time deste grupo de participantes tem valor nesta categoria.",
+    separate: "Separar na primeira fase do mata-mata",
+    separateHint:
+      "Times que compartilham um valor não podem se enfrentar na primeira fase do mata-mata.",
+    infeasible:
+      "Esses times não podem ser sorteados com esses limites. O sorteio seguirá sem eles e avisará.",
+    impossible:
+      "Não foi possível cumprir todas as regras do sorteio com esses times, então este sorteio foi feito sem elas.",
+    applied: "Regras do sorteio ativas: {category}",
+    off: "Desligado",
+    maxShort: "máx. {n} por grupo",
+    separateShort: "separados na 1ª fase",
+    guideTitle: "Defina regras do sorteio",
+    guideDesc:
+      "Dê aos times uma categoria como Confederação e abra “Regras do sorteio” ao criar um torneio: limite quantos do mesmo tipo ficam no mesmo grupo e separe-os na primeira fase do mata-mata. Todos os sorteios, inclusive a cerimônia, seguem essas regras.",
+  },
 }

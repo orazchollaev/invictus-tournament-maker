@@ -5,7 +5,11 @@ import {
   isLeagueLike,
   isSwiss,
   sameTiebreaker,
+  type DrawRules,
 } from "@/engine"
+import { showAlert } from "@/composables/useDialog"
+import { i18n } from "@/i18n"
+import { drawRulesNotice } from "../store/helpers"
 import { useTournamentStore } from "../store"
 import type {
   KnockoutStage,
@@ -98,6 +102,11 @@ export function useTournamentSettingsDraft(
   const thirdPlaceLegMode = ref<LegMode>(t0?.thirdPlaceLegMode ?? DEFAULTS.legMode)
   const awayGoals = ref(!!t0?.awayGoals)
   const redrawRounds = ref(!!t0?.redrawRounds)
+  const drawRules = ref<DrawRules | null>(t0?.drawRules ? { ...t0.drawRules } : null)
+  const drawRulesChanged = computed(
+    () =>
+      JSON.stringify(drawRules.value ?? null) !== JSON.stringify(original.value?.drawRules ?? null)
+  )
 
   const tiebreaker = ref<Tiebreaker>(t0?.tiebreaker ?? DEFAULTS.tiebreaker)
   const promotionCount = ref(t0?.promotionCount ?? DEFAULTS.promotionCount)
@@ -207,6 +216,7 @@ export function useTournamentSettingsDraft(
       !sameTiebreaker(tiebreaker.value, orig.tiebreaker ?? DEFAULTS.tiebreaker) ||
       awayGoals.value !== !!orig.awayGoals ||
       redrawRounds.value !== !!orig.redrawRounds ||
+      drawRulesChanged.value ||
       venueChanged.value ||
       (usesStandings.value && pointsChanged.value) ||
       (usesStandings.value &&
@@ -335,6 +345,14 @@ export function useTournamentSettingsDraft(
     }
     if (awayGoals.value !== !!orig.awayGoals) store.setAwayGoals(id, awayGoals.value)
     if (redrawRounds.value !== !!orig.redrawRounds) store.setRedrawRounds(id, redrawRounds.value)
+    if (drawRulesChanged.value) {
+      // Saving rules redraws an unplayed automatic draw to fit; a hand-placed one stays.
+      const outcome = store.setDrawRules(id, drawRules.value, orig.drawType !== "manual")
+      if (outcome === "impossible") {
+        drawRulesNotice.value = null
+        void showAlert(i18n.global.t("drawRules.impossible"))
+      }
+    }
     if (venueChanged.value) {
       store.setVenue(id, homeAdvantage.value, hasFinal.value && neutralFinal.value)
     }
@@ -369,6 +387,7 @@ export function useTournamentSettingsDraft(
     thirdPlaceLegMode,
     awayGoals,
     redrawRounds,
+    drawRules,
     finalLegMode,
     leagueLegMode,
     tiebreaker,

@@ -32,6 +32,8 @@ import type { PlayoffSeedMode, Round, Tournament } from "@/modules/tournament/ty
 import type { Team } from "@/modules/teams/types"
 import type { Qualifier } from "../components/draw"
 import { logEvent } from "@/composables/useAnalytics"
+import { showAlert } from "@/composables/useDialog"
+import { drawRulesNotice } from "../store/helpers"
 import { useInterstitialAd } from "@/composables/useInterstitialAd"
 
 function ordinal(n: number): string {
@@ -268,6 +270,7 @@ export function useTournamentCeremonies(
           teams: tournamentTeams.value,
           drawMode: phaseSeedMode(entry) ?? drawMode,
           groupCount: entryCfg?.kind === "group" ? entryCfg.group.groupCount : undefined,
+          drawRules: t.drawRules,
           swiss:
             entryCfg?.kind === "swiss"
               ? {
@@ -283,6 +286,7 @@ export function useTournamentCeremonies(
           teams: tournamentTeams.value,
           drawMode,
           groupCount: t.format === "group+bracket" ? t.groups?.length : undefined,
+          drawRules: t.drawRules,
         }
     ceremonyPots.value = undefined
     ceremonyFixedPlan.value = undefined
@@ -337,6 +341,7 @@ export function useTournamentCeremonies(
       kind: "playoff",
       teams: allTeams.value.filter((tm) => qIds.has(tm.id)),
       drawMode: "seeded",
+      drawRules: t.drawRules,
     }
     ceremonyPots.value = pots
 
@@ -429,6 +434,18 @@ export function useTournamentCeremonies(
     return out
   }
 
+  // An automatic draw that could not meet the draw rules went ahead without
+  // them (engine/drawRules.ts); say so once, on the tournament it happened to.
+  watch(
+    [drawRulesNotice, () => tournament.value?.id],
+    ([id, current]) => {
+      if (!id || id !== current) return
+      drawRulesNotice.value = null
+      void showAlert(trns("drawRules.impossible"))
+    },
+    { immediate: true }
+  )
+
   let seenTournament: string | null = null
   let seenDrawn = new Set<string>()
   watch(
@@ -513,6 +530,7 @@ export function useTournamentCeremonies(
       kind: "playoff",
       teams: allTeams.value.filter((tm) => qIds.includes(tm.id)),
       drawMode: mode,
+      drawRules: t.drawRules,
     }
     ceremonyFixedPlan.value = mode === "seeded" ? computeLeaguePlayoffPlan(t) : undefined
     ceremonySeasonOpts.value = undefined
@@ -598,6 +616,7 @@ export function useTournamentCeremonies(
       teams,
       drawMode,
       groupCount: cfg.kind === "group" ? cfg.group.groupCount : undefined,
+      drawRules: t.drawRules,
       swiss:
         cfg.kind === "swiss"
           ? {

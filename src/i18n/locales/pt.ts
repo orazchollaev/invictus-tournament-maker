@@ -1944,4 +1944,29 @@ export default {
     guideDesc:
       "Cada resultado altera uma pontuação Elo em todos os teus torneios. Abre Equipas → Ranking para ver quem sobe e ativa aí ou em Definições → Simulação a “Força dinâmica” para as simulações seguirem a forma.",
   },
+  drawRules: {
+    title: "Regras do sorteio",
+    enable: "Usar regras do sorteio",
+    hint: "Distribui as equipas por uma das suas categorias, como a confederação, ao sortear os grupos e a primeira eliminatória.",
+    noCategories:
+      "Nenhuma equipa tem ainda uma categoria. Adiciona uma, como Confederação, no formulário de uma equipa no separador Equipas.",
+    category: "Categoria",
+    perGroup: "Por grupo",
+    maxPerGroup: "Máximo por grupo",
+    maxPerGroupHint: "O limite para cada valor; altera abaixo o limite próprio de um valor.",
+    noValues: "Nenhuma equipa deste lote tem valor nesta categoria.",
+    separate: "Separar na primeira eliminatória",
+    separateHint: "Equipas que partilham um valor não podem defrontar-se na primeira eliminatória.",
+    infeasible:
+      "Estas equipas não podem ser sorteadas com estes limites. O sorteio avança sem eles e avisa.",
+    impossible:
+      "Não foi possível cumprir todas as regras do sorteio com estas equipas, por isso este sorteio foi feito sem elas.",
+    applied: "Regras do sorteio ativas: {category}",
+    off: "Desligado",
+    maxShort: "máx. {n} por grupo",
+    separateShort: "separados na 1.ª eliminatória",
+    guideTitle: "Define regras do sorteio",
+    guideDesc:
+      "Dá às equipas uma categoria como Confederação e abre “Regras do sorteio” ao criar um torneio: limita quantas do mesmo tipo partilham um grupo e separa-as na primeira eliminatória. Todos os sorteios, incluindo a cerimónia, seguem-nas.",
+  },
 }

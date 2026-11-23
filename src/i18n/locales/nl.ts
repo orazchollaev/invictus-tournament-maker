@@ -1952,4 +1952,30 @@ export default {
     guideDesc:
       "Elke uitslag verschuift een Elo-rating over al je toernooien heen. Open Teams → Ranglijst om te zien wie stijgt, en zet daar of in Instellingen → Simulatie “Dynamische kracht” aan zodat simulaties de vorm volgen.",
   },
+  drawRules: {
+    title: "Lotingsregels",
+    enable: "Lotingsregels gebruiken",
+    hint: "Verdeel teams op een van hun categorieën, zoals confederatie, bij de loting van de groepen en de eerste knock-outronde.",
+    noCategories:
+      "Nog geen enkel team heeft een categorie. Voeg er een toe, zoals Confederatie, in het teamformulier op het tabblad Teams.",
+    category: "Categorie",
+    perGroup: "Per groep",
+    maxPerGroup: "Maximaal per groep",
+    maxPerGroupHint: "De limiet voor elke waarde; wijzig hieronder de eigen limiet van één waarde.",
+    noValues: "Geen enkel team in dit deelnemersveld heeft een waarde voor deze categorie.",
+    separate: "Gescheiden in de eerste knock-outronde",
+    separateHint:
+      "Teams met dezelfde waarde kunnen in de eerste knock-outronde niet tegen elkaar worden geloot.",
+    infeasible:
+      "Dit deelnemersveld kan met deze limieten niet worden geloot. De loting gaat zonder ze door en meldt dat.",
+    impossible:
+      "Met deze teams konden niet alle lotingsregels worden gehaald, dus deze loting is zonder ze gedaan.",
+    applied: "Lotingsregels actief: {category}",
+    off: "Uit",
+    maxShort: "max. {n} per groep",
+    separateShort: "gescheiden in ronde 1",
+    guideTitle: "Stel lotingsregels in",
+    guideDesc:
+      "Geef teams een categorie zoals Confederatie en open bij het maken van een toernooi “Lotingsregels”: beperk hoeveel teams van één soort een groep delen en houd ze gescheiden in de eerste knock-outronde. Elke loting, ook de ceremonie, volgt ze.",
+  },
 }

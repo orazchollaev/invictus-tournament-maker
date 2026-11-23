@@ -1954,4 +1954,31 @@ export default {
     guideDesc:
       "Jedes Ergebnis bewegt eine Elo-Wertung über all deine Turniere hinweg. Öffne Teams → Ranking, um zu sehen, wer aufsteigt, und schalte dort oder unter Einstellungen → Simulation „Dynamische Stärke“ ein, damit Simulationen der Form folgen.",
   },
+  drawRules: {
+    title: "Auslosungsregeln",
+    enable: "Auslosungsregeln verwenden",
+    hint: "Verteile Teams nach einer ihrer Kategorien, etwa dem Kontinentalverband, wenn die Gruppen und die erste K.-o.-Runde ausgelost werden.",
+    noCategories:
+      "Noch kein Team hat eine Kategorie. Füge eine hinzu, etwa „Verband“, im Teamformular auf dem Tab „Teams“.",
+    category: "Kategorie",
+    perGroup: "Pro Gruppe",
+    maxPerGroup: "Höchstens pro Gruppe",
+    maxPerGroupHint:
+      "Das Limit für jeden Wert; ändere unten das eigene Limit eines einzelnen Werts.",
+    noValues: "Kein Team in diesem Teilnehmerfeld hat einen Wert in dieser Kategorie.",
+    separate: "In der ersten K.-o.-Runde trennen",
+    separateHint:
+      "Teams mit demselben Wert können in der ersten K.-o.-Runde nicht gegeneinander gelost werden.",
+    infeasible:
+      "Dieses Teilnehmerfeld lässt sich mit diesen Limits nicht auslosen. Die Auslosung findet ohne sie statt und weist darauf hin.",
+    impossible:
+      "Mit diesen Teams ließen sich nicht alle Auslosungsregeln einhalten, daher wurde ohne sie ausgelost.",
+    applied: "Auslosungsregeln aktiv: {category}",
+    off: "Aus",
+    maxShort: "max. {n} pro Gruppe",
+    separateShort: "getrennt in Runde 1",
+    guideTitle: "Auslosungsregeln festlegen",
+    guideDesc:
+      "Gib Teams eine Kategorie wie „Verband“ und öffne beim Erstellen eines Turniers „Auslosungsregeln“: Begrenze, wie viele Teams einer Art sich eine Gruppe teilen, und trenne sie in der ersten K.-o.-Runde. Jede Auslosung, auch die Zeremonie, hält sich daran.",
+  },
 }

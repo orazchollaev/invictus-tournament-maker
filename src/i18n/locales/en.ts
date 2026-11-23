@@ -1924,4 +1924,30 @@
     guideDesc:
       "Every result moves an Elo rating, across all your tournaments. Open Teams → Ranking to see who is rising, and turn on “Dynamic power” there or in Settings → Simulation to make simulations follow form.",
   },
+  drawRules: {
+    title: "Draw rules",
+    enable: "Use draw rules",
+    hint: "Spread teams by one of their categories, such as confederation, when the groups and the first knockout round are drawn.",
+    noCategories:
+      "No team has a category yet. Add one, such as Confederation, in a team's form on the Teams tab.",
+    category: "Category",
+    perGroup: "Per group",
+    maxPerGroup: "Most per group",
+    maxPerGroupHint: "The limit for every value; change a single value's own limit below.",
+    noValues: "No team in this field has a value for this category.",
+    separate: "Keep apart in the first knockout round",
+    separateHint:
+      "Teams that share a value cannot be drawn against each other in the first knockout round.",
+    infeasible:
+      "This field cannot be drawn under these limits. The draw will go ahead without them and say so.",
+    impossible:
+      "The draw rules could not all be met with these teams, so this draw was made without them.",
+    applied: "Draw rules apply: {category}",
+    off: "Off",
+    maxShort: "max {n} per group",
+    separateShort: "apart in round 1",
+    guideTitle: "Set draw rules",
+    guideDesc:
+      "Give teams a category such as Confederation, then open “Draw rules” when creating a tournament: cap how many of a kind share a group and keep them apart in the first knockout round. Every draw, the ceremony included, follows them.",
+  },
 } as const

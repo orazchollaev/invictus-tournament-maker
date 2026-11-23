@@ -1927,4 +1927,29 @@
     guideDesc:
       "Her sonuç, tüm turnuvalarınız boyunca bir Elo puanını değiştirir. Kimin yükseldiğini görmek için Takımlar → Sıralama'yı açın; simülasyonların formu izlemesi için orada ya da Ayarlar → Simülasyon'da “Dinamik güç”ü açın.",
   },
+  drawRules: {
+    title: "Kura kuralları",
+    enable: "Kura kurallarını kullan",
+    hint: "Gruplar ve ilk eleme turu çekilirken takımları konfederasyon gibi bir kategorilerine göre dağıtın.",
+    noCategories:
+      "Henüz hiçbir takımın kategorisi yok. Takımlar sekmesindeki takım formundan Konfederasyon gibi bir kategori ekleyin.",
+    category: "Kategori",
+    perGroup: "Grup başına",
+    maxPerGroup: "Grup başına en fazla",
+    maxPerGroupHint: "Her değer için sınır; tek bir değerin kendi sınırını aşağıdan değiştirin.",
+    noValues: "Bu kadrodaki hiçbir takımın bu kategoride değeri yok.",
+    separate: "İlk eleme turunda ayrı tut",
+    separateHint: "Aynı değeri paylaşan takımlar ilk eleme turunda birbiriyle eşleşemez.",
+    infeasible:
+      "Bu takımlar bu sınırlarla çekilemiyor. Kura sınırlar olmadan yapılır ve bu belirtilir.",
+    impossible:
+      "Kura kurallarının hepsi bu takımlarla karşılanamadı, bu yüzden bu kura kurallar olmadan çekildi.",
+    applied: "Kura kuralları geçerli: {category}",
+    off: "Kapalı",
+    maxShort: "grup başına en fazla {n}",
+    separateShort: "1. turda ayrı",
+    guideTitle: "Kura kuralları belirleyin",
+    guideDesc:
+      "Takımlara Konfederasyon gibi bir kategori verin, ardından turnuva oluştururken “Kura kuralları”nı açın: aynı türden kaç takımın bir grupta olabileceğini sınırlayın ve ilk eleme turunda ayrı tutun. Tören dahil her kura bunlara uyar.",
+  },
 } as const

@@ -1942,4 +1942,29 @@ export default {
     guideDesc:
       "Setiap hasil menggeser rating Elo di semua turnamen Anda. Buka Tim → Peringkat untuk melihat siapa yang naik, lalu aktifkan “Kekuatan dinamis” di sana atau di Pengaturan → Simulasi agar simulasi mengikuti performa.",
   },
+  drawRules: {
+    title: "Aturan undian",
+    enable: "Gunakan aturan undian",
+    hint: "Sebar tim berdasarkan salah satu kategorinya, seperti konfederasi, saat grup dan babak gugur pertama diundi.",
+    noCategories:
+      "Belum ada tim yang punya kategori. Tambahkan, misalnya Konfederasi, di formulir tim pada tab Tim.",
+    category: "Kategori",
+    perGroup: "Per grup",
+    maxPerGroup: "Maksimal per grup",
+    maxPerGroupHint: "Batas untuk setiap nilai; ubah batas khusus satu nilai di bawah.",
+    noValues: "Tidak ada tim di daftar ini yang punya nilai untuk kategori ini.",
+    separate: "Pisahkan di babak gugur pertama",
+    separateHint: "Tim dengan nilai yang sama tidak bisa bertemu di babak gugur pertama.",
+    infeasible:
+      "Tim-tim ini tidak bisa diundi dengan batas ini. Undian tetap berjalan tanpanya dan akan diberi tahu.",
+    impossible:
+      "Tidak semua aturan undian bisa dipenuhi dengan tim-tim ini, jadi undian ini dilakukan tanpanya.",
+    applied: "Aturan undian berlaku: {category}",
+    off: "Mati",
+    maxShort: "maks. {n} per grup",
+    separateShort: "terpisah di babak 1",
+    guideTitle: "Atur aturan undian",
+    guideDesc:
+      "Beri tim kategori seperti Konfederasi, lalu buka “Aturan undian” saat membuat turnamen: batasi berapa tim sejenis dalam satu grup dan pisahkan mereka di babak gugur pertama. Setiap undian, termasuk upacara, mengikutinya.",
+  },
 }

@@ -1957,4 +1957,31 @@ export default {
     guideDesc:
       "Chaque résultat fait bouger une cote Elo sur l'ensemble de tes tournois. Ouvre Équipes → Classement pour voir qui progresse, et active « Force dynamique » là ou dans Paramètres → Simulation pour que les simulations suivent la forme.",
   },
+  drawRules: {
+    title: "Règles du tirage",
+    enable: "Utiliser des règles de tirage",
+    hint: "Répartis les équipes selon l'une de leurs catégories, comme la confédération, lors du tirage des groupes et du premier tour à élimination.",
+    noCategories:
+      "Aucune équipe n'a encore de catégorie. Ajoutes-en une, comme Confédération, dans le formulaire d'une équipe dans l'onglet Équipes.",
+    category: "Catégorie",
+    perGroup: "Par groupe",
+    maxPerGroup: "Maximum par groupe",
+    maxPerGroupHint:
+      "La limite pour chaque valeur ; modifie ci-dessous la limite propre à une valeur.",
+    noValues: "Aucune équipe de ce plateau n'a de valeur pour cette catégorie.",
+    separate: "Séparer au premier tour à élimination",
+    separateHint:
+      "Les équipes qui partagent une valeur ne peuvent pas se rencontrer au premier tour à élimination.",
+    infeasible:
+      "Ce plateau ne peut pas être tiré avec ces limites. Le tirage se fera sans elles et le signalera.",
+    impossible:
+      "Toutes les règles du tirage n'ont pas pu être respectées avec ces équipes : ce tirage a été fait sans elles.",
+    applied: "Règles du tirage actives : {category}",
+    off: "Désactivé",
+    maxShort: "max {n} par groupe",
+    separateShort: "séparés au 1er tour",
+    guideTitle: "Définir des règles de tirage",
+    guideDesc:
+      "Donne aux équipes une catégorie comme Confédération, puis ouvre « Règles du tirage » à la création d'un tournoi : limite le nombre d'équipes d'un même type par groupe et sépare-les au premier tour à élimination. Chaque tirage, cérémonie comprise, les respecte.",
+  },
 }

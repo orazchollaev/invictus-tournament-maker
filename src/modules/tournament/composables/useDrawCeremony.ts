@@ -40,6 +40,8 @@ export function useDrawCeremony(ctx: CeremonyContext, initialPots?: Pot[], fixed
 
   const sequence = ref<DrawStep[]>([])
   const orderedIds = ref<string[]>([])
+  /** The draw rules could not all be met, so this draw went ahead without them. */
+  const rulesIgnored = ref(false)
   const revealed = ref<DrawStep[]>([])
   const current = ref<DrawStep | null>(null)
 
@@ -132,6 +134,7 @@ export function useDrawCeremony(ctx: CeremonyContext, initialPots?: Pot[], fixed
     const p = plan()
     sequence.value = p.sequence
     orderedIds.value = p.orderedIds
+    rulesIgnored.value = !!p.rulesIgnored
     revealed.value = []
     current.value = null
     paused.value = false
@@ -184,6 +187,7 @@ export function useDrawCeremony(ctx: CeremonyContext, initialPots?: Pot[], fixed
     skipped,
     sequence,
     orderedIds,
+    rulesIgnored,
     revealed,
     current,
     errors,

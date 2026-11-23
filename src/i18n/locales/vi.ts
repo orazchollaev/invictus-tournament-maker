@@ -1934,4 +1934,29 @@ export default {
     guideDesc:
       "Mỗi kết quả làm thay đổi điểm Elo trên tất cả giải đấu của bạn. Mở Đội → Xếp hạng để xem đội nào đang đi lên, và bật “Sức mạnh động” tại đó hoặc trong Cài đặt → Mô phỏng để mô phỏng bám theo phong độ.",
   },
+  drawRules: {
+    title: "Luật bốc thăm",
+    enable: "Dùng luật bốc thăm",
+    hint: "Phân bổ các đội theo một hạng mục của họ, như liên đoàn, khi bốc thăm vòng bảng và vòng loại trực tiếp đầu tiên.",
+    noCategories:
+      "Chưa đội nào có hạng mục. Hãy thêm một hạng mục, như Liên đoàn, trong biểu mẫu đội ở tab Đội.",
+    category: "Hạng mục",
+    perGroup: "Mỗi bảng",
+    maxPerGroup: "Tối đa mỗi bảng",
+    maxPerGroupHint: "Giới hạn cho mọi giá trị; đổi giới hạn riêng của từng giá trị ở bên dưới.",
+    noValues: "Không đội nào trong danh sách này có giá trị cho hạng mục này.",
+    separate: "Tách ra ở vòng loại trực tiếp đầu tiên",
+    separateHint: "Các đội có cùng giá trị không thể gặp nhau ở vòng loại trực tiếp đầu tiên.",
+    infeasible:
+      "Không thể bốc thăm các đội này với giới hạn này. Lễ bốc thăm sẽ diễn ra không theo giới hạn và có thông báo.",
+    impossible:
+      "Không thể đáp ứng mọi luật bốc thăm với các đội này, nên lần bốc thăm này đã bỏ qua chúng.",
+    applied: "Đang áp dụng luật bốc thăm: {category}",
+    off: "Tắt",
+    maxShort: "tối đa {n} mỗi bảng",
+    separateShort: "tách ở vòng 1",
+    guideTitle: "Đặt luật bốc thăm",
+    guideDesc:
+      "Gán cho các đội một hạng mục như Liên đoàn, rồi mở “Luật bốc thăm” khi tạo giải: giới hạn số đội cùng loại trong một bảng và tách họ ở vòng loại trực tiếp đầu tiên. Mọi lần bốc thăm, kể cả lễ bốc thăm, đều tuân theo.",
+  },
 }

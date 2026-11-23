@@ -1941,4 +1941,30 @@ export default {
     guideDesc:
       "Każdy wynik zmienia ranking Elo we wszystkich twoich turniejach. Otwórz Drużyny → Ranking, aby zobaczyć, kto rośnie, i włącz tam lub w Ustawienia → Symulacja „Dynamiczną siłę”, by symulacje uwzględniały formę.",
   },
+  drawRules: {
+    title: "Zasady losowania",
+    enable: "Użyj zasad losowania",
+    hint: "Rozdzielaj drużyny według jednej z ich kategorii, np. konfederacji, przy losowaniu grup i pierwszej rundy pucharowej.",
+    noCategories:
+      "Żadna drużyna nie ma jeszcze kategorii. Dodaj ją, np. Konfederację, w formularzu drużyny na karcie Drużyny.",
+    category: "Kategoria",
+    perGroup: "Na grupę",
+    maxPerGroup: "Najwyżej na grupę",
+    maxPerGroupHint: "Limit dla każdej wartości; poniżej zmienisz limit pojedynczej wartości.",
+    noValues: "Żadna drużyna w tej stawce nie ma wartości w tej kategorii.",
+    separate: "Rozdzielaj w pierwszej rundzie pucharowej",
+    separateHint:
+      "Drużyny o tej samej wartości nie mogą trafić na siebie w pierwszej rundzie pucharowej.",
+    infeasible:
+      "Tej stawki nie da się rozlosować przy tych limitach. Losowanie odbędzie się bez nich i zostanie to zaznaczone.",
+    impossible:
+      "Z tymi drużynami nie udało się spełnić wszystkich zasad losowania, więc losowanie odbyło się bez nich.",
+    applied: "Obowiązują zasady losowania: {category}",
+    off: "Wył.",
+    maxShort: "maks. {n} na grupę",
+    separateShort: "osobno w 1. rundzie",
+    guideTitle: "Ustal zasady losowania",
+    guideDesc:
+      "Nadaj drużynom kategorię, np. Konfederację, a przy tworzeniu turnieju otwórz „Zasady losowania”: ogranicz liczbę drużyn jednego rodzaju w grupie i rozdziel je w pierwszej rundzie pucharowej. Każde losowanie, także ceremonia, się do nich stosuje.",
+  },
 }

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref, computed, watch } from "vue"
-import { AppModal } from "@/components/ui"
+import { useI18n } from "vue-i18n"
+import { Scale, TriangleAlert } from "@lucide/vue"
+import { AppIcon, AppModal } from "@/components/ui"
 import type { Team } from "@/modules/teams/types"
 import type { CeremonyContext, Pot, DrawPlan } from "@/engine"
 import { useSettingsStore } from "@/modules/settings/store"
@@ -28,6 +30,7 @@ const emit = defineEmits<{
 }>()
 
 const settings = useSettingsStore()
+const { t } = useI18n()
 
 const {
   locked,
@@ -43,6 +46,7 @@ const {
   canStart,
   progress,
   orderedIds,
+  rulesIgnored,
   resetPots,
   rebuild,
   start,
@@ -121,6 +125,14 @@ function onClosed() {
         @update:selected="(ids) => (localTeamIds = ids)"
       />
 
+      <p v-if="context.drawRules && phase === 'pots'" class="dc-rules">
+        <AppIcon :icon="Scale" size="sm" />
+        {{ t("drawRules.applied", { category: context.drawRules.categoryKey }) }}
+      </p>
+      <p v-if="rulesIgnored" class="dc-rules dc-rules--warn">
+        <AppIcon :icon="TriangleAlert" size="sm" />
+        {{ t("drawRules.impossible") }}
+      </p>
       <PotEditor
         v-if="phase === 'pots'"
         :pots="pots"
@@ -169,6 +181,18 @@ function onClosed() {
   flex-direction: column;
   gap: var(--sp-3);
   padding: var(--sp-4);
+}
+
+.dc-rules {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.dc-rules--warn {
+  color: var(--warning);
 }
 
 .dc-progress {

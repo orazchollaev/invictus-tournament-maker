@@ -9,6 +9,7 @@ import type { KnockoutConfigPayload } from "../components/settings/SettingsKnock
 import type { LeagueConfigPayload } from "../components/settings/SettingsLeagueConfigModal.vue"
 import type { TournamentSettingsDraft } from "./useTournamentSettingsDraft"
 import { useVenueSummary } from "./useVenueSummary"
+import type { DrawRules } from "@/engine"
 
 /**
  * The format card's one-line summaries (what each config button shows without
@@ -112,8 +113,13 @@ export function useSettingsFormatConfig(draft: TournamentSettingsDraft) {
     draft.neutralFinal.value = payload.neutralFinal
   }
 
+  function applyDrawRules(rules: DrawRules | null) {
+    draft.drawRules.value = rules
+  }
+
   return {
     summaries: { group, knockout, swiss, league, venue },
+    applyDrawRules,
     applyGroup,
     applyKnockout,
     applySwiss,

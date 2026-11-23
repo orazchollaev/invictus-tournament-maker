@@ -5,6 +5,7 @@ import { useHaptic } from "@/composables/useHaptic"
 import { logEvent } from "@/composables/useAnalytics"
 import { useInterstitialAd } from "@/composables/useInterstitialAd"
 import { randomSeed } from "@/engine"
+
 import type { useCreateTournamentDraft } from "./useCreateTournamentDraft"
 
 /**
@@ -67,10 +68,16 @@ export function useCreateTournamentSubmit(draft: ReturnType<typeof useCreateTour
     neutralFinal,
     autoTransfers,
     hasFinal,
+    drawRules,
+    hasDrawRules,
   } = draft
 
   /** Per-tournament settings every format shares, applied once the tournament exists. */
-  function applyAdjustments(id: string) {
+  function applyAdjustments(id: string, orderedIds?: string[]) {
+    // A drawn order (ceremony or by hand) already is the draw; anything drawn
+    // automatically is brought in line with the rules here. A field the rules
+    // cannot fit is reported by the tournament page it opens on.
+    if (drawRules.value && hasDrawRules.value) store.setDrawRules(id, drawRules.value, !orderedIds)
     if (homeAdvantage.value !== null || (hasFinal.value && neutralFinal.value)) {
       store.setVenue(id, homeAdvantage.value, hasFinal.value && neutralFinal.value)
     }
@@ -118,7 +125,7 @@ export function useCreateTournamentSubmit(draft: ReturnType<typeof useCreateTour
       // The store validates the graph again and refuses an unbuildable one.
       // The button is disabled on the same check, so this is the backstop.
       if (!id) return
-      applyAdjustments(id)
+      applyAdjustments(id, orderedIds)
       void logEvent("create_tournament", {
         format: "custom",
         team_count: selectedTeams.value.length,
@@ -230,7 +237,7 @@ export function useCreateTournamentSubmit(draft: ReturnType<typeof useCreateTour
     store.setDrawType(id, drawType.value)
     if (isGroup) store.setPlayoffSeedMode(id, playoffSeedMode.value)
     if (hasThirdPlace.value && !doubleElim.value) store.toggleThirdPlace(id)
-    applyAdjustments(id)
+    applyAdjustments(id, orderedIds)
     void logEvent("create_tournament", {
       format: format.value,
       team_count: selectedTeams.value.length,

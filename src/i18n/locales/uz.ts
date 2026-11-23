@@ -1950,4 +1950,30 @@ export default {
     guideDesc:
       "Har bir natija barcha turnirlaringiz bo'ylab Elo reytingini o'zgartiradi. Kim ko'tarilayotganini ko'rish uchun Jamoalar → Reytingni oching va simulyatsiyalar formani hisobga olishi uchun o'sha yerda yoki Sozlamalar → Simulyatsiyada “Dinamik kuch”ni yoqing.",
   },
+  drawRules: {
+    title: "Qur'a qoidalari",
+    enable: "Qur'a qoidalaridan foydalanish",
+    hint: "Guruhlar va birinchi pley-off raundi qur'asida jamoalarni konfederatsiya kabi toifasiga qarab taqsimlang.",
+    noCategories:
+      "Hali hech bir jamoada toifa yo'q. Jamoalar bo'limidagi jamoa shaklida Konfederatsiya kabi toifa qo'shing.",
+    category: "Toifa",
+    perGroup: "Har bir guruhda",
+    maxPerGroup: "Guruhda ko'pi bilan",
+    maxPerGroupHint:
+      "Har bir qiymat uchun cheklov; alohida qiymatning o'z cheklovini quyida o'zgartiring.",
+    noValues: "Bu ro'yxatdagi hech bir jamoada bu toifa qiymati yo'q.",
+    separate: "Birinchi pley-off raundida ajratish",
+    separateHint: "Bir xil qiymatli jamoalar birinchi pley-off raundida bir-biriga tushmaydi.",
+    infeasible:
+      "Bu jamoalarni bunday cheklovlar bilan qur'a qilib bo'lmaydi. Qur'a ularsiz o'tkaziladi va bu aytiladi.",
+    impossible:
+      "Bu jamoalar bilan barcha qur'a qoidalarini bajarib bo'lmadi, shuning uchun qur'a ularsiz o'tkazildi.",
+    applied: "Qur'a qoidalari amalda: {category}",
+    off: "O'chiq",
+    maxShort: "guruhda ko'pi bilan {n}",
+    separateShort: "1-raundda alohida",
+    guideTitle: "Qur'a qoidalarini belgilang",
+    guideDesc:
+      "Jamoalarga Konfederatsiya kabi toifa bering, so'ng turnir yaratishda “Qur'a qoidalari”ni oching: bir turdagi nechta jamoa bitta guruhda bo'lishini cheklang va ularni birinchi pley-off raundida ajrating. Har bir qur'a, marosim ham, ularga amal qiladi.",
+  },
 }

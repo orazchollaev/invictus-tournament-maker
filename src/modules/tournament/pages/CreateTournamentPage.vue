@@ -11,6 +11,7 @@ import {
   LayoutGrid,
   LayoutTemplate,
   List,
+  Scale,
   Shuffle,
   Trophy,
   Users,
@@ -24,7 +25,12 @@ import {
   CreateLeagueConfigModal,
   CreateTemplateSheet,
 } from "../components/create"
-import { GroupConfigModal, SwissConfigModal, VenueConfigModal } from "../components/config"
+import {
+  DrawRulesModal,
+  GroupConfigModal,
+  SwissConfigModal,
+  VenueConfigModal,
+} from "../components/config"
 // Lazy: the blueprint editor pulls in Vue Flow, and most visits to this page
 // never open it.
 const PhaseGraphModal = defineAsyncComponent(
@@ -119,6 +125,10 @@ const {
   hasFinal,
   venueConfigSummary,
   pendingSwissSeed,
+  drawRules,
+  hasDrawRules,
+  drawRulesGroups,
+  drawRulesSummary,
 } = draft
 const { doCreate } = useCreateTournamentSubmit(draft)
 
@@ -140,6 +150,14 @@ const showKnockoutModal = ref(false)
 const showLeagueModal = ref(false)
 const showSwissModal = ref(false)
 const showVenueModal = ref(false)
+const showDrawRulesModal = ref(false)
+
+/** The group count the draw rules are checked against: the group stage, or the entry group phase. */
+const drawRulesGroupCount = computed(() => {
+  if (format.value === "group+bracket") return groupCount.value
+  const cfg = entryPhase.value?.config
+  return cfg?.kind === "group" ? cfg.group.groupCount : undefined
+})
 
 // Format templates: a famous competition shape, loaded as a custom format.
 const showTemplates = ref(false)
@@ -233,6 +251,7 @@ function openCeremony() {
       teams: selectedTeams.value,
       drawMode: phaseSeedMode(phase) ?? "seeded",
       groupCount: cfg.kind === "group" ? cfg.group.groupCount : undefined,
+      drawRules: drawRules.value ?? undefined,
       swiss:
         cfg.kind === "swiss"
           ? {
@@ -268,6 +287,7 @@ function openCeremony() {
     teams: selectedTeams.value,
     drawMode: drawType.value as DrawMode,
     groupCount: format.value === "group+bracket" ? groupCount.value : undefined,
+    drawRules: drawRules.value ?? undefined,
   }
   showCeremony.value = true
 }
@@ -411,6 +431,13 @@ function onCeremonyComplete(orderedIds: string[]) {
             @click="showKnockoutModal = true"
           />
           <AppConfigButton
+            v-if="hasDrawRules"
+            :icon="Scale"
+            :label="t('drawRules.title')"
+            :summary="drawRulesSummary"
+            @click="showDrawRulesModal = true"
+          />
+          <AppConfigButton
             :icon="House"
             :label="t('tournament.venue.title')"
             :summary="venueConfigSummary"
@@ -429,6 +456,17 @@ function onCeremonyComplete(orderedIds: string[]) {
           <AppToggle v-model="autoTransfers" :aria-label="t('tournament.transfers.auto')" />
         </div>
       </AppCard>
+
+      <DrawRulesModal
+        v-if="showDrawRulesModal"
+        :rules="drawRules"
+        :teams="selectedTeams"
+        :group-count="drawRulesGroups ? drawRulesGroupCount : undefined"
+        has-knockout
+        :seeded="drawType === 'seeded'"
+        @save="drawRules = $event"
+        @close="showDrawRulesModal = false"
+      />
 
       <VenueConfigModal
         v-if="showVenueModal"
