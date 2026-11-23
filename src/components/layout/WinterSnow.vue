@@ -4,7 +4,9 @@ import { onMounted, onUnmounted, ref } from "vue"
 /**
  * Light snowfall over the app in the winter season (useWinter). Each flake is a
  * six-armed crystal, drawn once into a few small sprites and then only rotated
- * and copied per frame, so a frame costs a few dozen drawImage calls. It never
+ * and copied per frame, so a frame costs a few dozen drawImage calls. Soft
+ * flakes drifting slowly look the same at 30 fps and at 1x pixel density, so
+ * it draws at both, and stops altogether while the app is hidden. It never
  * takes a tap, and sits above the pages and header but under the bottom bar,
  * the nav and every overlay.
  */
@@ -30,12 +32,15 @@ interface Flake {
 /** Pixel size the sprites are drawn at; flakes scale them down from here. */
 const SPRITE = 48
 const VARIANTS = 3
+/** Shortest time between drawn frames: about 30 fps. */
+const FRAME_MS = 1000 / 30 - 2
 
 let sprites: HTMLCanvasElement[] = []
 let flakes: Flake[] = []
 let width = 0
 let height = 0
-let dpr = 1
+/** Kept at 1: a blurry flake is still a flake, and it is a quarter of the pixels. */
+const dpr = 1
 let frame = 0
 let last = 0
 let resizeObserver: ResizeObserver | null = null
@@ -120,7 +125,6 @@ function makeFlake(anywhere: boolean): Flake {
 function resize() {
   const el = canvas.value
   if (!el) return
-  dpr = Math.min(window.devicePixelRatio || 1, 2)
   width = window.innerWidth
   height = window.innerHeight
   el.width = Math.round(width * dpr)
@@ -133,6 +137,7 @@ function resize() {
 
 function draw(now: number) {
   frame = requestAnimationFrame(draw)
+  if (now - last < FRAME_MS) return
   const ctx = canvas.value?.getContext("2d")
   if (!ctx) return
   // Clamp the step so a long pause (app in the background) does not teleport the flakes.
@@ -164,12 +169,25 @@ onMounted(() => {
   resizeObserver.observe(document.documentElement)
   themeObserver = new MutationObserver(buildSprites)
   themeObserver.observe(document.documentElement, { attributeFilter: ["data-theme", "style"] })
+  document.addEventListener("visibilitychange", onVisibility)
+  start()
+})
+
+function start() {
+  cancelAnimationFrame(frame)
   last = performance.now()
   frame = requestAnimationFrame(draw)
-})
+}
+
+/** Hidden means nothing to see: no frames at all until the app is back. */
+function onVisibility() {
+  if (document.hidden) cancelAnimationFrame(frame)
+  else start()
+}
 
 onUnmounted(() => {
   cancelAnimationFrame(frame)
+  document.removeEventListener("visibilitychange", onVisibility)
   resizeObserver?.disconnect()
   themeObserver?.disconnect()
   flakes = []
