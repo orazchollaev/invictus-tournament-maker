@@ -1,5 +1,42 @@
 # Changelog
 
+## [4.4.0](https://github.com/orazchollaev/invictus-tournament-maker/compare/v4.3.0...v4.4.0) (2026-11-23)
+
+### 🚀 New Features
+
+- **engine:** compute season awards and a team of the tournament from played matches ([0289682](https://github.com/orazchollaev/invictus-tournament-maker/commit/0289682d8aee86ec8e308c01fd833bb2aeea5b90))
+- **engine:** draw each knockout round afresh from the previous round's winners ([915e111](https://github.com/orazchollaev/invictus-tournament-maker/commit/915e111505aa3fa14be1bda0728daafa2dfc3892))
+- **engine:** draw groups and first knockout rounds under category rules with backtracking ([5189e4c](https://github.com/orazchollaev/invictus-tournament-maker/commit/5189e4c655fcf6335926cdfc928ab44b151604df))
+- **engine:** replay an Elo rating per team from every played match ([ce61cf1](https://github.com/orazchollaev/invictus-tournament-maker/commit/ce61cf1b24a415095398721b419c852af52bec30))
+- **teams:** add a power ranking page and a dynamic power setting driven by Elo ([8ad3488](https://github.com/orazchollaev/invictus-tournament-maker/commit/8ad34886bf2a2bfd50d21e48a432ee93ab0707b8))
+- **tournament:** add a draw each round knockout option with a live draw reveal ([5452378](https://github.com/orazchollaev/invictus-tournament-maker/commit/545237836d2a3a443e0099ab578bccef7a373e10))
+- **tournament:** add draw rules by team category to the create and settings pages ([a916d38](https://github.com/orazchollaev/invictus-tournament-maker/commit/a916d387b79cc6bcb0fe06140011b35e9432c412))
+- **tournament:** show a season awards sheet with a shareable image and an awards history tab ([9b2d40b](https://github.com/orazchollaev/invictus-tournament-maker/commit/9b2d40b1c0d0b260fa7210386d5ab04c18dffd46))
+- **tournament:** show linked entrants by source and warn when a source season is unfinished ([9879129](https://github.com/orazchollaev/invictus-tournament-maker/commit/98791292c0394b41b6507e79687e2d1f186cff61))
+- **ui:** close the top sheet, dialog or menu on Android back before navigating ([d6ed857](https://github.com/orazchollaev/invictus-tournament-maker/commit/d6ed857d178f1c021772855036660a046d9298ee))
+
+### 🐛 Bug Fixes
+
+- **bracket:** draw knockout connector lines towards the next round in right-to-left languages ([6906808](https://github.com/orazchollaev/invictus-tournament-maker/commit/69068088f457e9fa184aa93ad20e09edc4ae5ff9))
+- **calendar:** date custom phases by the phase graph and drop byes and pending ties from days ([1cd98ce](https://github.com/orazchollaev/invictus-tournament-maker/commit/1cd98ce495f920f784517df70f7b6963bfea83ae))
+- **create:** confirm before a template replaces an edited phase graph ([c342b57](https://github.com/orazchollaev/invictus-tournament-maker/commit/c342b573d684adc0e1f0529602bc86a97848a54e))
+- **i18n:** stop letter spacing from breaking arabic and persian letters ([959c493](https://github.com/orazchollaev/invictus-tournament-maker/commit/959c4930df6ef81ca9b7bd96ed22c84f227f6c38))
+- **predictions:** build pick codes from team names so they work across devices ([c0826e5](https://github.com/orazchollaev/invictus-tournament-maker/commit/c0826e587a84c81f9643e6705f6894768fdf5adb))
+- **predictions:** score first rounds with byes and cap picks at the real field ([aa6a6b4](https://github.com/orazchollaev/invictus-tournament-maker/commit/aa6a6b4fa1b8dfca4ee0146386fec94ed6bff664))
+- **settings:** keep winter effects off once turned off by hand ([1ef2da5](https://github.com/orazchollaev/invictus-tournament-maker/commit/1ef2da5d485dc772bdd1b4eacf839e8d0b08d96c))
+- **tournament:** apply competition links in every new-season flow ([e6af9e2](https://github.com/orazchollaev/invictus-tournament-maker/commit/e6af9e2ec9bff377ed5b66c9ff22339f98dcf7c2))
+- **tournament:** keep regulars who also qualify through a link out of the linked-in list ([66f6d93](https://github.com/orazchollaev/invictus-tournament-maker/commit/66f6d93d6859ae6712d6ec13957de68057261409))
+- **tournament:** queue the end-of-season review prompt and ad behind the awards sheet ([fdf8429](https://github.com/orazchollaev/invictus-tournament-maker/commit/fdf842948581d9d5ebdeca426456c299d05b26ef))
+- **tournament:** save every season and linked competition a rename touches ([99619a0](https://github.com/orazchollaev/invictus-tournament-maker/commit/99619a000c702643714bdcded542ae9110c37fba))
+- **transfers:** scope the right-to-left arrow flip so it no longer mirrors the whole page ([12f79a2](https://github.com/orazchollaev/invictus-tournament-maker/commit/12f79a2841576ea3282af99f18517fbefd0e586e))
+- **ui:** mirror layout with logical css properties in right-to-left languages ([e8ccb23](https://github.com/orazchollaev/invictus-tournament-maker/commit/e8ccb23cd88af706a53dea652b035594ad712768))
+- **ui:** point back, next and skip icons the reading way in right-to-left languages ([d111fb8](https://github.com/orazchollaev/invictus-tournament-maker/commit/d111fb82a8503d6a6580787a9aefacc42cefcfc2))
+- **ui:** swipe tab panes the same way the tabs read in right-to-left languages ([604fa63](https://github.com/orazchollaev/invictus-tournament-maker/commit/604fa6376bad195881e0620d903bfa4c3464f603))
+
+### 🔧 Maintenance
+
+- update gradle version ([8b92b02](https://github.com/orazchollaev/invictus-tournament-maker/commit/8b92b025159b6624f5d3a4a66df8c320006a3a39))
+
 ## [4.3.0](https://github.com/orazchollaev/invictus-tournament-maker/compare/v4.2.0...v4.3.0) (2026-11-20)
 
 ### 🚀 New Features
