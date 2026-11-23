@@ -159,6 +159,16 @@ export {
 export { isFinalRound, knockoutHomeAdvantage, matchHomeAdvantage, phaseVenue } from "./venue"
 export { setPowerResolver, resolvePower } from "./power"
 export {
+  computeAwards,
+  TOT_FORMATION,
+  type TournamentAwards,
+  type TeamAward,
+  type PlayerAward,
+  type FairPlayAward,
+  type BiggestWinAward,
+  type TeamOfTournamentSlot,
+} from "./awards"
+export {
   applyDrawRules,
   drawGroupsWithRules,
   enforceFirstRound,
