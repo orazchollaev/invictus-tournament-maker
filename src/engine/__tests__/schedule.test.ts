@@ -13,6 +13,7 @@ import {
   normalizeSchedule,
 } from "../schedule"
 import { makeTeams } from "./helpers"
+import type { PhaseEdge, TournamentPhase } from "@/modules/tournament/types"
 
 describe("addDays / isIsoDate", () => {
   it("moves across month and year ends", () => {
@@ -66,6 +67,24 @@ describe("buildCalendar", () => {
     expect(entry?.venue).toBe("Home")
   })
 
+  it("dates custom phases by the graph, parallel phases together", () => {
+    const t = createTournament("cup", makeTeams(4))
+    const phase = (id: string) =>
+      ({
+        id,
+        rounds: [{ name: id, matches: [{ id: `m${id}`, homeId: "a", awayId: "b", result: null }] }],
+      }) as unknown as TournamentPhase
+    t.rounds = []
+    t.phases = [phase("C"), phase("A"), phase("B")]
+    t.phaseEdges = [
+      { id: "e1", fromPhaseId: "A", toPhaseId: "C", fromRank: 1, toRank: 2 },
+      { id: "e2", fromPhaseId: "A", toPhaseId: "B", fromRank: 3, toRank: 4 },
+    ] as PhaseEdge[]
+    t.schedule = { startDate: "2026-06-11", daysBetween: 7 }
+    const dates = Object.fromEntries(buildCalendar(t).map((e) => [e.stage, e.date]))
+    expect(dates).toEqual({ A: "2026-06-11", B: "2026-06-18", C: "2026-06-18" })
+  })
+
   it("adds a second-leg entry one gap after the first", () => {
     const t = createTournament("cup", makeTeams(4))
     t.rounds[0].matches[0].leg2Result = null
@@ -80,9 +99,13 @@ describe("buildCalendar", () => {
 })
 
 describe("calendarDays", () => {
-  it("groups by date in order and skips undated legs", () => {
+  it("groups by date in order and skips undated legs and ties waiting on a side", () => {
     const t = createTournament("cup", makeTeams(4))
     t.schedule = { startDate: "2026-06-11", daysBetween: 2 }
+    const final = t.rounds[1].matches[0]
+    expect(calendarDays(buildCalendar(t)).map((d) => d.date)).toEqual(["2026-06-11"])
+    final.homeId = t.teamIds[0]
+    final.awayId = t.teamIds[1]
     const days = calendarDays(buildCalendar(t))
     expect(days.map((d) => d.date)).toEqual(["2026-06-11", "2026-06-13"])
     expect(calendarDays([{ ...buildCalendar(t)[0], date: undefined }])).toEqual([])

@@ -15,6 +15,7 @@ import type {
   Round,
   Tournament,
 } from "../modules/tournament/types"
+import { topoOrder } from "./customPhases"
 
 /** One leg on the calendar. */
 export interface CalendarEntry {
@@ -102,10 +103,22 @@ function orderedTies(t: Tournament): Tie[] {
   const leagues = t.tiers?.length ? t.tiers.map((tier) => tier.league) : t.league ? [t.league] : []
   if (leagues.length) base = leagueTies(leagues, base, out)
   base = knockoutTies(t.rounds, t.thirdPlaceMatch, base, out)
-  for (const phase of t.phases ?? []) {
-    if (phase.groups?.length) base = groupTies(phase.groups, base, out)
-    if (phase.league) base = leagueTies([phase.league], base, out)
-    base = knockoutTies(phase.rounds ?? [], phase.thirdPlaceMatch, base, out)
+
+  // Custom phases follow the graph, not the order they were added in: each
+  // starts once the latest of the phases feeding it is over, so two phases fed
+  // by the same one (parallel groups, a cup beside a plate) share their dates.
+  const phases = t.phases ?? []
+  const edges = t.phaseEdges ?? []
+  const end = new Map<string, number>()
+  for (const phase of topoOrder(phases, edges) ?? phases) {
+    let at = base
+    for (const e of edges) {
+      if (e.toPhaseId === phase.id) at = Math.max(at, end.get(e.fromPhaseId) ?? base)
+    }
+    if (phase.groups?.length) at = groupTies(phase.groups, at, out)
+    if (phase.league) at = leagueTies([phase.league], at, out)
+    at = knockoutTies(phase.rounds ?? [], phase.thirdPlaceMatch, at, out)
+    end.set(phase.id, at)
   }
   return out
 }
@@ -165,13 +178,16 @@ export function calendarByMatch(t: Tournament): Map<string, CalendarEntry> {
   return map
 }
 
-/** Calendar entries by date, earliest first; undated legs are left out. */
+/**
+ * Calendar entries by date, earliest first. Undated legs are left out, and so
+ * are byes and ties still waiting on a side: neither is a match to turn up for.
+ */
 export function calendarDays(
   entries: CalendarEntry[]
 ): { date: string; entries: CalendarEntry[] }[] {
   const days = new Map<string, CalendarEntry[]>()
   for (const entry of entries) {
-    if (!entry.date) continue
+    if (!entry.date || !entry.homeId || !entry.awayId) continue
     const list = days.get(entry.date)
     if (list) list.push(entry)
     else days.set(entry.date, [entry])
