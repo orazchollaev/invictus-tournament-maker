@@ -5,7 +5,7 @@
  * code carries the picks to a friend, whose code pasted back here joins the
  * comparison table.
  */
-import { computed, ref } from "vue"
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue"
 import { useI18n } from "vue-i18n"
 import { Copy, Lock, Trash2, UserPlus } from "@lucide/vue"
 import { AppButton, AppCard, AppField, AppIcon } from "@/components/ui"
@@ -29,13 +29,51 @@ const { t } = useI18n()
 const store = useTournamentStore()
 
 const shape = computed(() => predictionShape(props.tournament))
-const picks = computed<PredictionPicks>(() => props.tournament.predictions?.picks ?? {})
+/**
+ * Taps change a local copy; the store hears about it once the tapping stops.
+ * Each store write clones the whole tournament, which a burst of taps through
+ * a table's order made felt.
+ */
+const draft = ref<{ id: string; picks: PredictionPicks } | null>(null)
+const COMMIT_DELAY_MS = 600
+let commitTimer: ReturnType<typeof setTimeout> | undefined
+
+const picks = computed<PredictionPicks>(() =>
+  draft.value?.id === props.tournament.id
+    ? draft.value.picks
+    : (props.tournament.predictions?.picks ?? {})
+)
 const locked = computed(() => hasPlayedMatch(props.tournament))
 const score = computed(() => scorePredictions(props.tournament, picks.value))
 
 function updatePicks(next: PredictionPicks) {
-  store.setPredictionPicks(props.tournament.id, next)
+  draft.value = { id: props.tournament.id, picks: next }
+  clearTimeout(commitTimer)
+  commitTimer = setTimeout(commitPicks, COMMIT_DELAY_MS)
 }
+
+function commitPicks() {
+  clearTimeout(commitTimer)
+  const pending = draft.value
+  if (!pending) return
+  draft.value = null
+  store.setPredictionPicks(pending.id, pending.picks)
+}
+
+/** Going to the background saves unsaved tournaments, so the picks go in first. */
+function onVisibility() {
+  if (document.visibilityState !== "hidden" || !draft.value) return
+  const id = draft.value.id
+  commitPicks()
+  void store.saveNow(id)
+}
+
+watch(() => props.tournament.id, commitPicks)
+onMounted(() => document.addEventListener("visibilitychange", onVisibility))
+onBeforeUnmount(() => {
+  document.removeEventListener("visibilitychange", onVisibility)
+  commitPicks()
+})
 
 const code = computed(() =>
   hasPicks(picks.value) ? encodePicks(props.tournament, picks.value, props.teams) : ""
