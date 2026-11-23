@@ -1905,5 +1905,7 @@ export default {
     add: "Thêm liên kết",
     noSources: "Hãy tạo một giải khác trước để liên kết tại đây.",
     newSeasonNote: "{n} đội đến từ các giải liên kết. Kiểm tra danh sách rồi bắt đầu bốc thăm.",
+    intake: "Từ {name}, mùa {n}",
+    unfinished: "Mùa {n} của {name} chưa kết thúc nên dùng mùa {last}.",
   },
 }

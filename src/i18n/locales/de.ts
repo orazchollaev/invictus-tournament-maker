@@ -1925,5 +1925,7 @@ export default {
     noSources: "Lege zuerst einen anderen Wettbewerb an, um ihn hier zu verknüpfen.",
     newSeasonNote:
       "{n} Teams kommen aus verknüpften Wettbewerben. Prüfe die Liste und starte dann die Auslosung.",
+    intake: "Aus {name}, Saison {n}",
+    unfinished: "Saison {n} von {name} ist noch nicht beendet, daher wird Saison {last} verwendet.",
   },
 }

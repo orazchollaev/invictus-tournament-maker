@@ -1919,5 +1919,7 @@ export default {
     noSources: "Crea prima un’altra competizione per collegarla qui.",
     newSeasonNote:
       "Arrivano {n} squadre da competizioni collegate. Controlla l’elenco, poi avvia il sorteggio.",
+    intake: "Da {name}, stagione {n}",
+    unfinished: "La stagione {n} di {name} non è ancora finita, quindi si usa la stagione {last}.",
   },
 }

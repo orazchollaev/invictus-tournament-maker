@@ -1927,5 +1927,8 @@ export default {
     noSources: "Créez d’abord une autre compétition pour la lier ici.",
     newSeasonNote:
       "{n} équipes arrivent des compétitions liées. Vérifiez la liste, puis lancez le tirage.",
+    intake: "De {name}, saison {n}",
+    unfinished:
+      "La saison {n} de {name} n'est pas encore terminée : la saison {last} est utilisée.",
   },
 }

@@ -1915,5 +1915,7 @@ export default {
     add: "Adicionar ligação",
     noSources: "Cria primeiro outra competição para a ligares aqui.",
     newSeasonNote: "Chegam {n} equipas de competições ligadas. Revê a lista e começa o sorteio.",
+    intake: "De {name}, época {n}",
+    unfinished: "A época {n} de {name} ainda não terminou, por isso é usada a época {last}.",
   },
 }

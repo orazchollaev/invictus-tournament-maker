@@ -428,5 +428,7 @@ export {
   linkedEntrants,
   applyLinkedEntrants,
   nextSeasonField,
+  linkIntakes,
   normalizeLinks,
 } from "./competitionLinks"
+export type { LinkIntake } from "./competitionLinks"

@@ -1898,5 +1898,7 @@
     noSources: "Buraya bağlamak için önce başka bir turnuva oluştur.",
     newSeasonNote:
       "Bağlı turnuvalardan {n} takım geliyor. Listeyi kontrol et, sonra kurayı başlat.",
+    intake: "{name}, {n}. sezondan",
+    unfinished: "{name} {n}. sezonu henüz bitmedi, bu yüzden {last}. sezon kullanılıyor.",
   },
 } as const

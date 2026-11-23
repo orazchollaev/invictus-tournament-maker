@@ -1895,5 +1895,7 @@
     noSources: "Create another competition first to link it here.",
     newSeasonNote:
       "{n} teams come in from linked competitions. Check the list, then start the draw.",
+    intake: "From {name}, season {n}",
+    unfinished: "{name} season {n} is not finished yet, so season {last} is used.",
   },
 } as const

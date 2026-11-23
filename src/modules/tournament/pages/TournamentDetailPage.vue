@@ -27,6 +27,7 @@ import {
 import { phaseTournamentView } from "../utils/phaseView"
 import ManagerTeamPanel from "../components/manager/ManagerTeamPanel.vue"
 import PhasePanel from "../components/phases/PhasePanel.vue"
+import LinkedEntrantsNote from "../components/new-season/LinkedEntrantsNote.vue"
 import type { ShareImageFormat, ShareImageKind } from "../types"
 import { hasPendingManagedFixture } from "../utils/managerFixtures"
 import { useTournamentDetail } from "../composables/useTournamentDetail"
@@ -588,7 +589,11 @@ const showStartPlayoffButton = computed(
       @complete="onCeremonyComplete"
       @use-old-draw="onCeremonyUseOldDraw"
       @cancel="showCeremony = false"
-    />
+    >
+      <template v-if="ceremonyAction === 'season' && tournament?.links?.length" #lead>
+        <LinkedEntrantsNote :tournament="tournament" :teams="allTeams" />
+      </template>
+    </DrawCeremony>
 
     <PhaseEntrantsModal
       v-if="entrantsPhase && tournament"
@@ -655,6 +660,12 @@ const showStartPlayoffButton = computed(
       :width="showManualSeason && isGroupFormat ? 'min(680px, calc(100vw - 32px))' : undefined"
       @close="closeSeasonModal"
     >
+      <LinkedEntrantsNote
+        v-if="showManualSeason && tournament?.links?.length"
+        class="season-links"
+        :tournament="tournament"
+        :teams="allTeams"
+      />
       <template v-if="showManualSeason && isGroupFormat">
         <GroupDraw
           :teams="manualSeasonTeams"
@@ -676,6 +687,10 @@ const showStartPlayoffButton = computed(
 </template>
 
 <style scoped>
+.season-links {
+  margin-bottom: var(--sp-3);
+}
+
 .tab-surface {
   border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);

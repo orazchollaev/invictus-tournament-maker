@@ -1921,5 +1921,7 @@ export default {
     noSources: "Bu yerda bog‘lash uchun avval boshqa musobaqa yarating.",
     newSeasonNote:
       "Bog‘langan musobaqalardan {n} ta jamoa keladi. Ro‘yxatni tekshiring, so‘ng qur’ani boshlang.",
+    intake: "{name}, {n}-mavsumdan",
+    unfinished: "{name} {n}-mavsumi hali tugamagan, shuning uchun {last}-mavsum olinadi.",
   },
 }

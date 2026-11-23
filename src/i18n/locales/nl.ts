@@ -1923,5 +1923,7 @@ export default {
     noSources: "Maak eerst een andere competitie aan om die hier te koppelen.",
     newSeasonNote:
       "{n} teams komen uit gekoppelde competities. Controleer de lijst en start dan de loting.",
+    intake: "Uit {name}, seizoen {n}",
+    unfinished: "Seizoen {n} van {name} is nog niet klaar, dus seizoen {last} wordt gebruikt.",
   },
 }

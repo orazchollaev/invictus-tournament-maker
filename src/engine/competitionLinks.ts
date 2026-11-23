@@ -91,6 +91,46 @@ export function linkedEntrants(links: CompetitionLink[], tournaments: Tournament
   return out
 }
 
+/** What one source competition sends: from which season, and whether a newer one is still running. */
+export interface LinkIntake {
+  source: string
+  /** The finished season the teams come from; undefined when there is none. */
+  season?: number
+  teamIds: string[]
+  /**
+   * A later season of the source exists but has no winner yet, so the teams
+   * come from the one before it — worth saying, since it is easy to miss.
+   */
+  unfinishedSeason?: number
+}
+
+/** The links' intake grouped by source competition, in link order. */
+export function linkIntakes(links: CompetitionLink[], tournaments: Tournament[]): LinkIntake[] {
+  const out: LinkIntake[] = []
+  const rankings = new Map<string, string[]>()
+  for (const link of links) {
+    let intake = out.find((x) => x.source === link.source)
+    if (!intake) {
+      const finished = latestFinishedSeason(link.source, tournaments)
+      const running = tournaments
+        .filter((t) => t.name === link.source && !t.winnerId)
+        .reduce((max, t) => Math.max(max, t.season), 0)
+      intake = {
+        source: link.source,
+        season: finished?.season,
+        teamIds: [],
+        unfinishedSeason: running > (finished?.season ?? 0) ? running : undefined,
+      }
+      out.push(intake)
+      if (finished) rankings.set(link.source, finalRanking(finished))
+    }
+    for (const id of rankings.get(link.source)?.slice(link.fromRank - 1, link.toRank) ?? []) {
+      if (!intake.teamIds.includes(id)) intake.teamIds.push(id)
+    }
+  }
+  return out
+}
+
 /**
  * Next season's field: this season's, less the teams that only got in through
  * a link last time, plus whoever the links bring in now.

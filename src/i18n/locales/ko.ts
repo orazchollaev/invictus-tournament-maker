@@ -1896,5 +1896,7 @@ export default {
     add: "연결 추가",
     noSources: "여기서 연결하려면 먼저 다른 대회를 만드세요.",
     newSeasonNote: "연결된 대회에서 {n}팀이 들어옵니다. 목록을 확인한 뒤 추첨을 시작하세요.",
+    intake: "{name} 시즌 {n}에서",
+    unfinished: "{name} 시즌 {n}이(가) 아직 끝나지 않아 시즌 {last}을(를) 사용합니다.",
   },
 }

@@ -1912,5 +1912,7 @@ export default {
     noSources: "Najpierw utwórz inne rozgrywki, by je tu powiązać.",
     newSeasonNote:
       "Z powiązanych rozgrywek dochodzi drużyn: {n}. Sprawdź listę i rozpocznij losowanie.",
+    intake: "Z {name}, sezon {n}",
+    unfinished: "Sezon {n} rozgrywek {name} jeszcze się nie zakończył, więc użyto sezonu {last}.",
   },
 }

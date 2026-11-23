@@ -1903,5 +1903,7 @@ export default {
     add: "連携を追加",
     noSources: "連携するには、先に別の大会を作成してください。",
     newSeasonNote: "連携大会から {n} チームが加わります。リストを確認して抽選を始めてください。",
+    intake: "{name}（シーズン{n}）から",
+    unfinished: "{name}のシーズン{n}はまだ終わっていないため、シーズン{last}を使います。",
   },
 }

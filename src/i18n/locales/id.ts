@@ -1913,5 +1913,7 @@ export default {
     add: "Tambah tautan",
     noSources: "Buat kompetisi lain dulu untuk menautkannya di sini.",
     newSeasonNote: "{n} tim masuk dari kompetisi terhubung. Periksa daftarnya, lalu mulai undian.",
+    intake: "Dari {name}, musim {n}",
+    unfinished: "Musim {n} dari {name} belum selesai, jadi musim {last} yang dipakai.",
   },
 }

@@ -112,6 +112,8 @@ function onClosed() {
     @close="onClosed"
   >
     <div class="dc-body">
+      <!-- Context for the field while it can still be edited (a new season's link intake). -->
+      <slot v-if="phase === 'pots'" name="lead" />
       <DrawTeamPanel
         v-if="canEditTeams"
         :available-teams="allAvailableTeams!"

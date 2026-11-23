@@ -12,6 +12,7 @@ import {
   finalRanking,
   latestFinishedSeason,
   linkedEntrants,
+  linkIntakes,
   nextSeasonField,
   normalizeLinks,
 } from "../competitionLinks"
@@ -68,6 +69,28 @@ describe("linkedEntrants", () => {
 describe("applyLinkedEntrants", () => {
   it("drops last season's link entrants and adds the new ones once", () => {
     expect(applyLinkedEntrants(["a", "b", "x"], ["x"], ["y", "a"])).toEqual(["a", "b", "y"])
+  })
+})
+
+describe("linkIntakes", () => {
+  it("groups by source and flags a newer season still running", () => {
+    const finished = finishedLeague("L", 1)
+    const running = createLeague("L", makeTeams(6), 2)
+    const intakes = linkIntakes(
+      [
+        { id: "a", source: "L", fromRank: 1, toRank: 1 },
+        { id: "b", source: "L", fromRank: 2, toRank: 3 },
+      ],
+      [finished, running]
+    )
+    expect(intakes).toEqual([
+      {
+        source: "L",
+        season: 1,
+        teamIds: finalRanking(finished).slice(0, 3),
+        unfinishedSeason: 2,
+      },
+    ])
   })
 })
 

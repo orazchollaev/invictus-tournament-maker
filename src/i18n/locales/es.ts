@@ -1917,5 +1917,8 @@ export default {
     noSources: "Crea primero otra competición para vincularla aquí.",
     newSeasonNote:
       "Llegan {n} equipos desde competiciones vinculadas. Revisa la lista y empieza el sorteo.",
+    intake: "De {name}, temporada {n}",
+    unfinished:
+      "La temporada {n} de {name} aún no ha terminado, así que se usa la temporada {last}.",
   },
 }
