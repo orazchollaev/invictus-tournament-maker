@@ -322,6 +322,11 @@ function svgSegments(p: ConnInfo, w: number) {
 .conn-col {
   flex-shrink: 0;
 }
+/* The elbows are drawn from the earlier round on the left. Right to left, the
+   rounds run the other way, so the lines turn round with them. */
+[dir="rtl"] .conn-col svg {
+  transform: scaleX(-1);
+}
 
 .tp-divider {
   width: 1px;
