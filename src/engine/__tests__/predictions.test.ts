@@ -120,16 +120,27 @@ describe("share code", () => {
       champion: ids[3],
       reach: { 0: [ids[3], ids[5]], 1: [ids[3], ids[5], ids[0], ids[7]] },
     }
-    expect(decodePicks(t, encodePicks(t, picks))).toEqual(picks)
+    const teams = makeTeams(8)
+    expect(decodePicks(t, encodePicks(t, picks, teams), teams)).toEqual(picks)
+  })
+
+  it("reads a code made on another device, where the same teams have other ids", () => {
+    const mine = makeTeams(8)
+    const theirs = mine.map((tm) => ({ ...tm, id: `x${tm.id}` })).reverse()
+    const a = createTournament("cup", mine)
+    const b = createTournament("cup", theirs)
+    const code = encodePicks(a, { champion: "t3" }, mine)
+    expect(decodePicks(b, code, theirs)).toEqual({ champion: "xt3" })
   })
 
   it("refuses a code from another tournament or a broken one", () => {
     const a = createTournament("a", makeTeams(8))
     const b = createTournament("b", makeTeams(6))
-    const code = encodePicks(a, { champion: a.teamIds[0] })
-    expect(decodePicks(b, code)).toBeNull()
-    expect(decodePicks(a, "nonsense")).toBeNull()
-    expect(decodePicks(a, code.slice(0, -3) + "!!!")).toBeNull()
+    const teams = makeTeams(8)
+    const code = encodePicks(a, { champion: a.teamIds[0] }, teams)
+    expect(decodePicks(b, code, teams)).toBeNull()
+    expect(decodePicks(a, "nonsense", teams)).toBeNull()
+    expect(decodePicks(a, code.slice(0, -3) + "!!!", teams)).toBeNull()
   })
 })
 

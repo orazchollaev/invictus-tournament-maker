@@ -3,8 +3,8 @@
 // The predictions game: before a ball is kicked the user calls each table's
 // order, who reaches the last rounds and who wins it; once results are in,
 // the picks are scored. Picks travel between friends as a short code built
-// from team positions in the tournament's own team list, so two players of
-// the same tournament can compare without sharing anything else.
+// from team positions in the field sorted by name, so two players of the
+// same tournament can compare without sharing anything else.
 import type { PredictionPicks, Tournament } from "../modules/tournament/types"
 
 /** A table the user can call: a group, or the league / Swiss table. */
@@ -206,17 +206,37 @@ export function hasPicks(picks: PredictionPicks | undefined): boolean {
 }
 
 // ─── Share code ─────────────────────────────────────────────────────
+//
+// Team ids are random per device, so a code built on them only ever worked
+// on the phone that made it. Codes name teams by their place in the field
+// sorted by team name instead — the one thing two friends running the same
+// tournament on their own phones share. P1 codes (positions in the device's
+// own team list) are still read, for codes made on this same device.
 
-const CODE_PREFIX = "P1"
+const CODE_PREFIX = "P2"
+const LEGACY_PREFIX = "P1"
 
-/** A short fingerprint of the team list, so a code from another tournament is refused. */
-function teamsFingerprint(teamIds: string[]): string {
+/** What a code needs of a team: its id here, and the name every device agrees on. */
+export interface CodeTeam {
+  id: string
+  name: string
+}
+
+function fingerprint(parts: string[]): string {
   let h = 2166136261
-  for (const ch of teamIds.join("|")) {
+  for (const ch of parts.join("|")) {
     h ^= ch.charCodeAt(0)
     h = Math.imul(h, 16777619)
   }
   return (h >>> 0).toString(36)
+}
+
+/** The field ordered by team name (then id, for twins): the code's alphabet. */
+function codeOrder(t: Tournament, teams: CodeTeam[]): { ids: string[]; names: string[] } {
+  const nameOf = new Map(teams.map((tm) => [tm.id, tm.name.trim().toLowerCase()]))
+  const rows = t.teamIds.map((id) => ({ id, name: nameOf.get(id) ?? id }))
+  rows.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : a.id < b.id ? -1 : 1))
+  return { ids: rows.map((r) => r.id), names: rows.map((r) => r.name) }
 }
 
 function toBase64Url(s: string): string {
@@ -228,9 +248,10 @@ function fromBase64Url(s: string): string {
   return atob(b + "=".repeat((4 - (b.length % 4)) % 4))
 }
 
-/** Picks as a code a friend can paste into the same tournament. */
-export function encodePicks(t: Tournament, picks: PredictionPicks): string {
-  const index = new Map(t.teamIds.map((id, i) => [id, i]))
+/** Picks as a code a friend can paste into the same tournament on their own device. */
+export function encodePicks(t: Tournament, picks: PredictionPicks, teams: CodeTeam[]): string {
+  const order = codeOrder(t, teams)
+  const index = new Map(order.ids.map((id, i) => [id, i]))
   const idx = (ids: string[]) => ids.map((id) => index.get(id) ?? -1).filter((i) => i >= 0)
   const body: Record<string, unknown> = {}
   if (picks.champion && index.has(picks.champion)) body.c = index.get(picks.champion)
@@ -238,14 +259,26 @@ export function encodePicks(t: Tournament, picks: PredictionPicks): string {
   if (tables.length) body.t = Object.fromEntries(tables.map(([k, ids]) => [k, idx(ids)]))
   const reach = Object.entries(picks.reach ?? {}).filter(([, ids]) => ids.length)
   if (reach.length) body.r = Object.fromEntries(reach.map(([k, ids]) => [k, idx(ids)]))
-  return `${CODE_PREFIX}.${teamsFingerprint(t.teamIds)}.${toBase64Url(JSON.stringify(body))}`
+  return `${CODE_PREFIX}.${fingerprint(order.names)}.${toBase64Url(JSON.stringify(body))}`
 }
 
 /** The picks in a code, or null when it is broken or made for another tournament. */
-export function decodePicks(t: Tournament, code: string): PredictionPicks | null {
-  const [prefix, fingerprint, payload] = code.trim().split(".")
-  if (prefix !== CODE_PREFIX || !payload) return null
-  if (fingerprint !== teamsFingerprint(t.teamIds)) return null
+export function decodePicks(
+  t: Tournament,
+  code: string,
+  teams: CodeTeam[]
+): PredictionPicks | null {
+  const [prefix, print, payload] = code.trim().split(".")
+  if (!payload) return null
+  let alphabet: string[]
+  if (prefix === CODE_PREFIX) {
+    const order = codeOrder(t, teams)
+    if (print !== fingerprint(order.names)) return null
+    alphabet = order.ids
+  } else if (prefix === LEGACY_PREFIX) {
+    if (print !== fingerprint(t.teamIds)) return null
+    alphabet = t.teamIds
+  } else return null
   let body: unknown
   try {
     body = JSON.parse(fromBase64Url(payload))
@@ -254,7 +287,7 @@ export function decodePicks(t: Tournament, code: string): PredictionPicks | null
   }
   if (!body || typeof body !== "object") return null
   const raw = body as Record<string, unknown>
-  const id = (i: unknown) => (typeof i === "number" ? t.teamIds[i] : undefined)
+  const id = (i: unknown) => (typeof i === "number" ? alphabet[i] : undefined)
   const ids = (v: unknown) => (Array.isArray(v) ? v.map(id).filter((x): x is string => !!x) : [])
   const record = (v: unknown) =>
     v && typeof v === "object"

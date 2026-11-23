@@ -38,7 +38,7 @@ function updatePicks(next: PredictionPicks) {
 }
 
 const code = computed(() =>
-  hasPicks(picks.value) ? encodePicks(props.tournament, picks.value) : ""
+  hasPicks(picks.value) ? encodePicks(props.tournament, picks.value, props.teams) : ""
 )
 
 async function copyCode() {
@@ -54,7 +54,7 @@ const friendName = ref("")
 const friendCode = ref("")
 
 async function addFriend() {
-  const decoded = decodePicks(props.tournament, friendCode.value)
+  const decoded = decodePicks(props.tournament, friendCode.value, props.teams)
   if (!decoded || !friendName.value.trim()) {
     await showAlert(t("predictions.badCode"))
     return
