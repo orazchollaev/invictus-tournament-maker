@@ -41,8 +41,6 @@ const open = defineModel<boolean>("open", { default: false })
   font-size: var(--fs-sm);
   font-weight: 700;
   font-family: var(--font-ui);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--text-muted);
   text-align: start;
   transition:

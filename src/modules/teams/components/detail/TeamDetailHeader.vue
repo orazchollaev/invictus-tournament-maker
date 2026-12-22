@@ -1,19 +1,31 @@
 <script setup lang="ts">
 /**
  * Top row of the team page, on the same AppPageHeader as every other detail
- * page: back · crest · name over its power rating · friendly · compare.
+ * page: back · crest · name over its power rating · ⋯ menu.
  */
 import { computed } from "vue"
 import { Handshake, Swords } from "@lucide/vue"
 import { useI18n } from "vue-i18n"
-import { AppButton, AppIcon, AppPageHeader, AppStarRating } from "@/components/ui"
+import { AppMenu, AppPageHeader, AppStarRating, type AppMenuItem } from "@/components/ui"
 import { TeamCrest } from "@/modules/teams/components"
 import type { Team } from "@/modules/teams/types"
 
 const props = defineProps<{ team: Team }>()
-defineEmits<{ back: []; compare: []; friendly: [] }>()
+const emit = defineEmits<{ back: []; compare: []; friendly: [] }>()
 
 const { t } = useI18n()
+
+type MenuKey = "friendly" | "compare"
+
+const menuItems = computed<AppMenuItem<MenuKey>[]>(() => [
+  { key: "friendly", label: t("teams.friendly.title"), icon: Handshake },
+  { key: "compare", label: t("teams.compare.button"), icon: Swords },
+])
+
+function onMenu(key: MenuKey) {
+  if (key === "friendly") emit("friendly")
+  else emit("compare")
+}
 
 // Cosmetic only — power (1-99) stays the source of truth for simulation.
 const powerStars = computed(() => Math.round((props.team.power / 99) * 10) / 2)
@@ -32,22 +44,7 @@ const powerStars = computed(() => Math.round((props.team.power / 99) * 10) / 2)
     </template>
 
     <template #actions>
-      <AppButton
-        icon-only
-        :title="t('teams.friendly.title')"
-        :aria-label="t('teams.friendly.title')"
-        @click="$emit('friendly')"
-      >
-        <AppIcon :icon="Handshake" size="md" />
-      </AppButton>
-      <AppButton
-        icon-only
-        :title="t('teams.compare.button')"
-        :aria-label="t('teams.compare.button')"
-        @click="$emit('compare')"
-      >
-        <AppIcon :icon="Swords" size="md" />
-      </AppButton>
+      <AppMenu :items="menuItems" :label="t('tournament.header.more')" @select="onMenu" />
     </template>
   </AppPageHeader>
 </template>

@@ -7,7 +7,8 @@
  */
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
-import type { PlayersSortKey } from "@/modules/settings/store"
+import { useListViewOptions } from "@/composables/useListViewOptions"
+import type { PlayersSortKey, TournamentListView } from "@/modules/settings/store"
 import type { Team } from "@/modules/teams/types"
 import { AppSortFilterMenu } from "@/components/ui"
 import TeamSelect from "./TeamSelect.vue"
@@ -16,8 +17,10 @@ defineProps<{ teams: Team[] }>()
 const teamFilter = defineModel<string>("teamFilter", { required: true })
 const sortKey = defineModel<PlayersSortKey>("sortKey", { required: true })
 const sortAsc = defineModel<boolean>("sortAsc", { required: true })
+const view = defineModel<TournamentListView>("view", { required: true })
 
 const { t } = useI18n()
+const viewOptions = useListViewOptions()
 
 const sortOptions = computed(() => [
   { value: "default" as PlayersSortKey, label: t("players.sortDefault") },
@@ -30,6 +33,8 @@ const sortOptions = computed(() => [
   <AppSortFilterMenu
     v-model:sort-key="sortKey"
     v-model:sort-asc="sortAsc"
+    v-model:view="view"
+    :view-options="viewOptions"
     :sort-options="sortOptions"
     :extra-active="teamFilter !== 'all'"
     :sort-label="t('players.filter.sortLabel')"

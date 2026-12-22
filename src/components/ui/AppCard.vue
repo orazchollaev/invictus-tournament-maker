@@ -107,6 +107,12 @@ withDefaults(
   padding: var(--sp-4);
 }
 
+/* The header already leaves the gap above the content. */
+.card-header + .card-body--md,
+.card-header + .card-body--lg {
+  padding-top: 0;
+}
+
 .card-footer {
   display: flex;
   align-items: center;
@@ -129,6 +135,9 @@ withDefaults(
   .card-header,
   .card-footer {
     padding: var(--sp-2) var(--sp-3);
+  }
+  .card-header + .card-body {
+    padding-top: 0;
   }
 }
 

@@ -3,8 +3,7 @@ import { computed } from "vue"
 import { useSettingsStore } from "../store"
 import type { BracketStyle } from "../store"
 import { useI18n } from "vue-i18n"
-import { Monitor } from "@lucide/vue"
-import { AppCard, AppField, AppIcon, AppButtonGroup, AppToggle } from "@/components/ui"
+import { AppCard, AppField, AppButtonGroup, AppToggle } from "@/components/ui"
 import type { MatchEventType } from "@/modules/tournament/types"
 
 const { t } = useI18n()
@@ -28,12 +27,7 @@ const liveEventTypes: MatchEventType[] = [
 </script>
 
 <template>
-  <AppCard padding="md">
-    <template #title>
-      <AppIcon :icon="Monitor" size="md" />
-      {{ t("settings.display.title") }}
-    </template>
-
+  <AppCard padding="md" :title="t('settings.display.title')">
     <AppField layout="split" :label="t('settings.display.teamAbbr.label')">
       <AppToggle
         v-model="settings.showTeamAbbr"

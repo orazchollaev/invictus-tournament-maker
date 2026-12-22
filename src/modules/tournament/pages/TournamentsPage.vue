@@ -9,7 +9,6 @@ import { TeamCrest } from "@/modules/teams/components"
 import { ChampionPill, TournamentsFilterMenu } from "@/modules/tournament/components"
 import {
   AppButton,
-  AppButtonGroup,
   AppChip,
   AppEmptyState,
   AppIcon,
@@ -19,9 +18,7 @@ import {
   type AppMenuItem,
 } from "@/components/ui"
 import {
-  Grid3x3,
   LayoutGrid,
-  List,
   ListOrdered,
   Network,
   Plus,
@@ -34,6 +31,8 @@ import {
 } from "@lucide/vue"
 import { showConfirm } from "@/composables/useDialog"
 import { useI18n } from "vue-i18n"
+// By file: the market barrel pulls in every bundled sample dataset.
+import MarketLink from "@/modules/market/components/MarketLink.vue"
 
 /** A tournament cannot be created with fewer teams than this. */
 const MIN_TEAMS = 2
@@ -43,11 +42,6 @@ const router = useRouter()
 const teamsStore = useTeamsStore()
 const store = useTournamentStore()
 const settings = useSettingsStore()
-
-const viewOptions = computed(() => [
-  { value: "list", label: t("tournaments.viewList"), icon: List },
-  { value: "grid", label: t("tournaments.viewGrid"), icon: Grid3x3 },
-])
 
 const isGrid = computed(() => settings.tournamentListView === "grid")
 const hasEnoughTeams = computed(() => teamsStore.teams.length >= MIN_TEAMS)
@@ -135,26 +129,28 @@ async function deleteTournament(id: string) {
   <div class="page">
     <div class="page-top">
       <h2 class="page-title">{{ t("tournaments.title") }}</h2>
-      <AppButton
-        variant="filled"
-        :disabled="!hasEnoughTeams"
-        :title="hasEnoughTeams ? '' : t('tournaments.needTeamsTitle')"
-        @click="router.push('/tournaments/new')"
-      >
-        <AppIcon :icon="Plus" size="xs" />
-        {{ t("tournaments.newBtn") }}
-      </AppButton>
+      <div class="page-top-actions">
+        <MarketLink />
+        <AppButton
+          variant="filled"
+          :disabled="!hasEnoughTeams"
+          :title="hasEnoughTeams ? '' : t('tournaments.needTeamsTitle')"
+          @click="router.push('/tournaments/new')"
+        >
+          <AppIcon :icon="Plus" size="xs" />
+          {{ t("tournaments.newBtn") }}
+        </AppButton>
+      </div>
     </div>
 
     <div v-if="!hasEnoughTeams" class="notice">{{ t("tournaments.needTeamsNotice") }}</div>
 
     <div v-if="store.tournaments.length" class="search-row">
       <AppSearchInput v-model="query" :placeholder="t('tournaments.searchPlaceholder')" />
-      <AppButtonGroup v-model="settings.tournamentListView" :options="viewOptions" size="md" />
-
       <TournamentsFilterMenu
         v-model:sort-key="settings.tournamentsSortKey"
         v-model:sort-asc="settings.tournamentsSortAsc"
+        v-model:view="settings.tournamentListView"
       />
     </div>
 

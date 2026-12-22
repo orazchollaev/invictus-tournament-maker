@@ -46,14 +46,6 @@ function getTeam(id: string | null): Team | null {
 const homeTeam = computed(() => getTeam(props.homeId))
 const awayTeam = computed(() => getTeam(props.awayId))
 
-function scoreAccentColor(): string {
-  const r = props.result
-  if (!r) return ""
-  if (r.home > r.away) return homeTeam.value?.color ?? ""
-  if (r.away > r.home) return awayTeam.value?.color ?? ""
-  return "var(--border)"
-}
-
 const editing = ref(false)
 const canEdit = computed(
   () => !!props.match.homeId && !!props.match.awayId && !props.disabled && !props.locked
@@ -67,12 +59,17 @@ const requiresWinner = computed(() => props.leg === 2)
   <div class="leg" :class="{ 'leg--locked': disabled || locked }">
     <span class="leg-no">L{{ leg }}</span>
 
-    <TeamBadge :team="homeTeam" :size="14" reverse class="fx-team fx-team--home" />
+    <TeamBadge
+      :team="homeTeam"
+      :size="14"
+      reverse
+      class="fx-team fx-team--home"
+      :class="{ dim: result && result.home < result.away }"
+    />
 
     <button
       class="fx-score-btn"
       :class="{ 'fx-score-btn--played': !!result }"
-      :style="result ? { borderColor: scoreAccentColor(), borderLeftWidth: '3px' } : {}"
       :disabled="!canEdit"
       @click="editing = true"
     >
@@ -86,7 +83,12 @@ const requiresWinner = computed(() => props.leg === 2)
       <template v-else>vs</template>
     </button>
 
-    <TeamBadge :team="awayTeam" :size="14" class="fx-team fx-team--away" />
+    <TeamBadge
+      :team="awayTeam"
+      :size="14"
+      class="fx-team fx-team--away"
+      :class="{ dim: result && result.away < result.home }"
+    />
 
     <span class="fx-report">
       <MatchStatsButton

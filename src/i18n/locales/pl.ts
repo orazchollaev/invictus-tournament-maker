@@ -381,6 +381,7 @@ export default {
     emptyNoTeams: "Najpierw utwórz drużynę, a następnie dodaj jej zawodników.",
     needTeamFirst: "Najpierw utwórz drużynę",
     noMatch: "Brak zawodników pasujących do filtrów.",
+    deleteAll: "Usuń wszystkich zawodników",
     deleteAllConfirm: "Usunąć wszystkich zawodników?",
     freeAgent: "Wolny zawodnik",
     pick: {

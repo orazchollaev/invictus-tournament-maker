@@ -4,6 +4,8 @@ import { useRouter } from "vue-router"
 import { useTournamentStore } from "@/modules/tournament/store"
 import { useSettingsStore } from "@/modules/settings/store"
 import { useI18n } from "vue-i18n"
+// By file: the market barrel pulls in every bundled sample dataset.
+import MarketLink from "@/modules/market/components/MarketLink.vue"
 import { ChevronRight, History } from "@lucide/vue"
 import { AppEmptyState, AppIcon, AppListItem, AppSearchInput } from "@/components/ui"
 import { HistoryFilterMenu } from "@/modules/history/components"
@@ -87,6 +89,7 @@ function formatLabel(format: string) {
   <div class="page">
     <div class="page-top">
       <h2 class="page-title">{{ t("history.title") }}</h2>
+      <MarketLink />
     </div>
 
     <AppEmptyState v-if="!series.length" :description="t('history.empty')" />

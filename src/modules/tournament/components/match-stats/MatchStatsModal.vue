@@ -11,7 +11,6 @@
  */
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { ChartColumn, Goal, ListOrdered, Users } from "@lucide/vue"
 import { AppModal, AppSubTabBar } from "@/components/ui"
 import { useModal } from "@/composables/useModal"
 import { statsOf } from "@/engine"
@@ -67,13 +66,13 @@ type ReportTab = "timeline" | "stats" | "shootout" | "lineups"
 /** The shootout tab only exists for a tie that went to penalties. */
 const tabs = computed(() => {
   const list = [
-    { value: "timeline", label: t("matchStats.timeline"), icon: ListOrdered },
-    { value: "stats", label: t("matchStats.comparison"), icon: ChartColumn },
+    { value: "timeline", label: t("matchStats.timeline") },
+    { value: "stats", label: t("matchStats.comparison") },
   ]
   if (stats.value?.shootout?.length) {
-    list.push({ value: "shootout", label: t("matchStats.shootoutShort"), icon: Goal })
+    list.push({ value: "shootout", label: t("matchStats.shootoutShort") })
   }
-  list.push({ value: "lineups", label: t("matchStats.lineups"), icon: Users })
+  list.push({ value: "lineups", label: t("matchStats.lineups") })
   return list
 })
 
@@ -92,7 +91,7 @@ const activeTab = ref<ReportTab>("timeline")
   >
     <div class="report">
       <!-- Scoreline. The one loud element: everything below it is quiet. -->
-      <header class="score" :style="{ '--home': homeColor, '--away': awayColor }">
+      <header class="score">
         <div class="score-side">
           <TeamBadge :team="homeTeam" :size="26" />
         </div>
@@ -117,6 +116,7 @@ const activeTab = ref<ReportTab>("timeline")
 
       <template v-if="stats">
         <AppSubTabBar
+          block
           :options="tabs"
           :model-value="activeTab"
           @update:model-value="(v) => (activeTab = v as ReportTab)"
@@ -186,13 +186,7 @@ const activeTab = ref<ReportTab>("timeline")
   padding: var(--sp-4) var(--sp-3);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-light);
-  background: linear-gradient(
-    to right,
-    color-mix(in srgb, var(--home) 10%, var(--surface)),
-    var(--surface) 45%,
-    var(--surface) 55%,
-    color-mix(in srgb, var(--away) 10%, var(--surface))
-  );
+  background: var(--bg);
 }
 
 .score-side {

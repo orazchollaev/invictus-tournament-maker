@@ -94,7 +94,8 @@ useBackHandler(
 <style>
 /* The same floating, outline-free card as the select and sort menus. */
 .app-menu {
-  z-index: 1000;
+  /* Level with the select menu: both open from inside sheets and drawers. */
+  z-index: 2000;
   min-width: 200px;
   padding: var(--sp-1);
   background: color-mix(in srgb, var(--surface) 96%, transparent);

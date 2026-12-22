@@ -2,8 +2,7 @@
 import { computed } from "vue"
 import { useSettingsStore } from "../store"
 import { useI18n } from "vue-i18n"
-import { Swords } from "@lucide/vue"
-import { AppCard, AppField, AppIcon, AppButtonGroup } from "@/components/ui"
+import { AppCard, AppField, AppButtonGroup } from "@/components/ui"
 
 const { t } = useI18n()
 const settings = useSettingsStore()
@@ -15,12 +14,7 @@ const legOptions = computed(() => [
 </script>
 
 <template>
-  <AppCard padding="md">
-    <template #title>
-      <AppIcon :icon="Swords" size="md" />
-      {{ t("settings.matchDefaults.title") }}
-    </template>
-
+  <AppCard padding="md" :title="t('settings.matchDefaults.title')">
     <p class="section-intro">{{ t("settings.matchDefaults.intro") }}</p>
 
     <AppField layout="split" :label="t('settings.matchDefaults.groupStage.label')">

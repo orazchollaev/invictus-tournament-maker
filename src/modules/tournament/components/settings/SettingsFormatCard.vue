@@ -8,7 +8,7 @@
 import { computed, defineAsyncComponent, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { House, LayoutGrid, List, Scale, Shuffle, Trophy } from "@lucide/vue"
-import { AppCard, AppChip, AppConfigButton, AppIcon } from "@/components/ui"
+import { AppCard, AppChip, AppConfigButton } from "@/components/ui"
 import { MAX_TIER_COUNT } from "@/constants"
 import { entryPhases, maxPromotionCountFor } from "@/engine"
 import type { Tournament } from "@/modules/tournament/types"
@@ -113,11 +113,7 @@ const drawRulesTeams = computed(() => {
 </script>
 
 <template>
-  <AppCard padding="md">
-    <template #title>
-      <AppIcon :icon="Trophy" size="md" />
-      {{ t("tournament.create.format") }}
-    </template>
+  <AppCard padding="md" :title="t('tournament.create.format')">
     <template #actions>
       <AppChip square>{{ formatName }}</AppChip>
     </template>

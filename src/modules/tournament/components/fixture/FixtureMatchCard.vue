@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue"
+import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import type { Team } from "@/modules/teams/types"
 import { TeamBadge } from "@/modules/teams/components"
@@ -23,23 +23,28 @@ function getTeam(id: string | null): Team | null {
    the whole edit affordance, so entry happens in the shared modal. */
 const editing = ref(false)
 
-function scoreAccentColor(): string {
+/** The beaten side, on penalties when the score is level. */
+const loser = computed(() => {
   const r = props.match.result
-  if (!r) return ""
-  if (r.home > r.away) return getTeam(props.match.homeId)?.color ?? ""
-  if (r.away > r.home) return getTeam(props.match.awayId)?.color ?? ""
-  return "var(--border)"
-}
+  if (!r) return null
+  const diff = r.home - r.away || (r.penHome ?? 0) - (r.penAway ?? 0)
+  return diff === 0 ? null : diff < 0 ? "home" : "away"
+})
 </script>
 
 <template>
   <div class="fm-match">
-    <TeamBadge :team="getTeam(match.homeId)" :size="14" reverse class="fx-team fx-team--home" />
+    <TeamBadge
+      :team="getTeam(match.homeId)"
+      :size="14"
+      reverse
+      class="fx-team fx-team--home"
+      :class="{ dim: loser === 'home' }"
+    />
 
     <button
       class="fx-score-btn"
       :class="{ 'fx-score-btn--played': !!match.result }"
-      :style="match.result ? { borderColor: scoreAccentColor(), borderLeftWidth: '3px' } : {}"
       :disabled="!match.homeId || !match.awayId || locked"
       @click="editing = true"
     >
@@ -53,7 +58,12 @@ function scoreAccentColor(): string {
       <template v-else>vs</template>
     </button>
 
-    <TeamBadge :team="getTeam(match.awayId)" :size="14" class="fx-team fx-team--away" />
+    <TeamBadge
+      :team="getTeam(match.awayId)"
+      :size="14"
+      class="fx-team fx-team--away"
+      :class="{ dim: loser === 'away' }"
+    />
 
     <span class="fx-report">
       <MatchStatsButton

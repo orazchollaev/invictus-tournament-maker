@@ -383,6 +383,7 @@
     emptyNoTeams: "Önce bir takım oluşturun, sonra oyuncularını ekleyin.",
     needTeamFirst: "Önce bir takım oluşturun",
     noMatch: "Filtrelere uyan oyuncu yok.",
+    deleteAll: "Tüm oyuncuları sil",
     deleteAllConfirm: "Tüm oyuncular silinsin mi?",
     freeAgent: "Takımsız",
     pick: {

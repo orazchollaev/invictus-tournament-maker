@@ -8,7 +8,7 @@
 import { ref, computed } from "vue"
 import { useRoute, useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
-import { Info, Save, SlidersHorizontal, Trophy } from "@lucide/vue"
+import { Save, Trophy } from "@lucide/vue"
 import { useTeamsStore } from "@/modules/teams/store"
 import { useTournamentStore } from "@/modules/tournament/store"
 import { ManualDraw } from "@/modules/tournament/components/draw"
@@ -148,12 +148,7 @@ function onLeaveClosed() {
       </AppCard>
 
       <div v-else class="stack">
-        <AppCard padding="md">
-          <template #title>
-            <AppIcon :icon="Info" size="md" />
-            {{ t("tournament.settingsPage.tournamentName.title") }}
-          </template>
-
+        <AppCard padding="md" :title="t('tournament.settingsPage.tournamentName.title')">
           <AppField
             layout="stack"
             :hint="
@@ -198,11 +193,7 @@ function onLeaveClosed() {
           @open-manual-draw="showManualDraw = true"
         />
 
-        <AppCard padding="md">
-          <template #title>
-            <AppIcon :icon="SlidersHorizontal" size="md" />
-            {{ t("tournament.settingsPage.teamAdjustments.title") }}
-          </template>
+        <AppCard padding="md" :title="t('tournament.settingsPage.teamAdjustments.title')">
           <SettingsTeamAdjustments
             v-model:team-point-adjustments="draft.teamPointAdjustments.value"
             v-model:team-power-adjustments="draft.teamPowerAdjustments.value"

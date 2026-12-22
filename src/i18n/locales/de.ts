@@ -385,6 +385,7 @@ export default {
     emptyNoTeams: "Erstelle zuerst ein Team, dann füge seine Spieler hinzu.",
     needTeamFirst: "Zuerst ein Team erstellen",
     noMatch: "Keine Spieler entsprechen den Filtern.",
+    deleteAll: "Alle Spieler löschen",
     deleteAllConfirm: "Alle Spieler löschen?",
     freeAgent: "Vereinslos",
     pick: {

@@ -3,9 +3,8 @@
  * Full-width button that opens a phase configuration modal (Group / Knockout
  * / League Configuration). Shows the section label plus a live one-line
  * summary of the values currently selected, so the user doesn't have to open
- * the modal to see what's configured. Styled to match the format-card
- * picker above it (`.ctp-format-card` in create.css) — same
- * border weight, radius and hover lift, just laid out as a row.
+ * the modal to see what's configured. A plain list row:
+ * it always sits inside a card, so it draws no box of its own.
  */
 import { ChevronRight, Lock, type LucideIcon } from "@lucide/vue"
 
@@ -46,26 +45,24 @@ defineEmits<{ click: [] }>()
 .config-btn {
   display: flex;
   align-items: center;
-  gap: var(--sp-2);
+  gap: var(--sp-3);
   width: 100%;
-  box-sizing: border-box;
-  padding: var(--sp-2);
-  background: var(--bg);
-  border: 2px solid var(--border-light);
-  border-radius: var(--radius-lg);
+  min-height: 52px;
+  padding: var(--sp-2) 0;
+  background: none;
+  border: none;
+  border-radius: 0;
   cursor: pointer;
   text-align: start;
   font-family: var(--font-ui);
-  transition:
-    border-color var(--dur-fast),
-    box-shadow var(--dur),
-    background var(--dur-fast);
+}
+.config-btn + .config-btn {
+  border-top: 1px solid var(--border-light);
 }
 
 .config-btn:hover {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 6%, var(--bg));
-  box-shadow: var(--shadow-sm);
+  background: none;
+  box-shadow: none;
 }
 
 .config-btn:focus-visible {
@@ -75,22 +72,13 @@ defineEmits<{ click: [] }>()
 
 /* A press dims; nothing lifts. */
 .config-btn:active {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 6%, var(--bg));
-  box-shadow: none;
   opacity: 0.6;
 }
 
 .config-btn-icon {
   display: flex;
-  align-items: center;
-  justify-content: center;
   flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius);
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  color: var(--accent);
+  color: var(--text-muted);
 }
 
 .config-btn-text {
@@ -105,8 +93,8 @@ defineEmits<{ click: [] }>()
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: var(--fs-base);
+  font-weight: 500;
   color: var(--text);
 }
 
@@ -115,7 +103,8 @@ defineEmits<{ click: [] }>()
 }
 
 .config-btn-summary {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-sm);
+  font-weight: 400;
   color: var(--text-muted);
   overflow: hidden;
   text-overflow: ellipsis;

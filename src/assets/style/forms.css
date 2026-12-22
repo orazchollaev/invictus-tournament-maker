@@ -9,8 +9,6 @@
 .form-section-title {
   font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   color: var(--text-muted);
   margin-bottom: var(--sp-3);
 }
@@ -186,5 +184,4 @@
 .config-button-stack {
   display: flex;
   flex-direction: column;
-  gap: 8px;
 }

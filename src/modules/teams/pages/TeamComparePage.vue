@@ -280,8 +280,6 @@ const statRows = computed(() => {
 .h2h-caption {
   font-size: var(--fs-xs);
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .split-bar {

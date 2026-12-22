@@ -220,11 +220,7 @@ const { saveJSON: handleSaveJSON, saveCSV: handleSaveCSV } = useSimResultExport(
 
         <template v-else>
           <!-- Bracket stats table -->
-          <AppCard v-if="isBracket">
-            <template #title>
-              <AppIcon :icon="Trophy" size="md" />
-              {{ t("tournament.simulationResults.championshipOdds") }}
-            </template>
+          <AppCard v-if="isBracket" :title="t('tournament.simulationResults.championshipOdds')">
             <AppTable>
               <thead>
                 <tr>
@@ -279,11 +275,7 @@ const { saveJSON: handleSaveJSON, saveCSV: handleSaveCSV } = useSimResultExport(
           </AppCard>
 
           <!-- League stats table -->
-          <AppCard v-if="isLeague">
-            <template #title>
-              <AppIcon :icon="Trophy" size="md" />
-              {{ t("tournament.simulationResults.leagueOdds") }}
-            </template>
+          <AppCard v-if="isLeague" :title="t('tournament.simulationResults.leagueOdds')">
             <AppTable>
               <thead>
                 <tr>

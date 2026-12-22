@@ -16,11 +16,11 @@
   align-items: center;
   gap: var(--sp-2);
   padding: var(--sp-4) var(--sp-3);
-  border: 2px solid var(--border-light);
+  border: 1px solid var(--border-light);
   background: var(--bg);
   cursor: pointer;
   text-align: center;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
   transition:
     border-color var(--dur-fast),
     box-shadow var(--dur),
@@ -47,22 +47,14 @@
 .ctp-format-icon {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius);
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  transition:
-    background var(--dur-fast),
-    color var(--dur-fast);
+  color: var(--text-muted);
 }
 .ctp-format-card--on .ctp-format-icon {
-  color: var(--on-accent);
-  background: var(--accent);
+  color: var(--accent);
 }
 .ctp-format-title {
   font-size: var(--fs-sm);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.25;
 }
 .ctp-format-desc {
@@ -87,8 +79,6 @@
   font-family: var(--font-ui);
   font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--text-muted);
   padding: var(--sp-1) var(--sp-3);
   background: var(--bg);
@@ -150,13 +140,11 @@
     justify-content: flex-start;
     gap: var(--sp-2);
     padding: var(--sp-2) var(--sp-3);
-    min-height: 60px;
+    min-height: 52px;
     text-align: start;
   }
   .ctp-format-icon {
     flex-shrink: 0;
-    width: 34px;
-    height: 34px;
   }
   .ctp-format-desc {
     display: none;

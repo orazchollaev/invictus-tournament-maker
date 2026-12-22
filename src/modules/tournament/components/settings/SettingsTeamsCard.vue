@@ -8,8 +8,8 @@
  */
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { Hand, Lock, RefreshCw, Shuffle, TrendingUp, Users } from "@lucide/vue"
-import { AppButton, AppCard, AppChip, AppIcon, AppMenu, type AppMenuItem } from "@/components/ui"
+import { Hand, Lock, RefreshCw, Shuffle, TrendingUp } from "@lucide/vue"
+import { AppButton, AppCard, AppIcon, AppMenu, type AppMenuItem } from "@/components/ui"
 import type { Team } from "@/modules/teams/types"
 import type { DrawType, Tournament } from "@/modules/tournament/types"
 import { TeamSelectorButton, TeamSelectorFullscreenModal } from "../shared"
@@ -44,18 +44,7 @@ const redrawLabel = computed(() => t("tournament.settingsPage.drawMethod.redrawC
 </script>
 
 <template>
-  <AppCard padding="md">
-    <template #title>
-      <AppIcon :icon="Users" size="md" />
-      {{ t("tournament.settingsPage.manageTeams.title") }}
-    </template>
-    <template #actions>
-      <AppChip v-if="hasAnyResults" square>
-        <AppIcon :icon="Lock" size="xs" />
-        {{ t("tournament.settingsPage.locked") }}
-      </AppChip>
-    </template>
-
+  <AppCard padding="md" :title="t('tournament.settingsPage.manageTeams.title')">
     <p v-if="hasAnyResults" class="locked-note">
       <AppIcon :icon="Lock" size="sm" />
       {{ t("tournament.settingsPage.manageTeams.lockedBanner") }}

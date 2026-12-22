@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, ref } from "vue"
+import { computed } from "vue"
 import { useI18n } from "vue-i18n"
-import { CalendarDays, ChevronLeft, ChevronRight, Shuffle } from "@lucide/vue"
+import { ChevronLeft, ChevronRight } from "@lucide/vue"
 import type { Tournament, GroupMatch } from "@/modules/tournament/types"
 import type { Team } from "@/modules/teams/types"
 import {
@@ -40,9 +40,6 @@ const props = defineProps<{
   phaseId?: string
 }>()
 
-// Opened from a button, so it loads on the tap rather than with every fixture list.
-const FixtureCalendarSheet = defineAsyncComponent(() => import("./FixtureCalendarSheet.vue"))
-
 const { t } = useI18n()
 const { engineLabel } = useEngineLabels()
 const store = useTournamentStore()
@@ -76,7 +73,6 @@ const calendar = computed(() => {
   if (!t.schedule && !hasHandSetCalendar(t)) return NO_CALENDAR
   return calendarByMatch(t)
 })
-const showCalendar = ref(false)
 
 const isGroupFormat = computed(() => isGroupFormatFn(props.tournament))
 const leaguePlayoffData = computed(() => getLeaguePlayoffData(props.tournament))
@@ -421,51 +417,35 @@ async function simStage() {
 <template>
   <div class="fp">
     <div class="fp-nav">
-      <AppSelect v-model="stageModel" class="fp-select" size="sm" :options="options" />
-
       <AppButton
         icon-only
-        variant="outlined"
-        size="sm"
-        :aria-label="t('calendar.title')"
-        :title="t('calendar.title')"
-        @click="showCalendar = true"
-      >
-        <AppIcon :icon="CalendarDays" size="sm" />
-      </AppButton>
-
-      <AppButton
-        v-if="!stageLocked && stageReady && !isManagerMode"
-        icon-only
-        variant="outlined"
-        size="sm"
-        :disabled="stageDone"
-        :aria-label="t('tournament.fixtures.simulateStage')"
-        :title="t('tournament.fixtures.simulateStage')"
-        @click="simStage"
-      >
-        <AppIcon :icon="Shuffle" size="sm" />
-      </AppButton>
-
-      <AppButton
-        icon-only
-        variant="outlined"
-        size="sm"
+        variant="text"
+        size="md"
         :disabled="isFirst"
         :aria-label="t('common.back')"
         @click="goPrev"
       >
-        <AppIcon :icon="ChevronLeft" size="sm" />
+        <AppIcon :icon="ChevronLeft" size="md" />
       </AppButton>
+      <AppSelect v-model="stageModel" class="fp-select" size="sm" :options="options" />
       <AppButton
         icon-only
-        variant="outlined"
-        size="sm"
+        variant="text"
+        size="md"
         :disabled="isLast"
         :aria-label="t('common.next')"
         @click="goNext"
       >
-        <AppIcon :icon="ChevronRight" size="sm" />
+        <AppIcon :icon="ChevronRight" size="md" />
+      </AppButton>
+      <AppButton
+        v-if="!stageLocked && stageReady && !isManagerMode"
+        variant="tonal"
+        :disabled="stageDone"
+        :title="t('tournament.fixtures.simulateStage')"
+        @click="simStage"
+      >
+        {{ t("matchScore.simulate") }}
       </AppButton>
     </div>
 
@@ -550,13 +530,6 @@ async function simStage() {
         </div>
       </template>
     </div>
-
-    <FixtureCalendarSheet
-      v-if="showCalendar"
-      :tournament="fullTournament"
-      :teams="teams"
-      @close="showCalendar = false"
-    />
   </div>
 </template>
 
@@ -598,8 +571,6 @@ async function simStage() {
 .fp-group-label {
   font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--text-muted);
   padding: 0 var(--sp-1);
 }

@@ -2,8 +2,7 @@
 /** Each team's chance of reaching every knockout round, first round to title. */
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
-import { GitBranch } from "@lucide/vue"
-import { AppCard, AppIcon, AppTable } from "@/components/ui"
+import { AppCard, AppTable } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"
 import type { Team } from "@/modules/teams/types"
 import type { TeamSimStats } from "@/engine/monteCarlo"
@@ -39,11 +38,7 @@ function heat(n: number) {
 </script>
 
 <template>
-  <AppCard>
-    <template #title>
-      <AppIcon :icon="GitBranch" size="md" />
-      {{ t("tournament.simulationResults.roundsTitle") }}
-    </template>
+  <AppCard :title="t('tournament.simulationResults.roundsTitle')">
     <AppTable>
       <thead>
         <tr>

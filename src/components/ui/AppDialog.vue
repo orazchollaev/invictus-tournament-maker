@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from "vue-i18n"
 import { onMounted, onUnmounted, watch } from "vue"
 import {
   DialogRoot,
@@ -12,6 +13,7 @@ import { dialogState, resolveDialog } from "@/composables/useDialog"
 import { useHaptic } from "@/composables/useHaptic"
 import { useBackHandler } from "@/composables/useBackStack"
 
+const { t } = useI18n()
 const { tap: hapticTap, warning: hapticWarning } = useHaptic()
 
 function confirm() {
@@ -65,7 +67,7 @@ watch(
         <p v-if="dialogState.note" class="dialog-note">{{ dialogState.note }}</p>
         <div class="dialog-actions">
           <button v-if="dialogState.type === 'confirm'" class="dialog-cancel" @click="cancel">
-            {{ dialogState.cancelLabel || "Cancel" }}
+            {{ dialogState.cancelLabel || t("common.cancel") }}
           </button>
           <button
             :class="[
@@ -133,6 +135,7 @@ watch(
 }
 .dialog-actions > button {
   flex: 1;
+  justify-content: center;
   padding: 11px var(--sp-2);
   border: none;
   border-radius: 0;

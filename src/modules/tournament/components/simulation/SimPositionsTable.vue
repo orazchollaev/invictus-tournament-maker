@@ -2,8 +2,7 @@
 /** How often each team finished in each place of its own table (league, tier or group). */
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
-import { ListOrdered } from "@lucide/vue"
-import { AppCard, AppIcon, AppTable } from "@/components/ui"
+import { AppCard, AppTable } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"
 import type { Team } from "@/modules/teams/types"
 import type { TeamSimStats } from "@/engine/monteCarlo"
@@ -39,11 +38,7 @@ function heat(n: number) {
 </script>
 
 <template>
-  <AppCard>
-    <template #title>
-      <AppIcon :icon="ListOrdered" size="md" />
-      {{ t("tournament.simulationResults.positionsTitle") }}
-    </template>
+  <AppCard :title="t('tournament.simulationResults.positionsTitle')">
     <p class="sim-hint">{{ t("tournament.simulationResults.positionsHint") }}</p>
     <AppTable>
       <thead>

@@ -8,8 +8,6 @@
   gap: 3px;
   font-size: 10px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--text-muted);
   background: var(--bg);
   border: 1px solid var(--border-light);

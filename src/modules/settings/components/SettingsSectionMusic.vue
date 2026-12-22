@@ -1,13 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { Music } from "@lucide/vue"
 import {
   AppButton,
   AppCard,
   AppChip,
   AppField,
-  AppIcon,
   AppNumberInput,
   AppSelect,
   AppToggle,
@@ -36,12 +34,7 @@ const volumeLabel = computed(() => {
 </script>
 
 <template>
-  <AppCard padding="md">
-    <template #title>
-      <AppIcon :icon="Music" size="md" />
-      {{ t("music.title") }}
-    </template>
-
+  <AppCard padding="md" :title="t('music.title')">
     <AppField layout="split" :label="t('music.enabled.label')">
       <AppToggle v-model="music.enabled" :aria-label="t('music.enabled.label')" />
     </AppField>

@@ -11,6 +11,13 @@
   margin-bottom: var(--sp-5);
 }
 
+.page-top-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-shrink: 0;
+}
+
 .page-top--lead {
   justify-content: flex-start;
   gap: var(--sp-3);

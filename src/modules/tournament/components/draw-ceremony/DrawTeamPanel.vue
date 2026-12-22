@@ -16,6 +16,7 @@ const open = ref(false)
 
 <template>
   <TeamSelectorButton
+    class="team-panel-row"
     :teams="availableTeams"
     :selected="selected"
     :label="t('drawCeremony.manageTeams')"
@@ -29,3 +30,12 @@ const open = ref(false)
     @update:selected="(ids) => $emit('update:selected', ids)"
   />
 </template>
+
+<style scoped>
+/* Outside a card here, so the row brings its own surface. */
+.team-panel-row {
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius);
+  background: var(--fill-1);
+}
+</style>

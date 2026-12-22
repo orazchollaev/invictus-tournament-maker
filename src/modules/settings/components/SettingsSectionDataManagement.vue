@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { useSettingsStore } from "../store"
 import { useI18n } from "vue-i18n"
-import { Database, RotateCcw } from "@lucide/vue"
-import { AppButton, AppCard, AppField, AppIcon } from "@/components/ui"
+import { AppButton, AppCard, AppField } from "@/components/ui"
 import { useDataManagement } from "../composables/useDataManagement"
 
 const { t } = useI18n()
@@ -11,12 +10,7 @@ const { exportData, importData, clearData } = useDataManagement()
 </script>
 
 <template>
-  <AppCard padding="md">
-    <template #title>
-      <AppIcon :icon="Database" size="md" />
-      {{ t("settings.dataManagement.title") }}
-    </template>
-
+  <AppCard padding="md" :title="t('settings.dataManagement.title')">
     <AppField layout="split" :label="t('settings.dataManagement.backup.label')">
       <AppButton @click="exportData">{{ t("common.export") }}</AppButton>
       <AppButton @click="importData">{{ t("common.import") }}</AppButton>
@@ -32,12 +26,7 @@ const { exportData, importData, clearData } = useDataManagement()
     </AppField>
   </AppCard>
 
-  <AppCard padding="md">
-    <template #title>
-      <AppIcon :icon="RotateCcw" size="md" />
-      {{ t("settings.resetSettings.title") }}
-    </template>
-
+  <AppCard padding="md" :title="t('settings.resetSettings.title')">
     <AppField layout="split" :label="t('settings.resetSettings.label')">
       <AppButton @click="settings.resetAll()">{{ t("settings.resetSettings.btn") }}</AppButton>
     </AppField>

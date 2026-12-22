@@ -234,8 +234,6 @@ onMounted(live.start)
   font-family: var(--font-ui);
   font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   color: var(--accent);
   display: flex;
   align-items: baseline;
@@ -341,8 +339,6 @@ onMounted(live.start)
   font-family: var(--font-ui);
   font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   color: var(--accent-2);
 }
 

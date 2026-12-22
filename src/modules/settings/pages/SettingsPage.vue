@@ -16,7 +16,6 @@ import {
   Database,
   Store,
   Music,
-  Menu,
   ChevronDown,
   Heart,
 } from "@lucide/vue"
@@ -192,7 +191,6 @@ function selectCategory(id: Category) {
       >
         <template #trigger>
           <button type="button" class="mobile-nav-trigger">
-            <Menu :size="18" class="mobile-nav-burger" />
             <component :is="CATEGORY_ICONS[activeCategory]" :size="16" class="side-link-icon" />
             <span class="mobile-nav-label">{{ t(`settings.nav.${activeCategory}`) }}</span>
             <ChevronDown :size="16" class="mobile-nav-chev" />
@@ -396,9 +394,6 @@ function selectCategory(id: Category) {
   transform: translateY(-6px);
 }
 
-.settings-panel :deep(.card-title svg) {
-  color: var(--accent);
-}
 .settings-panel :deep(.card-body) {
   padding: var(--sp-2) var(--sp-3);
 }
@@ -430,7 +425,7 @@ function selectCategory(id: Category) {
   font-weight: inherit;
   padding: 2px var(--sp-2);
   border-radius: var(--radius);
-  border: 1px solid var(--border-light);
+  border: none;
   background: none;
   color: var(--text-muted);
   text-decoration: none;
@@ -440,7 +435,6 @@ function selectCategory(id: Category) {
     color var(--dur-fast) var(--ease);
 }
 .changelog-btn:hover {
-  border-color: var(--accent);
   background: none;
   color: var(--accent);
   box-shadow: none;
@@ -473,10 +467,6 @@ function selectCategory(id: Category) {
   font-size: var(--fs-base);
   font-weight: 600;
   cursor: pointer;
-}
-.mobile-nav-burger {
-  flex-shrink: 0;
-  color: var(--text-muted);
 }
 .mobile-nav-label {
   flex: 1;

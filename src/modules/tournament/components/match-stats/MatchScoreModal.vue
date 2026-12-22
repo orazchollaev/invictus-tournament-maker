@@ -2,8 +2,8 @@
 import { computed, nextTick, ref, watch } from "vue"
 
 import { useI18n } from "vue-i18n"
-import { ChartColumn, ClipboardList, PencilLine, PlayCircle, Shuffle, Trash2 } from "@lucide/vue"
-import { AppButton, AppNumberInput, AppSheet } from "@/components/ui"
+import { ChartColumn, ClipboardList, PencilLine, Trash2 } from "@lucide/vue"
+import { AppButton, AppMenu, AppNumberInput, AppSheet, type AppMenuItem } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"
 import MatchEventEditor from "./MatchEventEditor.vue"
 import MatchStatsModal from "./MatchStatsModal.vue"
@@ -520,6 +520,29 @@ function onKeydown(e: KeyboardEvent) {
  * offered only for a saved score — never for digits still being typed. */
 const showStats = ref(false)
 const canShowStats = computed(() => !!props.result?.stats)
+
+type MoreKey = "stats" | "edit" | "clear"
+
+/** Everything but watching, simulating and saving waits behind the ⋯ menu. */
+const moreItems = computed(() => {
+  const items: AppMenuItem<MoreKey>[] = []
+  if (canShowStats.value) {
+    items.push({ key: "stats", label: t("matchStats.title"), icon: ChartColumn })
+  }
+  if (canEdit.value && !canManage.value) {
+    items.push({ key: "edit", label: t("matchEditor.open"), icon: PencilLine })
+  }
+  if (props.result) {
+    items.push({ key: "clear", label: t("matchScore.clear"), icon: Trash2, danger: true })
+  }
+  return items
+})
+
+function onMore(key: MoreKey) {
+  if (key === "stats") showStats.value = true
+  else if (key === "edit") openEditor()
+  else clear()
+}
 </script>
 
 <template>
@@ -547,7 +570,7 @@ const canShowStats = computed(() => !!props.result?.stats)
     </div>
 
     <div v-else class="ms-body">
-      <div class="ms-side" :style="{ '--tc': homeTeam?.color ?? 'transparent' }">
+      <div class="ms-side">
         <TeamBadge :team="homeTeam" :size="20" class="ms-team" />
         <AppNumberInput
           v-model="home"
@@ -559,7 +582,7 @@ const canShowStats = computed(() => !!props.result?.stats)
         />
       </div>
 
-      <div class="ms-side" :style="{ '--tc': awayTeam?.color ?? 'transparent' }">
+      <div class="ms-side">
         <TeamBadge :team="awayTeam" :size="20" class="ms-team" />
         <AppNumberInput
           v-model="away"
@@ -603,61 +626,30 @@ const canShowStats = computed(() => !!props.result?.stats)
       </div>
     </div>
 
-    <div class="ms-footer">
-      <AppButton
-        v-if="canShowStats"
-        class="ms-act"
-        :title="t('matchStats.title')"
-        :aria-label="t('matchStats.buttonLabel')"
-        @click="showStats = true"
-      >
-        <ChartColumn :size="14" />
-      </AppButton>
-      <AppButton
-        v-if="(canWatch || canReplay) && !canManage"
-        variant="tonal"
-        class="ms-act"
-        :title="canReplay ? t('liveMatch.replay') : t('liveMatch.watch')"
-        :aria-label="canReplay ? t('liveMatch.replay') : t('liveMatch.watch')"
-        @click="canReplay ? replay() : watchLive()"
-      >
-        <PlayCircle :size="14" />
-      </AppButton>
-      <AppButton
-        v-if="canEdit && !canManage"
-        class="ms-act"
-        :title="t('matchEditor.open')"
-        :aria-label="t('matchEditor.open')"
-        @click="openEditor"
-      >
-        <PencilLine :size="14" />
-      </AppButton>
-      <AppButton
-        v-if="canSimulate && !canManage"
-        class="ms-act"
-        :title="t('matchScore.simulate')"
-        :aria-label="t('matchScore.simulate')"
-        @click="simulate"
-      >
-        <Shuffle :size="14" />
-      </AppButton>
-      <AppButton
-        v-if="result"
-        variant="danger"
-        class="ms-act"
-        :title="t('matchScore.clear')"
-        :aria-label="t('matchScore.clear')"
-        @click="clear"
-      >
-        <Trash2 :size="14" />
-      </AppButton>
-      <div class="ms-spacer" />
-      <AppButton size="md" class="ms-main" @click="close">{{ t("common.cancel") }}</AppButton>
+    <div v-if="!canManage || moreItems.length" class="ms-footer">
+      <div class="ms-acts">
+        <AppButton
+          v-if="(canWatch || canReplay) && !canManage"
+          class="ms-act"
+          @click="canReplay ? replay() : watchLive()"
+        >
+          {{ canReplay ? t("liveMatch.replay") : t("liveMatch.watch") }}
+        </AppButton>
+        <AppButton v-if="canSimulate && !canManage" class="ms-act" @click="simulate">
+          {{ t("matchScore.simulate") }}
+        </AppButton>
+        <AppMenu
+          v-if="moreItems.length"
+          :items="moreItems"
+          :label="t('tournament.header.more')"
+          @select="onMore"
+        />
+      </div>
       <AppButton
         v-if="!canManage"
         variant="filled"
         size="md"
-        class="ms-main"
+        block
         :disabled="saveDisabled"
         @click="save"
       >
@@ -726,9 +718,7 @@ const canShowStats = computed(() => !!props.result?.stats)
   font-family: var(--font-ui);
   font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--accent);
+  color: var(--text);
   display: flex;
   align-items: baseline;
   gap: var(--sp-2);
@@ -765,26 +755,14 @@ const canShowStats = computed(() => !!props.result?.stats)
   color: var(--text-muted);
 }
 .ms-side {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--sp-3);
   padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-3);
   border: 1px solid var(--border-light);
-  border-radius: 0 var(--radius) var(--radius) 0;
+  border-radius: var(--radius);
   background: var(--bg);
-}
-.ms-side::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  border-radius: var(--radius) 0 0 var(--radius);
-  background: var(--tc, transparent);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
 }
 .ms-team {
   min-width: 0;
@@ -811,8 +789,6 @@ const canShowStats = computed(() => !!props.result?.stats)
   font-family: var(--font-ui);
   font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   color: var(--accent-2);
 }
 .ms-pens-hint,
@@ -827,34 +803,24 @@ const canShowStats = computed(() => !!props.result?.stats)
 
 .ms-footer {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  row-gap: var(--sp-2);
+  flex-direction: column;
   gap: var(--sp-2);
-  padding: var(--sp-2) var(--sp-3) calc(var(--sp-2) + var(--safe-bottom));
-  border-top: 1px solid var(--border-light);
-  background: var(--bg);
+  padding: var(--sp-2) var(--sp-3) calc(var(--sp-3) + var(--safe-bottom));
 }
-/* The ghost actions (stats/manage/live/simulate/clear) don't share a row
-   with cancel/save — that pair can crowd out however many of them happen to
-   apply to a given match, so it always starts its own full-width row. */
-.ms-spacer {
-  flex-basis: 100%;
-  height: 0;
-  order: 1;
+.ms-acts {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-2);
 }
 .ms-act {
   flex: 1;
   min-width: 0;
 }
-.ms-main {
-  flex: 1;
-  order: 2;
-}
 
 @media (max-width: 600px) {
   .ms-side {
-    padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4);
+    padding: var(--sp-3);
   }
 }
 </style>

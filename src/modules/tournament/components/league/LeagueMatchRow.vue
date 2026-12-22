@@ -5,7 +5,7 @@ import type { Team } from "@/modules/teams/types"
 import type { MatchResult } from "@/modules/tournament/types"
 import { MatchScoreModal, MatchStatsButton } from "@/modules/tournament/components/match-stats"
 
-const props = defineProps<{
+defineProps<{
   homeTeam: Team | undefined
   awayTeam: Team | undefined
   result: MatchResult | null
@@ -25,23 +25,21 @@ const emit = defineEmits<{
 /* The score button is the whole edit affordance now: the row is one line tall,
    so entry happens in the modal where there is room for it. */
 const editing = ref(false)
-
-function scoreAccentColor(): string {
-  if (!props.result) return ""
-  if (props.result.home > props.result.away) return props.homeTeam?.color ?? ""
-  if (props.result.away > props.result.home) return props.awayTeam?.color ?? ""
-  return "var(--border)"
-}
 </script>
 
 <template>
   <div class="lv-match">
-    <TeamBadge :team="homeTeam" :size="14" reverse class="lv-team lv-team--home" />
+    <TeamBadge
+      :team="homeTeam"
+      :size="14"
+      reverse
+      class="lv-team lv-team--home"
+      :class="{ 'lv-team--beaten': result && result.home < result.away }"
+    />
 
     <button
       class="lv-score-btn"
       :class="{ 'lv-score-btn--played': !!result, 'lv-score-btn--locked': locked }"
-      :style="result ? { borderColor: scoreAccentColor(), borderLeftWidth: '3px' } : {}"
       :disabled="locked"
       @click="editing = true"
     >
@@ -49,7 +47,12 @@ function scoreAccentColor(): string {
       <template v-else>vs</template>
     </button>
 
-    <TeamBadge :team="awayTeam" :size="14" class="lv-team lv-team--away" />
+    <TeamBadge
+      :team="awayTeam"
+      :size="14"
+      class="lv-team lv-team--away"
+      :class="{ 'lv-team--beaten': result && result.away < result.home }"
+    />
 
     <!-- Always a column, filled or not, so rows stay aligned down the list. -->
     <span class="lv-report">
@@ -110,6 +113,10 @@ function scoreAccentColor(): string {
   align-items: center;
   gap: var(--sp-2);
   min-width: 0;
+  color: var(--text);
+}
+/* The beaten side steps back; nothing else marks the winner. */
+.lv-team--beaten {
   color: var(--text-muted);
 }
 
@@ -131,7 +138,7 @@ function scoreAccentColor(): string {
   font-variant-numeric: tabular-nums;
   justify-content: center;
   background: var(--bg);
-  border: 1px solid var(--border-light);
+  border: 1px solid transparent;
   border-radius: var(--radius);
   cursor: pointer;
   flex-shrink: 0;
@@ -142,7 +149,6 @@ function scoreAccentColor(): string {
 }
 .lv-score-btn--played {
   color: var(--text);
-  border-color: var(--border);
 }
 .lv-score-btn:hover:not(:disabled) {
   border-color: var(--accent);

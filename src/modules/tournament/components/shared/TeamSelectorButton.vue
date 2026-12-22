@@ -55,16 +55,21 @@ const tooFew = computed(() => selectedTeams.value.length < 2)
 .tsb {
   display: flex;
   align-items: center;
-  gap: var(--sp-2);
+  gap: var(--sp-3);
   width: 100%;
-  padding: var(--sp-2);
-  background: var(--bg);
-  border: 2px solid var(--border-light);
-  border-radius: var(--radius-lg);
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
   font-family: var(--font-ui);
   text-align: start;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+}
+.tsb:hover {
+  background: none;
+  box-shadow: none;
 }
 .tsb:focus-visible {
   outline: none;
@@ -75,14 +80,9 @@ const tooFew = computed(() => selectedTeams.value.length < 2)
 }
 
 .tsb-icon {
-  display: grid;
-  place-items: center;
+  display: flex;
   flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius);
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--text-muted);
 }
 
 .tsb-text {
@@ -93,15 +93,16 @@ const tooFew = computed(() => selectedTeams.value.length < 2)
   min-width: 0;
 }
 .tsb-label {
-  font-size: 13px;
-  font-weight: 700;
+  font-size: var(--fs-base);
+  font-weight: 500;
   color: var(--text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .tsb-summary {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-sm);
+  font-weight: 400;
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -123,8 +124,8 @@ const tooFew = computed(() => selectedTeams.value.length < 2)
   width: 26px;
   height: 26px;
   border-radius: var(--radius-pill);
-  background: var(--bg);
-  box-shadow: 0 0 0 2px var(--bg);
+  background: var(--surface);
+  box-shadow: 0 0 0 2px var(--surface);
 }
 .tsb-crest + .tsb-crest,
 .tsb-crest + .tsb-more {
@@ -146,8 +147,8 @@ const tooFew = computed(() => selectedTeams.value.length < 2)
   padding: 0 6px;
   font-size: 10px;
   font-weight: 700;
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  color: var(--text-muted);
+  background: color-mix(in srgb, var(--text) 10%, var(--surface));
 }
 
 .tsb-chevron {

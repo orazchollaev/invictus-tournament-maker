@@ -1,8 +1,7 @@
 <script setup lang="ts">
 /** The finals that came up most often across the runs. */
 import { useI18n } from "vue-i18n"
-import { Swords } from "@lucide/vue"
-import { AppCard, AppIcon } from "@/components/ui"
+import { AppCard } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"
 import type { Team } from "@/modules/teams/types"
 import type { SimFinal } from "@/engine/monteCarlo"
@@ -26,11 +25,7 @@ function width(n: number) {
 </script>
 
 <template>
-  <AppCard>
-    <template #title>
-      <AppIcon :icon="Swords" size="md" />
-      {{ t("tournament.simulationResults.finalsTitle") }}
-    </template>
+  <AppCard :title="t('tournament.simulationResults.finalsTitle')">
     <ol class="sim-finals">
       <li v-for="(f, i) in finals" :key="f.teamIds.join('|')" class="sim-final">
         <span class="sim-final-rank">{{ i + 1 }}</span>

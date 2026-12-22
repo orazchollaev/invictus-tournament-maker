@@ -6,7 +6,8 @@
  */
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
-import type { TeamsSortKey } from "@/modules/settings/store"
+import { useListViewOptions } from "@/composables/useListViewOptions"
+import type { TeamsSortKey, TournamentListView } from "@/modules/settings/store"
 import { AppSelect, AppSortFilterMenu } from "@/components/ui"
 import { useTeamsStore } from "../store"
 
@@ -15,10 +16,12 @@ const ALL = "all"
 
 const sortKey = defineModel<TeamsSortKey>("sortKey", { required: true })
 const sortAsc = defineModel<boolean>("sortAsc", { required: true })
+const view = defineModel<TournamentListView>("view", { required: true })
 const categoryKey = defineModel<string>("categoryKey", { default: ALL })
 const categoryValue = defineModel<string>("categoryValue", { default: ALL })
 
 const { t } = useI18n()
+const viewOptions = useListViewOptions()
 const store = useTeamsStore()
 
 const sortOptions = computed(() => [
@@ -49,6 +52,8 @@ function onKeyChange(key: string) {
   <AppSortFilterMenu
     v-model:sort-key="sortKey"
     v-model:sort-asc="sortAsc"
+    v-model:view="view"
+    :view-options="viewOptions"
     :sort-options="sortOptions"
     :extra-active="categoryKey !== ALL"
     :sort-label="store.categoryKeys.length ? t('teams.filter.sortLabel') : undefined"

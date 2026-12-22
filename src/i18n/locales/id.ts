@@ -384,6 +384,7 @@ export default {
     emptyNoTeams: "Buat tim terlebih dahulu, lalu tambahkan pemainnya.",
     needTeamFirst: "Buat tim terlebih dahulu",
     noMatch: "Tidak ada pemain yang cocok dengan filter.",
+    deleteAll: "Hapus semua pemain",
     deleteAllConfirm: "Hapus semua pemain?",
     freeAgent: "Pemain bebas",
     pick: {

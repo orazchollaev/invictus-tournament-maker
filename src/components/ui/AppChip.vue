@@ -94,8 +94,6 @@ withDefaults(
   background: color-mix(in srgb, var(--live) 12%, transparent);
   color: var(--live);
   font-size: var(--fs-xs);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .chip--gold {

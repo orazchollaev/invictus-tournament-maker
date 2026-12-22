@@ -126,8 +126,6 @@ const cells = computed(() => {
   font-family: var(--font-ui);
   font-size: var(--fs-xs);
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--text-muted);
 }
 
@@ -170,8 +168,6 @@ const cells = computed(() => {
 .label {
   font-family: var(--font-ui);
   font-size: var(--fs-xs);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--text-muted);
   white-space: nowrap;
 }

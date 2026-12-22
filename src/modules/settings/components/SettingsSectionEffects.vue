@@ -2,8 +2,7 @@
 import { computed } from "vue"
 import { useSettingsStore, type LiveMatchSpeed } from "../store"
 import { useI18n } from "vue-i18n"
-import { PartyPopper } from "@lucide/vue"
-import { AppCard, AppField, AppIcon, AppButtonGroup, AppToggle } from "@/components/ui"
+import { AppCard, AppField, AppButtonGroup, AppToggle } from "@/components/ui"
 import { markWinterAnswered, useWinter } from "@/composables/useWinter"
 
 const { t } = useI18n()
@@ -20,12 +19,7 @@ const speedOptions = computed(() =>
 </script>
 
 <template>
-  <AppCard padding="md">
-    <template #title>
-      <AppIcon :icon="PartyPopper" size="md" />
-      {{ t("settings.effects.title") }}
-    </template>
-
+  <AppCard padding="md" :title="t('settings.effects.title')">
     <AppField v-if="inSeason" layout="split" :label="t('settings.winter.label')">
       <AppToggle
         v-model="settings.winterEffects"

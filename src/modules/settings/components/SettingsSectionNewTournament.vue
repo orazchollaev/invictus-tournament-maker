@@ -2,8 +2,7 @@
 import { computed } from "vue"
 import { useSettingsStore } from "../store"
 import { useI18n } from "vue-i18n"
-import { CalendarPlus } from "@lucide/vue"
-import { AppCard, AppField, AppIcon, AppNumberInput, AppButtonGroup } from "@/components/ui"
+import { AppCard, AppField, AppNumberInput, AppButtonGroup } from "@/components/ui"
 
 const { t } = useI18n()
 const settings = useSettingsStore()
@@ -29,12 +28,7 @@ const SCORING = [
 </script>
 
 <template>
-  <AppCard padding="md">
-    <template #title>
-      <AppIcon :icon="CalendarPlus" size="md" />
-      {{ t("settings.newTournament.title") }}
-    </template>
-
+  <AppCard padding="md" :title="t('settings.newTournament.title')">
     <p class="section-intro">{{ t("settings.newTournament.intro") }}</p>
 
     <AppField layout="split" :label="t('settings.newTournament.knockoutDraw.label')">

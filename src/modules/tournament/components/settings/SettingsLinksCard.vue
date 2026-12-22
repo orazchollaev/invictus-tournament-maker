@@ -7,7 +7,7 @@
  */
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { Link2, Plus, Trash2 } from "@lucide/vue"
+import { Plus, Trash2 } from "@lucide/vue"
 import { AppButton, AppCard, AppField, AppIcon, AppNumberInput, AppSelect } from "@/components/ui"
 import type { Team } from "@/modules/teams/types"
 import type { CompetitionLink, Tournament } from "@/modules/tournament/types"
@@ -64,12 +64,7 @@ const preview = computed(() =>
 </script>
 
 <template>
-  <AppCard padding="md">
-    <template #title>
-      <AppIcon :icon="Link2" size="md" />
-      {{ t("links.title") }}
-    </template>
-
+  <AppCard padding="md" :title="t('links.title')">
     <p class="lk-muted">{{ t("links.hint") }}</p>
 
     <ul v-if="links.length" class="lk-list">

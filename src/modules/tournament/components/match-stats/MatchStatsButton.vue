@@ -42,7 +42,7 @@ const open = ref(false)
     :aria-label="t('matchStats.title')"
     @click.stop="open = true"
   >
-    <ChartColumn :size="size === 'xs' ? 11 : 13" />
+    <ChartColumn :size="size === 'xs' ? 15 : 16" />
   </button>
 
   <MatchStatsModal
@@ -63,13 +63,21 @@ const open = ref(false)
   flex-shrink: 0;
   padding: 0;
   border-radius: var(--radius-sm);
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-  background: var(--accent-subtle);
-  color: var(--accent);
+  border: none;
+  background: none;
+  color: var(--text-muted);
   cursor: pointer;
-  transition:
-    background var(--dur-fast) var(--ease),
-    border-color var(--dur-fast) var(--ease);
+  transition: color var(--dur-fast) var(--ease);
+}
+
+/* The icon is small; the area that takes the tap is not. */
+.stats-btn {
+  position: relative;
+}
+.stats-btn::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
 }
 
 .stats-btn--sm {
@@ -82,8 +90,9 @@ const open = ref(false)
 }
 
 .stats-btn:hover {
-  background: color-mix(in srgb, var(--accent) 18%, transparent);
-  border-color: var(--accent);
+  background: none;
+  color: var(--text);
+  box-shadow: none;
 }
 
 .stats-btn:focus-visible {

@@ -386,6 +386,7 @@ export default {
     emptyNoTeams: "Avval jamoa yarating, so'ng uning o'yinchilarini qo'shing.",
     needTeamFirst: "Avval jamoa yarating",
     noMatch: "Filtrlarga mos o'yinchi yo'q.",
+    deleteAll: "Barcha o'yinchilarni o'chirish",
     deleteAllConfirm: "Barcha o'yinchilar o'chirilsinmi?",
     freeAgent: "Erkin futbolchi",
     pick: {

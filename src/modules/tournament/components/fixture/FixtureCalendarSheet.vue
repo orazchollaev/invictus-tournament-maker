@@ -160,8 +160,6 @@ function openSettings() {
   margin: 0;
   font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--text-muted);
 }
 .cal-row {

@@ -6,8 +6,7 @@
  */
 import { computed, ref, watch } from "vue"
 import { useI18n } from "vue-i18n"
-import { CalendarDays } from "@lucide/vue"
-import { AppButton, AppCard, AppField, AppIcon, AppNumberInput } from "@/components/ui"
+import { AppButton, AppCard, AppField, AppNumberInput } from "@/components/ui"
 import type { Tournament } from "@/modules/tournament/types"
 import { useTournamentStore } from "@/modules/tournament/store"
 import { DEFAULT_MATCHDAY_GAP } from "@/engine"
@@ -60,12 +59,7 @@ function clear() {
 </script>
 
 <template>
-  <AppCard padding="md">
-    <template #title>
-      <AppIcon :icon="CalendarDays" size="md" />
-      {{ t("calendar.title") }}
-    </template>
-
+  <AppCard padding="md" :title="t('calendar.title')">
     <p class="cal-hint">{{ t("calendar.settingsHint") }}</p>
 
     <div class="form-stack">

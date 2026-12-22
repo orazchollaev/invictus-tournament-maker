@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { useSettingsStore } from "../store"
 import { useI18n } from "vue-i18n"
-import { Languages } from "@lucide/vue"
 import { LOCALES } from "@/i18n"
-import { AppCard, AppField, AppIcon, AppSelect } from "@/components/ui"
+import { AppCard, AppField, AppSelect } from "@/components/ui"
 import { FlagCircle } from "@/modules/teams/components"
 import { logEvent } from "@/composables/useAnalytics"
 import type { Locale } from "@/i18n"
@@ -25,11 +24,6 @@ function selectLocale(value: string) {
 
 <template>
   <AppCard padding="md">
-    <template #title>
-      <AppIcon :icon="Languages" size="md" />
-      {{ t("settings.language.label") }}
-    </template>
-
     <AppField layout="split" :label="t('settings.language.label')">
       <AppSelect
         :model-value="settings.locale"

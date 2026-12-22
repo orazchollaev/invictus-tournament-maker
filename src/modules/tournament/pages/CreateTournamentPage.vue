@@ -7,14 +7,12 @@ import { TeamSelectorButton, TeamSelectorFullscreenModal } from "../components/s
 import { DrawCeremony } from "../components/draw-ceremony"
 import {
   House,
-  Info,
   LayoutGrid,
   LayoutTemplate,
   List,
   Scale,
   Shuffle,
   Trophy,
-  Users,
   Workflow,
 } from "@lucide/vue"
 import { randomTournamentName } from "@/composables/useRandomNames"
@@ -49,7 +47,6 @@ import { SettingsTeamAdjustments } from "../components/settings"
 import {
   AppButton,
   AppCard,
-  AppChip,
   AppCollapsible,
   AppConfigButton,
   AppField,
@@ -320,12 +317,7 @@ function onCeremonyComplete(orderedIds: string[]) {
     </AppCard>
 
     <div v-else class="stack">
-      <AppCard padding="md">
-        <template #title>
-          <AppIcon :icon="Info" size="md" />
-          {{ t("tournament.create.name") }}
-        </template>
-
+      <AppCard padding="md" :title="t('tournament.create.name')">
         <AppField layout="stack">
           <div class="name-row">
             <input
@@ -350,10 +342,6 @@ function onCeremonyComplete(orderedIds: string[]) {
       </AppCard>
 
       <AppCard padding="md">
-        <template #title>
-          <AppIcon :icon="Users" size="md" />
-          {{ t("tournament.create.teams") }}
-        </template>
         <TeamSelectorButton
           :teams="allTeams"
           :selected="selected"
@@ -564,31 +552,28 @@ function onCeremonyComplete(orderedIds: string[]) {
       <!-- Team Adjustments (collapsible, advanced) -->
       <template v-if="selected.length >= 2">
         <AppCollapsible :title="$t('tournament.settingsPage.teamAdjustments.title')">
-          <SettingsTeamAdjustments
-            v-model:team-point-adjustments="teamPointAdjustments"
-            v-model:team-power-adjustments="teamPowerAdjustments"
-            :teams="selectedTeams"
-            :has-any-results="false"
-            :show-points="format !== 'bracket'"
-          />
+          <AppCard padding="md">
+            <SettingsTeamAdjustments
+              v-model:team-point-adjustments="teamPointAdjustments"
+              v-model:team-power-adjustments="teamPowerAdjustments"
+              :teams="selectedTeams"
+              :has-any-results="false"
+              :show-points="format !== 'bracket'"
+            />
+          </AppCard>
         </AppCollapsible>
       </template>
 
-      <!-- Same floating action bar as the settings page, always shown here. -->
+      <!-- Leaving is the header's back button; this bar only creates. -->
       <div class="action-bar">
-        <AppButton @click="router.push('/tournaments')">
-          {{ t("common.cancel") }}
-        </AppButton>
         <AppButton
           variant="filled"
+          size="md"
           class="action-bar-create"
           :disabled="!canCreate"
           @click="handleCreate"
         >
           {{ t("tournament.create.createBtn") }}
-          <AppChip v-if="selected.length >= 2" variant="solid">
-            {{ t("common.teams", { n: selected.length }) }}
-          </AppChip>
         </AppButton>
       </div>
     </div>
@@ -638,20 +623,17 @@ function onCeremonyComplete(orderedIds: string[]) {
   font-weight: 600;
 }
 
-/* Floats over the bottom of the page, like the settings page's save bar. */
+/* Stays at the bottom of the screen while the form scrolls under it. */
 .action-bar {
   position: sticky;
-  bottom: calc(var(--sp-3) + var(--safe-bottom));
+  bottom: 0;
   z-index: var(--z-sticky);
   display: flex;
   justify-content: flex-end;
   gap: var(--sp-2);
   margin-top: var(--sp-1);
-  padding: var(--sp-2);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--elev-3);
+  padding: var(--sp-2) 0 calc(var(--sp-2) + var(--safe-bottom));
+  background: var(--bg);
 }
 .action-bar-create {
   flex: 1;

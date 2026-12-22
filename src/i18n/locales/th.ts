@@ -381,6 +381,7 @@ export default {
     emptyNoTeams: "สร้างทีมก่อน แล้วจึงเพิ่มนักเตะ",
     needTeamFirst: "สร้างทีมก่อน",
     noMatch: "ไม่พบนักเตะที่ตรงกับตัวกรอง",
+    deleteAll: "ลบนักเตะทั้งหมด",
     deleteAllConfirm: "ลบนักเตะทั้งหมดหรือไม่?",
     freeAgent: "ผู้เล่นอิสระ",
     pick: {

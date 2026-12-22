@@ -107,12 +107,7 @@ function setLeague(withPlayoff: boolean) {
 </script>
 
 <template>
-  <AppCard padding="md">
-    <template #title>
-      <AppIcon :icon="Trophy" size="md" />
-      {{ $t("tournament.create.format") }}
-    </template>
-
+  <AppCard padding="md" :title="$t('tournament.create.format')">
     <div class="ctp-format-row" role="radiogroup" :aria-label="$t('tournament.create.format')">
       <button
         v-for="opt in options"

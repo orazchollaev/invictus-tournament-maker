@@ -90,8 +90,6 @@ const leader = computed(() => (props.a === props.b ? null : props.a > props.b ? 
   text-align: center;
   font-size: var(--fs-xs);
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

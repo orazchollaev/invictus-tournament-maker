@@ -121,8 +121,6 @@ function isDimmed(ri: number, mi: number): boolean {
 .de-section-title {
   font-size: 11px;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--text-muted);
   padding: 0 8px 6px;
   border-bottom: 1px solid var(--border-light);
@@ -151,8 +149,6 @@ function isDimmed(ri: number, mi: number): boolean {
 .de-round-title {
   font-size: 10px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--text-muted);
   padding: 4px 8px 8px;
   text-align: center;

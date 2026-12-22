@@ -17,7 +17,7 @@ defineProps<{
 </template>
 
 <style scoped>
-/* The grouped-list header: small, muted, uppercase, on the card's own fill. */
+/* The grouped-list header: small and sentence case, on the card's own fill. */
 .section-header {
   display: flex;
   align-items: center;
@@ -35,10 +35,8 @@ defineProps<{
   min-width: 0;
   margin: 0;
   font-family: var(--font-ui);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: var(--fs-sm);
+  font-weight: 600;
   color: var(--text-muted);
 }
 

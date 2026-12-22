@@ -13,6 +13,8 @@ withDefaults(
     options: { value: string; label: string; icon?: Component; disabled?: boolean }[]
     modelValue: string
     size?: "xs" | "sm"
+    /** Segments share the full width; for two to four short labels. */
+    block?: boolean
   }>(),
   { size: "xs" }
 )
@@ -26,6 +28,7 @@ defineEmits<{ "update:modelValue": [value: string] }>()
     :options="options"
     :model-value="modelValue"
     :size="size"
+    :block="block"
     @update:model-value="(v) => $emit('update:modelValue', v)"
   />
 </template>

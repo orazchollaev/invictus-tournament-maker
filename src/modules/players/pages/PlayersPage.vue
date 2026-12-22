@@ -13,17 +13,19 @@ import { FREE_AGENT, type Player } from "../types"
 import { NO_TEAM_OPTION } from "../constants"
 import {
   AppButton,
-  AppButtonGroup,
   AppChip,
   AppEmptyState,
   AppIcon,
   AppListItem,
+  AppMenu,
   AppPagination,
   AppSearchInput,
   type AppMenuItem,
 } from "@/components/ui"
-import { Grid3x3, List, Pencil, Plus, Sparkles, Trash2, UserRound } from "@lucide/vue"
+import { Pencil, Plus, Sparkles, Trash2, UserRound } from "@lucide/vue"
 import { useI18n } from "vue-i18n"
+// By file: the market barrel pulls in every bundled sample dataset.
+import MarketLink from "@/modules/market/components/MarketLink.vue"
 import { showConfirm } from "@/composables/useDialog"
 
 const { t } = useI18n()
@@ -64,11 +66,6 @@ watch(query, (value) => {
 
 const isGrid = computed(() => settings.playersListView === "grid")
 
-const viewOptions = computed(() => [
-  { value: "list", label: t("tournaments.viewList"), icon: List },
-  { value: "grid", label: t("tournaments.viewGrid"), icon: Grid3x3 },
-])
-
 const teamsById = computed(() => new Map(teamsStore.teams.map((tm) => [tm.id, tm])))
 
 function teamOf(player: Player) {
@@ -108,6 +105,23 @@ const pagedPlayers = computed(() => {
   return filtered.value.slice(start, start + PAGE_SIZE)
 })
 
+type PageMenuKey = "generate" | "deleteAll"
+
+const pageMenuItems = computed<AppMenuItem<PageMenuKey>[]>(() => [
+  {
+    key: "generate",
+    label: t("players.generate.buttonLabel"),
+    icon: Sparkles,
+    disabled: !teamsStore.teams.length,
+  },
+  { key: "deleteAll", label: t("players.deleteAll"), icon: Trash2, danger: true },
+])
+
+function onPageMenu(key: PageMenuKey) {
+  if (key === "generate") showGenerateModal.value = true
+  else void handleDeleteAll()
+}
+
 async function handleDeleteAll() {
   if (
     !(await showConfirm(t("players.deleteAllConfirm"), {
@@ -128,15 +142,13 @@ async function handleDeleteAll() {
         <span class="count">{{ store.players.length }}</span>
       </h2>
       <div class="page-top-actions">
-        <AppButton
-          variant="text"
-          :disabled="!teamsStore.teams.length"
-          :title="!teamsStore.teams.length ? t('players.needTeamFirst') : ''"
-          @click="showGenerateModal = true"
-        >
-          <AppIcon :icon="Sparkles" size="xs" />
-          {{ t("players.generate.buttonLabel") }}
-        </AppButton>
+        <MarketLink />
+        <AppMenu
+          v-if="store.players.length"
+          :items="pageMenuItems"
+          :label="t('tournament.header.more')"
+          @select="onPageMenu"
+        />
         <AppButton variant="filled" @click="showAddModal = true">
           <AppIcon :icon="Plus" size="xs" />
           {{ t("players.addBtn") }}
@@ -146,11 +158,11 @@ async function handleDeleteAll() {
 
     <div v-if="store.players.length" class="search-row">
       <AppSearchInput v-model="query" :placeholder="t('players.searchPlaceholder')" />
-      <AppButtonGroup v-model="settings.playersListView" :options="viewOptions" size="md" />
       <PlayersFilterMenu
         v-model:team-filter="teamFilter"
         v-model:sort-key="settings.playersSortKey"
         v-model:sort-asc="settings.playersSortAsc"
+        v-model:view="settings.playersListView"
         :teams="teamsStore.teams"
       />
     </div>
@@ -209,8 +221,9 @@ async function handleDeleteAll() {
       :description="t('players.empty', { action: t('players.addBtn') })"
     >
       <template #action>
-        <AppButton variant="filled" @click="showAddModal = true">
-          {{ t("players.addBtn") }}
+        <AppButton @click="showGenerateModal = true">
+          <AppIcon :icon="Sparkles" size="xs" />
+          {{ t("players.generate.buttonLabel") }}
         </AppButton>
       </template>
     </AppEmptyState>
@@ -222,28 +235,10 @@ async function handleDeleteAll() {
       :team-id="teamFilter !== 'all' && teamFilter !== NO_TEAM_OPTION ? teamFilter : undefined"
       @close="showGenerateModal = false"
     />
-
-    <button
-      v-if="store.players.length"
-      type="button"
-      class="delete-all-fab"
-      :title="t('players.deleteAllConfirm')"
-      :aria-label="t('players.deleteAllConfirm')"
-      @click="handleDeleteAll"
-    >
-      <AppIcon :icon="Trash2" size="lg" />
-    </button>
   </div>
 </template>
 
 <style scoped>
-.page-top-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  flex-shrink: 0;
-}
-
 .search-row {
   width: 100%;
   display: flex;
@@ -282,37 +277,5 @@ async function handleDeleteAll() {
   font-variant-numeric: tabular-nums;
   color: var(--text);
   text-align: end;
-}
-
-.delete-all-fab {
-  position: fixed;
-  inset-inline-end: calc(var(--safe-right) + var(--sp-4));
-  bottom: calc(var(--safe-bottom) + var(--sp-4));
-  width: 42px;
-  height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  border-radius: 50%;
-  background: var(--danger);
-  color: #fff;
-  box-shadow: var(--shadow-md);
-  cursor: pointer;
-  z-index: var(--z-bottom-bar);
-  transition:
-    transform var(--dur-1) var(--ease),
-    box-shadow var(--dur-1) var(--ease);
-}
-
-.delete-all-fab:hover {
-  transform: scale(1.05);
-  box-shadow: var(--elev-3);
-}
-
-@media (max-width: 600px) {
-  .delete-all-fab {
-    bottom: calc(var(--safe-bottom) + var(--mobile-nav-height) + var(--sp-5));
-  }
 }
 </style>

@@ -107,14 +107,20 @@ const { t } = useI18n()
   margin-top: var(--sp-1);
   font-size: var(--fs-xs);
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 @media (max-width: 600px) {
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
   .stat-cell {
-    flex: 1 1 33%;
-    border-bottom: 1px solid var(--border-light);
+    min-width: 0;
+    padding: var(--sp-3) var(--sp-1);
+    border: none;
+  }
+  .stat-label {
+    text-align: center;
   }
 }
 </style>

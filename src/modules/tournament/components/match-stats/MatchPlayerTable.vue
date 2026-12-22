@@ -123,8 +123,6 @@ function open(playerId: string | null, known: boolean) {
   font-family: var(--font-ui);
   font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   color: var(--text-muted);
 }
 .side-head::before {

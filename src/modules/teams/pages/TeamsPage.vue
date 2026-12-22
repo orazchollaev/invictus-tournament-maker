@@ -12,10 +12,10 @@ import {
 import type { Team } from "../types"
 import {
   AppButton,
-  AppButtonGroup,
   AppEmptyState,
   AppIcon,
   AppListItem,
+  AppMenu,
   AppPagination,
   AppSearchInput,
   AppStarRating,
@@ -24,8 +24,6 @@ import {
 import {
   ClipboardList,
   Handshake,
-  Grid3x3,
-  List,
   Pencil,
   Plus,
   Store,
@@ -35,6 +33,8 @@ import {
   Users,
 } from "@lucide/vue"
 import { useI18n } from "vue-i18n"
+// By file: the market barrel pulls in every bundled sample dataset.
+import MarketLink from "@/modules/market/components/MarketLink.vue"
 
 const { t } = useI18n()
 const store = useTeamsStore()
@@ -63,15 +63,30 @@ function onMenu(team: Team, key: MenuKey) {
   else store.remove(team.id)
 }
 
+type PageMenuKey = "ranking" | "compare" | "coaches"
+
+const pageMenuItems = computed(() => {
+  const items: AppMenuItem<PageMenuKey>[] = []
+  if (store.teams.length > 1) {
+    items.push(
+      { key: "ranking", label: t("ranking.title"), icon: TrendingUp },
+      { key: "compare", label: t("teams.compare.entry"), icon: Swords }
+    )
+  }
+  items.push({ key: "coaches", label: t("coach.generate.buttonLabel"), icon: ClipboardList })
+  return items
+})
+
+function onPageMenu(key: PageMenuKey) {
+  if (key === "ranking") router.push("/teams/ranking")
+  else if (key === "compare") router.push("/teams/compare")
+  else showCoachesModal.value = true
+}
+
 /** Power (1-99) as a five-star rating, in half stars. Cosmetic only. */
 const stars = (team: Team) => Math.round((team.power / 99) * 10) / 2
 
 const isGrid = computed(() => settings.teamsListView === "grid")
-
-const viewOptions = computed(() => [
-  { value: "list", label: t("tournaments.viewList"), icon: List },
-  { value: "grid", label: t("tournaments.viewGrid"), icon: Grid3x3 },
-])
 
 const categoryKey = ref("all")
 const categoryValue = ref("all")
@@ -135,30 +150,13 @@ const pagedTeams = computed(() => {
         <span class="count">{{ store.teams.length }}</span>
       </h2>
       <div class="page-top-actions">
-        <AppButton
-          v-if="store.teams.length > 1"
-          :title="t('ranking.title')"
-          @click="router.push('/teams/ranking')"
-        >
-          <AppIcon :icon="TrendingUp" size="xs" />
-          {{ t("ranking.entry") }}
-        </AppButton>
-        <AppButton
-          v-if="store.teams.length > 1"
-          icon-only
-          :title="t('teams.compare.entry')"
-          @click="router.push('/teams/compare')"
-        >
-          <AppIcon :icon="Swords" size="xs" />
-        </AppButton>
-        <AppButton
+        <MarketLink />
+        <AppMenu
           v-if="store.teams.length"
-          icon-only
-          :title="t('coach.generate.buttonLabel')"
-          @click="showCoachesModal = true"
-        >
-          <AppIcon :icon="ClipboardList" size="xs" />
-        </AppButton>
+          :items="pageMenuItems"
+          :label="t('tournament.header.more')"
+          @select="onPageMenu"
+        />
         <AppButton variant="filled" @click="showAddModal = true">
           <AppIcon :icon="Plus" size="xs" />
           {{ t("teams.addBtn") }}
@@ -168,11 +166,10 @@ const pagedTeams = computed(() => {
 
     <div v-if="store.teams.length" class="search-row">
       <AppSearchInput v-model="query" :placeholder="t('teams.searchPlaceholder')" />
-      <AppButtonGroup v-model="settings.teamsListView" :options="viewOptions" size="md" />
-
       <TeamsFilterMenu
         v-model:sort-key="settings.teamsSortKey"
         v-model:sort-asc="settings.teamsSortAsc"
+        v-model:view="settings.teamsListView"
         v-model:category-key="categoryKey"
         v-model:category-value="categoryValue"
       />
@@ -232,12 +229,6 @@ const pagedTeams = computed(() => {
 </template>
 
 <style scoped>
-.page-top-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-}
-
 .search-row {
   width: 100%;
   display: flex;

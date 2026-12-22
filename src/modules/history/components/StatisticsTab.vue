@@ -237,8 +237,6 @@ const { t } = useI18n()
 .badge-title {
   font-size: var(--fs-xs);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--text-muted);
   font-family: var(--font-ui);
 }

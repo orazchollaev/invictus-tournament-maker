@@ -12,7 +12,7 @@
  * tells the truth -- that is what PlayersFilterMenu does with its team
  * picker.
  */
-import { computed, ref } from "vue"
+import { computed, ref, type Component } from "vue"
 import { useI18n } from "vue-i18n"
 import AppButton from "./AppButton.vue"
 import AppIcon from "./AppIcon.vue"
@@ -43,10 +43,13 @@ const props = defineProps<{
    * server-side "newest" / "most downloaded"): the asc/desc section is hidden.
    */
   directional?: boolean
+  /** List/grid choice, at the foot of the panel. Pass it together with `v-model:view`. */
+  viewOptions?: { value: string; label: string; icon: Component }[]
 }>()
 
 const sortKey = defineModel<T>("sortKey", { required: true })
 const sortAsc = defineModel<boolean>("sortAsc", { required: true })
+const view = defineModel<string>("view")
 
 const { t } = useI18n()
 
@@ -141,6 +144,24 @@ function onDirSelect(dir: unknown) {
             </RadioGroupItem>
           </RadioGroupRoot>
         </template>
+
+        <template v-if="viewOptions">
+          <div class="sort-filter-sep" />
+          <RadioGroupRoot v-model="view" class="sort-filter-group">
+            <RadioGroupItem
+              v-for="opt in viewOptions"
+              :key="opt.value"
+              class="sort-filter-item"
+              :value="opt.value"
+            >
+              <AppIcon :icon="opt.icon" size="xs" class="sort-filter-item-icon" />
+              {{ opt.label }}
+              <RadioGroupIndicator class="sort-filter-item-check">
+                <AppIcon :icon="Check" size="xs" />
+              </RadioGroupIndicator>
+            </RadioGroupItem>
+          </RadioGroupRoot>
+        </template>
       </PopoverContent>
     </PopoverPortal>
   </PopoverRoot>
@@ -181,8 +202,6 @@ function onDirSelect(dir: unknown) {
   padding: 0 var(--sp-1);
   font-size: var(--fs-xs);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
   color: var(--text-muted);
 }
 

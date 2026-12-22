@@ -2,8 +2,7 @@
 import { computed } from "vue"
 import { useSettingsStore } from "../store"
 import { useI18n } from "vue-i18n"
-import { Sparkles } from "@lucide/vue"
-import { AppCard, AppField, AppIcon, AppButtonGroup } from "@/components/ui"
+import { AppCard, AppField, AppButtonGroup } from "@/components/ui"
 
 const { t } = useI18n()
 const settings = useSettingsStore()
@@ -15,12 +14,7 @@ const bracketQualityOptions = computed(() => [
 </script>
 
 <template>
-  <AppCard padding="md">
-    <template #title>
-      <AppIcon :icon="Sparkles" size="md" />
-      {{ t("settings.graphics.title") }}
-    </template>
-
+  <AppCard padding="md" :title="t('settings.graphics.title')">
     <AppField layout="split" :label="t('settings.graphics.bracketQuality.label')">
       <AppButtonGroup v-model="settings.bracketQuality" :options="bracketQualityOptions" />
     </AppField>

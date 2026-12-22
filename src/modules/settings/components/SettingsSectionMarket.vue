@@ -2,8 +2,7 @@
 import { onMounted, ref } from "vue"
 import { useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
-import { Store } from "@lucide/vue"
-import { AppButton, AppCard, AppField, AppIcon } from "@/components/ui"
+import { AppButton, AppCard, AppField } from "@/components/ui"
 import { useMarketStore } from "@/modules/market/store"
 import { useMarketActions } from "@/modules/market/composables/useMarketActions"
 
@@ -30,12 +29,7 @@ onMounted(() => market.init())
 </script>
 
 <template>
-  <AppCard padding="md">
-    <template #title>
-      <AppIcon :icon="Store" size="md" />
-      {{ t("market.title") }}
-    </template>
-
+  <AppCard padding="md" :title="t('market.title')">
     <AppField layout="split" :label="t('market.settingsOpenLabel')">
       <AppButton variant="filled" @click="router.push('/market')">{{ t("market.open") }}</AppButton>
     </AppField>

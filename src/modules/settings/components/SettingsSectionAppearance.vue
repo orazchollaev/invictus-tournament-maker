@@ -3,8 +3,7 @@ import { computed } from "vue"
 import { useSettingsStore } from "../store"
 import type { Theme } from "../store"
 import { useI18n } from "vue-i18n"
-import { Palette } from "@lucide/vue"
-import { AppCard, AppField, AppIcon, AppButtonGroup } from "@/components/ui"
+import { AppCard, AppField, AppButtonGroup } from "@/components/ui"
 
 const { t } = useI18n()
 const settings = useSettingsStore()
@@ -42,12 +41,7 @@ function selectColor(c: string) {
 </script>
 
 <template>
-  <AppCard padding="md">
-    <template #title>
-      <AppIcon :icon="Palette" size="md" />
-      {{ t("settings.appearance.title") }}
-    </template>
-
+  <AppCard padding="md" :title="t('settings.appearance.title')">
     <AppField layout="split" :label="t('settings.appearance.theme.label')">
       <AppButtonGroup v-model="settings.theme" :options="themes" />
     </AppField>

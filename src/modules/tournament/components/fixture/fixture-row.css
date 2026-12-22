@@ -7,7 +7,7 @@
   align-items: center;
   gap: var(--sp-2);
   min-width: 0;
-  color: var(--text-muted);
+  color: var(--text);
 }
 .fx-team--home {
   justify-content: flex-end;
@@ -18,7 +18,7 @@
 }
 /* The beaten side steps back rather than disappearing. */
 .fx-team.dim {
-  opacity: 0.5;
+  color: var(--text-muted);
 }
 
 .fx-score-btn {
@@ -28,7 +28,7 @@
   font-variant-numeric: tabular-nums;
   justify-content: center;
   background: var(--bg);
-  border: 1px solid var(--border-light);
+  border: 1px solid transparent;
   border-radius: var(--radius);
   cursor: pointer;
   flex-shrink: 0;
@@ -40,7 +40,6 @@
 }
 .fx-score-btn--played {
   color: var(--text);
-  border-color: var(--border);
 }
 .fx-score-btn:hover:not(:disabled) {
   border-color: var(--accent);

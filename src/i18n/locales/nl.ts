@@ -382,6 +382,7 @@ export default {
     emptyNoTeams: "Maak eerst een team en voeg dan de spelers toe.",
     needTeamFirst: "Maak eerst een team",
     noMatch: "Geen spelers voldoen aan de filters.",
+    deleteAll: "Alle spelers verwijderen",
     deleteAllConfirm: "Alle spelers verwijderen?",
     freeAgent: "Clubloos",
     pick: {

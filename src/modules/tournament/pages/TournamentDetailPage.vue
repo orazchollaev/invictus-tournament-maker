@@ -76,6 +76,9 @@ const PredictionsPanel = defineAsyncComponent(
   () => import("../components/predictions/PredictionsPanel.vue")
 )
 const AwardsSheet = defineAsyncComponent(() => import("../components/awards/AwardsSheet.vue"))
+const FixtureCalendarSheet = defineAsyncComponent(
+  () => import("../components/fixture/FixtureCalendarSheet.vue")
+)
 const TransfersSheet = defineAsyncComponent(
   () => import("../components/transfers/TransfersSheet.vue")
 )
@@ -201,6 +204,7 @@ function onShareImage(kind: ShareImageKind, format: ShareImageFormat) {
  * dropped, so going back or reloading does not open it again.
  */
 const showTransfers = ref(false)
+const showCalendar = ref(false)
 watch(
   () => route.query.transfers,
   (flag) => {
@@ -389,6 +393,7 @@ const showStartPlayoffButton = computed(
           }
         "
         @open-awards="showAwards = true"
+        @open-calendar="showCalendar = true"
         @show-transfers="showTransfers = true"
         @back="router.push('/tournaments')"
         @open-new-season="openNewSeason"
@@ -595,6 +600,13 @@ const showStartPlayoffButton = computed(
       shareable
       @share="onShareAwards"
       @close="showAwards = false"
+    />
+
+    <FixtureCalendarSheet
+      v-if="showCalendar && tournament"
+      :tournament="tournament"
+      :teams="allTeams"
+      @close="showCalendar = false"
     />
 
     <TransfersSheet

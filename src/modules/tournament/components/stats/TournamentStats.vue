@@ -6,7 +6,6 @@
  */
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { ChartColumn, Users } from "@lucide/vue"
 import { AppSubTabBar } from "@/components/ui"
 import type { Tournament } from "@/modules/tournament/types"
 import type { Team } from "@/modules/teams/types"
@@ -24,14 +23,15 @@ type StatsView = "teams" | "players"
 const view = ref<StatsView>("teams")
 
 const options = computed(() => [
-  { value: "teams", label: t("stats.teamStats"), icon: ChartColumn },
-  { value: "players", label: t("stats.playerStats"), icon: Users },
+  { value: "teams", label: t("stats.teamStats") },
+  { value: "players", label: t("stats.playerStats") },
 ])
 </script>
 
 <template>
   <div class="stats-tab">
     <AppSubTabBar
+      block
       :options="options"
       :model-value="view"
       @update:model-value="(v) => (view = v as StatsView)"

@@ -2,8 +2,7 @@
 import { computed } from "vue"
 import { useSettingsStore } from "../store"
 import { useI18n } from "vue-i18n"
-import { Dices } from "@lucide/vue"
-import { AppCard, AppChip, AppField, AppIcon, AppNumberInput, AppToggle } from "@/components/ui"
+import { AppCard, AppChip, AppField, AppNumberInput, AppToggle } from "@/components/ui"
 
 const { t } = useI18n()
 const settings = useSettingsStore()
@@ -28,12 +27,7 @@ const surpriseFactorLabel = computed(() => {
 </script>
 
 <template>
-  <AppCard padding="md">
-    <template #title>
-      <AppIcon :icon="Dices" size="md" />
-      {{ t("settings.simulation.title") }}
-    </template>
-
+  <AppCard padding="md" :title="t('settings.simulation.title')">
     <AppField layout="split" :label="t('settings.simulation.homeAdvantage.label')">
       <AppChip variant="accent" square>{{ homeAdvantageLabel }}</AppChip>
       <AppNumberInput v-model="settings.homeAdvantage" :min="0" :max="20" editable />

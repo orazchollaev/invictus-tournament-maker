@@ -91,7 +91,6 @@ function isActive(item: (typeof items)[number]) {
     inset: 0;
     border-radius: 50%;
     background: var(--accent);
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 35%, transparent);
     opacity: 0;
     transform: scale(0.5);
     transition:

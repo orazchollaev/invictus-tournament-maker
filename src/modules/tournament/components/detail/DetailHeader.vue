@@ -16,6 +16,7 @@ import {
   ArrowRight,
   Award,
   BarChart2,
+  CalendarDays,
   ImageDown,
   RefreshCw,
   Save,
@@ -84,6 +85,7 @@ const emit = defineEmits<{
   shareImage: []
   openAwards: []
   showTransfers: []
+  openCalendar: []
   save: []
   switchSeason: [id: string]
 }>()
@@ -123,6 +125,7 @@ type MenuKey =
   | "predict"
   | "transfers"
   | "awards"
+  | "calendar"
   | "shareImage"
   | "manager"
   | "settings"
@@ -147,6 +150,7 @@ const menuItems = computed(() => {
       icon: BarChart2,
     })
   }
+  items.push({ key: "calendar", label: t("calendar.title"), icon: CalendarDays })
   if (props.hasTransfers) {
     items.push({ key: "transfers", label: t("tournament.transfers.title"), icon: ArrowLeftRight })
   }
@@ -171,6 +175,7 @@ function onMenu(key: MenuKey) {
   else if (key === "undo") emit("undo")
   else if (key === "predict") emit("predict")
   else if (key === "transfers") emit("showTransfers")
+  else if (key === "calendar") emit("openCalendar")
   else if (key === "shareImage") emit("shareImage")
   else if (key === "awards") emit("openAwards")
   else if (key === "manager") emit("openManagerPicker")
@@ -200,16 +205,6 @@ function onMenu(key: MenuKey) {
         @click="emit('save')"
       >
         <AppIcon :icon="Save" size="md" />
-      </AppButton>
-      <AppButton
-        v-if="isFinished"
-        icon-only
-        variant="tonal"
-        :title="t('awards.title')"
-        :aria-label="t('awards.title')"
-        @click="emit('openAwards')"
-      >
-        <AppIcon :icon="Award" size="md" />
       </AppButton>
       <AppButton
         v-if="nextStep"

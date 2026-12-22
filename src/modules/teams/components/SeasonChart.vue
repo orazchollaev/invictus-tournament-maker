@@ -102,8 +102,6 @@ function pct(n: number, s: SeasonStat) {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   font-weight: 600;
 }
 
@@ -191,8 +189,6 @@ function pct(n: number, s: SeasonStat) {
   color: var(--text-muted);
   text-align: end;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .pct-val {

@@ -383,6 +383,7 @@ export default {
     emptyNoTeams: "ابتدا یک تیم بسازید، سپس بازیکنانش را اضافه کنید.",
     needTeamFirst: "ابتدا یک تیم بسازید",
     noMatch: "هیچ بازیکنی با فیلترها مطابقت ندارد.",
+    deleteAll: "حذف همه بازیکنان",
     deleteAllConfirm: "همه بازیکنان حذف شوند؟",
     freeAgent: "بازیکن آزاد",
     pick: {

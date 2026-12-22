@@ -2,7 +2,7 @@
 import { computed, ref } from "vue"
 import { useRoute, useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
-import { ArrowLeft, BarChart3, CalendarDays, Users } from "@lucide/vue"
+import { ArrowLeft } from "@lucide/vue"
 import { useTeamsStore } from "../store"
 import { useTournamentStore } from "@/modules/tournament/store"
 import { useTeamLookup } from "@/composables/useTeamLookup"
@@ -95,15 +95,12 @@ const tabValue = computed({
 
       <AppTabs v-model="tabValue">
         <AppTab value="overview">
-          <AppIcon :icon="BarChart3" />
           {{ t("teams.detail.tabs.overview") }}
         </AppTab>
         <AppTab value="squad">
-          <AppIcon :icon="Users" />
           {{ t("players.squadTitle") }}
         </AppTab>
         <AppTab value="matches">
-          <AppIcon :icon="CalendarDays" />
           {{ t("teams.detail.tabs.matches") }}
         </AppTab>
       </AppTabs>
