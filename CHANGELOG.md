@@ -1,5 +1,30 @@
 # Changelog
 
+## [4.5.0](https://github.com/orazchollaev/invictus-tournament-maker/compare/v4.4.0...v4.5.0) (2026-12-23)
+
+### 🚀 New Features
+
+* **tournament:** add manager career, season summary and saved formats ([4dd0583](https://github.com/orazchollaev/invictus-tournament-maker/commit/4dd05838f14ee414ccb3b32825d93448ada546e2))
+
+### 🐛 Bug Fixes
+
+* **data:** make saving, restoring and backups safer ([e5153af](https://github.com/orazchollaev/invictus-tournament-maker/commit/e5153af1d6e2b414dbc2e97897fb89f4900a59e9))
+* **ui:** improve confetti, screen height, small text and accessibility ([b676764](https://github.com/orazchollaev/invictus-tournament-maker/commit/b6767645fce258991237154d3d2ae8aa09cdf1f7))
+
+### ♻️ Refactoring
+
+* **engine:** group engine files into topic folders ([ff6a8ce](https://github.com/orazchollaev/invictus-tournament-maker/commit/ff6a8ce13c1e1a7f84c0bc49cefa3a90889f0be1))
+* **tournament:** split large files and fix reusing last season's draw ([de1166f](https://github.com/orazchollaev/invictus-tournament-maker/commit/de1166f36f26f8eaba1e67c1972b780f0e982ed8))
+* **ui:** declutter the phone layout and flatten nested cards ([6acc8d6](https://github.com/orazchollaev/invictus-tournament-maker/commit/6acc8d6becc2a3be144f40367beaee50fe1bef83))
+
+### 🔧 Maintenance
+
+* **deps:** update dependencies ([667e370](https://github.com/orazchollaev/invictus-tournament-maker/commit/667e3703f0f5d787558f3770c2d338b02b42d737))
+
+### 📚 Documentation
+
+* update architecture notes and stop tracking build info ([a7020b9](https://github.com/orazchollaev/invictus-tournament-maker/commit/a7020b943b929454a30cce6f9ea0b38a9c5ff0cd))
+
 ## [4.4.0](https://github.com/orazchollaev/invictus-tournament-maker/compare/v4.3.0...v4.4.0) (2026-11-23)
 
 ### 🚀 New Features
