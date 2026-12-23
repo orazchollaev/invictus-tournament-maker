@@ -1,5 +1,27 @@
-import { get, set, del } from "idb-keyval"
+import { createStore, get, set, del, promisifyRequest } from "idb-keyval"
 import type { IStorage } from "pinia-plugin-persistedstate-2"
+
+/**
+ * Deletes and writes a set of keys in one transaction: all of it lands or none
+ * of it does. For replacing the whole library, where a write refused half way
+ * (a full disk, a killed app) must leave the old data standing.
+ */
+export async function commitRecords(
+  remove: readonly string[],
+  put: readonly (readonly [key: string, value: unknown])[]
+): Promise<void> {
+  // The database and store idb-keyval uses for its own get/set.
+  const withStore = createStore("keyval-store", "keyval")
+  await withStore("readwrite", (store) => {
+    for (const key of remove) store.delete(key)
+    for (const [key, value] of put) store.put(value, key)
+    // Settles on the transaction, not on the requests: only that says it landed.
+    return promisifyRequest(store.transaction)
+  })
+  // A copy left over from the localStorage days would come back as soon as the
+  // key is missing from IndexedDB (see getItem).
+  for (const key of [...remove, ...put.map(([k]) => k)]) localStorage.removeItem(key)
+}
 
 export const idbStorage: IStorage = {
   async getItem(key: string) {

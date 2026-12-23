@@ -138,6 +138,18 @@ export default {
         title: "Pas aan in Instellingen",
         desc: "Wijzig de taal, wissel tussen licht en donker thema, pas ranglijstregels en weergaveopties aan, en maak een back-up of exporteer al je gegevens via het tabblad Instellingen.",
       },
+      manager: {
+        desc: "Open vóór de eerste wedstrijd het ⋯-menu en kies een team om te trainen. Jij bepaalt de opstelling, de speelstijl en de basiself en speelt al zijn wedstrijden; de rest wordt gesimuleerd. Je resultaten lopen seizoen na seizoen door.",
+      },
+      predictions: {
+        desc: "Voorspel vóór de eerste wedstrijd de kampioen, de eindstanden en hoe ver elk team komt. Punten volgen met de uitslagen, en met een code vergelijk je jezelf met vrienden.",
+      },
+      calendar: {
+        desc: "Kies in de toernooi-instellingen een startdatum en de dagen tussen speelrondes. Elke wedstrijd krijgt een datum, en een stadion als je die toevoegt.",
+      },
+      links: {
+        desc: "Koppel in de toernooi-instellingen een andere competitie: de beste teams daarvan doen hier mee zodra het volgende seizoen begint, zoals de top vier van een competitie in de beker.",
+      },
     },
     outro:
       "Dat is alles — je kunt later bijna alles aanpassen op de Instellingen-pagina van een toernooi.",
@@ -195,6 +207,7 @@ export default {
     offline: "Offline",
     retry: "Opnieuw",
     errorBoundaryMsg: "Er ging iets mis. Probeer het opnieuw.",
+    fileFailed: "Het bestand kon niet worden opgeslagen.",
   },
   tournaments: {
     title: "Toernooien",
@@ -807,6 +820,12 @@ export default {
       importConfirmMsg:
         "Deze back-up terugzetten vervangt al je huidige teams, spelers en toernooien. Doorgaan?",
       importConfirmLabel: "Terugzetten",
+      exportFailed: "De back-up kon niet worden gemaakt. Er is niets opgeslagen.",
+      storageFailed:
+        "Je apparaat weigerde de wijziging op te slaan. Maak ruimte vrij en probeer het opnieuw; je huidige gegevens zijn ongewijzigd.",
+      newerFile:
+        "Deze back-up is gemaakt met een nieuwere versie van de app. Werk de app bij en zet hem daarna terug.",
+      importSettingsNote: "Ook je app-instellingen worden vervangen.",
     },
     resetSettings: {
       title: "Instellingen resetten",
@@ -1460,6 +1479,8 @@ export default {
         hint: "Bij een tweeluik met gelijke totaalstand gaat het team met meer uitdoelpunten door, vóór verlenging en strafschoppen. Wijzigingen gelden alleen voor duels die nog niet beslist zijn.",
       },
     },
+    unreadable:
+      "Toernooien die niet geopend konden worden: {count}. De gegevens staan nog op dit apparaat.",
   },
   teamSelector: {
     searchPlaceholder: "Teams zoeken…",
@@ -1608,6 +1629,11 @@ export default {
         tired: "Vermoeid",
         exhausted: "Uitgeput",
       },
+    },
+    career: {
+      title: "Jouw seizoenen",
+      seasonSummary: "Seizoensoverzicht",
+      totals: "Seizoenen: {seasons} · {won} gewonnen, {drawn} gelijk, {lost} verloren",
     },
   },
   music: {
@@ -1909,6 +1935,15 @@ export default {
         name: "Champions League (klassiek)",
         desc: "8 groepen van 4 thuis en uit, knock-out over twee duels",
       },
+    },
+    builtIn: "Bekende formats",
+    saved: {
+      title: "Mijn formats",
+      nameLabel: "Huidig format opslaan",
+      placeholder: "Naam van het format",
+      done: "Opgeslagen",
+      replaceConfirm: "“{name}” vervangen door het huidige format?",
+      deleteConfirm: "“{name}” verwijderen?",
     },
   },
   links: {

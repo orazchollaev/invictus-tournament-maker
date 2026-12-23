@@ -142,6 +142,18 @@ export default {
         title: "In den Einstellungen anpassen",
         desc: "Ändere die Sprache, wechsle zwischen hellem und dunklem Design, passe Tabellenregeln und Anzeigeoptionen an und sichere oder exportiere alle deine Daten im Tab „Einstellungen“.",
       },
+      manager: {
+        desc: "Öffne vor dem ersten Spiel das ⋯-Menü und wähle ein Team, das du trainierst. Du bestimmst Formation, Stil und Startelf und spielst alle seine Spiele; der Rest wird simuliert. Deine Bilanz läuft Saison für Saison weiter.",
+      },
+      predictions: {
+        desc: "Tippe vor dem ersten Spiel den Meister, die Abschlusstabellen und wer wie weit kommt. Punkte gibt es mit den Ergebnissen, und per Code vergleichst du dich mit Freunden.",
+      },
+      calendar: {
+        desc: "Lege in den Turniereinstellungen ein Startdatum und die Tage zwischen den Spieltagen fest. Jedes Spiel bekommt ein Datum und auf Wunsch ein Stadion.",
+      },
+      links: {
+        desc: "Verknüpfe in den Turniereinstellungen einen anderen Wettbewerb: Seine besten Teams nehmen ab der nächsten Saison hier teil, etwa die ersten vier einer Liga am Pokal.",
+      },
     },
     outro: "Das war’s — fast alles kannst du später in den Turniereinstellungen ändern.",
   },
@@ -198,6 +210,7 @@ export default {
     offline: "Offline",
     retry: "Erneut versuchen",
     errorBoundaryMsg: "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+    fileFailed: "Die Datei konnte nicht gespeichert werden.",
   },
   tournaments: {
     title: "Turniere",
@@ -812,6 +825,12 @@ export default {
       importConfirmMsg:
         "Das Wiederherstellen dieser Sicherung ersetzt alle aktuellen Teams, Spieler und Turniere. Fortfahren?",
       importConfirmLabel: "Wiederherstellen",
+      exportFailed: "Die Sicherung konnte nicht erstellt werden. Es wurde nichts gespeichert.",
+      storageFailed:
+        "Dein Gerät hat das Speichern verweigert. Gib Speicherplatz frei und versuche es erneut; deine aktuellen Daten sind unverändert.",
+      newerFile:
+        "Diese Sicherung stammt aus einer neueren Version der App. Aktualisiere die App und stelle sie dann wieder her.",
+      importSettingsNote: "Auch deine App-Einstellungen werden ersetzt.",
     },
     resetSettings: {
       title: "Einstellungen zurücksetzen",
@@ -1462,6 +1481,8 @@ export default {
         hint: "Bei Hin- und Rückspiel mit Gleichstand im Gesamtergebnis kommt das Team mit mehr Auswärtstoren weiter – vor Verlängerung und Elfmeterschießen. Änderungen gelten nur für noch offene Duelle.",
       },
     },
+    unreadable:
+      "Turniere, die nicht geöffnet werden konnten: {count}. Ihre Daten liegen noch auf diesem Gerät.",
   },
   teamSelector: {
     searchPlaceholder: "Teams durchsuchen…",
@@ -1610,6 +1631,11 @@ export default {
         tired: "Müde",
         exhausted: "Erschöpft",
       },
+    },
+    career: {
+      title: "Deine Saisons",
+      seasonSummary: "Saisonrückblick",
+      totals: "Saisons: {seasons} · {won} Siege, {drawn} Unentschieden, {lost} Niederlagen",
     },
   },
   music: {
@@ -1911,6 +1937,15 @@ export default {
         name: "Champions League (klassisch)",
         desc: "8 Gruppen à 4 mit Hin- und Rückspiel, K.-o.-Runde mit Hin- und Rückspiel",
       },
+    },
+    builtIn: "Bekannte Formate",
+    saved: {
+      title: "Meine Formate",
+      nameLabel: "Aktuelles Format speichern",
+      placeholder: "Name des Formats",
+      done: "Gespeichert",
+      replaceConfirm: "„{name}“ durch das aktuelle Format ersetzen?",
+      deleteConfirm: "„{name}“ löschen?",
     },
   },
   links: {

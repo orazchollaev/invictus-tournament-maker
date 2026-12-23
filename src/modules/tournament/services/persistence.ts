@@ -1,9 +1,11 @@
 import { toRaw } from "vue"
 import { get, set, del, keys } from "idb-keyval"
-import { idbStorage } from "@/lib/idbStorage"
+import { commitRecords, idbStorage } from "@/lib/idbStorage"
+import { recordError } from "@/lib/crashlytics"
 import { gzipCompress, gzipDecompress, isGzip } from "@/lib/gzip"
 import type { Tournament } from "../types"
-import { parseStoredTournament, repackedResultCount } from "./tournamentSchema"
+import { parseStoredTournament } from "./tournamentSchema"
+import { repackedResultCount } from "./schema/fixtures"
 
 const ITEM_PREFIX = "tournament:item:"
 const INDEX_KEY = "tournament:index"
@@ -36,6 +38,23 @@ const scheduled = new Map<string, PendingSave>()
 /** Per tournament, the number of the latest write started (see writeTournament). */
 const writeGen = new Map<string, number>()
 
+/** Set while the library on disk is being replaced (see freezeWrites). */
+let frozen = false
+
+/**
+ * Stops every tournament write until the returned function is called.
+ *
+ * Restoring a backup or clearing the data ends in a page reload, and a reload
+ * hides the page, which is exactly when unsaved tournaments are written. Without
+ * this the old ones landed next to the data that had just replaced them.
+ */
+export function freezeWrites(): () => void {
+  frozen = true
+  return () => {
+    frozen = false
+  }
+}
+
 function idle(run: () => void): void {
   if (typeof requestIdleCallback === "function") requestIdleCallback(run, { timeout: 500 })
   else setTimeout(run, 0)
@@ -51,6 +70,7 @@ function idle(run: () => void): void {
  * memory; the next save attempt is one mutation away.
  */
 function writeTournament(t: Tournament, compress = true): Promise<void> {
+  if (frozen) return Promise.resolve()
   try {
     // t is a Pinia-reactive proxy; JSON.stringify walks every property of
     // every nested match/group/team through the Proxy's get trap, which
@@ -144,14 +164,27 @@ export function saveTournament(t: Tournament): Promise<void> {
  * button calls: edits to a tournament are not written on their own (see the store),
  * so the user needs to know the write really happened. Cancels a queued write for the
  * same id, which this one supersedes.
+ *
+ * `urgent` is for the app going to the background: the record is written as plain
+ * JSON, because Android may end the process before a compression finishes. The next
+ * ordinary save compresses it again.
  */
-export async function saveTournamentNow(t: Tournament): Promise<boolean> {
+export async function saveTournamentNow(
+  t: Tournament,
+  { urgent = false }: { urgent?: boolean } = {}
+): Promise<boolean> {
+  if (frozen) return true
   cancelPendingSaves([t.id])
   try {
     // Stringified before the first await: what is written is what was on screen.
     const json = JSON.stringify(toRaw(t))
     const gen = (writeGen.get(t.id) ?? 0) + 1
     writeGen.set(t.id, gen)
+    if (urgent) {
+      // Started in this same tick: nothing may stand between the event and the write.
+      await set(itemKey(t.id), json)
+      return true
+    }
     const value = await encodeRecord(json)
     // Overtaken while compressing: the newer write is the one that stands.
     if (writeGen.get(t.id) === gen) await set(itemKey(t.id), value)
@@ -195,6 +228,7 @@ export function deleteTournamentRecord(id: string): void {
 }
 
 export function saveIndex(ids: string[]): void {
+  if (frozen) return
   void set(INDEX_KEY, JSON.stringify(ids))
 }
 
@@ -241,6 +275,24 @@ async function readIndex(): Promise<string[] | null> {
   }
 }
 
+/** Records the last load found on disk but could not turn into a tournament. */
+const unreadable = new Set<string>()
+
+/**
+ * Ids whose record is still on disk but would not open. They are left where they
+ * are, so a later version may still read them; the user is told instead of finding
+ * a shorter list (see composables/useUnreadableNotice.ts).
+ */
+export function unreadableTournamentIds(): string[] {
+  return [...unreadable]
+}
+
+function markUnreadable(id: string, error: unknown): null {
+  unreadable.add(id)
+  void recordError("tournament:unreadable", error)
+  return null
+}
+
 async function loadFromItems(): Promise<Tournament[] | null> {
   const indexed = await readIndex()
   const recovered = await recoverIdsFromKeys()
@@ -260,6 +312,7 @@ async function loadFromItems(): Promise<Tournament[] | null> {
     }
   }
 
+  unreadable.clear()
   const items = await Promise.all(
     ids.map(async (id) => {
       try {
@@ -270,16 +323,17 @@ async function loadFromItems(): Promise<Tournament[] | null> {
         // See services/tournamentSchema.ts.
         const before = repackedResultCount()
         const parsed = parseStoredTournament(raw)
+        if (!parsed) return markUnreadable(id, "record does not parse")
         // The record on disk still holds unpacked reports (~6 KB a match).
         // Rewrite it once, packed, so it is small on disk from now on too.
-        if (parsed && repackedResultCount() !== before) void writeTournament(parsed)
+        if (repackedResultCount() !== before) void writeTournament(parsed)
         return parsed
-      } catch {
+      } catch (error) {
         // One corrupted record (bad JSON, a storage read error) used to be
         // fatal for every tournament, not just this one — Promise.all
         // rejects on the first failure. Losing one tournament to bad data
         // is recoverable; losing the whole list on every launch isn't.
-        return null
+        return markUnreadable(id, error)
       }
     })
   )
@@ -313,28 +367,23 @@ async function migrateFromLegacyBlob(): Promise<Tournament[]> {
   } catch {
     return []
   }
-  // A write that fails must not abort the migration — the tournaments are
-  // already in hand and returned either way, so the worst case is that the
-  // split runs again next launch rather than the user seeing nothing.
-  await Promise.all(
-    tournaments.map((t) =>
-      Promise.resolve(set(itemKey(t.id), JSON.stringify(toRaw(t)))).catch(() => {})
-    )
-  )
-  saveIndex(tournaments.map((t) => t.id))
-  // The persistence plugin still owns `active`/`statsMigrated` under this
-  // same key, and it won't necessarily be asked to write either of them
-  // again this session (`migrateLegacyMatchStats` is a no-op once already
-  // migrated, and nothing else is guaranteed to change before the app is
-  // closed). So this *shrinks* the blob to just those two fields rather
-  // than deleting the key outright — deleting it here and never having
-  // anything rewrite it before the next launch would silently drop the
-  // user's selected tournament. Shrinking still gets rid of the actual
-  // weight (the old `tournaments` array) without depending on that.
-  // Guarded like the record writes above, and for the same reason: the
-  // tournaments have already been read successfully, and a storage refusal
-  // here must not turn a working migration into an empty library.
-  await Promise.resolve(set(LEGACY_KEY, JSON.stringify(legacyState))).catch(() => {})
+  // `active`/`statsMigrated` still live under this same key, so the blob is
+  // *shrunk* to those two fields rather than deleted: nothing is guaranteed to
+  // rewrite them before the app is closed, and the user's selected tournament
+  // would go with them.
+  //
+  // One transaction, because the blob is the only copy until the records exist:
+  // shrinking it after a refused record write lost that tournament for good. A
+  // refusal now changes nothing on disk. The tournaments are already in hand and
+  // returned either way, and the split runs again on the next launch.
+  await commitRecords(
+    [],
+    [
+      ...tournaments.map((t) => [itemKey(t.id), JSON.stringify(toRaw(t))] as const),
+      [INDEX_KEY, JSON.stringify(tournaments.map((t) => t.id))],
+      [LEGACY_KEY, JSON.stringify(legacyState)],
+    ]
+  ).catch((error) => void recordError("tournament:migrate", error))
   return tournaments
 }
 
@@ -381,6 +430,7 @@ export async function loadPersistedMeta(): Promise<{
 }
 
 export function saveMeta(active: string | null, statsMigrated: boolean): void {
+  if (frozen) return
   void idbStorage.setItem(LEGACY_KEY, JSON.stringify({ active, statsMigrated }))
 }
 
@@ -395,32 +445,47 @@ async function currentIds(): Promise<string[]> {
   return [...new Set([...indexed, ...recovered])]
 }
 
+/** Other keys to delete or write together with the tournaments. */
+export interface LibraryExtras {
+  remove?: readonly string[]
+  put?: readonly (readonly [key: string, value: unknown])[]
+}
+
 /**
- * Wipe every tournament record and the index. Data management's "clear all
- * data" used to just delete the one legacy blob key — now that tournaments
- * live one-per-record, clearing has to walk the index and delete each item
- * too, or every tournament comes right back on the next launch.
+ * Wipe every tournament record and the index, plus any other keys named. The
+ * records live one per tournament, so clearing has to visit each of them too, or
+ * every tournament comes right back on the next launch.
  */
-export async function clearAllTournaments(): Promise<void> {
+export async function clearAllTournaments(extras: LibraryExtras = {}): Promise<void> {
   // A queued save would otherwise land after the clear and resurrect a record.
   cancelPendingSaves()
   writeGen.clear()
   const ids = await currentIds()
-  await Promise.all(ids.map((id) => del(itemKey(id))))
-  await del(INDEX_KEY)
+  await commitRecords([...ids.map(itemKey), INDEX_KEY, ...(extras.remove ?? [])], extras.put ?? [])
 }
 
 /**
- * Replace the whole tournament list at once — loading a sample dataset or
- * importing a backup. Clears every existing record first: writing the new
- * dataset's tournaments into their own keys is not enough on its own, since
- * whatever the *previous* dataset's ids were would otherwise stay in the
- * index (or as orphaned items) and come back alongside the new ones.
+ * Replace the whole tournament list at once, for restoring a backup. The old
+ * records go and the new ones arrive in a single transaction, together with the
+ * other keys the backup carries: a restore that failed half way used to have
+ * deleted the old library already.
  */
-export async function replaceAllTournaments(tournaments: Tournament[]): Promise<void> {
-  await clearAllTournaments()
-  await Promise.all(
-    tournaments.map(async (t) => set(itemKey(t.id), await encodeRecord(JSON.stringify(toRaw(t)))))
+export async function replaceAllTournaments(
+  tournaments: Tournament[],
+  extras: LibraryExtras = {}
+): Promise<void> {
+  // Encoded before anything is touched, so a failure here costs nothing.
+  const records = await Promise.all(
+    tournaments.map(
+      async (t) => [itemKey(t.id), await encodeRecord(JSON.stringify(toRaw(t)))] as const
+    )
   )
-  await set(INDEX_KEY, JSON.stringify(tournaments.map((t) => t.id)))
+  await clearAllTournaments({
+    remove: extras.remove,
+    put: [
+      ...records,
+      [INDEX_KEY, JSON.stringify(tournaments.map((t) => t.id))],
+      ...(extras.put ?? []),
+    ],
+  })
 }

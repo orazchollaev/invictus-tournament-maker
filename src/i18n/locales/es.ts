@@ -141,6 +141,18 @@ export default {
         title: "Personaliza en Configuración",
         desc: "Cambia el idioma, cambia de tema (Claro, Oscuro o Copa del Mundo 2026), ajusta las reglas de la tabla y las opciones de visualización, y haz una copia de seguridad o exporta todos tus datos desde la pestaña Configuración.",
       },
+      manager: {
+        desc: "Antes del primer partido, abre el menú ⋯ y elige un equipo para dirigir. Tú decides la formación, el estilo y el once inicial y juegas todos sus partidos; el resto se simula. Tu balance continúa temporada tras temporada.",
+      },
+      predictions: {
+        desc: "Antes del primer partido, pronostica el campeón, las tablas finales y hasta dónde llega cada equipo. Sumas puntos con los resultados y puedes compararte con amigos compartiendo un código.",
+      },
+      calendar: {
+        desc: "En los ajustes del torneo, fija la fecha de inicio y los días entre jornadas. Cada partido recibe una fecha y, si los añades, un estadio.",
+      },
+      links: {
+        desc: "En los ajustes del torneo, vincula otra competición: sus mejores equipos entran en esta al empezar la próxima temporada, como los cuatro primeros de una liga en la copa.",
+      },
     },
     outro:
       "Eso es todo — puedes cambiar casi cualquier cosa más tarde desde la página de Configuración de un torneo.",
@@ -198,6 +210,7 @@ export default {
     offline: "Sin conexión",
     retry: "Reintentar",
     errorBoundaryMsg: "Algo salió mal. Por favor, inténtalo de nuevo.",
+    fileFailed: "No se pudo guardar el archivo.",
   },
   tournaments: {
     title: "Torneos",
@@ -809,6 +822,12 @@ export default {
       importConfirmMsg:
         "Restaurar esta copia reemplaza todos tus equipos, jugadores y torneos actuales. ¿Continuar?",
       importConfirmLabel: "Restaurar",
+      exportFailed: "No se pudo crear la copia de seguridad. No se guardó nada.",
+      storageFailed:
+        "Tu dispositivo no permitió guardar el cambio. Libera espacio e inténtalo de nuevo; tus datos actuales siguen intactos.",
+      newerFile:
+        "Esta copia se hizo con una versión más reciente de la app. Actualiza la app y luego restáurala.",
+      importSettingsNote: "También se reemplazan los ajustes de la app.",
     },
     resetSettings: {
       title: "Restablecer configuración",
@@ -1454,6 +1473,7 @@ export default {
         hint: "En eliminatorias a doble partido empatadas en el global, pasa quien marcó más goles fuera, antes de la prórroga y los penaltis. El cambio solo afecta a eliminatorias aún sin decidir.",
       },
     },
+    unreadable: "Torneos que no se pudieron abrir: {count}. Sus datos siguen en este dispositivo.",
   },
   teamSelector: {
     searchPlaceholder: "Buscar equipos…",
@@ -1602,6 +1622,11 @@ export default {
         tired: "Cansado",
         exhausted: "Agotado",
       },
+    },
+    career: {
+      title: "Tus temporadas",
+      seasonSummary: "Resumen de la temporada",
+      totals: "Temporadas: {seasons} · {won} ganados, {drawn} empatados, {lost} perdidos",
     },
   },
   music: {
@@ -1903,6 +1928,15 @@ export default {
         name: "Champions League (clásica)",
         desc: "8 grupos de 4 ida y vuelta, eliminatorias a doble partido",
       },
+    },
+    builtIn: "Formatos famosos",
+    saved: {
+      title: "Mis formatos",
+      nameLabel: "Guardar el formato actual",
+      placeholder: "Nombre del formato",
+      done: "Guardado",
+      replaceConfirm: "¿Reemplazar «{name}» por el formato actual?",
+      deleteConfirm: "¿Eliminar «{name}»?",
     },
   },
   links: {

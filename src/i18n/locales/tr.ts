@@ -139,6 +139,18 @@
         title: "Ayarlar'da özelleştirin",
         desc: "Dili değiştirin, temalar arasında geçiş yapın (Açık, Koyu veya Dünya Kupası 2026), tablo kurallarını ve görüntüleme seçeneklerini ince ayarlayın ve tüm verilerinizi Ayarlar sekmesinden yedekleyin veya dışa aktarın.",
       },
+      manager: {
+        desc: "İlk maçtan önce ⋯ menüsünü açın ve yöneteceğiniz takımı seçin. Dizilişi, oyun tarzını ve ilk 11'i siz belirler, takımın bütün maçlarını siz oynarsınız; gerisi simüle edilir. Karneniz sezondan sezona devam eder.",
+      },
+      predictions: {
+        desc: "İlk maçtan önce şampiyonu, puan tablolarını ve kimin nereye kadar gideceğini tahmin edin. Sonuçlar geldikçe puan kazanırsınız; kod paylaşarak kendinizi arkadaşlarınızla karşılaştırabilirsiniz.",
+      },
+      calendar: {
+        desc: "Turnuva ayarlarında başlangıç tarihini ve maç günleri arasındaki gün sayısını belirleyin. Her maça bir tarih, eklerseniz ev sahibi stadyumlar da atanır.",
+      },
+      links: {
+        desc: "Turnuva ayarlarında başka bir turnuvayı bağlayın: yeni sezon başlarken oranın en iyi takımları buraya katılır; örneğin ligin ilk dördü kupaya.",
+      },
     },
     outro:
       "İşte bu kadar — daha sonra bir turnuvanın Ayarlar sayfasından neredeyse her şeyi değiştirebilirsiniz.",
@@ -196,6 +208,7 @@
     offline: "Çevrimdışı",
     retry: "Tekrar Dene",
     errorBoundaryMsg: "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    fileFailed: "Dosya kaydedilemedi.",
   },
   tournaments: {
     title: "Turnuvalar",
@@ -798,6 +811,12 @@
       importConfirmMsg:
         "Bu yedeği geri yüklemek mevcut tüm takımlarını, oyuncularını ve turnuvalarını değiştirir. Devam edilsin mi?",
       importConfirmLabel: "Geri Yükle",
+      exportFailed: "Yedek oluşturulamadı. Hiçbir şey kaydedilmedi.",
+      storageFailed:
+        "Cihazın değişikliği kaydetmeyi reddetti. Biraz yer açıp tekrar dene; mevcut verilerine dokunulmadı.",
+      newerFile:
+        "Bu yedek uygulamanın daha yeni bir sürümünde alınmış. Uygulamayı güncelle, sonra geri yükle.",
+      importSettingsNote: "Uygulama ayarların da değişir.",
     },
     resetSettings: {
       title: "Ayarları Sıfırla",
@@ -1436,6 +1455,7 @@
         hint: "Toplamda eşit biten çift maçlı eşleşmelerde, uzatma ve penaltılardan önce deplasmanda daha çok gol atan taraf tur atlar. Değişiklik yalnızca henüz sonuçlanmamış eşleşmeleri etkiler.",
       },
     },
+    unreadable: "Açılamayan turnuva sayısı: {count}. Verileri hâlâ bu cihazda duruyor.",
   },
   teamSelector: {
     searchPlaceholder: "Takım ara…",
@@ -1584,6 +1604,11 @@
         tired: "Yorgun",
         exhausted: "Bitkin",
       },
+    },
+    career: {
+      title: "Sezonların",
+      seasonSummary: "Sezon özeti",
+      totals: "Sezon: {seasons} · {won} galibiyet, {drawn} beraberlik, {lost} mağlubiyet",
     },
   },
   music: {
@@ -1884,6 +1909,15 @@
         name: "Şampiyonlar Ligi (klasik)",
         desc: "4'lü 8 grup iç-dış saha, çift maçlı eleme",
       },
+    },
+    builtIn: "Ünlü formatlar",
+    saved: {
+      title: "Formatlarım",
+      nameLabel: "Mevcut formatı kaydet",
+      placeholder: "Format adı",
+      done: "Kaydedildi",
+      replaceConfirm: "“{name}” mevcut formatla değiştirilsin mi?",
+      deleteConfirm: "“{name}” silinsin mi?",
     },
   },
   links: {

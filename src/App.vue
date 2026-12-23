@@ -15,6 +15,7 @@ import { scheduleWinterPrompt, useWinter } from "@/composables/useWinter"
 import { logEvent } from "@/composables/useAnalytics"
 import { handleBackButton } from "@/composables/useBackStack"
 import { flushPendingSaves } from "@/modules/tournament/services/persistence"
+import { showUnreadableNotice } from "@/modules/tournament/composables/useUnreadableNotice"
 import {
   currentAnnouncement,
   initAnnouncements,
@@ -83,6 +84,7 @@ onMounted(async () => {
   syncHeaderPads()
   wide.addEventListener("change", syncHeaderPads)
   void logEvent("app_open")
+  void showUnreadableNotice()
   scheduleSupportPrompt()
   scheduleOtherAppPrompt()
   scheduleWinterPrompt()

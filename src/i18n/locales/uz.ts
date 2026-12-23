@@ -142,6 +142,18 @@ export default {
         title: "Sozlamalarda moslang",
         desc: "Tilni o'zgartiring, yorug' va qorong'i mavzular orasida almashing, jadval qoidalari va ko'rinish sozlamalarini o'zgartiring, Sozlamalar bo'limidan barcha ma'lumotlaringizning zaxira nusxasini oling yoki eksport qiling.",
       },
+      manager: {
+        desc: "Birinchi o‘yindan oldin ⋯ menyusini oching va boshqaradigan jamoangizni tanlang. Sxema, uslub va asosiy tarkibni siz belgilaysiz va jamoaning barcha o‘yinlarini o‘zingiz o‘ynaysiz; qolgani simulyatsiya qilinadi. Natijalaringiz mavsumdan mavsumga davom etadi.",
+      },
+      predictions: {
+        desc: "Birinchi o‘yindan oldin chempionni, yakuniy jadvallarni va kim qayergacha borishini taxmin qiling. Natijalar chiqqani sari ochko olasiz, kod ulashib do‘stlaringiz bilan solishtirasiz.",
+      },
+      calendar: {
+        desc: "Turnir sozlamalarida boshlanish sanasini va turlar orasidagi kunlarni belgilang. Har bir o‘yin sana oladi, qo‘shsangiz stadion ham.",
+      },
+      links: {
+        desc: "Turnir sozlamalarida boshqa musobaqani bog‘lang: keyingi mavsum boshlanganda uning eng yaxshi jamoalari bu yerga qo‘shiladi, masalan ligadagi kuchli to‘rtlik kubokka.",
+      },
     },
     outro:
       "Tamom — keyinchalik deyarli hamma narsani turnirning Sozlamalar sahifasidan o'zgartirishingiz mumkin.",
@@ -199,6 +211,7 @@ export default {
     offline: "Oflayn",
     retry: "Qayta urinish",
     errorBoundaryMsg: "Nimadir xato ketdi. Qayta urinib ko'ring.",
+    fileFailed: "Faylni saqlab bo‘lmadi.",
   },
   tournaments: {
     title: "Turnirlar",
@@ -812,6 +825,12 @@ export default {
       importConfirmMsg:
         "Bu zaxirani tiklash hozirgi barcha jamoalar, o‘yinchilar va turnirlarni almashtiradi. Davom etilsinmi?",
       importConfirmLabel: "Tiklash",
+      exportFailed: "Zaxira nusxasini yaratib bo‘lmadi. Hech narsa saqlanmadi.",
+      storageFailed:
+        "Qurilma o‘zgarishni saqlashni rad etdi. Joy bo‘shating va qayta urinib ko‘ring; joriy ma’lumotlaringizga tegilmadi.",
+      newerFile:
+        "Bu zaxira nusxasi ilovaning yangiroq versiyasida yaratilgan. Ilovani yangilang, so‘ng tiklang.",
+      importSettingsNote: "Ilova sozlamalari ham almashtiriladi.",
     },
     resetSettings: {
       title: "Sozlamalarni tiklash",
@@ -1458,6 +1477,7 @@ export default {
         hint: "Ikki o‘yinli bahsda umumiy hisob teng bo‘lsa, qo‘shimcha vaqt va penaltidan oldin mehmonda ko‘proq gol urgan jamoa o‘tadi. O‘zgarish faqat hali hal bo‘lmagan bahslarga ta’sir qiladi.",
       },
     },
+    unreadable: "Ochib bo‘lmagan turnirlar: {count}. Ularning ma’lumotlari hali shu qurilmada.",
   },
   teamSelector: {
     searchPlaceholder: "Jamoalarni qidirish…",
@@ -1606,6 +1626,11 @@ export default {
         tired: "Charchagan",
         exhausted: "Holdan toygan",
       },
+    },
+    career: {
+      title: "Mavsumlaringiz",
+      seasonSummary: "Mavsum yakuni",
+      totals: "Mavsumlar: {seasons} · g‘alaba {won}, durang {drawn}, mag‘lubiyat {lost}",
     },
   },
   music: {
@@ -1907,6 +1932,15 @@ export default {
         name: "Chempionlar ligasi (klassik)",
         desc: "4 tadan 8 guruh, uy va mehmonda, ikki o‘yinli pley-off",
       },
+    },
+    builtIn: "Mashhur formatlar",
+    saved: {
+      title: "Mening formatlarim",
+      nameLabel: "Joriy formatni saqlash",
+      placeholder: "Format nomi",
+      done: "Saqlandi",
+      replaceConfirm: "“{name}” joriy format bilan almashtirilsinmi?",
+      deleteConfirm: "“{name}” o‘chirilsinmi?",
     },
   },
   links: {

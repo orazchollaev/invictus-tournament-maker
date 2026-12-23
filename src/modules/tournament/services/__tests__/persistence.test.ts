@@ -48,6 +48,16 @@ vi.mock("idb-keyval", () => ({
 // its real implementation reaches for localStorage, which node does not have.
 const legacy = new Map<string, string>()
 vi.mock("@/lib/idbStorage", () => ({
+  // One transaction: refused as a whole, before anything is touched.
+  commitRecords: vi.fn(async (remove: string[], put: [string, unknown][]) => {
+    if (fail.set !== null && put.some(([k]) => fail.set === "*" || fail.set === k)) {
+      throw new Error("QuotaExceededError")
+    }
+    const target = (key: string) =>
+      (key.startsWith("tournament:") ? db : legacy) as Map<string, unknown>
+    for (const key of remove) target(key).delete(key)
+    for (const [key, value] of put) target(key).set(key, value)
+  }),
   idbStorage: {
     getItem: vi.fn(async (key: string) => legacy.get(key)),
     setItem: vi.fn(async (key: string, value: string | Promise<string>) => {
@@ -66,6 +76,9 @@ const {
   deleteTournamentRecord,
   clearAllTournaments,
   replaceAllTournaments,
+  saveTournamentNow,
+  freezeWrites,
+  unreadableTournamentIds,
   loadPersistedMeta,
   flushPendingSaves,
   SAVE_DEBOUNCE_MS,
@@ -338,7 +351,8 @@ describe("writing", () => {
         await vi.advanceTimersByTimeAsync(step)
         void saveTournament(t)
       }
-      expect(writes().length).toBeGreaterThanOrEqual(1)
+      // The record is really gzipped, which no fake clock drives.
+      await vi.waitFor(() => expect(writes().length).toBeGreaterThanOrEqual(1))
     })
 
     it("debounces each tournament independently", async () => {
@@ -449,6 +463,63 @@ describe("clearing and replacing", () => {
     expect(JSON.parse(db.get(INDEX) as string)).toEqual(["new1"])
     expect((await loadTournaments()).map((t) => t.id)).toEqual(["new1"])
   })
+
+  it("keeps the old library when the new one is refused", async () => {
+    seed("old1", "old2")
+    legacy.set("teams", "old teams")
+    fail.set = ITEM + "new1"
+
+    await expect(
+      replaceAllTournaments([tournament("new1")], { put: [["teams", "new teams"]] })
+    ).rejects.toThrow()
+
+    fail.set = null
+    expect((await loadTournaments()).map((t) => t.id)).toEqual(["old1", "old2"])
+    expect(legacy.get("teams")).toBe("old teams")
+  })
+
+  it("writes and removes the other keys along with the tournaments", async () => {
+    legacy.set("players", "old players")
+    await replaceAllTournaments([], { put: [["teams", "new teams"]], remove: ["players"] })
+    expect(legacy.get("teams")).toBe("new teams")
+    expect(legacy.has("players")).toBe(false)
+  })
+
+  it("writes nothing while frozen, so a reload cannot bring the old library back", async () => {
+    seed("old")
+    const unfreeze = freezeWrites()
+    await replaceAllTournaments([tournament("new")])
+    await saveTournamentNow(tournament("old"), { urgent: true })
+    saveIndex(["old", "new"])
+    unfreeze()
+    expect((await loadTournaments()).map((t) => t.id)).toEqual(["new"])
+  })
+})
+
+describe("saving on the way to the background", () => {
+  it("writes plain JSON in the same tick, with no compression to wait for", async () => {
+    const saving = saveTournamentNow(tournament("a"), { urgent: true })
+    expect(idb.set).toHaveBeenCalledTimes(1)
+    await expect(saving).resolves.toBe(true)
+    expect(typeof db.get(ITEM + "a")).toBe("string")
+  })
+})
+
+describe("records that will not open", () => {
+  it("names them and leaves them on disk", async () => {
+    seed("a", "b")
+    db.set(ITEM + "b", "{ truncated")
+    expect((await loadTournaments()).map((t) => t.id)).toEqual(["a"])
+    expect(unreadableTournamentIds()).toEqual(["b"])
+    expect(db.get(ITEM + "b")).toBe("{ truncated")
+  })
+
+  it("does not name an indexed id that simply has no record", async () => {
+    seed("a")
+    db.set(INDEX, JSON.stringify(["a", "gone"]))
+    await loadTournaments()
+    expect(unreadableTournamentIds()).toEqual([])
+  })
 })
 
 describe("the legacy single-blob migration", () => {
@@ -487,6 +558,15 @@ describe("the legacy single-blob migration", () => {
     legacy.set("tournament", JSON.stringify({ tournaments: [tournament("a")] }))
     fail.set = "*"
     await expect(loadTournaments()).resolves.toHaveLength(1)
+  })
+
+  it("keeps the old blob whole until every record is written", async () => {
+    legacy.set("tournament", JSON.stringify({ tournaments: [tournament("a"), tournament("b")] }))
+    fail.set = ITEM + "b"
+    await loadTournaments()
+
+    fail.set = null
+    expect((await loadTournaments()).map((t) => t.id)).toEqual(["a", "b"])
   })
 
   it("reads meta as empty rather than throwing when the blob is broken", async () => {

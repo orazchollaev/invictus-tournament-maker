@@ -140,6 +140,18 @@ export default {
         title: "Personnalisez dans les paramètres",
         desc: "Changez la langue, basculez entre les thèmes clair et sombre, ajustez les règles de classement et les options d'affichage, puis sauvegardez ou exportez toutes vos données depuis l'onglet Paramètres.",
       },
+      manager: {
+        desc: "Avant le premier match, ouvrez le menu ⋯ et choisissez une équipe à diriger. Vous décidez de la formation, du style et du onze de départ et jouez tous ses matchs ; le reste est simulé. Votre bilan se poursuit de saison en saison.",
+      },
+      predictions: {
+        desc: "Avant le premier match, pronostiquez le champion, les classements finaux et le parcours de chaque équipe. Les points tombent avec les résultats, et un code permet de vous comparer à vos amis.",
+      },
+      calendar: {
+        desc: "Dans les réglages du tournoi, fixez une date de début et le nombre de jours entre les journées. Chaque match reçoit une date, et un stade si vous en ajoutez.",
+      },
+      links: {
+        desc: "Dans les réglages du tournoi, liez une autre compétition : ses meilleures équipes entrent dans celle-ci à la saison suivante, comme les quatre premiers d'un championnat en coupe.",
+      },
     },
     outro:
       "C’est tout — vous pourrez modifier presque tout plus tard depuis les paramètres du tournoi.",
@@ -197,6 +209,7 @@ export default {
     offline: "Hors ligne",
     retry: "Réessayer",
     errorBoundaryMsg: "Une erreur s’est produite. Veuillez réessayer.",
+    fileFailed: "Le fichier n'a pas pu être enregistré.",
   },
   tournaments: {
     title: "Tournois",
@@ -810,6 +823,12 @@ export default {
       importConfirmMsg:
         "Restaurer cette sauvegarde remplace toutes vos équipes, joueurs et tournois actuels. Continuer ?",
       importConfirmLabel: "Restaurer",
+      exportFailed: "La sauvegarde n'a pas pu être créée. Rien n'a été enregistré.",
+      storageFailed:
+        "Votre appareil a refusé l'enregistrement. Libérez de l'espace et réessayez ; vos données actuelles sont intactes.",
+      newerFile:
+        "Cette sauvegarde vient d'une version plus récente de l'application. Mettez l'application à jour, puis restaurez-la.",
+      importSettingsNote: "Les réglages de l'application sont aussi remplacés.",
     },
     resetSettings: {
       title: "Réinitialiser les paramètres",
@@ -1464,6 +1483,8 @@ export default {
         hint: "Dans une double confrontation à égalité au cumul, l'équipe ayant marqué le plus à l'extérieur se qualifie, avant prolongation et tirs au but. Le changement ne touche que les confrontations non encore décidées.",
       },
     },
+    unreadable:
+      "Tournois impossibles à ouvrir : {count}. Leurs données sont toujours sur cet appareil.",
   },
   teamSelector: {
     searchPlaceholder: "Rechercher des équipes…",
@@ -1612,6 +1633,11 @@ export default {
         tired: "Fatigué",
         exhausted: "Épuisé",
       },
+    },
+    career: {
+      title: "Vos saisons",
+      seasonSummary: "Bilan de la saison",
+      totals: "Saisons : {seasons} · {won} victoires, {drawn} nuls, {lost} défaites",
     },
   },
   music: {
@@ -1913,6 +1939,15 @@ export default {
         name: "Ligue des champions (classique)",
         desc: "8 groupes de 4 aller-retour, phase finale aller-retour",
       },
+    },
+    builtIn: "Formats célèbres",
+    saved: {
+      title: "Mes formats",
+      nameLabel: "Enregistrer le format actuel",
+      placeholder: "Nom du format",
+      done: "Enregistré",
+      replaceConfirm: "Remplacer « {name} » par le format actuel ?",
+      deleteConfirm: "Supprimer « {name} » ?",
     },
   },
   links: {

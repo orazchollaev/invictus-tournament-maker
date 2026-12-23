@@ -138,6 +138,18 @@ export default {
         title: "Dostosuj w Ustawieniach",
         desc: "Zmień język, przełączaj się między jasnym a ciemnym motywem, dostosuj zasady tabeli i opcje wyświetlania oraz twórz kopie zapasowe lub eksportuj wszystkie dane w zakładce Ustawienia.",
       },
+      manager: {
+        desc: "Przed pierwszym meczem otwórz menu ⋯ i wybierz drużynę, którą poprowadzisz. Ustalasz formację, styl i pierwszą jedenastkę i rozgrywasz wszystkie jej mecze; reszta jest symulowana. Twój bilans trwa z sezonu na sezon.",
+      },
+      predictions: {
+        desc: "Przed pierwszym meczem wytypuj mistrza, końcowe tabele i to, jak daleko zajdzie każda drużyna. Punkty przychodzą z wynikami, a kodem porównasz się ze znajomymi.",
+      },
+      calendar: {
+        desc: "W ustawieniach turnieju wybierz datę rozpoczęcia i liczbę dni między kolejkami. Każdy mecz dostaje datę, a także stadion, jeśli go dodasz.",
+      },
+      links: {
+        desc: "W ustawieniach turnieju połącz inne rozgrywki: ich najlepsze drużyny wejdą do tych, gdy zacznie się kolejny sezon, na przykład czołowa czwórka ligi do pucharu.",
+      },
     },
     outro: "To wszystko — prawie wszystko możesz później zmienić na stronie ustawień turnieju.",
   },
@@ -194,6 +206,7 @@ export default {
     offline: "Offline",
     retry: "Ponów",
     errorBoundaryMsg: "Coś poszło nie tak. Spróbuj ponownie.",
+    fileFailed: "Nie udało się zapisać pliku.",
   },
   tournaments: {
     title: "Turnieje",
@@ -807,6 +820,12 @@ export default {
       importConfirmMsg:
         "Przywrócenie tej kopii zastąpi wszystkie obecne drużyny, zawodników i turnieje. Kontynuować?",
       importConfirmLabel: "Przywróć",
+      exportFailed: "Nie udało się utworzyć kopii zapasowej. Nic nie zostało zapisane.",
+      storageFailed:
+        "Urządzenie odmówiło zapisania zmiany. Zwolnij miejsce i spróbuj ponownie; obecne dane pozostały nienaruszone.",
+      newerFile:
+        "Ta kopia pochodzi z nowszej wersji aplikacji. Zaktualizuj aplikację, a potem ją przywróć.",
+      importSettingsNote: "Ustawienia aplikacji też zostaną zastąpione.",
     },
     resetSettings: {
       title: "Resetuj ustawienia",
@@ -1449,6 +1468,8 @@ export default {
         hint: "W dwumeczu z remisem w sumie awansuje drużyna z większą liczbą bramek na wyjeździe, przed dogrywką i karnymi. Zmiana dotyczy tylko nierozstrzygniętych par.",
       },
     },
+    unreadable:
+      "Turnieje, których nie udało się otworzyć: {count}. Ich dane wciąż są na tym urządzeniu.",
   },
   teamSelector: {
     searchPlaceholder: "Szukaj drużyn…",
@@ -1598,6 +1619,11 @@ export default {
         exhausted: "Wyczerpany",
       },
     },
+    career: {
+      title: "Twoje sezony",
+      seasonSummary: "Podsumowanie sezonu",
+      totals: "Sezony: {seasons} · zwycięstwa {won}, remisy {drawn}, porażki {lost}",
+    },
   },
   music: {
     title: "Muzyka w tle",
@@ -1647,7 +1673,7 @@ export default {
   },
   matchStats: {
     aetFull: "Po dogrywce · {home}–{away} po 90 minutach",
-    aet: "po dogr.",
+    aet: "p.d.",
     shootoutShort: "Rzuty karne",
     shootoutTitle: "Seria rzutów karnych",
     manOfTheMatch: "Człowiek meczu",
@@ -1898,6 +1924,15 @@ export default {
         name: "Liga Mistrzów (klasyczna)",
         desc: "8 grup po 4 mecz i rewanż, dwumecze w fazie pucharowej",
       },
+    },
+    builtIn: "Znane formaty",
+    saved: {
+      title: "Moje formaty",
+      nameLabel: "Zapisz bieżący format",
+      placeholder: "Nazwa formatu",
+      done: "Zapisano",
+      replaceConfirm: "Zastąpić „{name}” bieżącym formatem?",
+      deleteConfirm: "Usunąć „{name}”?",
     },
   },
   links: {

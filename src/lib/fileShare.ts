@@ -8,6 +8,7 @@
 // pass the URI to the OS share sheet instead. The browser keeps the two web
 // routes: Share when it can take files, a download link when it cannot.
 import { Capacitor } from "@capacitor/core"
+import { bytesToBase64 } from "./gzip"
 
 export interface SaveFileOptions {
   /** The file itself. */
@@ -15,19 +16,14 @@ export interface SaveFileOptions {
   filename: string
   /** Shown as the share sheet's title. Defaults to the filename. */
   title?: string
+  /** False goes straight to a download in the browser, for a file meant to be kept. */
+  webShare?: boolean
 }
 
-/** Base64 without the `data:` prefix — what the Filesystem plugin wants. */
-async function toBase64(blob: Blob): Promise<string> {
-  const buffer = new Uint8Array(await blob.arrayBuffer())
-  let binary = ""
-  // Chunked, because spreading a multi-megabyte array into apply() overflows
-  // the call stack on exactly the large exports that need this most.
-  const CHUNK = 0x8000
-  for (let i = 0; i < buffer.length; i += CHUNK) {
-    binary += String.fromCharCode(...buffer.subarray(i, i + CHUNK))
-  }
-  return btoa(binary)
+/** Closing the share sheet rejects too ("Share canceled"), and is not a failure. */
+function isCancel(error: unknown): boolean {
+  if (error instanceof Error && error.name === "AbortError") return true
+  return /cancel/i.test(error instanceof Error ? error.message : String(error))
 }
 
 async function shareNative(blob: Blob, filename: string, title: string): Promise<void> {
@@ -39,32 +35,34 @@ async function shareNative(blob: Blob, filename: string, title: string): Promise
   // file's contents rather than the bytes it stands for.
   const written = await Filesystem.writeFile({
     path: filename,
-    data: await toBase64(blob),
+    data: bytesToBase64(new Uint8Array(await blob.arrayBuffer())),
     directory: Directory.Cache,
   })
-  await Share.share({ title, url: written.uri, dialogTitle: title })
+  try {
+    await Share.share({ title, url: written.uri, dialogTitle: title })
+  } catch (error) {
+    if (!isCancel(error)) throw error
+  }
 }
 
 /**
  * Save a generated file, whichever way this platform allows.
  *
- * Resolves once the file has been handed over — or once the user has walked
- * away from the share sheet, which is not an error worth surfacing.
+ * Resolves once the file has been handed over, or once the user has walked away
+ * from the share sheet. Rejects when it could not be made or shared: there is no
+ * second route on a phone, so the caller has to say so.
  */
-export async function saveFile({ blob, filename, title }: SaveFileOptions): Promise<void> {
+export async function saveFile({
+  blob,
+  filename,
+  title,
+  webShare = true,
+}: SaveFileOptions): Promise<void> {
   const shareTitle = title ?? filename
 
-  if (Capacitor.isNativePlatform()) {
-    try {
-      await shareNative(blob, filename, shareTitle)
-    } catch {
-      // Cancelled share sheet, or the plugin failed — there is no second
-      // route on-device, so there is nothing to fall through to.
-    }
-    return
-  }
+  if (Capacitor.isNativePlatform()) return shareNative(blob, filename, shareTitle)
 
-  if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+  if (webShare && typeof navigator.share === "function") {
     try {
       const file = new File([blob], filename, { type: blob.type })
       const shareData = { title: shareTitle, files: [file] }
@@ -73,7 +71,7 @@ export async function saveFile({ blob, filename, title }: SaveFileOptions): Prom
         return
       }
     } catch {
-      // Share cancelled or unsupported — fall through to the download.
+      // Share cancelled or unsupported: fall through to the download.
     }
   }
 
@@ -82,5 +80,7 @@ export async function saveFile({ blob, filename, title }: SaveFileOptions): Prom
   link.href = url
   link.download = filename
   link.click()
-  URL.revokeObjectURL(url)
+  // Revoking on the same tick can abort a download that has not actually started
+  // yet: the click only queues one.
+  setTimeout(() => URL.revokeObjectURL(url), 0)
 }

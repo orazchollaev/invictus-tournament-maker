@@ -138,6 +138,18 @@ export default {
         title: "Tùy chỉnh trong Cài đặt",
         desc: "Thay đổi ngôn ngữ, chuyển giữa giao diện Sáng và Tối, điều chỉnh luật bảng xếp hạng và tùy chọn hiển thị, đồng thời sao lưu hoặc xuất toàn bộ dữ liệu từ tab Cài đặt.",
       },
+      manager: {
+        desc: "Trước trận đầu tiên, mở menu ⋯ và chọn đội bạn muốn dẫn dắt. Bạn quyết định sơ đồ, lối chơi và đội hình xuất phát, và đá mọi trận của đội; phần còn lại được mô phỏng. Thành tích của bạn nối tiếp qua từng mùa.",
+      },
+      predictions: {
+        desc: "Trước trận đầu tiên, dự đoán nhà vô địch, bảng xếp hạng cuối và mỗi đội đi được bao xa. Điểm đến cùng kết quả, và bạn có thể so với bạn bè bằng cách chia sẻ mã.",
+      },
+      calendar: {
+        desc: "Trong cài đặt giải đấu, đặt ngày bắt đầu và số ngày giữa các vòng. Mỗi trận sẽ có ngày, và sân vận động nếu bạn thêm vào.",
+      },
+      links: {
+        desc: "Trong cài đặt giải đấu, liên kết một giải khác: các đội mạnh nhất của giải đó sẽ tham dự giải này khi mùa sau bắt đầu, ví dụ tốp bốn giải vô địch vào cúp.",
+      },
     },
     outro:
       "Vậy là xong — bạn có thể thay đổi hầu hết mọi thứ sau này từ trang Cài đặt của giải đấu.",
@@ -195,6 +207,7 @@ export default {
     offline: "Ngoại tuyến",
     retry: "Thử lại",
     errorBoundaryMsg: "Đã xảy ra lỗi. Vui lòng thử lại.",
+    fileFailed: "Không lưu được tệp.",
   },
   tournaments: {
     title: "Giải đấu",
@@ -806,6 +819,12 @@ export default {
       importConfirmMsg:
         "Khôi phục bản sao lưu này sẽ thay thế toàn bộ đội, cầu thủ và giải đấu hiện tại. Tiếp tục?",
       importConfirmLabel: "Khôi phục",
+      exportFailed: "Không tạo được bản sao lưu. Chưa có gì được lưu.",
+      storageFailed:
+        "Thiết bị từ chối lưu thay đổi. Hãy giải phóng bộ nhớ rồi thử lại; dữ liệu hiện tại không bị ảnh hưởng.",
+      newerFile:
+        "Bản sao lưu này được tạo bởi phiên bản ứng dụng mới hơn. Hãy cập nhật ứng dụng rồi khôi phục.",
+      importSettingsNote: "Cài đặt ứng dụng cũng sẽ được thay thế.",
     },
     resetSettings: {
       title: "Đặt lại cài đặt",
@@ -1444,6 +1463,7 @@ export default {
         hint: "Ở cặp đấu hai lượt hòa tổng tỉ số, đội ghi nhiều bàn trên sân khách hơn sẽ đi tiếp trước hiệp phụ và luân lưu. Thay đổi chỉ áp dụng cho các cặp chưa phân định.",
       },
     },
+    unreadable: "Số giải đấu không mở được: {count}. Dữ liệu vẫn còn trên thiết bị này.",
   },
   teamSelector: {
     searchPlaceholder: "Tìm kiếm đội…",
@@ -1592,6 +1612,11 @@ export default {
         tired: "Mệt",
         exhausted: "Kiệt sức",
       },
+    },
+    career: {
+      title: "Các mùa giải của bạn",
+      seasonSummary: "Tổng kết mùa giải",
+      totals: "Mùa giải: {seasons} · thắng {won}, hòa {drawn}, thua {lost}",
     },
   },
   music: {
@@ -1892,6 +1917,15 @@ export default {
         name: "Champions League (cổ điển)",
         desc: "8 bảng 4 đội lượt đi và về, loại trực tiếp hai lượt",
       },
+    },
+    builtIn: "Thể thức nổi tiếng",
+    saved: {
+      title: "Thể thức của tôi",
+      nameLabel: "Lưu thể thức hiện tại",
+      placeholder: "Tên thể thức",
+      done: "Đã lưu",
+      replaceConfirm: "Thay “{name}” bằng thể thức hiện tại?",
+      deleteConfirm: "Xóa “{name}”?",
     },
   },
   links: {

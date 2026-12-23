@@ -139,6 +139,18 @@
         title: "Customize in Settings",
         desc: "Change the language, switch between Light and Dark themes, tweak table rules and display options, and back up or export all your data from the Settings tab.",
       },
+      manager: {
+        desc: "Before the first match, open the ⋯ menu and pick a team to manage. You choose the formation, style and starting XI and play every one of its matches; the rest is simulated. Your record carries on season after season.",
+      },
+      predictions: {
+        desc: "Call the champion, the final tables and who goes how far before the first match. Points come in as results do, and you can compare with friends by sharing a code.",
+      },
+      calendar: {
+        desc: "In a tournament's settings, set a start date and the days between matchdays. Every match gets a date, and host stadiums if you add them.",
+      },
+      links: {
+        desc: "In a tournament's settings, link another competition: its best teams enter this one when the next season starts, such as a league's top four into a cup.",
+      },
     },
     outro: "That’s it — you can change almost anything later from a tournament’s Settings page.",
   },
@@ -195,6 +207,7 @@
     offline: "Offline",
     retry: "Retry",
     errorBoundaryMsg: "Something went wrong. Please retry.",
+    fileFailed: "The file couldn't be saved.",
   },
   tournaments: {
     title: "Tournaments",
@@ -795,6 +808,12 @@
       importConfirmMsg:
         "Restoring this backup replaces all your current teams, players and tournaments. Continue?",
       importConfirmLabel: "Restore",
+      exportFailed: "The backup couldn't be made. Nothing was saved.",
+      storageFailed:
+        "Your device refused to save the change. Free up some storage and try again; your current data is untouched.",
+      newerFile:
+        "This backup was made by a newer version of the app. Update the app, then restore it.",
+      importSettingsNote: "Your app settings are replaced too.",
     },
     resetSettings: {
       title: "Reset Settings",
@@ -1434,6 +1453,7 @@
         hint: "In two-legged ties level on aggregate, the side with more away goals goes through before extra time and penalties. Changes only affect ties not yet decided.",
       },
     },
+    unreadable: "Tournaments that couldn't be opened: {count}. Their data is still on this device.",
   },
   teamSelector: {
     searchPlaceholder: "Search teams…",
@@ -1581,6 +1601,11 @@
         tired: "Tired",
         exhausted: "Exhausted",
       },
+    },
+    career: {
+      title: "Your seasons",
+      seasonSummary: "Season summary",
+      totals: "Seasons: {seasons} · Won {won}, drawn {drawn}, lost {lost}",
     },
   },
   music: {
@@ -1881,6 +1906,15 @@
         name: "Champions League (classic)",
         desc: "8 groups of 4 home and away, two-legged knockout",
       },
+    },
+    builtIn: "Famous formats",
+    saved: {
+      title: "My formats",
+      nameLabel: "Save the current format",
+      placeholder: "Format name",
+      done: "Saved",
+      replaceConfirm: "Replace “{name}” with the current format?",
+      deleteConfirm: "Delete “{name}”?",
     },
   },
   links: {

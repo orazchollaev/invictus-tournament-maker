@@ -15,17 +15,14 @@ import {
   AppSearchInput,
   AppSubTabBar,
 } from "@/components/ui"
-import {
-  SAMPLE_DATASETS,
-  useDataManagement,
-  type SampleDataset,
-} from "@/modules/settings/composables/useDataManagement"
+import { useSampleDatasets } from "../composables/useSampleDatasets"
+import { SAMPLE_DATASETS, type SampleDataset } from "../services/sampleDatasets"
 import { FlagCircle } from "@/modules/teams/components"
 import { PLAYER_PACKS, type PlayerPack } from "@/modules/players/utils/playerPacks"
 import { PlayerAvatar } from "@/modules/players/components"
 
 const { t } = useI18n()
-const { loadDataset, loadPlayerPack } = useDataManagement()
+const { loadDataset, loadPlayerPack } = useSampleDatasets()
 
 /** Crests on a row, so a set reads at a glance before its name does. Matches the
  *  preview size in scripts/vite-dataset-summary.ts. */

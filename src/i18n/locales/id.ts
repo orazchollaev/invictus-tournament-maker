@@ -141,6 +141,18 @@ export default {
         title: "Sesuaikan di Pengaturan",
         desc: "Ubah bahasa, beralih antara tema Terang dan Gelap, sesuaikan aturan klasemen dan opsi tampilan, serta cadangkan atau ekspor semua data Anda dari tab Pengaturan.",
       },
+      manager: {
+        desc: "Sebelum laga pertama, buka menu ⋯ dan pilih tim untuk Anda tangani. Anda menentukan formasi, gaya, dan sebelas pemain utama serta memainkan semua laganya; sisanya disimulasikan. Rekor Anda berlanjut dari musim ke musim.",
+      },
+      predictions: {
+        desc: "Sebelum laga pertama, tebak juara, klasemen akhir, dan sejauh mana tiap tim melaju. Poin masuk seiring hasil laga, dan Anda bisa membandingkan dengan teman lewat kode.",
+      },
+      calendar: {
+        desc: "Di pengaturan turnamen, tentukan tanggal mulai dan jarak hari antar pekan. Setiap laga mendapat tanggal, dan stadion jika Anda menambahkannya.",
+      },
+      links: {
+        desc: "Di pengaturan turnamen, hubungkan kompetisi lain: tim terbaiknya masuk ke sini saat musim berikutnya dimulai, misalnya empat besar liga ke piala.",
+      },
     },
     outro: "Selesai — Anda dapat mengubah hampir apa saja nanti dari halaman Pengaturan turnamen.",
   },
@@ -197,6 +209,7 @@ export default {
     offline: "Luring",
     retry: "Coba lagi",
     errorBoundaryMsg: "Terjadi kesalahan. Silakan coba lagi.",
+    fileFailed: "File tidak dapat disimpan.",
   },
   tournaments: {
     title: "Turnamen",
@@ -808,6 +821,12 @@ export default {
       importConfirmMsg:
         "Memulihkan cadangan ini akan mengganti semua tim, pemain, dan turnamen saat ini. Lanjutkan?",
       importConfirmLabel: "Pulihkan",
+      exportFailed: "Cadangan tidak dapat dibuat. Tidak ada yang disimpan.",
+      storageFailed:
+        "Perangkat Anda menolak menyimpan perubahan. Kosongkan ruang lalu coba lagi; data saat ini tidak berubah.",
+      newerFile:
+        "Cadangan ini dibuat oleh versi aplikasi yang lebih baru. Perbarui aplikasi, lalu pulihkan.",
+      importSettingsNote: "Pengaturan aplikasi juga ikut diganti.",
     },
     resetSettings: {
       title: "Atur Ulang Pengaturan",
@@ -1451,6 +1470,7 @@ export default {
         hint: "Pada laga dua leg yang imbang secara agregat, tim dengan gol tandang lebih banyak lolos sebelum perpanjangan waktu dan adu penalti. Perubahan hanya berlaku untuk laga yang belum ditentukan.",
       },
     },
+    unreadable: "Turnamen yang tidak bisa dibuka: {count}. Datanya masih ada di perangkat ini.",
   },
   teamSelector: {
     searchPlaceholder: "Cari tim…",
@@ -1599,6 +1619,11 @@ export default {
         tired: "Lelah",
         exhausted: "Kelelahan",
       },
+    },
+    career: {
+      title: "Musim Anda",
+      seasonSummary: "Ringkasan musim",
+      totals: "Musim: {seasons} · menang {won}, seri {drawn}, kalah {lost}",
     },
   },
   music: {
@@ -1900,6 +1925,15 @@ export default {
         name: "Liga Champions (klasik)",
         desc: "8 grup isi 4 kandang-tandang, gugur dua leg",
       },
+    },
+    builtIn: "Format terkenal",
+    saved: {
+      title: "Format saya",
+      nameLabel: "Simpan format saat ini",
+      placeholder: "Nama format",
+      done: "Tersimpan",
+      replaceConfirm: "Ganti “{name}” dengan format saat ini?",
+      deleteConfirm: "Hapus “{name}”?",
     },
   },
   links: {

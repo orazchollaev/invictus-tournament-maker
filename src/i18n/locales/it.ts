@@ -140,6 +140,18 @@ export default {
         title: "Personalizza nelle Impostazioni",
         desc: "Cambia la lingua, passa dal tema Chiaro a quello Scuro, modifica le regole della classifica e le opzioni di visualizzazione, e fai il backup o l'esportazione di tutti i tuoi dati dalla scheda Impostazioni.",
       },
+      manager: {
+        desc: "Prima della prima partita, apri il menu ⋯ e scegli una squadra da allenare. Decidi modulo, stile e undici titolare e giochi tutte le sue partite; il resto viene simulato. Il tuo bilancio continua di stagione in stagione.",
+      },
+      predictions: {
+        desc: "Prima della prima partita, pronostica il campione, le classifiche finali e fin dove arriva ogni squadra. I punti arrivano con i risultati e puoi confrontarti con gli amici condividendo un codice.",
+      },
+      calendar: {
+        desc: "Nelle impostazioni del torneo, scegli la data di inizio e i giorni tra le giornate. Ogni partita riceve una data e, se li aggiungi, uno stadio.",
+      },
+      links: {
+        desc: "Nelle impostazioni del torneo, collega un'altra competizione: le sue migliori squadre entrano in questa all'inizio della prossima stagione, come le prime quattro di un campionato in coppa.",
+      },
     },
     outro:
       "Tutto qui — puoi comunque cambiare quasi tutto in seguito dalla pagina Impostazioni di un torneo.",
@@ -197,6 +209,7 @@ export default {
     offline: "Offline",
     retry: "Riprova",
     errorBoundaryMsg: "Qualcosa è andato storto. Riprova.",
+    fileFailed: "Impossibile salvare il file.",
   },
   tournaments: {
     title: "Tornei",
@@ -811,6 +824,12 @@ export default {
       importConfirmMsg:
         "Ripristinare questo backup sostituisce tutte le squadre, i giocatori e i tornei attuali. Continuare?",
       importConfirmLabel: "Ripristina",
+      exportFailed: "Impossibile creare il backup. Non è stato salvato nulla.",
+      storageFailed:
+        "Il dispositivo ha rifiutato il salvataggio. Libera spazio e riprova; i dati attuali sono intatti.",
+      newerFile:
+        "Questo backup è stato creato con una versione più recente dell'app. Aggiorna l'app, poi ripristinalo.",
+      importSettingsNote: "Vengono sostituite anche le impostazioni dell'app.",
     },
     resetSettings: {
       title: "Reimposta Impostazioni",
@@ -1457,6 +1476,8 @@ export default {
         hint: "Nei doppi confronti in parità nel totale passa chi ha segnato più gol in trasferta, prima di supplementari e rigori. La modifica riguarda solo i confronti non ancora decisi.",
       },
     },
+    unreadable:
+      "Tornei che non è stato possibile aprire: {count}. I loro dati sono ancora su questo dispositivo.",
   },
   teamSelector: {
     searchPlaceholder: "Cerca squadre…",
@@ -1605,6 +1626,11 @@ export default {
         tired: "Affaticato",
         exhausted: "Esausto",
       },
+    },
+    career: {
+      title: "Le tue stagioni",
+      seasonSummary: "Riepilogo della stagione",
+      totals: "Stagioni: {seasons} · {won} vinte, {drawn} pareggiate, {lost} perse",
     },
   },
   music: {
@@ -1905,6 +1931,15 @@ export default {
         name: "Champions League (classica)",
         desc: "8 gironi da 4 andata e ritorno, eliminazione andata e ritorno",
       },
+    },
+    builtIn: "Formati famosi",
+    saved: {
+      title: "I miei formati",
+      nameLabel: "Salva il formato attuale",
+      placeholder: "Nome del formato",
+      done: "Salvato",
+      replaceConfirm: "Sostituire «{name}» con il formato attuale?",
+      deleteConfirm: "Eliminare «{name}»?",
     },
   },
   links: {

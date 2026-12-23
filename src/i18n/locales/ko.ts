@@ -138,6 +138,18 @@ export default {
         title: "설정에서 사용자 지정",
         desc: "언어를 변경하고, 라이트/다크 테마를 전환하고, 순위표 규칙과 표시 옵션을 조정하고, 설정 탭에서 모든 데이터를 백업하거나 내보내세요.",
       },
+      manager: {
+        desc: "첫 경기 전에 ⋯ 메뉴를 열고 맡을 팀을 고르세요. 포메이션, 스타일, 선발 11명을 정하고 그 팀의 모든 경기를 직접 치르며, 나머지는 시뮬레이션됩니다. 기록은 시즌이 바뀌어도 이어집니다.",
+      },
+      predictions: {
+        desc: "첫 경기 전에 우승 팀, 최종 순위, 각 팀이 어디까지 올라갈지 예측하세요. 결과가 나올 때마다 점수를 얻고, 코드를 공유해 친구와 비교할 수 있습니다.",
+      },
+      calendar: {
+        desc: "대회 설정에서 시작일과 라운드 사이의 일수를 정하세요. 모든 경기에 날짜가 붙고, 추가하면 경기장도 배정됩니다.",
+      },
+      links: {
+        desc: "대회 설정에서 다른 대회를 연결하세요. 다음 시즌이 시작될 때 그 대회의 상위 팀이 이 대회에 참가합니다. 예를 들어 리그 상위 4팀이 컵 대회로 갑니다.",
+      },
     },
     outro: "이게 전부입니다 — 대부분은 토너먼트 설정 페이지에서 나중에 다시 바꿀 수 있어요.",
   },
@@ -194,6 +206,7 @@ export default {
     offline: "오프라인",
     retry: "다시 시도",
     errorBoundaryMsg: "문제가 발생했습니다. 다시 시도해 주세요.",
+    fileFailed: "파일을 저장하지 못했습니다.",
   },
   tournaments: {
     title: "토너먼트",
@@ -803,6 +816,11 @@ export default {
       partialImport: "가져왔지만 토너먼트 {count}개를 읽을 수 없어 건너뛰었습니다.",
       importConfirmMsg: "이 백업을 복원하면 현재 모든 팀, 선수, 대회가 대체됩니다. 계속할까요?",
       importConfirmLabel: "복원",
+      exportFailed: "백업을 만들지 못했습니다. 저장된 것이 없습니다.",
+      storageFailed:
+        "기기에서 변경 사항 저장을 거부했습니다. 저장 공간을 확보한 뒤 다시 시도하세요. 현재 데이터는 그대로입니다.",
+      newerFile: "더 새로운 버전의 앱에서 만든 백업입니다. 앱을 업데이트한 뒤 복원하세요.",
+      importSettingsNote: "앱 설정도 함께 바뀝니다.",
     },
     resetSettings: {
       title: "설정 초기화",
@@ -1438,6 +1456,7 @@ export default {
         hint: "합산 점수가 같은 홈앤드어웨이 경기에서는 연장전과 승부차기 전에 원정 득점이 많은 팀이 진출합니다. 변경은 아직 결정되지 않은 대진에만 적용됩니다.",
       },
     },
+    unreadable: "열 수 없는 대회: {count}개. 데이터는 이 기기에 그대로 있습니다.",
   },
   teamSelector: {
     searchPlaceholder: "팀 검색…",
@@ -1585,6 +1604,11 @@ export default {
         tired: "지침",
         exhausted: "탈진",
       },
+    },
+    career: {
+      title: "내 시즌",
+      seasonSummary: "시즌 요약",
+      totals: "시즌 {seasons}개 · {won}승 {drawn}무 {lost}패",
     },
   },
   music: {
@@ -1883,6 +1907,15 @@ export default {
         name: "챔피언스리그 (클래식)",
         desc: "4팀씩 8개 조 홈 앤드 어웨이, 홈 앤드 어웨이 토너먼트",
       },
+    },
+    builtIn: "유명 대회 형식",
+    saved: {
+      title: "내 형식",
+      nameLabel: "현재 형식 저장",
+      placeholder: "형식 이름",
+      done: "저장됨",
+      replaceConfirm: "“{name}”을(를) 현재 형식으로 바꿀까요?",
+      deleteConfirm: "“{name}”을(를) 삭제할까요?",
     },
   },
   links: {
