@@ -8,7 +8,7 @@
  * next fixture, so tactics lived on the settings page instead, a tap and a
  * page-load away from the match they applied to.
  */
-import { computed, ref, watch } from "vue"
+import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { Users } from "@lucide/vue"
 import {
@@ -22,41 +22,27 @@ import {
 } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"
 import MatchScoreModal from "../match-stats/MatchScoreModal.vue"
+import ManagerCareerCard from "./ManagerCareerCard.vue"
+import ManagerSeasonSummary from "./ManagerSeasonSummary.vue"
 import ManagerLineupPitch from "./ManagerLineupPitch.vue"
 import ManagerLineupSlotSheet from "./ManagerLineupSlotSheet.vue"
 import { useTournamentStore } from "@/modules/tournament/store"
 import { useTeamsStore } from "@/modules/teams/store"
-import { usePlayersStore } from "@/modules/players/store"
-import {
-  legOf,
-  managedUnavailability,
-  nextManagedFixture,
-} from "@/modules/tournament/utils/managerFixtures"
+import { legOf, nextManagedFixture } from "@/modules/tournament/utils/managerFixtures"
 import { managerStatus } from "@/modules/tournament/utils/managerStatus"
 import { useEngineLabels } from "@/composables/useEngineLabels"
-import {
-  assignLineupSlot,
-  clearLineupPlayer,
-  emptyLineupSlots,
-  lineupPlayerIds,
-} from "@/modules/tournament/utils/managerLineup"
+import { useManagerLineup } from "@/modules/tournament/composables/useManagerLineup"
+import { useManagerStatusChips } from "@/modules/tournament/composables/useManagerStatusChips"
 import {
   DEFAULT_FORMATION,
   FORMATION_LIST,
-  FORMATIONS,
   MORALE_STEP,
   PLAY_STYLES,
-  computeFatigueByPlayer,
   computeMoraleAdjustments,
-  isFatigueFactorEnabled,
-  isInjuryFatigueImpactEnabled,
   isMoraleFactorEnabled,
-  playedMatches,
   leg2Offset,
 } from "@/engine"
-import { useHaptic } from "@/composables/useHaptic"
 import type { Formation, PlayStyle } from "@/modules/teams/types"
-import type { PlayerPosition } from "@/modules/players/types"
 import type { MatchEntry } from "@/engine"
 
 const props = defineProps<{ tournamentId: string }>()
@@ -66,8 +52,7 @@ const { engineLabel } = useEngineLabels()
 
 const store = useTournamentStore()
 const teamsStore = useTeamsStore()
-const playersStore = usePlayersStore()
-const { selection: hapticSelection, success: hapticSuccess } = useHaptic()
+const chipsFor = useManagerStatusChips()
 
 const tournament = computed(() => store.tournaments.find((x) => x.id === props.tournamentId))
 const manager = computed(() => tournament.value?.manager)
@@ -78,35 +63,7 @@ const managedTeam = computed(() =>
 // ─── Status ──────────────────────────────────────────────────────
 const status = computed(() => (tournament.value ? managerStatus(tournament.value) : null))
 
-type StatusChip = { label: string; variant: "neutral" | "accent" | "success" | "danger" | "gold" }
-
-/** Stage first, then how the side is doing in it. */
-const statusChips = computed<StatusChip[]>(() => {
-  const s = status.value
-  if (!s) return []
-  if (s.kind === "champion")
-    return [{ label: `🏆 ${t("manager.status.champion")}`, variant: "gold" }]
-  if (s.kind === "table") {
-    const chips: StatusChip[] = [
-      { label: engineLabel(s.stage), variant: "neutral" },
-      {
-        label: t("manager.status.position", { n: s.position, total: s.total }),
-        variant: "accent",
-      },
-    ]
-    if (s.state === "qualified")
-      chips.push({ label: t("manager.status.qualified"), variant: "success" })
-    if (s.state === "out") chips.push({ label: t("manager.status.eliminated"), variant: "danger" })
-    return chips
-  }
-  const stage = s.stage ? engineLabel(s.stage) : t("manager.status.thirdPlace")
-  return [
-    { label: stage, variant: "neutral" },
-    s.state === "out"
-      ? { label: t("manager.status.eliminated"), variant: "danger" }
-      : { label: t("manager.status.inRound"), variant: "success" },
-  ]
-})
+const statusChips = computed(() => chipsFor(status.value))
 
 /**
  * With no fixture to hand over: still in it and waiting on a draw or on the
@@ -193,76 +150,26 @@ function standDown() {
 }
 
 // ─── Starting XI ─────────────────────────────────────────────────
-const squad = computed(() => playersStore.byTeam(manager.value?.teamId ?? ""))
-const playerById = computed(() => new Map(squad.value.map((p) => [p.id, p])))
+const {
+  squad,
+  playerById,
+  slots,
+  lineupIds,
+  unavailableSlotIndexes,
+  managedHistory,
+  fatigueByPlayer,
+  fatigueSlotValues,
+  missingCount,
+  lineupReady,
+  activeSlot,
+  activeSlotCandidates,
+  openSlot,
+  closeSlot,
+  assignSlot,
+  clearSlot,
+} = useManagerLineup(() => props.tournamentId)
 
-const POSITION_ORDER: PlayerPosition[] = ["GK", "DEF", "MID", "FWD"]
-
-const formationSlots = computed(() => FORMATIONS[formation.value])
-
-/** One entry per formation slot — the pitch shows exactly this, nothing else. */
-const slots = computed(() => manager.value?.lineup ?? emptyLineupSlots(formation.value))
-const lineupIds = computed(() => lineupPlayerIds(slots.value))
-
-/** Hurt or one match into a suspension — neither can be fielded right now. */
-const unavailable = computed(() =>
-  tournament.value
-    ? managedUnavailability(tournament.value)
-    : { injured: new Set<string>(), suspended: new Set<string>() }
-)
-
-function unavailabilityOf(playerId: string): "injured" | "suspended" | null {
-  if (unavailable.value.injured.has(playerId)) return "injured"
-  if (unavailable.value.suspended.has(playerId)) return "suspended"
-  return null
-}
-
-const unavailableSlotIndexes = computed(() => {
-  const set = new Set<number>()
-  slots.value.forEach((slot, index) => {
-    if (slot.playerId && unavailabilityOf(slot.playerId)) set.add(index)
-  })
-  return set
-})
-
-// ─── Fatigue & morale ──────────────────────────────────────────────
-/** History read once per team, in `playedMatches` order, the shape every fatigue/morale call takes. */
-const managedHistory = computed(() => {
-  if (!tournament.value) return []
-  return playedMatches(tournament.value).map((e) => ({
-    homeId: e.homeId,
-    awayId: e.awayId,
-    result: e.result,
-  }))
-})
-
-/**
- * Whether there is any fatigue to show at all — either setting that reads it
- * (see engine/fatigue.ts) turns the underlying numbers on; a manager who only
- * cares about the injury-risk side of fatigue still gets to see who's tired,
- * exactly as the live match drawer and sub sheet already do (see
- * MatchScoreModal's `fatigueByTeam`).
- */
-const fatigueDisplayEnabled = computed(
-  () => isFatigueFactorEnabled() || isInjuryFatigueImpactEnabled()
-)
-
-const fatigueByPlayer = computed(() => {
-  if (!manager.value || !fatigueDisplayEnabled.value) return new Map<string, number>()
-  return computeFatigueByPlayer(manager.value.teamId, managedHistory.value)
-})
-
-/** Raw 0-1 fatigue per formation slot, for the pitch's percentage badge. */
-const fatigueSlotValues = computed(() => {
-  const map = new Map<number, number>()
-  slots.value.forEach((slot, index) => {
-    if (!slot.playerId) return
-    const fatigue = fatigueByPlayer.value.get(slot.playerId)
-    if (fatigue !== undefined) map.set(index, fatigue)
-  })
-  return map
-})
-
+// ─── Morale ──────────────────────────────────────────────────────
 /** The team's own current streak, ±. Zero when off or nothing has been played. */
 const moraleAdjustment = computed(() => {
   if (!manager.value || !isMoraleFactorEnabled()) return 0
@@ -282,89 +189,6 @@ const moraleEmoji = computed(() => {
   if (steps <= -1) return "😟"
   return ""
 })
-
-/** A pick that becomes unavailable after the fact (a red card just rolled,
- * say) drops out of the lineup on its own rather than leaving a ghost slot
- * the "eleven picked" count still trusts. */
-watch(
-  unavailable,
-  ({ injured, suspended }) => {
-    if (!manager.value) return
-    let next = slots.value
-    for (const id of [...injured, ...suspended]) next = clearLineupPlayer(next, id)
-    if (next !== slots.value) store.setManagerLineup(props.tournamentId, next)
-  },
-  { immediate: true }
-)
-
-function filledCount(position: PlayerPosition): number {
-  return slots.value.filter((s) => s.position === position && s.playerId).length
-}
-
-/** Fit players actually left to pick from, for one position — hurt or
- * suspended ones don't count. */
-function availableCount(position: PlayerPosition): number {
-  return squad.value.filter((p) => p.position === position && !unavailabilityOf(p.id)).length
-}
-
-/** What a full XI needs from this position, capped by what the squad can
- * actually supply — a position the squad is short of is never "incomplete",
- * it is just short, and the match's own engine covers the gap. */
-function neededCount(position: PlayerPosition): number {
-  return Math.min(formationSlots.value[position] ?? 0, availableCount(position))
-}
-
-/** How many more can still usefully be picked — zero once every position has
- * either filled its slots or the manager has run out of fit players in it. */
-const missingCount = computed(() =>
-  POSITION_ORDER.reduce(
-    (sum, position) => sum + Math.max(0, neededCount(position) - filledCount(position)),
-    0
-  )
-)
-const lineupReady = computed(() => missingCount.value === 0)
-
-watch(lineupReady, (ready, wasReady) => {
-  if (ready && !wasReady) hapticSuccess()
-})
-
-// ─── Slot picker ───────────────────────────────────────────────────
-const activeSlotIndex = ref<number | null>(null)
-const activeSlot = computed(() =>
-  activeSlotIndex.value !== null ? slots.value[activeSlotIndex.value] : null
-)
-
-/** Everyone fit to fill the active slot: not hurt/suspended, and not
- *  already standing in a different one. */
-const activeSlotCandidates = computed(() => {
-  if (!activeSlot.value) return []
-  const current = activeSlot.value.playerId
-  return squad.value.filter(
-    (p) => !unavailabilityOf(p.id) && (p.id === current || !lineupIds.value.has(p.id))
-  )
-})
-
-function openSlot(index: number) {
-  activeSlotIndex.value = index
-}
-
-function closeSlot() {
-  activeSlotIndex.value = null
-}
-
-function assignSlot(playerId: string) {
-  if (activeSlotIndex.value === null) return
-  const next = assignLineupSlot(slots.value, activeSlotIndex.value, playerId)
-  store.setManagerLineup(props.tournamentId, next)
-  hapticSelection()
-}
-
-function clearSlot() {
-  if (activeSlotIndex.value === null) return
-  const next = assignLineupSlot(slots.value, activeSlotIndex.value, null)
-  store.setManagerLineup(props.tournamentId, next)
-  hapticSelection()
-}
 
 function open11() {
   if (!lineupReady.value || !fixture.value) return
@@ -416,6 +240,7 @@ function open11() {
             {{ t("manager.lineup.incomplete", { n: missingCount }) }}
           </p>
         </template>
+        <ManagerSeasonSummary v-else-if="tournament?.winnerId" :tournament="tournament" />
         <p v-else class="mp-empty">{{ emptyMessage }}</p>
       </div>
     </section>
@@ -457,6 +282,8 @@ function open11() {
         @tap-slot="openSlot"
       />
     </AppCard>
+
+    <ManagerCareerCard v-if="tournament" :tournament="tournament" />
 
     <ManagerLineupSlotSheet
       v-if="activeSlot"

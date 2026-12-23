@@ -12,6 +12,10 @@ import {
   TrendingUp,
   Scale,
   Award,
+  CalendarDays,
+  ClipboardList,
+  Link2,
+  Target,
 } from "@lucide/vue"
 import { useI18n } from "vue-i18n"
 import { AppCard, AppPageHeader } from "@/components/ui"
@@ -27,10 +31,14 @@ const STEPS: { key: string; icon: typeof Users; title?: string; desc?: string }[
   { key: "drawRules", icon: Scale, title: "drawRules.guideTitle", desc: "drawRules.guideDesc" },
   { key: "redraw", icon: Shuffle, title: "redraw.guideTitle", desc: "redraw.guideDesc" },
   { key: "play", icon: Play },
+  { key: "manager", icon: ClipboardList, title: "manager.settings.title" },
+  { key: "predictions", icon: Target, title: "predictions.tab" },
   { key: "ranking", icon: TrendingUp, title: "ranking.guideTitle", desc: "ranking.guideDesc" },
   { key: "simulate", icon: BarChart3 },
   { key: "awards", icon: Award, title: "awards.guideTitle", desc: "awards.guideDesc" },
   { key: "seasons", icon: History },
+  { key: "links", icon: Link2, title: "links.title" },
+  { key: "calendar", icon: CalendarDays, title: "calendar.title" },
   { key: "settings", icon: Settings },
 ]
 </script>
