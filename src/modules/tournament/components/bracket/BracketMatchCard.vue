@@ -33,9 +33,6 @@ const emit = defineEmits<{
   "set-leg2-result": [home: number, away: number, penHome?: number, penAway?: number]
   "clear-result": []
   "clear-leg2-result": []
-  "sim-match": []
-  "sim-leg1": []
-  "sim-leg2": []
   "hover-team": [teamId: string | null]
 }>()
 const { t } = useI18n()
@@ -151,12 +148,6 @@ function onSave(home: number, away: number, penHome?: number, penAway?: number) 
 function onClear() {
   if (isDouble.value && editingLeg.value === 2) emit("clear-leg2-result")
   else emit("clear-result")
-}
-
-function onSimulate() {
-  if (!isDouble.value) emit("sim-match")
-  else if (editingLeg.value === 1) emit("sim-leg1")
-  else emit("sim-leg2")
 }
 
 const isChampion = computed(() => props.isFinal && !!props.match.result)
@@ -282,7 +273,6 @@ const wentToExtraTime = computed(() =>
       :leg="editingLeg"
       :aggregate-offset="modalAggregateOffset"
       @save="onSave"
-      @simulate="onSimulate"
       @clear="onClear"
       @close="editingLeg = null"
     />
@@ -394,17 +384,21 @@ const wentToExtraTime = computed(() =>
   pointer-events: none;
 }
 
-/* Sits where the edit hint would be, and never at the same time as it — a
-   played tie has nothing left to hint at. */
+/* On the line between the two scores: the one strip of the column that stays
+   clear whether the scores carry penalties, leg results or neither. */
 .mc-aet {
   position: absolute;
-  top: 1px;
-  inset-inline-end: 2px;
-  font-size: 8px;
+  z-index: 1;
+  top: 50%;
+  inset-inline-start: 0;
+  transform: translateY(-50%);
+  padding-inline: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: var(--fs-xs);
   line-height: 1;
-  letter-spacing: 0.02em;
+  white-space: nowrap;
   color: var(--text-muted);
-  opacity: 0.7;
   pointer-events: none;
 }
 
@@ -439,7 +433,7 @@ const wentToExtraTime = computed(() =>
 
 /* Double-leg mini breakdown (e.g. "2·1") */
 .leg-mini {
-  font-size: 9px;
+  font-size: var(--fs-xs);
   color: var(--text-muted);
   font-family: var(--font-ui);
   white-space: nowrap;

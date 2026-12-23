@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
+import { useI18n } from "vue-i18n"
 import type { Tournament } from "@/modules/tournament/types"
 import type { Team } from "@/modules/teams/types"
 import BracketMatchCard from "./BracketMatchCard.vue"
@@ -27,16 +28,13 @@ const emit = defineEmits<{
     penHome?: number,
     penAway?: number,
   ]
-  "sim-match": [round: number, match: number]
-  "sim-leg1": [round: number, match: number]
-  "sim-leg2": [round: number, match: number]
   "set-third-place-result": [home: number, away: number, penHome?: number, penAway?: number]
   "clear-result": [round: number, match: number]
   "clear-leg2-result": [round: number, match: number]
   "clear-third-place-result": []
-  "sim-third-place": []
 }>()
 const settings = useSettingsStore()
+const { t } = useI18n()
 const { engineLabel } = useEngineLabels()
 const teamById = useBracketTeams(() => props.teams)
 const hoveredTeamId = ref<string | null>(null)
@@ -206,9 +204,6 @@ function svgSegments(p: ConnInfo, w: number) {
               "
               @clear-result="emit('clear-result', match._origRound, match._origMatch)"
               @clear-leg2-result="emit('clear-leg2-result', match._origRound, match._origMatch)"
-              @sim-match="emit('sim-match', match._origRound, match._origMatch)"
-              @sim-leg1="emit('sim-leg1', match._origRound, match._origMatch)"
-              @sim-leg2="emit('sim-leg2', match._origRound, match._origMatch)"
               @hover-team="
                 (id) => {
                   hoveredTeamId = id
@@ -253,7 +248,7 @@ function svgSegments(p: ConnInfo, w: number) {
           :style="{ marginTop: HEADER_H + 'px', height: totalBracketH + 'px' }"
         />
         <div class="round-col" :style="{ width: CARD_W + 'px' }">
-          <div class="round-title tp-title">3rd Place</div>
+          <div class="round-title tp-title">{{ t("history.table.thirdPlace") }}</div>
           <div class="matches-area" :style="{ height: totalBracketH + 'px' }">
             <BracketMatchCard
               :match="thirdPlaceMatch!"
@@ -268,7 +263,6 @@ function svgSegments(p: ConnInfo, w: number) {
               }"
               @set-result="(h, a, ph, pa) => emit('set-third-place-result', h, a, ph, pa)"
               @clear-result="emit('clear-third-place-result')"
-              @sim-match="emit('sim-third-place')"
             />
           </div>
         </div>
@@ -296,7 +290,7 @@ function svgSegments(p: ConnInfo, w: number) {
   flex-shrink: 0;
 }
 .round-title {
-  font-size: 10px;
+  font-size: var(--fs-xs);
   font-weight: 700;
   color: var(--text-muted);
   padding: 4px 8px 8px;

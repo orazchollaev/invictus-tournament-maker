@@ -3,9 +3,10 @@ import { computed, nextTick, ref, watch } from "vue"
 
 import { useI18n } from "vue-i18n"
 import { ChartColumn, ClipboardList, PencilLine, Trash2 } from "@lucide/vue"
-import { AppButton, AppMenu, AppNumberInput, AppSheet, type AppMenuItem } from "@/components/ui"
+import { AppButton, AppMenu, AppSheet, type AppMenuItem } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"
 import MatchEventEditor from "./MatchEventEditor.vue"
+import MatchScoreFields from "./MatchScoreFields.vue"
 import MatchStatsModal from "./MatchStatsModal.vue"
 import LiveMatchModal from "./LiveMatchModal.vue"
 // Imported directly rather than through the manager barrel: ManagerTeamPanel
@@ -13,40 +14,20 @@ import LiveMatchModal from "./LiveMatchModal.vue"
 import ManagerMatchDrawer from "../manager/ManagerMatchDrawer.vue"
 import type { Team } from "@/modules/teams/types"
 import type { MatchResult, MatchStats } from "@/modules/tournament/types"
-import { MAX_GOALS } from "@/constants"
 import {
-  allMatches,
   blankStats,
-  buildLineup,
-  computeFatigueByPlayer,
-  decideKnockoutResult,
   extraTimeGoalsOf,
-  generateMatchStats,
   dropWatchedMatch,
-  isFatigueFactorEnabled,
-  isInjuryFatigueImpactEnabled,
-  matchHomeAdvantage,
   pendingKey,
-  playedMatches,
-  resolvePower,
-  simulateMatch,
   stashWatchedMatch,
   statsOf,
-  teamFormation,
-  unavailablePlayersByMatch,
-  DEFAULT_FORMATION,
-  DEFAULT_STYLE,
-  type KnockoutDecision,
-  type LiveTactics,
-  type Side,
   type WatchedMatch,
   isAggregateLevel,
   type AggregateOffset,
 } from "@/engine"
-import { usePlayersStore } from "@/modules/players/store"
-import { useTournamentStore } from "@/modules/tournament/store"
 import { useHaptic } from "@/composables/useHaptic"
-import { managedUnavailability } from "@/modules/tournament/utils/managerFixtures"
+import { useManagedFixture } from "@/modules/tournament/composables/useManagedFixture"
+import { useMatchContext, watchedFrom } from "@/modules/tournament/composables/useMatchContext"
 
 const props = withDefaults(
   defineProps<{
@@ -84,50 +65,11 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 const { success: hapticSuccess } = useHaptic()
-const playersStore = usePlayersStore()
-const tournamentStore = useTournamentStore()
 
-/**
- * The tournament this fixture belongs to, found by searching for the match
- * id rather than threaded down as a prop — this modal is opened from four
- * different card components, each several layers under whichever page
- * already resolved the tournament, and match ids are effectively unique
- * (see engine/utils.ts:uid), so a search is far cheaper than plumbing an
- * id through every one of those layers for this alone.
- */
-const tournament = computed(() => {
-  if (!props.matchId) return undefined
-  return tournamentStore.tournaments.find((t) =>
-    allMatches(t).some((entry) => entry.match.id === props.matchId)
-  )
-})
-
-/**
- * Players this fixture's two sides cannot field — hurt in an earlier match
- * and not yet due back (see engine/injuries.ts). Rolling or watching a
- * match here goes through the same filter the post-save sweep in ensure.ts
- * applies, so an injured player is exactly as unavailable whether the
- * score was typed in, tapped to simulate, or watched live.
- */
-const unavailable = computed(() => {
-  const empty = { home: new Set<string>(), away: new Set<string>() }
-  if (!tournament.value || !props.matchId) return empty
-  const entry = unavailablePlayersByMatch(tournament.value).get(
-    `${props.matchId}:${props.leg ?? 1}`
-  )
-  if (!entry) return empty
-  return {
-    home: new Set(entry.unavailableHomeIds),
-    away: new Set(entry.unavailableAwayIds),
-  }
-})
-
-/** This fixture's home edge — the tournament's own, or 0 for a neutral final. */
-const homeAdvantage = computed(() =>
-  tournament.value && props.matchId
-    ? matchHomeAdvantage(tournament.value, props.matchId)
-    : undefined
-)
+const context = useMatchContext(props)
+const { homeAdvantage, fatigueByTeam, rollTie, statsFor } = context
+const { managedSide, canManage, managedSquads, managedTactics, managedStartingXI } =
+  useManagedFixture(props, context)
 
 const home = ref(props.result?.home ?? 0)
 const away = ref(props.result?.away ?? 0)
@@ -192,32 +134,6 @@ function save() {
   close()
 }
 
-/**
- * Roll the tie without writing anything.
- *
- * A knockout tie now goes through the whole rule — ninety minutes, extra
- * time, then kicks — which is more than the four numbers this modal can emit
- * on Save. The score at ninety rides along in the stash instead, where the
- * sweep after the commit picks it up; see engine/events/pending.ts.
- */
-function rollTie(): KnockoutDecision {
-  const fakeMatch = {
-    id: props.matchId ?? "",
-    homeId: props.homeTeam!.id,
-    awayId: props.awayTeam!.id,
-  }
-  const bothTeams = [props.homeTeam!, props.awayTeam!]
-  if (!props.requiresWinner) {
-    return {
-      result: simulateMatch(fakeMatch as never, bothTeams, undefined, homeAdvantage.value),
-    }
-  }
-  return decideKnockoutResult(fakeMatch as never, bothTeams, {
-    aggregateOffset: props.aggregateOffset,
-    homeAdvantage: homeAdvantage.value,
-  })
-}
-
 /** Put a rolled result into the fields, and stash what Save cannot carry. */
 function applyRoll(watched: WatchedMatch) {
   home.value = watched.home
@@ -244,16 +160,7 @@ function applyRoll(watched: WatchedMatch) {
  * rolls the fields locally; nothing is written until Save is pressed. */
 function simulate() {
   if (!props.homeTeam || !props.awayTeam) return
-  const { result } = rollTie()
-  applyRoll({
-    home: result.home,
-    away: result.away,
-    ...(result.penHome !== undefined && result.penAway !== undefined
-      ? { penHome: result.penHome, penAway: result.penAway }
-      : {}),
-    ...(result.ft ? { ft: result.ft } : {}),
-    ...(result.reds ? { reds: result.reds } : {}),
-  })
+  applyRoll(watchedFrom(rollTie()))
 }
 
 // ─── Watching it happen ──────────────────────────────────────────
@@ -269,88 +176,13 @@ const canWatch = computed(
 )
 const canReplay = computed(() => !!props.result?.stats)
 
-/**
- * How tired each side's players are coming into this fixture (see
- * engine/fatigue.ts) — read once per match from the tournament's own
- * history, the same as `unavailable` is above. Empty when neither the
- * fatigue nor the injury-fatigue setting is on, so every reader below can
- * pass it straight through without checking twice.
- */
-const fatigueByTeam = computed<{ home?: Map<string, number>; away?: Map<string, number> }>(() => {
-  const t = tournament.value
-  if (!t || !props.homeTeam || !props.awayTeam) return {}
-  if (!isFatigueFactorEnabled() && !isInjuryFatigueImpactEnabled()) return {}
-  const history = playedMatches(t).map((e) => ({
-    homeId: e.homeId,
-    awayId: e.awayId,
-    result: e.result,
-  }))
-  return {
-    home: computeFatigueByPlayer(props.homeTeam.id, history),
-    away: computeFatigueByPlayer(props.awayTeam.id, history),
-  }
-})
-
-function statsFor(decision: KnockoutDecision): MatchStats {
-  const { result } = decision
-  const homeSquad = playersStore
-    .byTeam(props.homeTeam!.id)
-    .filter((p) => !unavailable.value.home.has(p.id))
-  const awaySquad = playersStore
-    .byTeam(props.awayTeam!.id)
-    .filter((p) => !unavailable.value.away.has(p.id))
-  const { home: homeFatigue, away: awayFatigue } = fatigueByTeam.value
-  return generateMatchStats({
-    homeLineup: buildLineup(
-      homeSquad,
-      Math.random,
-      teamFormation(props.homeTeam!),
-      [],
-      false,
-      homeFatigue
-    ),
-    awayLineup: buildLineup(
-      awaySquad,
-      Math.random,
-      teamFormation(props.awayTeam!),
-      [],
-      false,
-      awayFatigue
-    ),
-    homePower: resolvePower(props.homeTeam!),
-    awayPower: resolvePower(props.awayTeam!),
-    homeGoals: result.home,
-    awayGoals: result.away,
-    ...(decision.extraTimeGoals ? { extraTime: decision.extraTimeGoals } : {}),
-    ...(result.penHome !== undefined && result.penAway !== undefined
-      ? { penHome: result.penHome, penAway: result.penAway }
-      : {}),
-    ...(decision.shootout ? { shootoutOutcome: decision.shootout } : {}),
-    ...(result.reds ? { reds: result.reds } : {}),
-    homeSquad,
-    awaySquad,
-    ...(homeFatigue ? { homeFatigue } : {}),
-    ...(awayFatigue ? { awayFatigue } : {}),
-  })
-}
-
 function watchLive() {
   if (!props.homeTeam || !props.awayTeam) return
   const decision = rollTie()
   const stats = statsFor(decision)
-  const { result } = decision
 
-  liveWatched.value = {
-    home: result.home,
-    away: result.away,
-    ...(result.penHome !== undefined && result.penAway !== undefined
-      ? { penHome: result.penHome, penAway: result.penAway }
-      : {}),
-    ...(result.ft ? { ft: result.ft } : {}),
-    ...(result.reds ? { reds: result.reds } : {}),
-    stats,
-  }
-  liveHasExtraTime.value = !!result.ft
+  liveWatched.value = { ...watchedFrom(decision), stats }
+  liveHasExtraTime.value = !!decision.result.ft
   liveIsReplay.value = false
   liveStats.value = stats
 }
@@ -410,65 +242,7 @@ function onEditorApply(watched: WatchedMatch) {
 }
 
 // ─── Managing it yourself ────────────────────────────────────────
-/**
- * When the user is in charge of one of these two sides, the match is his to
- * play rather than to roll. Simulating and watching stay on offer — a manager
- * is allowed not to be bothered with a dead rubber — but this is the one that
- * is actually about the outcome, so it is the one styled as the main action.
- */
-const managedSide = computed<Side | null>(() => {
-  const teamId = tournament.value?.manager?.teamId
-  if (!teamId || props.result) return null
-  if (props.homeTeam?.id === teamId) return "home"
-  if (props.awayTeam?.id === teamId) return "away"
-  return null
-})
-
-const canManage = computed(
-  () => props.canSimulate && !!props.matchId && !!managedSide.value && !!tournament.value?.manager
-)
-
 const managing = ref(false)
-
-/**
- * The manager's own picks that are serving a one-match ban — see
- * `managedUnavailability`. Only relevant on the side the user manages: an
- * AI side's discipline is handled elsewhere (discipline.ts's residual power
- * cost), never by naming individual players.
- */
-const managedSuspended = computed(() =>
-  tournament.value?.manager ? managedUnavailability(tournament.value).suspended : new Set<string>()
-)
-
-/** Both squads as they will actually be available — injured or suspended
- * already removed, so a manager's own squad here matches exactly what he
- * was allowed to pick from in the lineup panel. */
-const managedSquads = computed(() => ({
-  home: playersStore
-    .byTeam(props.homeTeam!.id)
-    .filter(
-      (p) =>
-        !unavailable.value.home.has(p.id) &&
-        !(managedSide.value === "home" && managedSuspended.value.has(p.id))
-    ),
-  away: playersStore
-    .byTeam(props.awayTeam!.id)
-    .filter(
-      (p) =>
-        !unavailable.value.away.has(p.id) &&
-        !(managedSide.value === "away" && managedSuspended.value.has(p.id))
-    ),
-}))
-
-const managedTactics = computed<LiveTactics>(() => {
-  const manager = tournament.value?.manager
-  return {
-    formation: manager?.formation ?? DEFAULT_FORMATION,
-    style: manager?.style ?? DEFAULT_STYLE,
-  }
-})
-
-const managedStartingXI = computed(() => tournament.value?.manager?.lineup ?? [])
 
 function manage() {
   if (!canManage.value) return
@@ -569,62 +343,17 @@ function onMore(key: MoreKey) {
       </AppButton>
     </div>
 
-    <div v-else class="ms-body">
-      <div class="ms-side">
-        <TeamBadge :team="homeTeam" :size="20" class="ms-team" />
-        <AppNumberInput
-          v-model="home"
-          editable
-          :min="0"
-          :max="MAX_GOALS"
-          value-width="sm"
-          class="ms-stepper"
-        />
-      </div>
-
-      <div class="ms-side">
-        <TeamBadge :team="awayTeam" :size="20" class="ms-team" />
-        <AppNumberInput
-          v-model="away"
-          editable
-          :min="0"
-          :max="MAX_GOALS"
-          value-width="sm"
-          class="ms-stepper"
-        />
-      </div>
-
-      <!-- Shootout: only a level knockout tie needs one. -->
-      <div v-if="showPens" class="ms-pens">
-        <div class="ms-pens-head">
-          <span class="ms-pens-title">{{ t("matchScore.penalties") }}</span>
-          <span class="ms-pens-hint">{{ t("matchScore.penaltiesHint") }}</span>
-        </div>
-        <div class="ms-side">
-          <TeamBadge :team="homeTeam" :size="16" class="ms-team" />
-          <AppNumberInput
-            v-model="penHome"
-            editable
-            :min="0"
-            :max="MAX_GOALS"
-            value-width="sm"
-            class="ms-stepper"
-          />
-        </div>
-        <div class="ms-side">
-          <TeamBadge :team="awayTeam" :size="16" class="ms-team" />
-          <AppNumberInput
-            v-model="penAway"
-            editable
-            :min="0"
-            :max="MAX_GOALS"
-            value-width="sm"
-            class="ms-stepper"
-          />
-        </div>
-        <p v-if="saveDisabled" class="ms-pens-warn">{{ t("matchScore.penaltiesTied") }}</p>
-      </div>
-    </div>
+    <MatchScoreFields
+      v-else
+      v-model:home="home"
+      v-model:away="away"
+      v-model:pen-home="penHome"
+      v-model:pen-away="penAway"
+      :home-team="homeTeam"
+      :away-team="awayTeam"
+      :show-pens="showPens"
+      :pens-tied="saveDisabled"
+    />
 
     <div v-if="!canManage || moreItems.length" class="ms-footer">
       <div class="ms-acts">
@@ -730,12 +459,6 @@ function onMore(key: MoreKey) {
   color: var(--text-muted);
   text-transform: none;
 }
-.ms-body {
-  padding: var(--sp-3);
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
-}
 
 .ms-manage-prompt {
   padding: var(--sp-4) var(--sp-3);
@@ -754,52 +477,6 @@ function onMore(key: MoreKey) {
   font-size: var(--fs-xs);
   color: var(--text-muted);
 }
-.ms-side {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-3);
-  padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-3);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius);
-  background: var(--bg);
-}
-.ms-team {
-  min-width: 0;
-  overflow: hidden;
-}
-.ms-stepper {
-  flex-shrink: 0;
-}
-
-.ms-pens {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
-  margin-top: var(--sp-1);
-  padding-top: var(--sp-3);
-  border-top: 1px dashed var(--border);
-}
-.ms-pens-head {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.ms-pens-title {
-  font-family: var(--font-ui);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  color: var(--accent-2);
-}
-.ms-pens-hint,
-.ms-pens-warn {
-  margin: 0;
-  font-size: var(--fs-sm);
-  color: var(--text-muted);
-}
-.ms-pens-warn {
-  color: var(--danger);
-}
 
 .ms-footer {
   display: flex;
@@ -816,11 +493,5 @@ function onMore(key: MoreKey) {
 .ms-act {
   flex: 1;
   min-width: 0;
-}
-
-@media (max-width: 600px) {
-  .ms-side {
-    padding: var(--sp-3);
-  }
 }
 </style>

@@ -1,6 +1,10 @@
+export { default as DetailFixturesTab } from "./DetailFixturesTab.vue"
+export { default as DetailGroupsTab } from "./DetailGroupsTab.vue"
 export { default as DetailHeader } from "./DetailHeader.vue"
+export { default as DetailLeagueTab } from "./DetailLeagueTab.vue"
 export { default as DetailMultiTierModal } from "./DetailMultiTierModal.vue"
 export { default as DetailPhaseTabs } from "./DetailPhaseTabs.vue"
+export { default as DetailSheets } from "./DetailSheets.vue"
 export { default as MonteCarloSheet } from "./MonteCarloSheet.vue"
 
 export type { MainTab, PhaseTab } from "./types"

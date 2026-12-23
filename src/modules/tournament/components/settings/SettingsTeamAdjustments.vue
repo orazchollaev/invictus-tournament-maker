@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
-import { ListOrdered, Lock, Zap } from "@lucide/vue"
+import { ListOrdered, Zap } from "@lucide/vue"
 import type { Team } from "@/modules/teams/types"
 import { useI18n } from "vue-i18n"
 import { AppConfigButton, AppModal, AppNumberInput } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"
+import { LockedNote } from "@/modules/tournament/components/config"
 
 const props = defineProps<{
   teams: Team[]
@@ -85,10 +86,10 @@ function summaryFor(kind: AdjKind): string | undefined {
   </div>
 
   <AppModal v-if="openKind" :title="titleFor(openKind)" width="420px" @close="openKind = null">
-    <div v-if="hasAnyResults" class="tsp-locked-banner">
-      <Lock :size="12" />
-      {{ t("tournament.settingsPage.teamAdjustments.lockedBanner") }}
-    </div>
+    <LockedNote
+      v-if="hasAnyResults"
+      :message="t('tournament.settingsPage.teamAdjustments.lockedBanner')"
+    />
     <template v-else>
       <div class="hint-box hint-box--top">
         {{ t(`tournament.settingsPage.teamAdjustments.${openKind}Hint`) }}
@@ -110,7 +111,6 @@ function summaryFor(kind: AdjKind): string | undefined {
   </AppModal>
 </template>
 
-<style src="./settings.css"></style>
 <style scoped>
 .adj-list {
   display: flex;

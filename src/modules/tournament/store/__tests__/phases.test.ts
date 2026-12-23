@@ -13,6 +13,7 @@ import type { Tournament, TournamentPhase } from "@/modules/tournament/types"
 import { makeTeams } from "@/engine/__tests__/helpers"
 import { createPhase, createPhaseEdge, isPhaseComplete, phaseStandingIds } from "@/engine"
 import { useCrudActions } from "../crud"
+import { useSeasonActions } from "../seasons"
 import { usePhasesActions } from "../phases"
 
 const TEAMS = 16
@@ -38,7 +39,10 @@ function setup(teams: Team[] = makeTeams(TEAMS)) {
   const tournaments = ref<Tournament[]>([])
   const active = ref<string | null>(null)
   const getTeams = () => teams
-  const crud = useCrudActions(tournaments, active, getTeams)
+  const crud = {
+    ...useCrudActions(tournaments, active, getTeams),
+    ...useSeasonActions(tournaments, active, getTeams),
+  }
   const phases = usePhasesActions(tournaments, getTeams)
   return { tournaments, active, crud, phases, teams, ids: teams.map((t) => t.id) }
 }

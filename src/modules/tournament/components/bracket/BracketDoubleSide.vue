@@ -38,14 +38,10 @@ const emit = defineEmits<{
     penHome?: number,
     penAway?: number,
   ]
-  "sim-match": [round: number, match: number]
-  "sim-leg1": [round: number, match: number]
-  "sim-leg2": [round: number, match: number]
   "set-third-place-result": [home: number, away: number, penHome?: number, penAway?: number]
   "clear-result": [round: number, match: number]
   "clear-leg2-result": [round: number, match: number]
   "clear-third-place-result": []
-  "sim-third-place": []
 }>()
 const teamById = useBracketTeams(() => props.teams)
 const settings = useSettingsStore()
@@ -225,66 +221,87 @@ function finalLineOpacity(side: "home" | "away"): number {
   }
   return teamColor(teamId, teamById.value) ? 0.85 : 0.55
 }
+
+/** Left holds the first half of every round, right the second; the final sits between them. */
+const sides = computed(() => {
+  const rounds = displayRounds.value.slice(0, nonFinalCount.value)
+  return [
+    {
+      key: "L",
+      rounds: rounds.map((matches, ri) => matches.slice(0, lCount(ri))),
+      firstMatch: () => 0,
+      colX: lColX,
+      gapX: (ri: number) => lColX(ri) + CARD_W,
+      connectors: segsLByRound.value,
+    },
+    {
+      key: "R",
+      rounds: rounds.map((matches, ri) => matches.slice(rStart(ri))),
+      firstMatch: rStart,
+      colX: rColX,
+      gapX: (ri: number) => rColX(ri + 1) + CARD_W,
+      connectors: segsRByRound.value,
+    },
+  ]
+})
 </script>
 
 <template>
   <div class="bracket-wrap">
     <div class="bracket" :style="{ width: totalW + 'px', height: containerH + 'px' }">
-      <!-- ═══════════════════════════════════════════════════
-           LEFT SIDE  (rounds 0 → nonFinalCount-1, first-half matches)
-      ════════════════════════════════════════════════════════ -->
-      <template v-for="n in nonFinalCount" :key="'L' + n">
-        <div
-          class="round-title"
-          :style="{ position: 'absolute', top: 0, left: lColX(n - 1) + 'px', width: CARD_W + 'px' }"
-        >
-          {{ engineLabel(allRounds[n - 1].name) }}
-        </div>
+      <!-- The two halves, each running inwards from round 0 to the final -->
+      <template v-for="side in sides" :key="side.key">
+        <template v-for="(matches, ri) in side.rounds" :key="ri">
+          <div
+            class="round-title"
+            :style="{
+              position: 'absolute',
+              top: 0,
+              left: side.colX(ri) + 'px',
+              width: CARD_W + 'px',
+            }"
+          >
+            {{ engineLabel(allRounds[ri].name) }}
+          </div>
 
-        <BracketMatchCard
-          v-for="(match, mi) in displayRounds[n - 1].slice(0, lCount(n - 1))"
-          :key="match.id"
-          :match="match"
-          :teams="teams"
-          :is-final="false"
-          :is-exporting="isExporting"
-          :dimmed="isMatchDimmed(n - 1, mi)"
-          :class="{ 'mc--static': isLarge }"
-          :style="{
-            position: 'absolute',
-            top: HEADER_H + matchCenterY(n - 1, mi) - CARD_H / 2 + 'px',
-            left: lColX(n - 1) + 'px',
-            width: CARD_W + 'px',
-            animationDelay: `${(n - 1) * 0.08 + mi * 0.05}s`,
-          }"
-          @set-result="
-            (h, a, ph, pa) => emit('set-result', match._origRound, match._origMatch, h, a, ph, pa)
-          "
-          @set-leg2-result="
-            (h, a, ph, pa) =>
-              emit('set-leg2-result', match._origRound, match._origMatch, h, a, ph, pa)
-          "
-          @clear-result="emit('clear-result', match._origRound, match._origMatch)"
-          @clear-leg2-result="emit('clear-leg2-result', match._origRound, match._origMatch)"
-          @sim-match="emit('sim-match', match._origRound, match._origMatch)"
-          @sim-leg1="emit('sim-leg1', match._origRound, match._origMatch)"
-          @sim-leg2="emit('sim-leg2', match._origRound, match._origMatch)"
-          @hover-team="
-            (id) => {
-              hoveredTeamId = id
-            }
-          "
-        />
+          <BracketMatchCard
+            v-for="(match, mi) in matches"
+            :key="match.id"
+            :match="match"
+            :teams="teams"
+            :is-final="false"
+            :is-exporting="isExporting"
+            :dimmed="isMatchDimmed(ri, side.firstMatch(ri) + mi)"
+            :class="{ 'mc--static': isLarge }"
+            :style="{
+              position: 'absolute',
+              top: HEADER_H + matchCenterY(ri, mi) - CARD_H / 2 + 'px',
+              left: side.colX(ri) + 'px',
+              width: CARD_W + 'px',
+              animationDelay: `${ri * 0.08 + mi * 0.05}s`,
+            }"
+            @set-result="
+              (h, a, ph, pa) => emit('set-result', match._origRound, match._origMatch, h, a, ph, pa)
+            "
+            @set-leg2-result="
+              (h, a, ph, pa) =>
+                emit('set-leg2-result', match._origRound, match._origMatch, h, a, ph, pa)
+            "
+            @clear-result="emit('clear-result', match._origRound, match._origMatch)"
+            @clear-leg2-result="emit('clear-leg2-result', match._origRound, match._origMatch)"
+            @hover-team="hoveredTeamId = $event"
+          />
 
-        <BracketConnectors
-          v-if="n < nonFinalCount"
-          :connectors="segsLByRound[n - 1]"
-          :left="lColX(n - 1) + CARD_W"
-          :top="HEADER_H"
-          :width="COL_GAP"
-          :height="bracketH"
-          :transition="connectorTransition"
-        />
+          <BracketConnectors
+            v-if="ri < nonFinalCount - 1"
+            :connectors="side.connectors[ri]"
+            :left="side.gapX(ri)"
+            :top="HEADER_H"
+            :width="COL_GAP"
+            :height="bracketH"
+            :transition="connectorTransition"
+          />
+        </template>
       </template>
 
       <!-- Left innermost column → final connector -->
@@ -342,9 +359,6 @@ function finalLineOpacity(side: "home" | "away"): number {
         @set-leg2-result="(h, a, ph, pa) => emit('set-leg2-result', finalRi, 0, h, a, ph, pa)"
         @clear-result="emit('clear-result', finalRi, 0)"
         @clear-leg2-result="emit('clear-leg2-result', finalRi, 0)"
-        @sim-match="emit('sim-match', finalRi, 0)"
-        @sim-leg1="emit('sim-leg1', finalRi, 0)"
-        @sim-leg2="emit('sim-leg2', finalRi, 0)"
         @hover-team="
           (id) => {
             hoveredTeamId = id
@@ -384,60 +398,6 @@ function finalLineOpacity(side: "home" | "away"): number {
         />
       </svg>
 
-      <template v-for="n in nonFinalCount" :key="'R' + n">
-        <div
-          class="round-title"
-          :style="{ position: 'absolute', top: 0, left: rColX(n - 1) + 'px', width: CARD_W + 'px' }"
-        >
-          {{ engineLabel(allRounds[n - 1].name) }}
-        </div>
-
-        <BracketMatchCard
-          v-for="(match, mi) in displayRounds[n - 1].slice(rStart(n - 1))"
-          :key="match.id"
-          :match="match"
-          :teams="teams"
-          :is-final="false"
-          :is-exporting="isExporting"
-          :dimmed="isMatchDimmed(n - 1, rStart(n - 1) + mi)"
-          :class="{ 'mc--static': isLarge }"
-          :style="{
-            position: 'absolute',
-            top: HEADER_H + matchCenterY(n - 1, mi) - CARD_H / 2 + 'px',
-            left: rColX(n - 1) + 'px',
-            width: CARD_W + 'px',
-            animationDelay: `${(n - 1) * 0.08 + mi * 0.05}s`,
-          }"
-          @set-result="
-            (h, a, ph, pa) => emit('set-result', match._origRound, match._origMatch, h, a, ph, pa)
-          "
-          @set-leg2-result="
-            (h, a, ph, pa) =>
-              emit('set-leg2-result', match._origRound, match._origMatch, h, a, ph, pa)
-          "
-          @clear-result="emit('clear-result', match._origRound, match._origMatch)"
-          @clear-leg2-result="emit('clear-leg2-result', match._origRound, match._origMatch)"
-          @sim-match="emit('sim-match', match._origRound, match._origMatch)"
-          @sim-leg1="emit('sim-leg1', match._origRound, match._origMatch)"
-          @sim-leg2="emit('sim-leg2', match._origRound, match._origMatch)"
-          @hover-team="
-            (id) => {
-              hoveredTeamId = id
-            }
-          "
-        />
-
-        <BracketConnectors
-          v-if="n < nonFinalCount"
-          :connectors="segsRByRound[n - 1]"
-          :left="rColX(n) + CARD_W"
-          :top="HEADER_H"
-          :width="COL_GAP"
-          :height="bracketH"
-          :transition="connectorTransition"
-        />
-      </template>
-
       <!-- ═══════════════════════════════════════════════════
            3RD PLACE  (below the final, centered)
       ════════════════════════════════════════════════════════ -->
@@ -451,7 +411,7 @@ function finalLineOpacity(side: "home" | "away"): number {
             width: CARD_W + 'px',
           }"
         >
-          3rd Place
+          {{ t("history.table.thirdPlace") }}
         </div>
         <BracketMatchCard
           :match="thirdPlaceMatch!"
@@ -466,7 +426,6 @@ function finalLineOpacity(side: "home" | "away"): number {
           }"
           @set-result="(h, a, ph, pa) => emit('set-third-place-result', h, a, ph, pa)"
           @clear-result="emit('clear-third-place-result')"
-          @sim-match="emit('sim-third-place')"
         />
       </template>
 
@@ -505,7 +464,7 @@ function finalLineOpacity(side: "home" | "away"): number {
 }
 
 .round-title {
-  font-size: 10px;
+  font-size: var(--fs-xs);
   font-weight: 700;
   color: var(--text-muted);
   padding: 4px 8px 8px;
@@ -548,7 +507,7 @@ function finalLineOpacity(side: "home" | "away"): number {
 }
 
 .champ-label {
-  font-size: 10px;
+  font-size: var(--fs-xs);
   font-weight: 700;
   color: var(--gold);
   flex-shrink: 0;

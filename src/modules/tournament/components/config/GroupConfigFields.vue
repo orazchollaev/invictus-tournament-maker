@@ -15,7 +15,7 @@ import { AppStepper, AppButtonGroup } from "@/components/ui"
 import type { DrawType, LegMode, Tiebreaker } from "@/modules/tournament/types"
 import { useGroupSizeHint } from "@/modules/tournament/composables/useGroupSizeHint"
 import { useLegOptions } from "@/modules/tournament/composables/useLegOptions"
-import { TspLockedCard } from "@/modules/tournament/components/settings"
+import LockedCard from "./LockedCard.vue"
 import ScoringFields from "./ScoringFields.vue"
 import TiebreakerField from "./TiebreakerField.vue"
 
@@ -81,7 +81,7 @@ watch(groupCount, (count) => {
 </script>
 
 <template>
-  <TspLockedCard
+  <LockedCard
     :title="t('tournament.create.drawMethod')"
     :locked="locked"
     :locked-message="t('tournament.settingsPage.drawMethod.lockedBanner')"
@@ -91,9 +91,9 @@ watch(groupCount, (count) => {
       <slot name="draw-action" />
     </div>
     <slot name="draw-hint" />
-  </TspLockedCard>
+  </LockedCard>
 
-  <TspLockedCard
+  <LockedCard
     :title="t('tournament.settingsPage.groupStructure.title')"
     :locked="locked"
     :locked-message="t('tournament.settingsPage.groupStructure.lockedBanner')"
@@ -105,9 +105,9 @@ watch(groupCount, (count) => {
       :max="maxGroups"
       :hint="groupSizeHint"
     />
-  </TspLockedCard>
+  </LockedCard>
 
-  <TspLockedCard
+  <LockedCard
     :title="t('tournament.settingsPage.qualification.title')"
     :locked="qualificationLocked"
     :locked-message="t('tournament.settingsPage.qualification.lockedBanner')"
@@ -135,15 +135,15 @@ watch(groupCount, (count) => {
         })
       "
     />
-  </TspLockedCard>
+  </LockedCard>
 
-  <TspLockedCard
+  <LockedCard
     :title="t('tournament.settingsPage.legsPerMatch.title')"
     :locked="locked"
     :locked-message="t('tournament.settingsPage.legsPerMatch.lockedBanner')"
   >
     <AppButtonGroup v-model="groupLegMode" :options="multiLegOptions" />
-  </TspLockedCard>
+  </LockedCard>
 
   <TiebreakerField v-model="tiebreaker" />
 

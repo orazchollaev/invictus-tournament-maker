@@ -5,7 +5,7 @@
  */
 import { useI18n } from "vue-i18n"
 import { AppStepper } from "@/components/ui"
-import { TspLockedCard } from "@/modules/tournament/components/settings"
+import LockedCard from "./LockedCard.vue"
 
 withDefaults(defineProps<{ locked?: boolean }>(), { locked: false })
 
@@ -17,7 +17,7 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <TspLockedCard
+  <LockedCard
     :title="t('tournament.settingsPage.scoring.title')"
     :locked="locked"
     :locked-message="t('tournament.settingsPage.scoring.lockedBanner')"
@@ -40,5 +40,5 @@ const { t } = useI18n()
       :min="0"
       :max="10"
     />
-  </TspLockedCard>
+  </LockedCard>
 </template>

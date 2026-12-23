@@ -18,7 +18,7 @@ import {
   AppNumberInput,
   AppSelect,
   AppStepper,
-  AppToggle,
+  AppToggleRow,
 } from "@/components/ui"
 import { groupRulesFeasible, type DrawRules } from "@/engine"
 import type { Team } from "@/modules/teams/types"
@@ -103,13 +103,11 @@ function handleSave() {
   <AppModal ref="modalRef" :title="t('drawRules.title')" width="420px" @close="emit('close')">
     <div class="form-stack">
       <AppCard variant="outlined" padding="md">
-        <div class="form-option form-option--clickable" @click="enabled = !enabled">
-          <div class="form-option-text">
-            <span class="form-option-label">{{ t("drawRules.enable") }}</span>
-            <span class="form-option-hint">{{ t("drawRules.hint") }}</span>
-          </div>
-          <AppToggle v-model="enabled" :aria-label="t('drawRules.enable')" @click.stop />
-        </div>
+        <AppToggleRow
+          v-model="enabled"
+          :label="t('drawRules.enable')"
+          :hint="t('drawRules.hint')"
+        />
       </AppCard>
 
       <template v-if="enabled">
@@ -156,20 +154,11 @@ function handleSave() {
           </AppCard>
 
           <AppCard v-if="hasKnockout" variant="outlined" padding="md">
-            <div
-              class="form-option form-option--clickable"
-              @click="separateFirstRound = !separateFirstRound"
-            >
-              <div class="form-option-text">
-                <span class="form-option-label">{{ t("drawRules.separate") }}</span>
-                <span class="form-option-hint">{{ t("drawRules.separateHint") }}</span>
-              </div>
-              <AppToggle
-                v-model="separateFirstRound"
-                :aria-label="t('drawRules.separate')"
-                @click.stop
-              />
-            </div>
+            <AppToggleRow
+              v-model="separateFirstRound"
+              :label="t('drawRules.separate')"
+              :hint="t('drawRules.separateHint')"
+            />
           </AppCard>
 
           <p v-if="!feasible" class="dr-warn">

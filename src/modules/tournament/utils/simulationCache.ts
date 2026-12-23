@@ -38,7 +38,11 @@ function fingerprintOf(t: Tournament): string {
   return [t.season, t.teamIds.length, playedMatches(t).length, t.winnerId ?? ""].join("|")
 }
 
-export function cacheSimResult(tournamentId: string, tournament: Tournament, result: MonteCarloResult) {
+export function cacheSimResult(
+  tournamentId: string,
+  tournament: Tournament,
+  result: MonteCarloResult
+) {
   // Re-inserting moves the key to the end of the Map's iteration order, which
   // is what makes the eviction below least-recently-used rather than arbitrary.
   _cache.delete(tournamentId)

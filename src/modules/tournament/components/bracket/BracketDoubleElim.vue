@@ -26,14 +26,10 @@ const emit = defineEmits<{
     penHome?: number,
     penAway?: number,
   ]
-  "sim-match": [round: number, match: number]
-  "sim-leg1": [round: number, match: number]
-  "sim-leg2": [round: number, match: number]
   "set-third-place-result": [home: number, away: number, penHome?: number, penAway?: number]
   "clear-result": [round: number, match: number]
   "clear-leg2-result": [round: number, match: number]
   "clear-third-place-result": []
-  "sim-third-place": []
 }>()
 
 const settings = useSettingsStore()
@@ -98,9 +94,6 @@ function isDimmed(ri: number, mi: number): boolean {
               "
               @clear-result="emit('clear-result', match._origRound, match._origMatch)"
               @clear-leg2-result="emit('clear-leg2-result', match._origRound, match._origMatch)"
-              @sim-match="emit('sim-match', match._origRound, match._origMatch)"
-              @sim-leg1="emit('sim-leg1', match._origRound, match._origMatch)"
-              @sim-leg2="emit('sim-leg2', match._origRound, match._origMatch)"
               @hover-team="(id) => (hoveredTeamId = id)"
             />
           </div>
@@ -147,7 +140,7 @@ function isDimmed(ri: number, mi: number): boolean {
   flex-shrink: 0;
 }
 .de-round-title {
-  font-size: 10px;
+  font-size: var(--fs-xs);
   font-weight: 700;
   color: var(--text-muted);
   padding: 4px 8px 8px;

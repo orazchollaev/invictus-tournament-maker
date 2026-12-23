@@ -102,7 +102,7 @@ const groupView = ref<"groups" | "wildcards">("groups")
     <template v-else-if="phase.kind === 'group'">
       <!-- Same pair of views the fixed group format offers: the tables, and the
            race for the wildcard places when the phase has any. -->
-      <div v-if="hasWildcards" class="gs-subtab-row">
+      <div v-if="hasWildcards" class="subtab-row">
         <AppSubTabBar
           v-model="groupView"
           :options="[
@@ -166,12 +166,9 @@ const groupView = ref<"groups" | "wildcards">("groups")
   height: 100%;
 }
 
-/* Copies of the detail page's own panel helpers: they are scoped there, and a
-   phase panel has to look the same as the fixed-format panel it replaces. */
-.gs-subtab-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+/* The panel's own gap already spaces it. */
+.subtab-row {
+  margin-bottom: 0;
 }
 
 /* Takes what the routes line leaves, rather than a full 100% on top of it.
@@ -191,17 +188,5 @@ const groupView = ref<"groups" | "wildcards">("groups")
   margin: 0;
   font-size: var(--fs-xs);
   color: var(--text-muted);
-}
-
-.locked-panel {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  min-height: 160px;
-  padding: var(--sp-4);
-  text-align: center;
-  color: var(--text-muted);
-  font-size: var(--fs-sm);
 }
 </style>

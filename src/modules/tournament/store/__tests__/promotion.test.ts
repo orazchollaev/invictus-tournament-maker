@@ -4,6 +4,7 @@ import type { Tournament } from "@/modules/tournament/types"
 import { makeTeams } from "@/engine/__tests__/helpers"
 import { computeSeasonMoves, createMultiTierLeague, promotionPlayoffOf } from "@/engine"
 import { useCrudActions } from "../crud"
+import { useSeasonActions } from "../seasons"
 import { useLeagueActions } from "../league"
 import { usePhasesActions } from "../phases"
 
@@ -26,7 +27,10 @@ function setup() {
   return {
     id: t.id,
     t: () => tournaments.value[0],
-    crud: useCrudActions(tournaments, active, getTeams),
+    crud: {
+      ...useCrudActions(tournaments, active, getTeams),
+      ...useSeasonActions(tournaments, active, getTeams),
+    },
     league: useLeagueActions(tournaments, getTeams),
     phases: usePhasesActions(tournaments, getTeams),
   }

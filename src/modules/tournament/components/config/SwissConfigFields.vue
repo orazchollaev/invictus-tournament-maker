@@ -9,7 +9,7 @@ import { AppCard, AppStepper, AppButtonGroup, AppToggle } from "@/components/ui"
 import type { DrawType, LegMode, Tiebreaker } from "@/modules/tournament/types"
 import { legModeToCount, validateSwissConfig } from "@/engine"
 import { useLegOptions } from "@/modules/tournament/composables/useLegOptions"
-import { TspLockedCard } from "@/modules/tournament/components/settings"
+import LockedCard from "./LockedCard.vue"
 import ScoringFields from "./ScoringFields.vue"
 import TiebreakerField from "./TiebreakerField.vue"
 
@@ -49,7 +49,7 @@ defineExpose({ errors })
 </script>
 
 <template>
-  <TspLockedCard
+  <LockedCard
     :title="t('tournament.create.swissConfig.phase')"
     :locked="locked"
     :locked-message="t('tournament.create.swissConfig.lockedBanner')"
@@ -80,9 +80,9 @@ defineExpose({ errors })
         />
       </div>
     </div>
-  </TspLockedCard>
+  </LockedCard>
 
-  <TspLockedCard
+  <LockedCard
     :title="t('tournament.create.swissConfig.draw')"
     :locked="locked"
     :locked-message="t('tournament.create.swissConfig.lockedBanner')"
@@ -116,7 +116,7 @@ defineExpose({ errors })
           : t('tournament.create.swissConfig.potsNone')
       "
     />
-  </TspLockedCard>
+  </LockedCard>
 
   <TiebreakerField v-model="tiebreaker" />
 

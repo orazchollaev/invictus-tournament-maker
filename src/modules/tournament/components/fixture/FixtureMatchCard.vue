@@ -11,7 +11,6 @@ const props = defineProps<{ match: FlatMatch; teams: Team[]; locked?: boolean }>
 const emit = defineEmits<{
   "set-result": [match: FlatMatch, home: number, away: number, penHome?: number, penAway?: number]
   "clear-result": [match: FlatMatch]
-  sim: [match: FlatMatch]
 }>()
 const { t } = useI18n()
 function getTeam(id: string | null): Team | null {
@@ -82,7 +81,6 @@ const loser = computed(() => {
       :match-id="match.id"
       requires-winner
       @save="(h, a, ph, pa) => emit('set-result', match, h, a, ph, pa)"
-      @simulate="emit('sim', match)"
       @clear="emit('clear-result', match)"
       @close="editing = false"
     />

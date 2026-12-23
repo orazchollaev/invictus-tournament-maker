@@ -19,7 +19,6 @@ defineProps<{
 const emit = defineEmits<{
   save: [home: number, away: number]
   clear: []
-  sim: []
 }>()
 
 /* The score button is the whole edit affordance now: the row is one line tall,
@@ -74,7 +73,6 @@ const editing = ref(false)
       :match-id="matchId"
       :subtitle="label"
       @save="(h, a) => emit('save', h, a)"
-      @simulate="emit('sim')"
       @clear="emit('clear')"
       @close="editing = false"
     />

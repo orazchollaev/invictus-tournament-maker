@@ -22,9 +22,12 @@ export function useMonteCarlo() {
     result.value = null
 
     worker?.terminate()
-    worker = new Worker(new URL("../../../engine/simulation/monteCarlo.worker.ts", import.meta.url), {
-      type: "module",
-    })
+    worker = new Worker(
+      new URL("../../../engine/simulation/monteCarlo.worker.ts", import.meta.url),
+      {
+        type: "module",
+      }
+    )
     const activeWorker = worker
 
     return new Promise((resolve) => {

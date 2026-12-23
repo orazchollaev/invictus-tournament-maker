@@ -26,7 +26,8 @@ import { nextManagedFixture } from "./managerFixtures"
 export type ManagerStatus =
   | {
       kind: "table"
-      stage: string
+      /** Null for a finished single table: its last matchday names nothing. */
+      stage: string | null
       position: number
       total: number
       /**
@@ -115,7 +116,9 @@ export function managerStatus(t: Tournament): ManagerStatus | null {
     const idx = standings.findIndex((s) => s.teamId === teamId)
     if (idx < 0) return null
     const stage =
-      src.kind === "group" ? src.groupName : (src.tierName ?? src.phaseName ?? src.matchdayName)
+      src.kind === "group"
+        ? src.groupName
+        : (src.tierName ?? src.phaseName ?? (next ? src.matchdayName : null))
     const status = { kind: "table" as const, stage, position: idx + 1, total: standings.length }
     const onward = next ? null : onwardIds(t, src)
     if (!onward) return status

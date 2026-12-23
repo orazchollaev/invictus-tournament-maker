@@ -53,7 +53,9 @@ function record(id: string): Tournament {
     season: 1,
     format: "bracket",
     teamIds: ["a", "b"],
-    rounds: [{ name: "Final", matches: [{ id: `${id}-m`, homeId: "a", awayId: "b", result: null }] }],
+    rounds: [
+      { name: "Final", matches: [{ id: `${id}-m`, homeId: "a", awayId: "b", result: null }] },
+    ],
     winnerId: null,
     createdAt: 1700000000000,
   }
@@ -152,9 +154,7 @@ describe("hydrate", () => {
     const store = useTournamentStore()
     await store.hydrate()
     // Loading a list must not immediately save that same list back.
-    const wroteRecords = vi
-      .mocked(set)
-      .mock.calls.filter(([key]) => String(key).startsWith(ITEM))
+    const wroteRecords = vi.mocked(set).mock.calls.filter(([key]) => String(key).startsWith(ITEM))
     expect(wroteRecords).toEqual([])
   })
 
@@ -190,7 +190,10 @@ describe("hydrate", () => {
           config: { kind: "league", league: { legMode: "single" } },
           league: {
             matchdays: [
-              { name: "Matchday 1", matches: [{ id: "m1", homeId: "a", awayId: "b", result: null }] },
+              {
+                name: "Matchday 1",
+                matches: [{ id: "m1", homeId: "a", awayId: "b", result: null }],
+              },
             ],
             standings: [],
             legMode: "single",

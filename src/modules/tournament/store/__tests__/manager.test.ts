@@ -6,6 +6,7 @@ import type { ManagerLineupSlot, Tournament } from "@/modules/tournament/types"
 import { makeTeams } from "@/engine/__tests__/helpers"
 import { DEFAULT_FORMATION, DEFAULT_STYLE } from "@/engine"
 import { useCrudActions } from "../crud"
+import { useSeasonActions } from "../seasons"
 import { useManagerActions } from "../manager"
 import { useLeagueActions } from "../league"
 import { hasPendingManagedFixture } from "@/modules/tournament/utils/managerFixtures"
@@ -30,7 +31,10 @@ function setup(teams: Team[] = makeTeams(8), players: Player[] = []) {
   const active = ref<string | null>(null)
   const getTeams = () => teams
   const getPlayers = () => players
-  const crud = useCrudActions(tournaments, active, getTeams)
+  const crud = {
+    ...useCrudActions(tournaments, active, getTeams),
+    ...useSeasonActions(tournaments, active, getTeams),
+  }
   const manager = useManagerActions(tournaments, getTeams, getPlayers)
   const league = useLeagueActions(tournaments, getTeams)
   const ids = teams.map((t) => t.id)
@@ -146,21 +150,32 @@ describe("manager.lineup", () => {
     // A full, explicit 4-4-2 pick — four midfielders on the books.
     const full: ManagerLineupSlot[] = [
       { position: "GK", playerId: players[0].id },
-      ...players.filter((p) => p.position === "DEF").slice(0, 4).map((p) => ({
-        position: "DEF" as const,
-        playerId: p.id,
-      })),
-      ...players.filter((p) => p.position === "MID").slice(0, 4).map((p) => ({
-        position: "MID" as const,
-        playerId: p.id,
-      })),
-      ...players.filter((p) => p.position === "FWD").slice(0, 2).map((p) => ({
-        position: "FWD" as const,
-        playerId: p.id,
-      })),
+      ...players
+        .filter((p) => p.position === "DEF")
+        .slice(0, 4)
+        .map((p) => ({
+          position: "DEF" as const,
+          playerId: p.id,
+        })),
+      ...players
+        .filter((p) => p.position === "MID")
+        .slice(0, 4)
+        .map((p) => ({
+          position: "MID" as const,
+          playerId: p.id,
+        })),
+      ...players
+        .filter((p) => p.position === "FWD")
+        .slice(0, 2)
+        .map((p) => ({
+          position: "FWD" as const,
+          playerId: p.id,
+        })),
     ]
     manager.setManagerLineup(id, full)
-    expect(filled(tournaments.value[0].manager!.lineup).filter((s) => s.position === "MID")).toHaveLength(4)
+    expect(
+      filled(tournaments.value[0].manager!.lineup).filter((s) => s.position === "MID")
+    ).toHaveLength(4)
 
     // Switch to a shape with only three midfield slots — one pick must fall
     // out rather than the eleven silently growing to twelve.

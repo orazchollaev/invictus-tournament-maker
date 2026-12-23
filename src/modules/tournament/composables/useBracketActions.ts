@@ -27,21 +27,6 @@ export function useBracketActions(tournamentId: () => string, phaseId?: () => st
       if (p) store.setPhaseBracketLeg2Result(tournamentId(), p, ri, mi, h, a, ph, pa)
       else store.setLeg2Result(tournamentId(), ri, mi, h, a, ph, pa)
     },
-    onSimMatch: (ri: number, mi: number) => {
-      const p = phase()
-      if (p) store.simPhaseBracketMatch(tournamentId(), p, ri, mi)
-      else store.simulateBracketMatch(tournamentId(), ri, mi)
-    },
-    onSimLeg1: (ri: number, mi: number) => {
-      const p = phase()
-      if (p) store.simPhaseBracketLeg1(tournamentId(), p, ri, mi)
-      else store.simulateLeg1(tournamentId(), ri, mi)
-    },
-    onSimLeg2: (ri: number, mi: number) => {
-      const p = phase()
-      if (p) store.simPhaseBracketLeg2(tournamentId(), p, ri, mi)
-      else store.simulateLeg2(tournamentId(), ri, mi)
-    },
     onSetThirdPlaceResult: (h: number, a: number, ph?: number, pa?: number) => {
       const p = phase()
       if (p) store.setPhaseThirdPlaceResult(tournamentId(), p, h, a, ph, pa)
@@ -51,23 +36,6 @@ export function useBracketActions(tournamentId: () => string, phaseId?: () => st
       const p = phase()
       if (p) store.setPhaseThirdPlaceLeg2Result(tournamentId(), p, h, a, ph, pa)
       else store.setThirdPlaceLeg2Result(tournamentId(), h, a, ph, pa)
-    },
-    onSimThirdPlaceLeg1: () => {
-      const p = phase()
-      if (p) store.simPhaseThirdPlaceLeg1(tournamentId(), p)
-      else store.simulateThirdPlaceLeg1(tournamentId())
-    },
-    onSimThirdPlaceLeg2: () => {
-      const p = phase()
-      if (p) store.simPhaseThirdPlaceLeg2(tournamentId(), p)
-      else store.simulateThirdPlaceLeg2(tournamentId())
-    },
-    // simulateThirdPlace already no-ops once the match (both legs, for
-    // double-leg) is fully played — a finished 3rd place match must stay put.
-    onSimThirdPlace: () => {
-      const p = phase()
-      if (p) store.simPhaseThirdPlace(tournamentId(), p)
-      else store.simulateThirdPlace(tournamentId())
     },
     onClearResult: (ri: number, mi: number) => {
       const p = phase()

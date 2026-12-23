@@ -9,16 +9,20 @@ import { computed, defineAsyncComponent, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { House, LayoutGrid, List, Scale, Shuffle, Trophy } from "@lucide/vue"
 import { AppCard, AppChip, AppConfigButton } from "@/components/ui"
-import { MAX_TIER_COUNT } from "@/constants"
-import { entryPhases, maxPromotionCountFor } from "@/engine"
+import { entryPhases } from "@/engine"
 import type { Tournament } from "@/modules/tournament/types"
 import type { TournamentSettingsDraft } from "@/modules/tournament/composables/useTournamentSettingsDraft"
 import { useSettingsFormatConfig } from "@/modules/tournament/composables/useSettingsFormatConfig"
-import { DrawRulesModal, GroupConfigModal, SwissConfigModal, VenueConfigModal } from "../config"
+import {
+  DrawRulesModal,
+  GroupConfigModal,
+  KnockoutConfigModal,
+  LeagueConfigModal,
+  SwissConfigModal,
+  VenueConfigModal,
+} from "../config"
 import { useTeamsStore } from "@/modules/teams/store"
 import { useDrawRulesSummary } from "@/modules/tournament/composables/useDrawRulesSummary"
-import SettingsKnockoutConfigModal from "./SettingsKnockoutConfigModal.vue"
-import SettingsLeagueConfigModal from "./SettingsLeagueConfigModal.vue"
 
 const props = defineProps<{
   draft: TournamentSettingsDraft
@@ -72,24 +76,14 @@ const formatName = computed(() => {
   return t(`tournament.create.formats.${key}`)
 })
 
-const totalTeams = computed(() => props.tournament.teamIds.length)
-const maxTierCount = computed(() => Math.min(MAX_TIER_COUNT, Math.floor(totalTeams.value / 2)))
-const maxPromotionCount = computed(() => {
-  const tiers = props.draft.tierCount.value
-  const sizes = Array.from({ length: tiers }, () => Math.floor(totalTeams.value / tiers))
-  return Math.max(1, maxPromotionCountFor(sizes, props.draft.promotionPlayoffSize.value))
-})
-/** Room for a play-off between direct promotion and the division's own drop zone. */
-const maxPromotionPlayoffSize = computed(() =>
-  Math.max(
-    0,
-    Math.floor(totalTeams.value / props.draft.tierCount.value) -
-      2 * props.draft.promotionCount.value -
-      1
-  )
-)
-
 const teamCount = computed(() => props.draft.teamIds.value.length)
+
+/** A plain league has no knockout to set up. */
+const hasKnockout = computed(
+  () =>
+    !props.draft.isCustomFormat.value &&
+    (!props.draft.isLeagueFormat.value || props.draft.playoffEnabled.value)
+)
 
 // Draw rules shape the group draw and a bracket drawn from the field.
 const teamsStore = useTeamsStore()
@@ -152,7 +146,7 @@ const drawRulesTeams = computed(() => {
         @click="openModal = 'swiss'"
       />
       <AppConfigButton
-        v-if="!draft.isCustomFormat.value"
+        v-if="hasKnockout"
         :icon="Trophy"
         :label="t('tournament.create.config.knockout')"
         :summary="summaries.knockout.value"
@@ -223,7 +217,7 @@ const drawRulesTeams = computed(() => {
     @open-manual-draw="$emit('openManualDraw')"
   />
 
-  <SettingsKnockoutConfigModal
+  <KnockoutConfigModal
     v-if="openModal === 'knockout'"
     :variant="draft.isLeagueFormat.value ? 'leaguePlayoff' : 'bracket'"
     :is-group-format="draft.isGroupFormat.value"
@@ -234,15 +228,16 @@ const drawRulesTeams = computed(() => {
     :final-leg-mode="draft.finalLegMode.value"
     :away-goals="draft.awayGoals.value"
     :redraw-rounds="draft.redrawRounds.value"
-    :playoff-enabled="draft.playoffEnabled.value"
+    :double-elim="!!tournament.doubleElim"
     :playoff-qualifier-count="draft.playoffQualifierCount.value"
-    :playoff-seed-mode="draft.leaguePlayoffSeedMode.value"
+    :league-playoff-seed-mode="draft.leaguePlayoffSeedMode.value"
     :group-playoff-seed-mode="draft.playoffSeedMode.value"
     :tournament-id="tournament.id"
-    :tournament="tournament"
+    :round-count="tournament.rounds.length"
     :has-any-results="hasAnyResults"
+    :groups-done="!!tournament.groupsDone"
+    :playoff-started="!!draft.originalPlayoff.value?.started"
     :team-count="teamCount"
-    :league-playoff-started="draft.originalPlayoff.value?.started ?? false"
     @save="applyKnockout"
     @close="openModal = null"
     @open-manual-draw="$emit('openManualDraw')"
@@ -265,21 +260,19 @@ const drawRulesTeams = computed(() => {
     @close="openModal = null"
   />
 
-  <SettingsLeagueConfigModal
+  <LeagueConfigModal
     v-if="openModal === 'league' && draft.isLeagueFormat.value && !draft.isSwissFormat.value"
     :league-leg-mode="draft.leagueLegMode.value"
     :tier-count="draft.tierCount.value"
+    :tier-assignments="{}"
     :promotion-count="draft.promotionCount.value"
     :promotion-playoff-size="draft.promotionPlayoffSize.value"
     :tiebreaker="draft.tiebreaker.value"
     :win-points="draft.winPoints.value"
     :draw-points="draft.drawPoints.value"
     :loss-points="draft.lossPoints.value"
+    :team-count="tournament.teamIds.length"
     :has-any-results="hasAnyResults"
-    :is-multi-tier="draft.isMultiTier.value"
-    :max-tier-count="maxTierCount"
-    :max-promotion-count="maxPromotionCount"
-    :max-promotion-playoff-size="maxPromotionPlayoffSize"
     @save="applyLeague"
     @close="openModal = null"
   />

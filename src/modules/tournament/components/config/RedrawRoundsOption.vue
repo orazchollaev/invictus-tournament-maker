@@ -5,7 +5,7 @@
  * paired keeps its pairing, only rounds still waiting follow the change.
  */
 import { useI18n } from "vue-i18n"
-import { AppCard, AppToggle } from "@/components/ui"
+import { AppCard, AppToggleRow } from "@/components/ui"
 
 const redrawRounds = defineModel<boolean>({ required: true })
 
@@ -14,12 +14,6 @@ const { t } = useI18n()
 
 <template>
   <AppCard variant="outlined" padding="md">
-    <div class="form-option form-option--clickable" @click="redrawRounds = !redrawRounds">
-      <div class="form-option-text">
-        <span class="form-option-label">{{ t("redraw.label") }}</span>
-        <span class="form-option-hint">{{ t("redraw.hint") }}</span>
-      </div>
-      <AppToggle v-model="redrawRounds" :aria-label="t('redraw.label')" @click.stop />
-    </div>
+    <AppToggleRow v-model="redrawRounds" :label="t('redraw.label')" :hint="t('redraw.hint')" />
   </AppCard>
 </template>

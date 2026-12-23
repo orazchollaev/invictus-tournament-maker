@@ -6,7 +6,7 @@ import { logEvent } from "@/composables/useAnalytics"
 import { useInterstitialAd } from "@/composables/useInterstitialAd"
 import { randomSeed } from "@/engine"
 
-import type { useCreateTournamentDraft } from "./useCreateTournamentDraft"
+import type { CreateTournamentDraft } from "./useCreateTournamentDraft"
 
 /**
  * Turns a finished create-form draft into a real tournament.
@@ -17,7 +17,7 @@ import type { useCreateTournamentDraft } from "./useCreateTournamentDraft"
  * with the flow -- manual draw, ceremony, or straight to creation -- and
  * nothing else.
  */
-export function useCreateTournamentSubmit(draft: ReturnType<typeof useCreateTournamentDraft>) {
+export function useCreateTournamentSubmit(draft: CreateTournamentDraft) {
   const router = useRouter()
   const store = useTournamentStore()
   const settingsStore = useSettingsStore()

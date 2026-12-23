@@ -1,8 +1,14 @@
-import { ref, computed, watch } from "vue"
+import { ref, computed, inject, provide, watch, type InjectionKey } from "vue"
 import { useI18n } from "vue-i18n"
 import { useTeamsStore } from "@/modules/teams/store"
 import { useSettingsStore } from "@/modules/settings/store"
-import { topoOrder, validatePhaseGraph, validateSwissConfig, type DrawRules } from "@/engine"
+import {
+  entryPhases,
+  topoOrder,
+  validatePhaseGraph,
+  validateSwissConfig,
+  type DrawRules,
+} from "@/engine"
 import type {
   KnockoutStage,
   LegMode,
@@ -13,13 +19,13 @@ import type {
 } from "@/modules/tournament/types"
 import type {
   GroupConfigPayload,
+  KnockoutConfigPayload,
+  LeagueConfigPayload,
   SwissConfigPayload,
   VenueConfigPayload,
 } from "../components/config"
 import { useVenueSummary } from "./useVenueSummary"
 import { useDrawRulesSummary } from "./useDrawRulesSummary"
-import type { KnockoutConfigPayload } from "../components/create/CreateKnockoutConfigModal.vue"
-import type { LeagueConfigPayload } from "../components/create/CreateLeagueConfigModal.vue"
 import type { PhaseGraphDraft } from "./useCustomPhaseGraph"
 
 export type CreateDrawType = "random" | "seeded" | "manual"
@@ -96,9 +102,9 @@ export function useCreateTournamentDraft() {
   // tournaments want; a number pins this one to its own.
   const homeAdvantage = ref<number | null>(null)
   const neutralFinal = ref(false)
-  /** A transfer window before every new season; see engine/transfers.ts. */
+  /** A transfer window before every new season; see engine/season/transfers.ts. */
   const autoTransfers = ref(false)
-  /** Category caps for the group draw and the first knockout round (engine/drawRules.ts). */
+  /** Category caps for the group draw and the first knockout round (engine/draw/drawRules.ts). */
   const drawRules = ref<DrawRules | null>(null)
 
   const teamPointAdjustments = ref<Record<string, number>>({})
@@ -126,6 +132,11 @@ export function useCreateTournamentDraft() {
   // so the Create button can be blocked on the same validation the modal shows.
   const phaseGraph = ref<PhaseGraphDraft>({ phases: [], phaseEdges: [] })
 
+  /** The phase graph holds the user's own edits, which loading a template would throw away. */
+  const graphEdited = ref(false)
+  /** The field size the loaded template was made for, while the graph is still that template. */
+  const templateTeams = ref<number | null>(null)
+
   const phaseGraphErrors = computed(() =>
     format.value === "custom"
       ? validatePhaseGraph(
@@ -134,6 +145,11 @@ export function useCreateTournamentDraft() {
           selectedTeams.value.length
         )
       : []
+  )
+
+  /** The phase the whole field enters — the only one with a draw at creation. */
+  const entryPhase = computed(
+    () => entryPhases(phaseGraph.value.phases, phaseGraph.value.phaseEdges)[0]
   )
 
   const phasesSummary = computed(() => {
@@ -153,8 +169,6 @@ export function useCreateTournamentDraft() {
       swissErrors.value.length === 0 &&
       phaseGraphErrors.value.length === 0
   )
-
-  const maxPlayoffQualifiers = computed(() => Math.max(2, selectedTeams.value.length))
 
   // Estimated size of the knockout bracket, used only to decide which round
   // rows (r64…semifinal) the knockout config modal shows.
@@ -246,6 +260,13 @@ export function useCreateTournamentDraft() {
       format.value === "group+bracket" ||
       (format.value === "custom" && phaseGraph.value.phases.some((p) => p.kind === "group"))
   )
+  /** The group count the draw rules are checked against: the group stage, or the entry group phase. */
+  const drawRulesGroupCount = computed(() => {
+    if (!drawRulesGroups.value) return undefined
+    if (format.value === "group+bracket") return groupCount.value
+    const cfg = entryPhase.value?.config
+    return cfg?.kind === "group" ? cfg.group.groupCount : undefined
+  })
   const drawRulesSummary = useDrawRulesSummary(drawRules, drawRulesGroups)
 
   const leagueConfigSummary = computed(() =>
@@ -372,6 +393,9 @@ export function useCreateTournamentDraft() {
     format,
     phaseGraph,
     phaseGraphErrors,
+    graphEdited,
+    templateTeams,
+    entryPhase,
     phasesSummary,
     drawType,
     groupCount,
@@ -411,7 +435,7 @@ export function useCreateTournamentDraft() {
     venueConfigSummary,
     drawRules,
     hasDrawRules,
-    drawRulesGroups,
+    drawRulesGroupCount,
     drawRulesSummary,
     teamPointAdjustments,
     teamPowerAdjustments,
@@ -419,7 +443,6 @@ export function useCreateTournamentDraft() {
     selectedTeams,
     swissErrors,
     canCreate,
-    maxPlayoffQualifiers,
     bracketTeamCount,
     tierNames,
     teamsPerTier,
@@ -433,4 +456,19 @@ export function useCreateTournamentDraft() {
     applyLeagueConfig,
     applyVenueConfig,
   }
+}
+
+export type CreateTournamentDraft = ReturnType<typeof useCreateTournamentDraft>
+
+const DRAFT_KEY: InjectionKey<CreateTournamentDraft> = Symbol("createTournamentDraft")
+
+/** Shares the page's draft with the parts of the form that edit most of it. */
+export function provideCreateDraft(draft: CreateTournamentDraft) {
+  provide(DRAFT_KEY, draft)
+}
+
+export function useCreateDraft(): CreateTournamentDraft {
+  const draft = inject(DRAFT_KEY)
+  if (!draft) throw new Error("useCreateDraft() needs provideCreateDraft() above it")
+  return draft
 }

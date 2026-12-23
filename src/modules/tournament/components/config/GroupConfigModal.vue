@@ -8,8 +8,7 @@
 import { ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppModal, AppButton } from "@/components/ui"
-import { showConfirm } from "@/composables/useDialog"
-import { useTournamentStore } from "@/modules/tournament/store"
+import { useRedraw } from "@/modules/tournament/composables/useRedraw"
 import GroupConfigFields from "./GroupConfigFields.vue"
 import type { GroupConfigPayload } from "./types"
 
@@ -31,7 +30,7 @@ const props = withDefaults(
 const emit = defineEmits<{ save: [GroupConfigPayload]; close: []; openManualDraw: [] }>()
 
 const { t } = useI18n()
-const store = useTournamentStore()
+const redraw = useRedraw()
 
 // Local draft — nothing is written back to the caller until "Save" is
 // clicked. Closing any other way (X, backdrop, Escape) discards it.
@@ -46,19 +45,9 @@ const winPoints = ref(props.winPoints)
 const drawPoints = ref(props.drawPoints)
 const lossPoints = ref(props.lossPoints)
 
-async function handleRedraw() {
-  if (!props.tournamentId) return
-  if (drawType.value === "manual") {
-    emit("openManualDraw")
-    return
-  }
-  if (
-    !(await showConfirm(t("tournament.settingsPage.drawMethod.redrawConfirm"), {
-      confirmLabel: t("tournament.settingsPage.drawMethod.redrawConfirmLabel"),
-    }))
-  )
-    return
-  store.redrawTournament(props.tournamentId, drawType.value === "seeded")
+function handleRedraw() {
+  if (drawType.value === "manual") emit("openManualDraw")
+  else if (props.tournamentId) void redraw(props.tournamentId, drawType.value)
 }
 
 function handleSave() {

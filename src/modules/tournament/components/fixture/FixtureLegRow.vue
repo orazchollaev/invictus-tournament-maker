@@ -33,7 +33,6 @@ const props = defineProps<{
 const emit = defineEmits<{
   "set-result": [leg: 1 | 2, home: number, away: number, penHome?: number, penAway?: number]
   "clear-result": [leg: 1 | 2]
-  sim: [leg: 1 | 2]
 }>()
 
 const { t } = useI18n()
@@ -111,7 +110,6 @@ const requiresWinner = computed(() => props.leg === 2)
       :leg="leg"
       :aggregate-offset="leg === 2 ? aggregateOffset : null"
       @save="(h, a, ph, pa) => emit('set-result', leg, h, a, ph, pa)"
-      @simulate="emit('sim', leg)"
       @clear="emit('clear-result', leg)"
       @close="editing = false"
     />
@@ -141,7 +139,7 @@ const requiresWinner = computed(() => props.leg === 2)
    labels elsewhere in the fixture list. */
 .leg-no {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--text-muted);

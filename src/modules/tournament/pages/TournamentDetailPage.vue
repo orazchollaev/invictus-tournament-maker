@@ -1,91 +1,63 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onBeforeUnmount, ref, watch } from "vue"
-import { useRoute, useRouter } from "vue-router"
+import { computed, defineAsyncComponent, ref } from "vue"
+import { useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
 
 // Single files, not the folder barrels: a barrel pulls in everything it
 // lists (the phases one brings the whole @vue-flow graph editor), and this page
 // is opened for every tournament. What only opens on a tap loads on that tap.
-import BracketPanel from "@/modules/tournament/components/bracket/BracketPanel.vue"
-import GroupStage from "@/modules/tournament/components/group/GroupStage.vue"
-import WildcardRankings from "@/modules/tournament/components/group/WildcardRankings.vue"
-import LeagueView from "@/modules/tournament/components/league/LeagueView.vue"
-import FixturesPanel from "@/modules/tournament/components/fixture/FixturesPanel.vue"
-import ParticipantsTable from "@/modules/tournament/components/participants/ParticipantsTable.vue"
-import TournamentStats from "@/modules/tournament/components/stats/TournamentStats.vue"
-import { AppCard, AppModal, AppSubTabBar, AppSwipeView } from "@/components/ui"
+import BracketPanel from "../components/bracket/BracketPanel.vue"
+import DetailFixturesTab from "../components/detail/DetailFixturesTab.vue"
+import DetailGroupsTab from "../components/detail/DetailGroupsTab.vue"
 import DetailHeader from "../components/detail/DetailHeader.vue"
+import DetailLeagueTab from "../components/detail/DetailLeagueTab.vue"
 import DetailPhaseTabs from "../components/detail/DetailPhaseTabs.vue"
+import DetailSheets from "../components/detail/DetailSheets.vue"
 import { phaseIdOf, type MainTab } from "../components/detail/types"
-import {
-  advancablePhases,
-  directPromotionCountFor,
-  promotionPlayoffOf,
-  promotionPlayoffRange,
-  relegationCountFor,
-} from "@/engine"
-import { phaseTournamentView } from "../utils/phaseView"
 import ManagerTeamPanel from "../components/manager/ManagerTeamPanel.vue"
-import PhasePanel from "../components/phases/PhasePanel.vue"
 import LinkedEntrantsNote from "../components/new-season/LinkedEntrantsNote.vue"
-import type { ShareImageFormat, ShareImageKind } from "../types"
+import ParticipantsTable from "../components/participants/ParticipantsTable.vue"
+import PhasePanel from "../components/phases/PhasePanel.vue"
+import TournamentStats from "../components/stats/TournamentStats.vue"
+import { AppSwipeView } from "@/components/ui"
+import { advancablePhases } from "@/engine"
 import { hasPendingManagedFixture } from "../utils/managerFixtures"
+import { useCeremony } from "../composables/useCeremony"
+import { useDetailSheets } from "../composables/useDetailSheets"
+import { useNewSeason } from "../composables/useNewSeason"
+import { usePhaseStart } from "../composables/usePhaseStart"
+import { usePlayoffDraw } from "../composables/usePlayoffDraw"
+import { useRedrawReveal } from "../composables/useRedrawReveal"
 import { useTournamentDetail } from "../composables/useTournamentDetail"
 import { useTournamentTabs } from "../composables/useTournamentTabs"
-import { useTournamentCeremonies } from "../composables/useTournamentCeremonies"
 import { useFillViewportHeight } from "@/composables/useFillViewportHeight"
 import { provideManagedTeam } from "@/composables/useManagedTeam"
 import { showAlert } from "@/composables/useDialog"
-import { hasOpenOverlay } from "@/composables/useBackStack"
-import { useTournamentEnd } from "../composables/useTournamentEnd"
 
-const GroupDraw = defineAsyncComponent(
-  () => import("@/modules/tournament/components/group/GroupDraw.vue")
-)
-const ManualDraw = defineAsyncComponent(
-  () => import("@/modules/tournament/components/draw/ManualDraw.vue")
-)
-const PlayoffManualDraw = defineAsyncComponent(
-  () => import("@/modules/tournament/components/draw/PlayoffManualDraw.vue")
-)
 const DrawCeremony = defineAsyncComponent(
-  () => import("@/modules/tournament/components/draw-ceremony/DrawCeremony.vue")
+  () => import("../components/draw-ceremony/DrawCeremony.vue")
+)
+const PlayoffDrawModal = defineAsyncComponent(
+  () => import("../components/draw/PlayoffDrawModal.vue")
+)
+const ManualSeasonModal = defineAsyncComponent(
+  () => import("../components/new-season/ManualSeasonModal.vue")
 )
 const NewSeasonRelegationModal = defineAsyncComponent(
-  () => import("@/modules/tournament/components/new-season/NewSeasonRelegationModal.vue")
+  () => import("../components/new-season/NewSeasonRelegationModal.vue")
 )
 const DetailMultiTierModal = defineAsyncComponent(
   () => import("../components/detail/DetailMultiTierModal.vue")
 )
-const MonteCarloSheet = defineAsyncComponent(
-  () => import("../components/detail/MonteCarloSheet.vue")
-)
-const ManagerTeamPickerModal = defineAsyncComponent(
-  () => import("../components/manager/ManagerTeamPickerModal.vue")
-)
 const PhaseEntrantsModal = defineAsyncComponent(
   () => import("../components/phases/PhaseEntrantsModal.vue")
-)
-const ShareImageSheet = defineAsyncComponent(
-  () => import("../components/poster/ShareImageSheet.vue")
-)
-const TournamentPosterExport = defineAsyncComponent(
-  () => import("../components/poster/TournamentPosterExport.vue")
 )
 const PredictionsPanel = defineAsyncComponent(
   () => import("../components/predictions/PredictionsPanel.vue")
 )
-const AwardsSheet = defineAsyncComponent(() => import("../components/awards/AwardsSheet.vue"))
-const FixtureCalendarSheet = defineAsyncComponent(
-  () => import("../components/fixture/FixtureCalendarSheet.vue")
-)
-const TransfersSheet = defineAsyncComponent(
-  () => import("../components/transfers/TransfersSheet.vue")
-)
 
 const { t: trns } = useI18n()
 const router = useRouter()
-const route = useRoute()
 
 const {
   store,
@@ -118,23 +90,8 @@ const isFinished = computed(
   () => !!tournament.value && store.isTournamentFinished(tournament.value.id)
 )
 
-const { onTournamentFinished } = useTournamentEnd()
-
-// Only the moment it flips to finished, not opening one that was already done,
-// nor switching to a finished season (the page is reused across ids).
-watch([() => tournament.value?.id, isFinished], ([id, done], [oldId, wasDone]) => {
-  if (id === oldId && done && !wasDone) {
-    endPending = true
-    // The awards follow the celebration, once the confetti has had its moment.
-    // Something else already on screen keeps them for the header button
-    // rather than stacking a second sheet on top of it.
-    setTimeout(() => {
-      if (tournament.value?.id === id && isFinished.value && !hasOpenOverlay())
-        showAwards.value = true
-      else runTournamentEnd()
-    }, AWARDS_DELAY_MS)
-  }
-})
+const { sheet } = useDetailSheets(tournament, isFinished)
+const sharingImage = ref(false)
 
 /**
  * Managing a side means managing all of its matches, so "simulate everything"
@@ -156,76 +113,12 @@ const managedTeamName = computed(() => {
   return allTeams.value.find((tm) => tm.id === teamId)?.name
 })
 
-const showManagerPicker = ref(false)
-const showPrediction = ref(false)
-const sharingImage = ref(false)
-const showShareSheet = ref(false)
-const shareKind = ref<ShareImageKind>("poster")
-/** The kind the share sheet opens on: the awards image when asked from the awards sheet. */
-const shareInitialKind = ref<ShareImageKind | undefined>()
-const showAwards = ref(false)
-const AWARDS_DELAY_MS = 1_500
-function onShareAwards() {
-  showAwards.value = false
-  shareInitialKind.value = "awards"
-  showShareSheet.value = true
-}
-
-/**
- * One auto-popup at a time: the review ask, support prompt or ad that closes a
- * season waits until the awards sheet (and the awards share it can lead to) is
- * closed or skipped, so it never lands on top of it.
- */
-let endPending = false
-function runTournamentEnd() {
-  if (!endPending) return
-  endPending = false
-  onTournamentFinished()
-}
-watch(
-  () => showAwards.value || showShareSheet.value,
-  (open) => {
-    if (!open) runTournamentEnd()
-  }
-)
-onBeforeUnmount(runTournamentEnd)
-
-const shareFormat = ref<ShareImageFormat>("standard")
-function onShareImage(kind: ShareImageKind, format: ShareImageFormat) {
-  shareKind.value = kind
-  shareFormat.value = format
-  showShareSheet.value = false
-  sharingImage.value = true
-}
-
-/**
- * The transfer window sheet. A new season that ran one arrives with
- * `?transfers=1` (see useTournamentDetail), which opens it once and is then
- * dropped, so going back or reloading does not open it again.
- */
-const showTransfers = ref(false)
-const showCalendar = ref(false)
-watch(
-  () => route.query.transfers,
-  (flag) => {
-    if (flag !== "1") return
-    showTransfers.value = true
-    void router.replace({ query: {} })
-  },
-  { immediate: true }
-)
-function onManagerConfirmed() {
-  showManagerPicker.value = false
-  changeTab("manager")
-}
-
 // The tab surface is sized to the rest of the screen, so each panel scrolls
 // inside itself instead of growing the page.
 const tabSurface = ref<HTMLElement | null>(null)
 const { height: tabSurfaceHeight } = useFillViewportHeight(tabSurface)
 
 const {
-  isMultiTier,
   activeTierIdx,
   activeTab,
   isCustom,
@@ -242,118 +135,71 @@ const {
   visibleTabs,
 } = useTournamentTabs(tournament)
 
-const playoffDrawModal = ref<InstanceType<typeof AppModal> | null>(null)
-const leaguePlayoffDrawModal = ref<InstanceType<typeof AppModal> | null>(null)
-const seasonModal = ref<InstanceType<typeof AppModal> | null>(null)
-
 /** Heavy on a big tournament (stats walks every report), so never mounted just for being next door. */
 const DEFERRED_TABS: MainTab[] = ["stats"]
 
+// ── Draws: every one of them is shown by the same ceremony ──────────
+const { ceremony, openCeremony, cancelCeremony, completeCeremony, useOldDraw } = useCeremony()
+useRedrawReveal(tournament, allTeams, ceremony, openCeremony)
+
 const {
-  showSeasonModal,
+  seasonTeams,
   showManualSeason,
   showMultiTierModal,
   showRelegationModal,
-  handleRelegationSeasonConfirm,
-  showPlayoffManualDraw,
-  showLeaguePlayoffManualDraw,
-  showCeremony,
-  ceremonyContext,
-  ceremonyPots,
-  ceremonyFixedPlan,
-  ceremonyAction,
-  canStartLeaguePlayoffFlow,
-  leaguePlayoffData,
-  manualSeasonTeams,
-  groupPlayoffQualifiers,
-  leaguePlayoffQualifiers,
   openNewSeason,
-  onCeremonyUseOldDraw,
-  onCeremonyComplete,
-  handleMultiTierSeasonConfirm,
-  onStartLeaguePlayoff,
-  handleLeaguePlayoffManualConfirm,
-  handleManualSeasonConfirm,
-  closeSeasonModal,
-  handleQuickGroupDraw,
-  onAdvance,
-  onAdvancePhase,
-  entrantsPhaseId,
-  onEntrantsConfirm,
-  handlePlayoffManualConfirm,
-} = useTournamentCeremonies(tournament, allTeams, startNewSeason, startNewLeagueSeason, isMultiTier)
+  onRelegationConfirm,
+  onMultiTierConfirm,
+  onManualSeasonConfirm,
+  onQuickGroupDraw,
+} = useNewSeason(tournament, allTeams, startNewSeason, startNewLeagueSeason, openCeremony)
 
-/** The phase whose direct entrants are being picked, while that picker is open. */
-const entrantsPhase = computed(() =>
-  tournament.value?.phases?.find((p) => p.id === entrantsPhaseId.value)
+const {
+  leaguePlayoffData,
+  canStartLeaguePlayoff,
+  manualDraw,
+  manualDrawQualifiers,
+  onManualDrawConfirm,
+  onAdvance,
+  onStartLeaguePlayoff,
+} = usePlayoffDraw(tournament, allTeams, openCeremony)
+
+const { entrantsPhase, entrantsPhaseId, onAdvancePhase, onEntrantsConfirm } = usePhaseStart(
+  tournament,
+  allTeams,
+  openCeremony
+)
+
+// ── The header's next step ──────────────────────────────────────────
+/** The first phase whose sources are all finished and which has not been drawn yet. */
+const nextPhase = computed(() =>
+  tournament.value ? advancablePhases(tournament.value)[0] : undefined
 )
 
 const allGroupsDone = computed(
   () => tournament.value?.groups?.every((g) => g.matches.every((m) => m.result !== null)) ?? false
 )
 
-/** The open division's promotion play-off places, and the play-off once drawn. */
-const activeTierPlayoffRange = computed(() =>
-  tournament.value ? promotionPlayoffRange(tournament.value, activeTierIdx.value) : null
-)
-const activeTierPlayoff = computed(() =>
-  tournament.value ? promotionPlayoffOf(tournament.value, activeTierIdx.value) : undefined
-)
-
-/** Phases whose sources are all finished and which have not been drawn yet. */
-const readyPhases = computed(() => (tournament.value ? advancablePhases(tournament.value) : []))
-
-function advanceNextPhase() {
-  const next = readyPhases.value[0]
-  if (next) onAdvancePhase(next.id)
-}
-
 const showAdvanceButton = computed(() => {
-  if (isCustom.value) return readyPhases.value.length > 0
+  if (isCustom.value) return !!nextPhase.value
   return isGroupFormat.value && !tournament.value?.groupsDone && allGroupsDone.value
 })
 
-/** Phases with a fixture to show — a pending one has nothing yet. */
-const startedPhases = computed(() => orderedPhases.value.filter((p) => p.status !== "pending"))
-
-const fixturePhaseId = ref("")
-watch(
-  startedPhases,
-  (phases) => {
-    // Follow the graph forward as phases open up, unless the user has picked
-    // one themselves and it is still there.
-    if (phases.some((p) => p.id === fixturePhaseId.value)) return
-    // A multi-tier league's play-offs sit beside its own fixtures, which stay
-    // the default; "" is that league view.
-    if (!isCustom.value) {
-      fixturePhaseId.value = ""
-      return
-    }
-    const live = phases.find((p) => p.status !== "done") ?? phases[phases.length - 1]
-    fixturePhaseId.value = live?.id ?? ""
-  },
-  { immediate: true }
+const advanceLabel = computed(() =>
+  nextPhase.value ? trns("tournament.phases.advance", { phase: nextPhase.value.name }) : undefined
 )
 
-/** Only the phase whose fixtures are on screen — built here rather than for
- *  every phase at once, so a result in one does not rebuild the others. */
-const fixturePhaseView = computed(() => {
-  const t = tournament.value
-  const phase = t?.phases?.find((x) => x.id === fixturePhaseId.value)
-  return t && phase ? phaseTournamentView(t, phase) : undefined
-})
-
-const advanceLabel = computed(() => {
-  const next = readyPhases.value[0]
-  return next ? trns("tournament.phases.advance", { phase: next.name }) : undefined
-})
+function advance() {
+  if (!isCustom.value) onAdvance()
+  else if (nextPhase.value) onAdvancePhase(nextPhase.value.id)
+}
 
 const showStartPlayoffButton = computed(
   () =>
     isLeagueFormat.value &&
     !!leaguePlayoffData.value?.enabled &&
     !hasLeaguePlayoff.value &&
-    canStartLeaguePlayoffFlow.value
+    canStartLeaguePlayoff.value
 )
 </script>
 
@@ -386,23 +232,18 @@ const showStartPlayoffButton = computed(
         :sharing-image="sharingImage"
         :has-transfers="!!tournament.transfers?.length"
         @save="onSave"
-        @share-image="
-          () => {
-            shareInitialKind = undefined
-            showShareSheet = true
-          }
-        "
-        @open-awards="showAwards = true"
-        @open-calendar="showCalendar = true"
-        @show-transfers="showTransfers = true"
+        @share-image="sheet = 'share'"
+        @open-awards="sheet = 'awards'"
+        @open-calendar="sheet = 'calendar'"
+        @show-transfers="sheet = 'transfers'"
         @back="router.push('/tournaments')"
         @open-new-season="openNewSeason"
-        @open-manager-picker="showManagerPicker = true"
-        @predict="showPrediction = true"
+        @open-manager-picker="sheet = 'managerPicker'"
+        @predict="sheet = 'prediction'"
         @simulate-all="store.simulateTournament(tournament!.id)"
         @undo="store.undoLastSimulation(tournament!.id)"
         @open-settings="router.push(`/tournaments/${tournament!.id}/settings`)"
-        @advance="isCustom ? advanceNextPhase() : onAdvance()"
+        @advance="advance"
         @start-playoff="onStartLeaguePlayoff"
         @switch-season="switchSeason"
       />
@@ -432,133 +273,27 @@ const showStartPlayoffButton = computed(
               <PhasePanel :tournament="tournament" :phase-id="phaseIdOf(tab)!" :teams="allTeams" />
             </div>
             <div v-else-if="tab === 'league'" class="tab-panel">
-              <template v-if="isMultiTier && tournament.tiers">
-                <div class="gs-subtab-row">
-                  <AppSubTabBar
-                    :options="
-                      tournament.tiers.map((tier, ti) => ({
-                        value: String(ti),
-                        label: tier.name,
-                      }))
-                    "
-                    :model-value="String(activeTierIdx)"
-                    @update:model-value="(v) => changeTab('league', Number(v))"
-                  />
-                </div>
-                <Transition name="tab" mode="out-in">
-                  <div :key="activeTierIdx" class="tier-view">
-                    <LeagueView
-                      :tournament="tournament"
-                      :teams="allTeams"
-                      :league-override="tournament.tiers[activeTierIdx]?.league"
-                      :relegation-count-override="relegationCountFor(tournament, activeTierIdx)"
-                      :promotion-count="directPromotionCountFor(tournament, activeTierIdx)"
-                      :promotion-playoff-range="activeTierPlayoffRange ?? undefined"
-                      :playoff-qualifier-count="
-                        activeTierIdx === 0 && leaguePlayoffData?.enabled
-                          ? leaguePlayoffData.qualifierCount
-                          : 0
-                      "
-                    />
-                    <!-- The division's promotion play-off: drawn automatically
-                         once its table is final, played like any knockout. -->
-                    <AppCard
-                      v-if="activeTierPlayoffRange"
-                      variant="outlined"
-                      :title="trns('promotion.playoffTitle')"
-                    >
-                      <!-- The bracket fills its parent's height, so it needs one. -->
-                      <div v-if="activeTierPlayoff" class="tier-playoff-bracket">
-                        <PhasePanel
-                          :tournament="tournament"
-                          :phase-id="activeTierPlayoff.id"
-                          :teams="allTeams"
-                        />
-                      </div>
-                      <p v-else class="tier-playoff-pending">
-                        {{
-                          trns("promotion.playoffPending", {
-                            from: activeTierPlayoffRange.fromRank,
-                            to: activeTierPlayoffRange.toRank,
-                          })
-                        }}
-                      </p>
-                    </AppCard>
-                  </div>
-                </Transition>
-              </template>
-              <template v-else>
-                <LeagueView
-                  :tournament="tournament"
-                  :teams="allTeams"
-                  :playoff-qualifier-count="
-                    leaguePlayoffData?.enabled ? leaguePlayoffData.qualifierCount : 0
-                  "
-                />
-              </template>
+              <DetailLeagueTab
+                v-model:tier-idx="activeTierIdx"
+                :tournament="tournament"
+                :teams="allTeams"
+              />
             </div>
             <div v-else-if="tab === 'groups'" class="tab-panel">
-              <div v-if="hasWildcards" class="gs-subtab-row">
-                <AppSubTabBar
-                  v-model="groupSubTab"
-                  :options="[
-                    { value: 'groups', label: trns('tournament.tabs.groups') },
-                    { value: 'wildcards', label: trns('tournament.tabs.wildcards') },
-                  ]"
-                />
-              </div>
-              <div class="gs-body">
-                <GroupStage
-                  v-if="!hasWildcards || groupSubTab === 'groups'"
-                  :tournament="tournament"
-                  :teams="allTeams"
-                />
-                <WildcardRankings v-else :tournament="tournament" :teams="allTeams" />
-              </div>
+              <DetailGroupsTab
+                v-model:view="groupSubTab"
+                :tournament="tournament"
+                :teams="allTeams"
+                :has-wildcards="hasWildcards"
+              />
             </div>
             <div v-else-if="tab === 'fixtures'" class="tab-panel">
-              <!-- Custom: one phase's fixtures at a time, picked the same way
-                     a multi-tier league picks a division. -->
-              <template v-if="isCustom">
-                <div v-if="startedPhases.length > 1" class="gs-subtab-row">
-                  <AppSubTabBar
-                    v-model="fixturePhaseId"
-                    :options="startedPhases.map((p) => ({ value: p.id, label: p.name }))"
-                  />
-                </div>
-                <FixturesPanel
-                  v-if="fixturePhaseView"
-                  :key="fixturePhaseId"
-                  :tournament="fixturePhaseView"
-                  :teams="allTeams"
-                  :phase-id="fixturePhaseId"
-                />
-                <div v-else class="locked-panel">
-                  {{ trns("tournament.phases.notStarted") }}
-                </div>
-              </template>
-              <!-- Multi-tier: the divisions' fixtures, plus each promotion
-                   play-off once drawn. -->
-              <template v-else-if="startedPhases.length">
-                <div class="gs-subtab-row">
-                  <AppSubTabBar
-                    v-model="fixturePhaseId"
-                    :options="[
-                      { value: '', label: trns('tournament.tabs.league') },
-                      ...startedPhases.map((p) => ({ value: p.id, label: p.name })),
-                    ]"
-                  />
-                </div>
-                <FixturesPanel
-                  v-if="fixturePhaseView"
-                  :key="fixturePhaseId"
-                  :tournament="fixturePhaseView"
-                  :teams="allTeams"
-                  :phase-id="fixturePhaseId"
-                />
-                <FixturesPanel v-else :tournament="tournament" :teams="allTeams" />
-              </template>
-              <FixturesPanel v-else :tournament="tournament" :teams="allTeams" />
+              <DetailFixturesTab
+                :tournament="tournament"
+                :teams="allTeams"
+                :is-custom="isCustom"
+                :phases="orderedPhases"
+              />
             </div>
             <div v-else-if="tab === 'bracket'" class="tab-panel">
               <BracketPanel
@@ -591,175 +326,80 @@ const showStartPlayoffButton = computed(
           </template>
         </AppSwipeView>
       </div>
-    </template>
 
-    <AwardsSheet
-      v-if="showAwards && tournament"
-      :tournament="tournament"
-      :teams="allTeams"
-      shareable
-      @share="onShareAwards"
-      @close="showAwards = false"
-    />
-
-    <FixtureCalendarSheet
-      v-if="showCalendar && tournament"
-      :tournament="tournament"
-      :teams="allTeams"
-      @close="showCalendar = false"
-    />
-
-    <TransfersSheet
-      v-if="showTransfers && tournament?.transfers?.length"
-      :deals="tournament.transfers"
-      :teams="allTeams"
-      @close="showTransfers = false"
-    />
-
-    <ShareImageSheet
-      v-if="showShareSheet && tournament"
-      :kinds="['poster', 'champion', 'awards']"
-      :disabled-kinds="tournament.winnerId ? [] : ['champion', 'awards']"
-      :initial-kind="shareInitialKind"
-      @close="showShareSheet = false"
-      @create="onShareImage"
-    />
-    <TournamentPosterExport
-      v-if="sharingImage && tournament"
-      :tournament="tournament"
-      :teams="allTeams"
-      :kind="shareKind"
-      :format="shareFormat"
-      @done="sharingImage = false"
-    />
-
-    <MonteCarloSheet
-      v-if="showPrediction && tournament"
-      :tournament="tournament"
-      @close="showPrediction = false"
-    />
-
-    <ManagerTeamPickerModal
-      v-if="showManagerPicker && tournament"
-      :tournament-id="tournament.id"
-      @confirmed="onManagerConfirmed"
-      @close="showManagerPicker = false"
-    />
-
-    <DrawCeremony
-      v-if="showCeremony && ceremonyContext"
-      :title="trns('drawCeremony.title')"
-      :context="ceremonyContext"
-      :teams="allTeams"
-      :initial-pots="ceremonyPots"
-      :fixed-plan="ceremonyFixedPlan"
-      :previous-team-ids="ceremonyAction === 'season' ? tournament?.teamIds : undefined"
-      :all-available-teams="ceremonyAction === 'season' ? allTeams : undefined"
-      @complete="onCeremonyComplete"
-      @use-old-draw="onCeremonyUseOldDraw"
-      @cancel="showCeremony = false"
-    >
-      <template v-if="ceremonyAction === 'season' && tournament?.links?.length" #lead>
-        <LinkedEntrantsNote :tournament="tournament" :teams="allTeams" />
-      </template>
-    </DrawCeremony>
-
-    <PhaseEntrantsModal
-      v-if="entrantsPhase && tournament"
-      :tournament="tournament"
-      :phase="entrantsPhase"
-      :all-teams="allTeams"
-      @confirm="onEntrantsConfirm"
-      @close="entrantsPhaseId = null"
-    />
-
-    <NewSeasonRelegationModal
-      v-if="showRelegationModal && tournament"
-      :tournament="tournament"
-      :all-teams="allTeams"
-      @confirm="handleRelegationSeasonConfirm"
-      @close="showRelegationModal = false"
-    />
-
-    <DetailMultiTierModal
-      v-if="showMultiTierModal && tournament?.tiers"
-      :tournament="tournament"
-      :all-teams="allTeams"
-      @confirm="handleMultiTierSeasonConfirm"
-      @close="showMultiTierModal = false"
-    />
-
-    <AppModal
-      v-if="showPlayoffManualDraw && tournament"
-      ref="playoffDrawModal"
-      :title="trns('leaguePlayoff.playoffDrawTitle')"
-      :width="'min(680px, calc(100vw - 32px))'"
-      @close="showPlayoffManualDraw = false"
-    >
-      <PlayoffManualDraw
-        :qualifiers="groupPlayoffQualifiers"
-        :teams="allTeams"
-        @confirm="(ids: string[]) => playoffDrawModal?.close(() => handlePlayoffManualConfirm(ids))"
-        @cancel="playoffDrawModal?.close()"
-      />
-    </AppModal>
-
-    <AppModal
-      v-if="showLeaguePlayoffManualDraw && tournament"
-      ref="leaguePlayoffDrawModal"
-      :title="trns('leaguePlayoff.playoffDrawTitle')"
-      :width="'min(680px, calc(100vw - 32px))'"
-      @close="showLeaguePlayoffManualDraw = false"
-    >
-      <PlayoffManualDraw
-        :qualifiers="leaguePlayoffQualifiers"
-        :teams="allTeams"
-        @confirm="
-          (ids: string[]) =>
-            leaguePlayoffDrawModal?.close(() => handleLeaguePlayoffManualConfirm(ids))
-        "
-        @cancel="leaguePlayoffDrawModal?.close()"
-      />
-    </AppModal>
-
-    <AppModal
-      v-if="showSeasonModal"
-      ref="seasonModal"
-      :title="`${trns('tournament.newSeason')} — ${tournament?.name}`"
-      :width="showManualSeason && isGroupFormat ? 'min(680px, calc(100vw - 32px))' : undefined"
-      @close="closeSeasonModal"
-    >
-      <LinkedEntrantsNote
-        v-if="showManualSeason && tournament?.links?.length"
-        class="season-links"
+      <DetailSheets
+        v-model:sheet="sheet"
+        v-model:sharing-image="sharingImage"
         :tournament="tournament"
         :teams="allTeams"
+        @manager-picked="changeTab('manager')"
       />
-      <template v-if="showManualSeason && isGroupFormat">
-        <GroupDraw
-          :teams="manualSeasonTeams"
-          :group-count="tournament?.groups?.length ?? 2"
-          @confirm="(ids: string[]) => seasonModal?.close(() => handleManualSeasonConfirm(ids))"
-          @cancel="seasonModal?.close()"
-          @quick-draw="handleQuickGroupDraw"
-        />
-      </template>
-      <template v-else-if="showManualSeason">
-        <ManualDraw
-          :teams="manualSeasonTeams"
-          @confirm="(ids: string[]) => seasonModal?.close(() => handleManualSeasonConfirm(ids))"
-          @cancel="seasonModal?.close()"
-        />
-      </template>
-    </AppModal>
+
+      <DrawCeremony
+        v-if="ceremony"
+        :title="trns('drawCeremony.title')"
+        :context="ceremony.context"
+        :teams="allTeams"
+        :initial-pots="ceremony.pots"
+        :fixed-plan="ceremony.plan"
+        :previous-team-ids="ceremony.action === 'season' ? tournament.teamIds : undefined"
+        :all-available-teams="ceremony.action === 'season' ? allTeams : undefined"
+        @complete="completeCeremony"
+        @use-old-draw="useOldDraw"
+        @cancel="cancelCeremony"
+      >
+        <template v-if="ceremony.action === 'season' && tournament.links?.length" #lead>
+          <LinkedEntrantsNote :tournament="tournament" :teams="allTeams" />
+        </template>
+      </DrawCeremony>
+
+      <PhaseEntrantsModal
+        v-if="entrantsPhase"
+        :tournament="tournament"
+        :phase="entrantsPhase"
+        :all-teams="allTeams"
+        @confirm="onEntrantsConfirm"
+        @close="entrantsPhaseId = null"
+      />
+
+      <PlayoffDrawModal
+        v-if="manualDraw"
+        :qualifiers="manualDrawQualifiers"
+        :teams="allTeams"
+        @confirm="onManualDrawConfirm"
+        @close="manualDraw = null"
+      />
+
+      <NewSeasonRelegationModal
+        v-if="showRelegationModal"
+        :tournament="tournament"
+        :all-teams="allTeams"
+        @confirm="onRelegationConfirm"
+        @close="showRelegationModal = false"
+      />
+
+      <DetailMultiTierModal
+        v-if="showMultiTierModal && tournament.tiers"
+        :tournament="tournament"
+        :all-teams="allTeams"
+        @confirm="onMultiTierConfirm"
+        @close="showMultiTierModal = false"
+      />
+
+      <ManualSeasonModal
+        v-if="showManualSeason"
+        :tournament="tournament"
+        :all-teams="allTeams"
+        :teams="seasonTeams"
+        @confirm="onManualSeasonConfirm"
+        @quick-draw="onQuickGroupDraw"
+        @close="showManualSeason = false"
+      />
+    </template>
   </div>
 </template>
 
 <style scoped>
-.season-links {
-  margin-bottom: var(--sp-3);
-}
-
 .tab-surface {
   border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
@@ -781,45 +421,8 @@ const showStartPlayoffButton = computed(
   padding: 0;
 }
 
-.gs-subtab-row {
-  margin-bottom: var(--sp-3);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
 .not-found {
   color: var(--text-muted);
-}
-
-.tier-view {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
-}
-
-.tier-playoff-bracket {
-  height: min(60vh, 460px);
-}
-
-.tier-playoff-pending {
-  margin: 0;
-  padding: var(--sp-2) var(--sp-4) var(--sp-4);
-  text-align: center;
-  color: var(--text-muted);
-  font-size: var(--fs-sm);
-}
-
-.locked-panel {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  min-height: 160px;
-  padding: var(--sp-4);
-  text-align: center;
-  color: var(--text-muted);
-  font-size: var(--fs-sm);
 }
 
 @media (max-width: 600px) {

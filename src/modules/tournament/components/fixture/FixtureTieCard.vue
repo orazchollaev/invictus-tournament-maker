@@ -16,8 +16,6 @@ const emit = defineEmits<{
     penAway?: number,
   ]
   "clear-result": [match: FlatMatch, leg: 1 | 2]
-  "sim-leg1": [match: FlatMatch]
-  "sim-leg2": [match: FlatMatch]
 }>()
 
 function getTeam(id: string | null): Team | null {
@@ -45,11 +43,6 @@ function aggWinnerId(match: FlatMatch): string | null {
 function leg2AggregateOffset(match: FlatMatch): AggregateOffset | null {
   return leg2Offset(match)
 }
-
-function onSim(leg: 1 | 2) {
-  if (leg === 1) emit("sim-leg1", props.match)
-  else emit("sim-leg2", props.match)
-}
 </script>
 
 <template>
@@ -65,7 +58,6 @@ function onSim(leg: 1 | 2) {
         :locked="locked"
         @set-result="(leg, h, a, ph, pa) => emit('set-result', match, leg, h, a, ph, pa)"
         @clear-result="(leg) => emit('clear-result', match, leg)"
-        @sim="onSim"
       />
       <!-- Leg 2 is played at the other venue, so the sides swap. -->
       <FixtureLegRow
@@ -80,7 +72,6 @@ function onSim(leg: 1 | 2) {
         :aggregate-offset="leg2AggregateOffset(match)"
         @set-result="(leg, h, a, ph, pa) => emit('set-result', match, leg, h, a, ph, pa)"
         @clear-result="(leg) => emit('clear-result', match, leg)"
-        @sim="onSim"
       />
     </div>
 

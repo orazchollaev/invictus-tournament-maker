@@ -7,7 +7,7 @@
  */
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { AppButton, AppCard, AppModal, AppStepper, AppToggle } from "@/components/ui"
+import { AppButton, AppCard, AppModal, AppStepper, AppToggleRow } from "@/components/ui"
 import { useSettingsStore } from "@/modules/settings/store"
 import type { VenueConfigPayload } from "./types"
 
@@ -53,17 +53,11 @@ function handleSave() {
   >
     <div class="form-stack">
       <AppCard variant="outlined" padding="md" :title="t('tournament.venue.homeAdvantage')">
-        <div class="form-option form-option--clickable" @click="custom = !custom">
-          <div class="form-option-text">
-            <span class="form-option-label">{{ t("tournament.venue.customHomeAdvantage") }}</span>
-            <span class="form-option-hint">{{ appDefaultHint }}</span>
-          </div>
-          <AppToggle
-            v-model="custom"
-            :aria-label="t('tournament.venue.customHomeAdvantage')"
-            @click.stop
-          />
-        </div>
+        <AppToggleRow
+          v-model="custom"
+          :label="t('tournament.venue.customHomeAdvantage')"
+          :hint="appDefaultHint"
+        />
         <AppStepper
           v-if="custom"
           v-model="value"
@@ -80,17 +74,11 @@ function handleSave() {
         padding="md"
         :title="t('tournament.settingsPage.legsPerMatch.final')"
       >
-        <div class="form-option form-option--clickable" @click="neutralFinal = !neutralFinal">
-          <div class="form-option-text">
-            <span class="form-option-label">{{ t("tournament.venue.neutralFinal") }}</span>
-            <span class="form-option-hint">{{ t("tournament.venue.neutralFinalHint") }}</span>
-          </div>
-          <AppToggle
-            v-model="neutralFinal"
-            :aria-label="t('tournament.venue.neutralFinal')"
-            @click.stop
-          />
-        </div>
+        <AppToggleRow
+          v-model="neutralFinal"
+          :label="t('tournament.venue.neutralFinal')"
+          :hint="t('tournament.venue.neutralFinalHint')"
+        />
       </AppCard>
     </div>
 

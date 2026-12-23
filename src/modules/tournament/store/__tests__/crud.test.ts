@@ -4,13 +4,17 @@ import type { Team } from "@/modules/teams/types"
 import type { Tournament } from "@/modules/tournament/types"
 import { makeTeams } from "@/engine/__tests__/helpers"
 import { useCrudActions } from "../crud"
+import { useSeasonActions } from "../seasons"
 import { useBracketActions } from "../bracket"
 import { useThirdPlaceActions } from "../third-place"
 
 function setup(teams: Team[] = makeTeams(8)) {
   const tournaments = ref<Tournament[]>([])
   const active = ref<string | null>(null)
-  const crud = useCrudActions(tournaments, active, () => teams)
+  const crud = {
+    ...useCrudActions(tournaments, active, () => teams),
+    ...useSeasonActions(tournaments, active, () => teams),
+  }
   const third = useThirdPlaceActions(tournaments, () => teams)
   const bracket = useBracketActions(tournaments, () => teams, third.simulateThirdPlace)
   const ids = teams.map((t) => t.id)

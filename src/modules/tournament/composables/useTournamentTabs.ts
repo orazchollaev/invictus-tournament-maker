@@ -8,7 +8,7 @@ import {
   topoOrder,
 } from "@/engine"
 import type { Tournament, TournamentPhase } from "@/modules/tournament/types"
-import { phaseTab, type MainTab } from "../components/detail"
+import { phaseTab, type MainTab } from "../components/detail/types"
 
 export function useTournamentTabs(tournament: ComputedRef<Tournament | undefined>) {
   const route = useRoute()

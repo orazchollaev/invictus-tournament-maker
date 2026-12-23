@@ -2,11 +2,11 @@ import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import type {
   GroupConfigPayload,
+  KnockoutConfigPayload,
+  LeagueConfigPayload,
   SwissConfigPayload,
   VenueConfigPayload,
 } from "../components/config"
-import type { KnockoutConfigPayload } from "../components/settings/SettingsKnockoutConfigModal.vue"
-import type { LeagueConfigPayload } from "../components/settings/SettingsLeagueConfigModal.vue"
 import type { TournamentSettingsDraft } from "./useTournamentSettingsDraft"
 import { useVenueSummary } from "./useVenueSummary"
 import type { DrawRules } from "@/engine"
@@ -30,9 +30,7 @@ export function useSettingsFormatConfig(draft: TournamentSettingsDraft) {
 
   const knockout = computed(() => {
     if (draft.isLeagueFormat.value) {
-      return draft.playoffEnabled.value
-        ? t("tournament.create.config.playoffShort", { n: draft.playoffQualifierCount.value })
-        : t("tournament.create.config.playoffOff")
+      return t("tournament.create.config.playoffShort", { n: draft.playoffQualifierCount.value })
     }
     const thirdPlace = draft.hasThirdPlace.value
       ? t("tournament.create.config.thirdPlaceOn")
@@ -79,9 +77,8 @@ export function useSettingsFormatConfig(draft: TournamentSettingsDraft) {
     draft.awayGoals.value = payload.awayGoals
     draft.redrawRounds.value = payload.redrawRounds
     draft.finalLegMode.value = payload.finalLegMode
-    draft.playoffEnabled.value = payload.playoffEnabled
     draft.playoffQualifierCount.value = payload.playoffQualifierCount
-    draft.leaguePlayoffSeedMode.value = payload.playoffSeedMode
+    draft.leaguePlayoffSeedMode.value = payload.leaguePlayoffSeedMode
     draft.playoffSeedMode.value = payload.groupPlayoffSeedMode
   }
 
