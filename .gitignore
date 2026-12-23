@@ -32,7 +32,7 @@ android/build/
 .claude/
 .vscode
 .freebuff/
-docs/tsconfig.tsbuildinfo
+*.tsbuildinfo
 
 # Generated knowledge graph (graphify) — rebuilt locally, not source
 graphify-out/

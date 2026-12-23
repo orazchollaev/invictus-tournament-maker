@@ -12,7 +12,7 @@ pnpm dev                # vite dev server on :2008
 pnpm lint               # eslint
 pnpm exec vue-tsc -b    # type check
 pnpm test               # vitest run
-pnpm build              # vue-tsc -b && vitest run && vite build
+pnpm build              # vue-tsc -b && vite build (does not run the tests)
 ```
 
 ## Where code goes
@@ -25,10 +25,13 @@ src/
     ui/           Design-system primitives. Only place reka-ui may be imported.
   composables/    App-wide composables.
   constants/      App-wide constants, split by subject.
-  engine/         Pure domain logic. No Vue, no stores, no DOM. Well tested.
+  admin/          Admin console, a separate entry point.
+  engine/         Pure domain logic. No Vue, no stores, no DOM. Well tested. Grouped into
+                  core, formats, draw, phases, simulation, season, events, crest.
   i18n/           vue-i18n setup + locales.
   lib/            App-wide infrastructure adapters.
-  modules/        Feature modules (core, history, music, players, settings, teams, tournament).
+  modules/        Feature modules (announcements, core, history, market, music, players,
+                  ranking, settings, teams, tournament).
   router/
 ```
 
@@ -72,8 +75,8 @@ Use `var(--token)`, never literal hex.
 **Size** — not linted. A long `<style>` is often fine; a long script or template
 usually means two jobs. Split the second one out.
 
-**Tests** — `__tests__/` next to the code. `src/engine/__tests__/` is the model: plain
-function tests, no mounting.
+**Tests** — `__tests__/` next to the code. The engine's tests are the model: plain
+function tests, no mounting. Shared fixtures are in `src/engine/__tests__/helpers.ts`.
 
 ## Conventions
 

@@ -18,6 +18,7 @@ src/
     ui/           Design-system primitives. The ONLY place reka-ui may be imported.
   composables/    App-wide composables (haptics, dialogs, status bar, push, swipe).
   constants/      App-wide constants, split by subject.
+  admin/          The admin console (announcements), a second page of the build at /admin/.
   engine/         Pure tournament domain logic. No Vue, no stores, no DOM.
   examples/       Bundled sample data (JSON).
   i18n/           vue-i18n setup and locale files.
@@ -28,6 +29,29 @@ src/
 
 `engine/` is the heart of the app and the only part with meaningful test coverage today.
 It stays free of Vue and framework concerns so it can be tested as plain functions.
+
+### Inside the engine
+
+One folder per subject, each with its own `__tests__/`:
+
+```
+src/engine/
+  core/         What everything else stands on: ids, power, periods, match iteration,
+                table rules and tiebreakers, venues.
+  formats/      One tournament format per file: bracket, double elimination, groups,
+                league, Swiss, league play-off, redrawn rounds.
+  draw/         Pots, draw rules, the ceremony's plan, last season's draw.
+  phases/       The custom format's phase graph: validation, building, advancing.
+  simulation/   Playing matches: the goal model, extra time and shootouts, live
+                matches, form, fatigue, injuries, Monte Carlo.
+  season/       Around the matches: calendar, promotion, links, transfers, awards, Elo.
+  events/       Match reports: goals, cards, substitutions, ratings.
+  crest/        The generated club crests.
+  index.ts      The public surface. Code outside the engine imports from "@/engine".
+```
+
+Inside the engine, a file imports the file it needs (`@/engine/core/power`), never the
+`index.ts` barrel — that would make every file depend on every other.
 
 ---
 
@@ -48,7 +72,8 @@ src/modules/<name>/
   types.ts        Module-scoped types.
 ```
 
-Current modules: `core`, `history`, `music`, `players`, `settings`, `teams`, `tournament`.
+Current modules: `announcements`, `core`, `history`, `market`, `music`, `players`,
+`ranking`, `settings`, `teams`, `tournament`.
 
 ### Why these boundaries
 
@@ -63,9 +88,27 @@ Current modules: `core`, `history`, `music`, `players`, `settings`, `teams`, `to
 ### Store slices
 
 `modules/tournament/store/` is the reference pattern for a large store: `index.ts` is the
-composition root that owns state and wires slices; each slice (`crud.ts`, `bracket.ts`,
-`scoring.ts`, …) owns one set of rules. If an action needs more than dispatching across
-slices, it belongs in a slice.
+composition root that wires everything and holds no rules of its own. Two kinds of file
+sit next to it:
+
+- **Slices** — one set of rules each, taking the tournament id first: `crud.ts`,
+  `seasons.ts`, `bracket.ts`, `groups.ts`, `league.ts`, `scoring.ts`, `phases.ts` (with
+  `phaseTables.ts` and `phaseKnockouts.ts`), …
+- **Machinery** — what every action goes through: `library.ts` (the list and its saving),
+  `transaction.ts` (one action, one draft, one commit), `undo.ts`, `matchStats.ts` (reports
+  written after a result), `managedPlay.ts` (the manager's own fixtures) and `fixtures.ts`
+  (a result addressed by match rather than by format). `actionNames.ts` lists which actions
+  are queries, simulations and undoable.
+
+If an action needs more than dispatching across slices, it belongs in a slice.
+
+### Pages
+
+A page picks what to show and passes it on. State machines live in composables, one per
+subject (`useNewSeason`, `usePlayoffDraw`, `usePhaseStart` behind the tournament page), and
+every one of them opens the same draw ceremony through `useCeremony`. A form edited by
+several components shares its draft with `provide`/`inject` (`provideCreateDraft`) rather
+than through dozens of props.
 
 ---
 
@@ -103,10 +146,7 @@ other directly — a barrel between two files in the same directory buys nothing
 invites a cycle:
 
 ```ts
-import {
-  CreateFormatSelector,
-  CreateGroupConfigModal,
-} from "@/modules/tournament/components/create"
+import { CreateFormatConfig, CreateFormatSelector } from "@/modules/tournament/components/create"
 import MatchStatsModal from "./MatchStatsModal.vue" // from inside that same folder
 ```
 
@@ -195,12 +235,12 @@ Do not add a fourth place.
 
 Tests live in `__tests__/` next to the code they cover, run by Vitest.
 
-`src/engine/__tests__/` is the model: plain function tests, no mounting, no mocks beyond
+The engine's tests are the model: plain function tests, no mounting, no mocks beyond
 fixtures. Store slices and non-trivial composables should follow it. UI components are
 not unit-tested today — the value is in the engine and the store rules.
 
-`pnpm build` runs `vue-tsc -b && vitest run && vite build`, so a broken test blocks a
-build.
+`pnpm build` runs `vue-tsc -b && vite build`. It does not run the tests: run `pnpm test`
+before a release.
 
 ---
 
