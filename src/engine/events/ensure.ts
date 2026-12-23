@@ -12,13 +12,16 @@
 import type { Player } from "@/modules/players/types"
 import type { Team } from "@/modules/teams/types"
 import type { Tournament, RedCard } from "@/modules/tournament/types"
-import { forEachMatch, playedMatches, isBye, type MatchEntry } from "../matchIterator"
-import { resolvePower } from "../power"
-import { teamFormation } from "../tactics"
-import { extraTimeGoalsOf } from "../knockout"
-import { unavailablePlayersByMatch, type InjuryAvailability } from "../injuries"
-import { computeFatigueByPlayer } from "../fatigue"
-import { isFatigueFactorEnabled, isInjuryFatigueImpactEnabled } from "../simulation"
+import { forEachMatch, playedMatches, isBye, type MatchEntry } from "@/engine/core/matchIterator"
+import { resolvePower } from "@/engine/core/power"
+import { teamFormation } from "@/engine/simulation/tactics"
+import { extraTimeGoalsOf } from "@/engine/simulation/knockout"
+import { unavailablePlayersByMatch, type InjuryAvailability } from "@/engine/simulation/injuries"
+import { computeFatigueByPlayer } from "@/engine/simulation/fatigue"
+import {
+  isFatigueFactorEnabled,
+  isInjuryFatigueImpactEnabled,
+} from "@/engine/simulation/simulation"
 import { buildLineup } from "./lineup"
 import { generateMatchStats } from "./generate"
 import { claimWatchedMatch, pendingKey } from "./pending"
@@ -49,7 +52,7 @@ export interface PendingStatsJob {
   reds?: RedCard[]
   /**
    * Player ids ruled out of this match by an injury picked up earlier in
-   * the tournament — see engine/injuries.ts. Filtered out of both squads
+   * the tournament — see engine/simulation/injuries.ts. Filtered out of both squads
    * before a lineup is built for either side, so an injured player is
    * never selected, starting or off the bench.
    */
@@ -57,7 +60,7 @@ export interface PendingStatsJob {
   unavailableAwayIds?: string[]
   /**
    * How tired each side's players are, snapshotted before the sweep the same
-   * way `unavailableHomeIds`/`unavailableAwayIds` are — see engine/fatigue.ts.
+   * way `unavailableHomeIds`/`unavailableAwayIds` are — see engine/simulation/fatigue.ts.
    * A plain record rather than a `Map` only for symmetry with the rest of
    * this flattened, `postMessage`-safe shape.
    */
@@ -195,7 +198,7 @@ export function pendingStatsJobs(
   // One pass over the whole tournament's history, snapshotted before any of
   // these jobs run — the same "computed once per sweep" approximation
   // fixtureAdjustments already makes for form and discipline. See
-  // engine/injuries.ts for what that trades away.
+  // engine/simulation/injuries.ts for what that trades away.
   const availabilityByKey = unavailablePlayersByMatch(t)
   const fatigueByTeam =
     isFatigueFactorEnabled() || isInjuryFatigueImpactEnabled()

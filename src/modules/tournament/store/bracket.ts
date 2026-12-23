@@ -4,7 +4,7 @@
 // write back the winner. The rules themselves (downstream invalidation,
 // aggregate over two legs, the third-place tie) live in the engine so the
 // custom format's per-phase brackets run the exact same code — see
-// engine/knockoutOps.ts.
+// engine/formats/knockoutOps.ts.
 import type { Ref } from "vue"
 import type { Tournament } from "../types"
 import type { Team } from "@/modules/teams/types"

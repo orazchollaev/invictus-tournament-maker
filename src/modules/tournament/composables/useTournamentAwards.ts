@@ -1,4 +1,4 @@
-// The end-of-season awards (engine/awards.ts), turned into rows the awards
+// The end-of-season awards (engine/season/awards.ts), turned into rows the awards
 // sheet, the awards image and the history tab can draw: an icon, the award's
 // name, who won it and the figure behind it.
 import { computed, type Component } from "vue"

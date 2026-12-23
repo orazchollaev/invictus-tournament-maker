@@ -17,7 +17,7 @@
 // Cards still do not count. A booking says nothing about how well someone
 // played, and docking for it made honest defending look like failure.
 import type { PlayerPosition } from "@/modules/players/types"
-import { fatigueRatingPenalty } from "../fatigue"
+import { fatigueRatingPenalty } from "@/engine/simulation/fatigue"
 
 export type MatchOutcome = "win" | "draw" | "loss"
 

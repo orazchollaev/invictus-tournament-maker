@@ -20,7 +20,7 @@ const props = defineProps<{
   /**
    * How tired each squad member is right now, 0-1 — live for whoever is on
    * the pitch, the fixed pre-match figure for anyone still on the bench (see
-   * engine/liveMatch.ts's `liveFatigueByPlayer`).
+   * engine/simulation/liveMatch.ts's `liveFatigueByPlayer`).
    */
   fatigueByPlayer?: Map<string, number>
 }>()

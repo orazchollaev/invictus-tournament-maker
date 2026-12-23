@@ -3,8 +3,8 @@
 import { expect } from "vitest"
 import type { Team } from "@/modules/teams/types"
 import type { Group, GroupStanding, League, Tournament } from "@/modules/tournament/types"
-import { buildGroupFixture, recalcStandings } from "../groups"
-import { recalcLeagueStandings } from "../league"
+import { buildGroupFixture, recalcStandings } from "@/engine/formats/groups"
+import { recalcLeagueStandings } from "@/engine/formats/league"
 
 /** N teams with strictly decreasing power (t1 strongest … tN weakest). */
 export function makeTeams(count: number): Team[] {

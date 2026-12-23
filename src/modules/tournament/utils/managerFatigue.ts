@@ -1,6 +1,6 @@
 // modules/tournament/utils/managerFatigue.ts
 //
-// Bucketing engine/fatigue.ts's raw 0-1 values for display — every manager
+// Bucketing engine/simulation/fatigue.ts's raw 0-1 values for display — every manager
 // screen that lists players (the starting XI pitch, the slot picker, the
 // substitution sheet, the live on-pitch list) reads a player's tiredness
 // through this one place, so "40% and up counts as tired" is never redefined
@@ -20,7 +20,7 @@ export function fatigueLevel(value: number | undefined): FatigueLevel | null {
 
 /**
  * The number a manager actually reads off a shirt: stamina, not fatigue —
- * 100% is fully fresh, and it falls toward 0% as `engine/fatigue.ts`'s own
+ * 100% is fully fresh, and it falls toward 0% as `engine/simulation/fatigue.ts`'s own
  * (opposite-direction) figure climbs. The badge's colour still comes from
  * `fatigueLevel` above, on the raw value; only the printed number is flipped.
  */

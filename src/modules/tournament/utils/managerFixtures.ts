@@ -3,7 +3,7 @@
 // Finding the managed team's next match, whatever shape the competition is.
 //
 // Every container — groups, league matchdays, division tiers, knockout legs,
-// the third-place match — is walked by `allMatches` in engine/matchIterator.ts,
+// the third-place match — is walked by `allMatches` in engine/core/matchIterator.ts,
 // in container order. That order is also fixture order within each container,
 // which is all "next" has to mean here: the first fixture of the managed
 // team's that has not been played yet.
@@ -95,7 +95,7 @@ export function managedSideOf(t: Tournament, entry: MatchEntry): "home" | "away"
 /**
  * Who the manager cannot pick for his next fixture, split by why.
  *
- * Injured: hurt in an earlier match, not yet due back — see engine/injuries.ts.
+ * Injured: hurt in an earlier match, not yet due back — see engine/simulation/injuries.ts.
  * Suspended: sent off in the team's last played match. Unlike the residual
  * power cost discipline.ts applies to the whole side, this is the one player
  * who actually saw red, serving a single-match ban — read straight from that

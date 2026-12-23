@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest"
 import { ref } from "vue"
 import type { Tournament } from "@/modules/tournament/types"
 import { makeTeams } from "@/engine/__tests__/helpers"
-import { createLeague, createMultiTierLeague } from "@/engine/tournament"
+import { createLeague, createMultiTierLeague } from "@/engine/formats/tournament"
 import { useLeagueActions } from "../league"
 
 const teams = makeTeams(8)

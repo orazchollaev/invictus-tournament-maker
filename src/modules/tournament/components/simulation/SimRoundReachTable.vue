@@ -5,7 +5,7 @@ import { useI18n } from "vue-i18n"
 import { AppCard, AppTable } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"
 import type { Team } from "@/modules/teams/types"
-import type { TeamSimStats } from "@/engine/monteCarlo"
+import type { TeamSimStats } from "@/engine/simulation/monteCarloTally"
 import { reachOrder, reachStageKey, reachStageShort } from "@/modules/tournament/utils/simStages"
 
 const props = defineProps<{

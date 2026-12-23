@@ -18,8 +18,8 @@
 import type { Player, PlayerPosition } from "@/modules/players/types"
 import type { Formation } from "@/modules/teams/types"
 import type { ManagerLineupSlot } from "@/modules/tournament/types"
-import { DEFAULT_FORMATION, FORMATIONS } from "../tactics"
-import { fatigueSampleWeightMultiplier } from "../fatigue"
+import { DEFAULT_FORMATION, FORMATIONS } from "@/engine/simulation/tactics"
+import { fatigueSampleWeightMultiplier } from "@/engine/simulation/fatigue"
 
 /** The shape a side lines up in when nobody has told it otherwise. */
 export const FORMATION: Record<PlayerPosition, number> = FORMATIONS[DEFAULT_FORMATION]
@@ -63,7 +63,7 @@ export type Lineup = LineupSlot[]
  * rotates far too much, and a straight sort never rotates at all.
  *
  * `fatigueByPlayer`, when given, further discounts a tired player's weight
- * (see engine/fatigue.ts) — the mechanism that gives an unmanaged AI side
+ * (see engine/simulation/fatigue.ts) — the mechanism that gives an unmanaged AI side
  * something resembling squad rotation, with no persisted "usual XI" at all.
  */
 function sampleByPower(
@@ -164,7 +164,7 @@ export function buildLineup(
    */
   managed = false,
   /**
-   * How tired each squad member is (see engine/fatigue.ts). Only discounts
+   * How tired each squad member is (see engine/simulation/fatigue.ts). Only discounts
    * the unmanaged power-weighted draw and its bench cover — a manager's own
    * picks are never second-guessed by it.
    */

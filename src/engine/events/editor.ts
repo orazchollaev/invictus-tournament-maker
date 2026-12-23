@@ -15,7 +15,7 @@ import type {
   ShootoutKick,
   Substitution,
 } from "@/modules/tournament/types"
-import { EXTRA_TIME_MINUTES, REGULATION_MINUTES } from "../periods"
+import { EXTRA_TIME_MINUTES, REGULATION_MINUTES } from "@/engine/core/periods"
 import { computeRating, MAX_RATING, MIN_RATING, type MatchOutcome } from "./rating"
 
 type Side = "home" | "away"

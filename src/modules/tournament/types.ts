@@ -1,13 +1,13 @@
 // modules/tournament/types.ts
 import type { PlayerPosition } from "@/modules/players/types"
-import type { TransferDeal } from "@/engine/transfers"
-import type { DrawRules } from "@/engine/drawRules"
+import type { TransferDeal } from "@/engine/season/transfers"
+import type { DrawRules } from "@/engine/draw/drawRules"
 import type { Formation, PlayStyle } from "@/modules/teams/types"
 
 export type LegMode = "single" | "double" | "triple" | "quadruple" | "sextuple"
 /**
  * What separates teams level on points, in order. Points always decide first;
- * the team id settles anything the list leaves level. See engine/tiebreak.ts.
+ * the team id settles anything the list leaves level. See engine/core/tiebreak.ts.
  */
 export type TiebreakerCriterion = "h2h" | "gd" | "gf" | "awayGoals" | "wins" | "fairPlay" | "lots"
 export type Tiebreaker = TiebreakerCriterion[]
@@ -15,7 +15,7 @@ export type Tiebreaker = TiebreakerCriterion[]
 export type LegacyTiebreaker = "head-to-head" | "goal-diff"
 
 // Named knockout stages, keyed by distance from the final (1 = semifinal, … 5+ = r64).
-// Independent of actual bracket size — see engine/bracket.ts:stageForDistance.
+// Independent of actual bracket size — see engine/formats/bracket.ts:stageForDistance.
 export type KnockoutStage = "r64" | "r32" | "r16" | "quarterfinal" | "semifinal"
 
 // ─── Match events & statistics ───────────────────────────────────
@@ -165,7 +165,7 @@ export interface Match {
 export interface Round {
   name: string
   matches: Match[]
-  /** Paired by a draw among the previous round's winners (see engine/redraw.ts). */
+  /** Paired by a draw among the previous round's winners (see engine/formats/redraw.ts). */
   drawn?: boolean
 }
 
@@ -350,7 +350,7 @@ export interface PhaseKnockoutConfig {
   thirdPlaceLegMode: LegMode
   /** A one-off final is played on neutral ground: no home edge for either side. */
   neutralFinal?: boolean
-  /** Each round after the first is drawn afresh from the winners (engine/redraw.ts). */
+  /** Each round after the first is drawn afresh from the winners (engine/formats/redraw.ts). */
   redrawRounds?: boolean
 }
 
@@ -503,12 +503,12 @@ export interface Tournament {
 
   /**
    * Knockout is double elimination: `rounds` holds winners, losers, grand
-   * final and reset flat (see engine/doubleElim.ts). Never with a third-place tie.
+   * final and reset flat (see engine/formats/doubleElim.ts). Never with a third-place tie.
    */
   doubleElim?: boolean
   /**
    * Every knockout round after the first is drawn afresh from the previous
-   * round's winners instead of following the bracket path (engine/redraw.ts).
+   * round's winners instead of following the bracket path (engine/formats/redraw.ts).
    * Bracket, group+bracket knockout and the league play-off. Never with doubleElim.
    */
   redrawRounds?: boolean
@@ -552,7 +552,7 @@ export interface Tournament {
    * Size of each lower division's promotion play-off (0/unset = none): the
    * places right below the direct promotion spots play a knockout and its
    * winner goes up too, taking one more team down from the division above.
-   * See engine/promotion.ts.
+   * See engine/season/promotion.ts.
    */
   promotionPlayoffSize?: number
 
@@ -571,7 +571,7 @@ export interface Tournament {
   manager?: ManagerState
 
   /**
-   * Runs a transfer window before every new season (engine/transfers.ts).
+   * Runs a transfer window before every new season (engine/season/transfers.ts).
    * Chosen when the tournament is created and carried from season to season.
    */
   autoTransfers?: boolean
@@ -584,11 +584,11 @@ export interface Tournament {
 
   /**
    * Category caps for group draws and keeping a category apart in the first
-   * knockout round (engine/drawRules.ts). Carried from season to season.
+   * knockout round (engine/draw/drawRules.ts). Carried from season to season.
    */
   drawRules?: DrawRules
 
-  /** Fixture calendar: matchday dates and host venues (engine/schedule.ts). */
+  /** Fixture calendar: matchday dates and host venues (engine/season/schedule.ts). */
   schedule?: FixtureSchedule
   /** The predictions game: the user's picks and any friends' to compare against. */
   predictions?: TournamentPredictions
@@ -614,7 +614,7 @@ export interface FixtureSchedule {
   venues?: string[]
 }
 
-/** One player's calls for the predictions game (engine/predictions.ts). */
+/** One player's calls for the predictions game (engine/season/predictions.ts). */
 export interface PredictionPicks {
   champion?: string
   /** Called finishing order per table: group index as a string, or "league". */
@@ -631,7 +631,7 @@ export interface TournamentPredictions {
 
 /**
  * Places `fromRank`-`toRank` (1-based, inclusive) of competition `source`
- * enter this one when its next season is built (engine/competitionLinks.ts).
+ * enter this one when its next season is built (engine/season/competitionLinks.ts).
  * `source` is the competition's name, which every one of its seasons shares.
  */
 export interface CompetitionLink {

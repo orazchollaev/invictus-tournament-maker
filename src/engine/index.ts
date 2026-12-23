@@ -8,7 +8,7 @@ export {
   makeRng,
   randomSeed,
   getRoundName,
-} from "./utils"
+} from "./core/utils"
 export {
   buildPots,
   buildPlayoffPots,
@@ -16,7 +16,7 @@ export {
   computeDrawPlan,
   computeCrossDrawPlan,
   swissPlan,
-} from "./drawCeremony"
+} from "./draw/drawCeremony"
 export {
   isSwiss,
   isPureLeague,
@@ -24,20 +24,18 @@ export {
   isGroupFormat,
   isBracketOnly,
   isCustomFormat,
-} from "./formats"
+} from "./formats/kinds"
 export {
   SWISS_MIN_TEAMS,
   buildSwissPots,
   validateSwissConfig,
   clampSwissOpponentCount,
   buildSwissPairings,
-  assignHomeAway,
-  packSwissRounds,
-  buildSwissMatchdays,
-  buildSwissLeague,
-  createSwissTournament,
-} from "./swiss"
-export type { SwissPairing, SwissDrawInput, CreateSwissOptions } from "./swiss"
+} from "./formats/swissPairing"
+export { assignHomeAway, packSwissRounds, buildSwissMatchdays } from "./formats/swissFixture"
+export { buildSwissLeague, createSwissTournament } from "./formats/swiss"
+export type { SwissPairing } from "./formats/swissPairing"
+export type { SwissDrawInput, CreateSwissOptions } from "./formats/swiss"
 export type {
   Pot,
   DrawStep,
@@ -45,7 +43,7 @@ export type {
   DrawMode,
   CeremonyKind,
   CeremonyContext,
-} from "./drawCeremony"
+} from "./draw/drawCeremony"
 export {
   FORMATIONS,
   FORMATION_LIST,
@@ -61,23 +59,26 @@ export {
   teamFormation,
   lambdaMultipliers,
   aiStyleFor,
-} from "./tactics"
-export type { TacticProfile } from "./tactics"
+} from "./simulation/tactics"
+export type { TacticProfile } from "./simulation/tactics"
 export {
   MAX_SUBSTITUTIONS,
+  benchFor,
+  onPitchFor,
+  applySubstitution,
+  liveFatigueByPlayer,
+} from "./simulation/liveSubs"
+export {
   createLiveMatch,
   advanceMinute,
   playToEnd,
   endMinute,
   setTactics,
   decideAiTactics,
-  benchFor,
-  onPitchFor,
-  applySubstitution,
   finishLiveMatch,
-  liveFatigueByPlayer,
-} from "./liveMatch"
-export type { LiveMatchState, LiveSide, LiveTactics, CreateLiveMatchInput, Side } from "./liveMatch"
+} from "./simulation/liveMatch"
+export type { LiveMatchState, LiveSide, LiveTactics, Side } from "./simulation/liveState"
+export type { CreateLiveMatchInput } from "./simulation/liveMatch"
 export {
   simulateMatch,
   simulateExtraTime,
@@ -95,11 +96,16 @@ export {
   isMoraleFactorEnabled,
   isInjuryFatigueImpactEnabled,
   computeFormAdjustments,
-} from "./simulation"
-export { decideKnockoutResult, extraTimeGoalsOf, isAggregateLevel, leg2Offset } from "./knockout"
-export type { KnockoutDecision, AggregateOffset } from "./knockout"
-export { rollShootout, reconstructShootout, REGULATION_KICKS } from "./shootout"
-export type { ShootoutOutcome, ShootoutKickOutcome, ShootoutSide } from "./shootout"
+} from "./simulation/simulation"
+export {
+  decideKnockoutResult,
+  extraTimeGoalsOf,
+  isAggregateLevel,
+  leg2Offset,
+} from "./simulation/knockout"
+export type { KnockoutDecision, AggregateOffset } from "./simulation/knockout"
+export { rollShootout, reconstructShootout, REGULATION_KICKS } from "./simulation/shootout"
+export type { ShootoutOutcome, ShootoutKickOutcome, ShootoutSide } from "./simulation/shootout"
 export {
   REGULATION_MINUTES,
   EXTRA_TIME_MINUTES,
@@ -109,9 +115,9 @@ export {
   MAX_STOPPAGE,
   PERIOD_END,
   PERIOD_START,
-} from "./periods"
-export type { MatchPeriod } from "./periods"
-export { tournamentAdjustments, fixtureAdjustments } from "./form"
+} from "./core/periods"
+export type { MatchPeriod } from "./core/periods"
+export { tournamentAdjustments, fixtureAdjustments } from "./simulation/form"
 export {
   RED_CHANCE,
   RED_IN_MATCH_POWER_COST,
@@ -122,7 +128,7 @@ export {
   extraTimeRedPenalty,
   redsOf,
   computeDisciplineAdjustments,
-} from "./discipline"
+} from "./simulation/discipline"
 export {
   INJURY_CHANCE,
   INJURY_MIN_MATCHES,
@@ -131,8 +137,8 @@ export {
   computeInjuryAvailability,
   tournamentInjuryMatches,
   unavailablePlayersByMatch,
-} from "./injuries"
-export type { InjuryMatch, InjuryAvailability } from "./injuries"
+} from "./simulation/injuries"
+export type { InjuryMatch, InjuryAvailability } from "./simulation/injuries"
 export {
   FATIGUE_DECAY_PER_MATCH,
   FATIGUE_FULL_MATCH_LOAD,
@@ -147,17 +153,22 @@ export {
   fatigueTeamPowerMalus,
   fatigueSampleWeightMultiplier,
   fatigueInjuryMultiplier,
-} from "./fatigue"
-export { MORALE_STEP, MORALE_MAX, MORALE_STREAK_WINDOW, computeMoraleAdjustments } from "./morale"
-export { setTableConfig, getTiebreaker } from "./tableConfig"
+} from "./simulation/fatigue"
+export {
+  MORALE_STEP,
+  MORALE_MAX,
+  MORALE_STREAK_WINDOW,
+  computeMoraleAdjustments,
+} from "./simulation/morale"
+export { setTableConfig, getTiebreaker } from "./core/tableConfig"
 export {
   TIEBREAKER_CRITERIA,
   DEFAULT_TIEBREAKER,
   normalizeTiebreaker,
   sameTiebreaker,
-} from "./tiebreak"
-export { isFinalRound, knockoutHomeAdvantage, matchHomeAdvantage, phaseVenue } from "./venue"
-export { setPowerResolver, resolvePower } from "./power"
+} from "./core/tiebreak"
+export { isFinalRound, knockoutHomeAdvantage, matchHomeAdvantage, phaseVenue } from "./core/venue"
+export { setPowerResolver, resolvePower } from "./core/power"
 export {
   computeAwards,
   TOT_FORMATION,
@@ -167,7 +178,7 @@ export {
   type FairPlayAward,
   type BiggestWinAward,
   type TeamOfTournamentSlot,
-} from "./awards"
+} from "./season/awards"
 export {
   applyDrawRules,
   drawGroupsWithRules,
@@ -176,7 +187,7 @@ export {
   pairApart,
   type DrawRules,
   type DrawRulesOutcome,
-} from "./drawRules"
+} from "./draw/drawRules"
 export {
   computeEloRatings,
   dynamicPower,
@@ -185,14 +196,14 @@ export {
   seedRating,
   type EloChange,
   type EloRow,
-} from "./elo"
+} from "./season/elo"
 export {
   planTransferWindow,
   applyTransferDeals,
   type TransferDeal,
   type TransferPlayer,
   type TransferTeam,
-} from "./transfers"
+} from "./season/transfers"
 export {
   getWinnerId,
   getLoserId,
@@ -205,7 +216,7 @@ export {
   applyLegModes,
   applyThirdPlaceLegMode,
   setAwayGoalsRule,
-} from "./bracket"
+} from "./formats/bracket"
 export {
   DOUBLE_ELIM_MIN_TEAMS,
   doubleElimLayout,
@@ -215,8 +226,8 @@ export {
   doubleElimPlacements,
   doubleElimDecidingMatch,
   isDoubleElim,
-} from "./doubleElim"
-export type { BracketSection } from "./doubleElim"
+} from "./formats/doubleElim"
+export type { BracketSection } from "./formats/doubleElim"
 export {
   updateThirdPlaceSlotsIn,
   knockoutWinnerId,
@@ -237,10 +248,10 @@ export {
   simulateThirdPlaceTie,
   hasTieFrom,
   propagateHost,
-} from "./knockoutOps"
-export { propagateRedraw, roundDecided, roundIsDrawn, roundPairs } from "./redraw"
-export type { SimulateAllOptions } from "./knockoutOps"
-export type { ScoringHost, GroupHost, LeagueHost, KnockoutHost } from "./hosts"
+} from "./formats/knockoutOps"
+export { propagateRedraw, roundDecided, roundIsDrawn, roundPairs } from "./formats/redraw"
+export type { SimulateAllOptions } from "./formats/knockoutOps"
+export type { ScoringHost, GroupHost, LeagueHost, KnockoutHost } from "./core/hosts"
 export {
   buildGroupFixture,
   recalcStandings,
@@ -254,7 +265,7 @@ export {
   allGroupsDone,
   selectWildcards,
   comparableRecords,
-} from "./groups"
+} from "./formats/groups"
 export {
   createTournament,
   seedBracketFromGroups,
@@ -262,7 +273,7 @@ export {
   createLeague,
   createMultiTierLeague,
   legModeToCount,
-} from "./tournament"
+} from "./formats/tournament"
 export {
   buildLeagueMatchdays,
   recalcLeagueStandings,
@@ -282,7 +293,7 @@ export {
   allTiersDone,
   getTiersWinner,
   isTierDone,
-} from "./league"
+} from "./formats/league"
 export {
   getLeaguePlayoffData,
   setLeaguePlayoffData,
@@ -291,7 +302,7 @@ export {
   getLeaguePlayoffQualifierIds,
   seedLeaguePlayoffBracket,
   computeLeaguePlayoffPlan,
-} from "./leaguePlayoff"
+} from "./formats/leaguePlayoff"
 export {
   forEachMatch,
   allMatches,
@@ -299,8 +310,8 @@ export {
   hasPlayedMatch,
   matchesForTeam,
   isBye,
-} from "./matchIterator"
-export type { MatchEntry, MatchSource, PhaseRef } from "./matchIterator"
+} from "./core/matchIterator"
+export type { MatchEntry, MatchSource, PhaseRef } from "./core/matchIterator"
 export {
   PHASE_MIN_TEAMS,
   incomingEdges,
@@ -315,22 +326,30 @@ export {
   edgeIntake,
   groupOutputCount,
   phaseOutputCount,
-  groupQualifierIds,
   phaseIntakeSizes,
-  validatePhaseGraph,
-  isPhaseGraphValid,
+  phaseEntrantCount,
+  playoffRoundCount,
+  playoffWinnerCount,
+  phaseSeedMode,
+} from "./phases/graph"
+export {
+  groupQualifierIds,
+  phaseStandingIds,
+  isPhaseComplete,
+  resolvePhaseQualifiers,
+} from "./phases/qualifiers"
+export { validatePhaseGraph, isPhaseGraphValid } from "./phases/validateGraph"
+export {
   phaseScoring,
   groupHostOf,
   leagueHostOf,
   knockoutHostOf,
-  buildPhase,
+  recalcPhase,
+} from "./phases/phaseHosts"
+export { buildPhase, playoffSlotOrder, playoffPhaseDraw } from "./phases/buildPhase"
+export {
   resetPhase,
   clearPhaseResults,
-  entryPhaseDrawOrder,
-  recalcPhase,
-  phaseStandingIds,
-  isPhaseComplete,
-  resolvePhaseQualifiers,
   canAdvanceTo,
   advancablePhases,
   phaseDestinations,
@@ -341,27 +360,25 @@ export {
   customWinnerId,
   isCustomFinished,
   phaseOfMatch,
-  phaseEntrantCount,
-  playoffRoundCount,
-  playoffWinnerCount,
-  playoffSlotOrder,
-  playoffPhaseDraw,
-  phaseSeedMode,
   entryFieldIds,
   phaseEntrantsReady,
   setPhaseEntrants,
   phaseFieldIds,
   phaseAwaitsEntrants,
-} from "./customPhases"
-export type { PhaseGraphError } from "./customPhases"
+} from "./phases/advance"
+export type { PhaseGraphError } from "./phases/validateGraph"
 export {
   defaultPhaseConfig,
   createPhase,
   createPhaseEdge,
   createCustomTournament,
   clonePhaseGraph,
-} from "./phaseFactory"
-export type { PhaseScoringDefaults, CreatePhaseOptions, CreateCustomOptions } from "./phaseFactory"
+} from "./phases/phaseFactory"
+export type {
+  PhaseScoringDefaults,
+  CreatePhaseOptions,
+  CreateCustomOptions,
+} from "./phases/phaseFactory"
 export {
   PROMOTION_PLAYOFF_SIZES,
   promotionPlayoffRange,
@@ -374,8 +391,8 @@ export {
   computeSeasonMoves,
   customRelegatedIds,
   suggestReplacements,
-} from "./promotion"
-export type { SeasonMoves } from "./promotion"
+} from "./season/promotion"
+export type { SeasonMoves } from "./season/promotion"
 export {
   buildLineup,
   generateMatchStats,
@@ -435,8 +452,8 @@ export {
   calendarByMatch,
   calendarDays,
   normalizeSchedule,
-} from "./schedule"
-export type { CalendarEntry } from "./schedule"
+} from "./season/schedule"
+export type { CalendarEntry } from "./season/schedule"
 export {
   PREDICTION_POINTS,
   reachSize,
@@ -447,10 +464,10 @@ export {
   encodePicks,
   decodePicks,
   normalizePicks,
-} from "./predictions"
-export type { PredictionShape, PredictionScore, PredictionTable } from "./predictions"
-export { FORMAT_TEMPLATES } from "./formatTemplates"
-export type { FormatTemplate, PortableFormat, TemplatePhaseNames } from "./formatTemplates"
+} from "./season/predictions"
+export type { PredictionShape, PredictionScore, PredictionTable } from "./season/predictions"
+export { FORMAT_TEMPLATES } from "./phases/formatTemplates"
+export type { FormatTemplate, PortableFormat, TemplatePhaseNames } from "./phases/formatTemplates"
 export {
   MAX_LINK_PLACES,
   finalRanking,
@@ -460,5 +477,7 @@ export {
   nextSeasonField,
   linkIntakes,
   normalizeLinks,
-} from "./competitionLinks"
-export type { LinkIntake } from "./competitionLinks"
+} from "./season/competitionLinks"
+export type { LinkIntake } from "./season/competitionLinks"
+
+export { previousDrawOrder } from "./draw/previousDraw"

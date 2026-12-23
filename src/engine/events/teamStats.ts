@@ -16,7 +16,7 @@
 // than shots on target is worse than no screen at all:
 //   goals <= onTarget <= shots
 import type { TeamMatchStats } from "@/modules/tournament/types"
-import { getSimConfig } from "../simulation"
+import { getSimConfig } from "@/engine/simulation/simulation"
 
 const MIN_POSSESSION = 18
 const MAX_POSSESSION = 82

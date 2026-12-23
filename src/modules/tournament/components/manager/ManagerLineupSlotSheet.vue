@@ -16,7 +16,7 @@ const props = defineProps<{
   /** Eligible players: unavailable and slotted-elsewhere ones already excluded. */
   squad: Player[]
   currentPlayerId: string | null
-  /** How tired each candidate is, 0-1 (see engine/fatigue.ts). */
+  /** How tired each candidate is, 0-1 (see engine/simulation/fatigue.ts). */
   fatigueByPlayer?: Map<string, number>
 }>()
 const emit = defineEmits<{ select: [playerId: string]; clear: []; close: [] }>()

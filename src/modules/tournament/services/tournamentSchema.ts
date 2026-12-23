@@ -49,11 +49,11 @@ import {
   groupName,
   normalizeTiebreaker,
 } from "@/engine"
-import { isIsoDate, normalizeSchedule } from "@/engine/schedule"
-import { normalizePicks } from "@/engine/predictions"
-import { normalizeLinks } from "@/engine/competitionLinks"
+import { isIsoDate, normalizeSchedule } from "@/engine/season/schedule"
+import { normalizePicks } from "@/engine/season/predictions"
+import { normalizeLinks } from "@/engine/season/competitionLinks"
 import { packStats } from "@/engine/events/packStats"
-import type { TransferDeal } from "@/engine/transfers"
+import type { TransferDeal } from "@/engine/season/transfers"
 import { reconcileLineupSlots } from "../utils/managerLineup"
 
 const FORMATS: TournamentFormat[] = ["bracket", "group+bracket", "league", "swiss", "custom"]

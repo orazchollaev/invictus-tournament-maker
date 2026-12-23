@@ -57,7 +57,7 @@ const props = defineProps<{
    * reached this component: the match always fell back to a random draw.
    */
   startingXi?: ManagerLineupSlot[]
-  /** How tired each side's players are coming in (see engine/fatigue.ts). */
+  /** How tired each side's players are coming in (see engine/simulation/fatigue.ts). */
   homeFatigue?: Map<string, number>
   awayFatigue?: Map<string, number>
   requiresWinner?: boolean

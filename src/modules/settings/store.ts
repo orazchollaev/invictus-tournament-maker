@@ -65,7 +65,7 @@ export const useSettingsStore = defineStore("settings", () => {
   const moraleFactorEnabled = ref(false)
   const injuryFatigueImpact = ref(true)
   const usePlayerPower = ref(true)
-  /** Simulations read each team's Elo rating on top of its static power (engine/elo.ts). */
+  /** Simulations read each team's Elo rating on top of its static power (engine/season/elo.ts). */
   const dynamicPower = ref(false)
   const bracketStyle = ref<BracketStyle>("auto")
   const bracketQuality = ref<BracketQuality>("high")

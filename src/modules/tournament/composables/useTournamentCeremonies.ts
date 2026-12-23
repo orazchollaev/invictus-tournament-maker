@@ -7,7 +7,7 @@ import { useSettingsStore } from "@/modules/settings/store"
 import {
   isCustomFormat,
   entryPhases,
-  entryPhaseDrawOrder,
+  previousDrawOrder,
   buildPots,
   buildPlayoffPots,
   phaseEntrantCount,
@@ -324,10 +324,10 @@ export function useTournamentCeremonies(
     if (!t) return
     const opts = ceremonySeasonOpts.value
     // Custom: reproducing the draw means reproducing the entry phase's own
-    // layout, not just the team list — see entryPhaseDrawOrder.
+    // layout, not just the team list — see previousDrawOrder.
     // Teams the links swapped in or out change the field, so the old order is
     // kept for whoever stays and the newcomers fill in after them.
-    const order = fitToField(isCustomFormat(t) ? entryPhaseDrawOrder(t) : [...t.teamIds])
+    const order = fitToField(previousDrawOrder(t))
     startNewSeason(false, order, opts?.thirdPlace ?? false, opts?.playoffSeedMode, order)
     ceremonyAction.value = null
   }

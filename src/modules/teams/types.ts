@@ -12,7 +12,7 @@ export interface Team {
   power: number // 1-100
   /**
    * The manager on the touchline. Optional forever: a team without one plays
-   * exactly as it did before coaches existed — see engine/tactics.ts, where
+   * exactly as it did before coaches existed — see engine/simulation/tactics.ts, where
    * every helper returns a neutral profile for an absent coach.
    */
   coach?: Coach
@@ -25,7 +25,7 @@ export interface Team {
 
 // ─── Coach ───────────────────────────────────────────────────────
 // The shape a side lines up in. Names are the ones a fan would use; the
-// positional skeleton each maps to lives in engine/tactics.ts.
+// positional skeleton each maps to lives in engine/simulation/tactics.ts.
 export type Formation =
   "4-4-2" | "4-3-3" | "4-2-3-1" | "3-5-2" | "3-4-3" | "5-3-2" | "5-4-1" | "4-5-1"
 

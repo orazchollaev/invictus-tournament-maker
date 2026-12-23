@@ -24,7 +24,7 @@ export interface TeamStat {
  * format, counted a two-legged tie as one match played while adding both legs'
  * goals, and reported nothing at all for a custom tournament, whose fixtures
  * live inside its phases. One walk covers all of them, and byes and pending
- * ties are already excluded (see engine/matchIterator.ts).
+ * ties are already excluded (see engine/core/matchIterator.ts).
  */
 export function useTournamentStats(tournament: () => Tournament | undefined, teams: () => Team[]) {
   const rawOf = useRawTournament()
