@@ -56,7 +56,10 @@ async function askForSupport(trigger: "launch" | "tournament_end", extra: Record
  */
 export function promptSupportAfterTournament(): boolean {
   if (!promptCooledDown()) return false
-  setTimeout(() => void askForSupport("tournament_end", {}), END_PROMPT_DELAY_MS)
+  setTimeout(() => {
+    // The user may have moved on to a draw or another sheet by now.
+    if (!hasOpenOverlay()) void askForSupport("tournament_end", {})
+  }, END_PROMPT_DELAY_MS)
   return true
 }
 

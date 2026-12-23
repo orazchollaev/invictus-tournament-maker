@@ -195,7 +195,7 @@ defineExpose({ close })
   left: 50%;
   transform: translate(-50%, -50%);
   width: var(--sheet-width, min(400px, calc(100vw - 2 * var(--sp-4))));
-  max-height: var(--sheet-max-height, calc(100vh - 2 * var(--sp-4)));
+  max-height: var(--sheet-max-height, calc(var(--vh-full) - 2 * var(--sp-4)));
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -209,14 +209,6 @@ defineExpose({ close })
 }
 .sheet.closing {
   animation: sheet-dialog-out 0.18s var(--ease) both;
-}
-/* dvh follows the browser toolbars. Behind @supports, not as a second
-   declaration: inside var() an unsupported unit does not fall back to the
-   line above, it voids the property. */
-@supports (height: 100dvh) {
-  .sheet {
-    max-height: var(--sheet-max-height, calc(100dvh - 2 * var(--sp-4)));
-  }
 }
 
 .sheet-header {
@@ -286,7 +278,10 @@ defineExpose({ close })
     transform: none;
     width: 100vw;
     max-width: 100vw;
-    max-height: var(--sheet-max-height-mobile, calc(100vh - var(--safe-top) - var(--sp-4)));
+    max-height: var(
+      --sheet-max-height-mobile,
+      calc(var(--vh-full) - var(--safe-top) - var(--sp-4))
+    );
     border: none;
     border-top: 1px solid var(--border);
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
@@ -294,13 +289,6 @@ defineExpose({ close })
   }
   .sheet.closing {
     animation: sheet-slide-out 0.18s cubic-bezier(0.4, 0, 1, 1) both;
-  }
-}
-@supports (height: 100dvh) {
-  @media (max-width: 600px) {
-    .sheet {
-      max-height: var(--sheet-max-height-mobile, calc(100dvh - var(--safe-top) - var(--sp-4)));
-    }
   }
 }
 

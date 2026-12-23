@@ -67,7 +67,15 @@ function toggle(teamId: string) {
               </td>
               <td>{{ row.cleanSheets }}</td>
               <td class="col-expand">
-                <AppIcon :icon="expanded === row.teamId ? ChevronDown : ChevronRight" size="xs" />
+                <button
+                  type="button"
+                  class="ts-expand"
+                  :aria-expanded="expanded === row.teamId"
+                  :aria-label="row.name"
+                  @click.stop="toggle(row.teamId)"
+                >
+                  <AppIcon :icon="expanded === row.teamId ? ChevronDown : ChevronRight" size="xs" />
+                </button>
               </td>
             </tr>
 
@@ -177,6 +185,14 @@ function toggle(teamId: string) {
 }
 .ts-row--expanded td {
   background: color-mix(in srgb, var(--border-light) 20%, transparent);
+}
+
+.ts-expand {
+  display: inline-flex;
+  padding: var(--sp-1);
+  border: none;
+  background: transparent;
+  color: inherit;
 }
 
 .title-badge {

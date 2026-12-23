@@ -51,7 +51,9 @@ function teamOf(teamId: string) {
           <td class="col-rank" :data-medal="i < 3 ? i + 1 : undefined">{{ i + 1 }}</td>
           <td class="col-player">
             <span class="player">
-              <span class="player-name">{{ row.name }}</span>
+              <RouterLink class="player-name row-link" :to="`/players/${row.playerId}`" @click.stop>
+                {{ row.name }}
+              </RouterLink>
               <TeamBadge :team="teamOf(row.teamId)" :size="14" class="player-team" />
             </span>
           </td>

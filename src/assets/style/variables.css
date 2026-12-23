@@ -7,6 +7,8 @@
    here — they are defined in design.css, which re-points this file and
    loads after it. */
 :root {
+  /* Full viewport height; follows the browser toolbars where dvh exists (below). */
+  --vh-full: 100vh;
   /* One height for every field-like control (input, select, segmented group). */
   --control-h: 40px;
   --accent: #0b7264;
@@ -135,6 +137,15 @@
   --z-overlay: 300;
   --z-modal: 1000;
   --z-toast: 9000;
+}
+
+/* Behind @supports, not as a second declaration: inside var() an unsupported unit
+   does not fall back to the line above, it voids the property (WebView 107 and
+   older). */
+@supports (height: 100dvh) {
+  :root {
+    --vh-full: 100dvh;
+  }
 }
 
 [data-theme="dark"] {

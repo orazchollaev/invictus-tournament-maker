@@ -117,7 +117,7 @@ const { teamById } = useTeamLookup(() => props.teams)
   letter-spacing: 0.03em;
 }
 .pe-pot-count {
-  font-size: 10px;
+  font-size: var(--fs-xs);
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }

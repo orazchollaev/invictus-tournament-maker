@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from "vue"
 import { VueDraggable } from "vue-draggable-plus"
 import TeamChip from "./TeamChip.vue"
 import type { DrawItem } from "./types"
@@ -28,10 +29,11 @@ function onMove(evt: { from: EventTarget | null; to: EventTarget | null }) {
   return props.capacity === Infinity || props.modelValue.length < props.capacity
 }
 
-function onContainerClick() {
-  if (!props.armedId) return
-  if (props.modelValue.length >= props.capacity) return
-  emit("assign")
+/** A picked-up team can be dropped here, by a tap or from the keyboard. */
+const canAssign = computed(() => !!props.armedId && props.modelValue.length < props.capacity)
+
+function assign() {
+  if (canAssign.value) emit("assign")
 }
 </script>
 
@@ -50,8 +52,12 @@ function onContainerClick() {
       :disabled="disabled"
       :move="onMove"
       ghost-class="dl-ghost"
+      :tabindex="canAssign ? 0 : undefined"
+      :aria-label="placeholder || undefined"
       @update:model-value="emit('update:modelValue', $event as string[])"
-      @click.self="onContainerClick"
+      @click.self="assign"
+      @keydown.enter.self="assign"
+      @keydown.space.self.prevent="assign"
     >
       <TeamChip
         v-for="id in modelValue"
@@ -95,7 +101,7 @@ function onContainerClick() {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 10px;
+  font-size: var(--fs-xs);
   color: var(--text-muted);
   pointer-events: none;
   text-align: center;

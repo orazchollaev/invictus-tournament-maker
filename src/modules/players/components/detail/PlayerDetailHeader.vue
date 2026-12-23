@@ -78,7 +78,7 @@ const { t } = useI18n()
   background: var(--rail-color, var(--accent));
   color: #fff;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: var(--fs-xs);
   font-weight: 700;
   line-height: 12px;
   text-align: center;

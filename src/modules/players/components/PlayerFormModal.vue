@@ -131,21 +131,29 @@ function submit() {
     >
       <div class="preview">
         <!-- Tap the avatar to add a photo from the gallery or a URL. -->
-        <div class="avatar-pick" @click="showSourceChooser = true">
-          <PlayerAvatar
-            :name="name"
-            :color="selectedTeam?.color ?? '#999'"
-            :number="shirtNumber"
-            :image="image"
-            :face="face"
-            :size="52"
-          />
+        <div class="avatar">
+          <button
+            type="button"
+            class="avatar-pick"
+            :aria-label="t('teams.form.imageSourceTitle')"
+            @click="showSourceChooser = true"
+          >
+            <PlayerAvatar
+              :name="name"
+              :color="selectedTeam?.color ?? '#999'"
+              :number="shirtNumber"
+              :image="image"
+              :face="face"
+              :size="52"
+            />
+          </button>
           <button
             v-if="image"
             type="button"
             class="avatar-clear"
             :title="t('teams.form.imageRemove')"
-            @click.stop="image = undefined"
+            :aria-label="t('teams.form.imageRemove')"
+            @click="image = undefined"
           >
             <AppIcon :icon="X" size="xs" />
           </button>
@@ -297,9 +305,16 @@ function submit() {
   white-space: nowrap;
 }
 
-.avatar-pick {
+.avatar {
   position: relative;
   flex-shrink: 0;
+}
+.avatar-pick {
+  display: block;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
   cursor: pointer;
 }
 .avatar-clear,

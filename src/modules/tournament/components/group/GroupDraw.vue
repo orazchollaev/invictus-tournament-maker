@@ -187,7 +187,7 @@ function confirm() {
 }
 
 .gd-count {
-  font-size: 10px;
+  font-size: var(--fs-xs);
   color: var(--text-muted);
   font-weight: 400;
   font-variant-numeric: tabular-nums;

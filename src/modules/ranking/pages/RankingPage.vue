@@ -14,7 +14,7 @@ import {
   AppPageHeader,
   AppPagination,
   AppSearchInput,
-  AppToggle,
+  AppToggleRow,
 } from "@/components/ui"
 import { useTeamsStore } from "@/modules/teams/store"
 import { useSettingsStore } from "@/modules/settings/store"
@@ -54,20 +54,11 @@ const paged = computed(() => {
     />
 
     <AppCard padding="md">
-      <div
-        class="form-option form-option--clickable"
-        @click="settings.dynamicPower = !settings.dynamicPower"
-      >
-        <div class="form-option-text">
-          <span class="form-option-label">{{ t("ranking.dynamicPower") }}</span>
-          <span class="form-option-hint">{{ t("ranking.dynamicPowerHint") }}</span>
-        </div>
-        <AppToggle
-          v-model="settings.dynamicPower"
-          :aria-label="t('ranking.dynamicPower')"
-          @click.stop
-        />
-      </div>
+      <AppToggleRow
+        v-model="settings.dynamicPower"
+        :label="t('ranking.dynamicPower')"
+        :hint="t('ranking.dynamicPowerHint')"
+      />
     </AppCard>
 
     <AppCard v-if="!teamsStore.teams.length" padding="md">

@@ -19,7 +19,7 @@ const props = defineProps<{
   teamColor: string
   /** Slots whose occupant is hurt or serving a ban — flagged, not hidden. */
   unavailableSlotIndexes?: Set<number>
-  /** How tired each slot's occupant is, 0-1 (see engine/fatigue.ts). */
+  /** How tired each slot's occupant is, 0-1 (see engine/simulation/fatigue.ts). */
   fatigueSlotValues?: Map<number, number>
 }>()
 
@@ -263,7 +263,7 @@ function shortName(name: string): string {
 
 .pitch-slot-name {
   max-width: 100%;
-  font-size: 10px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   color: rgba(255, 255, 255, 0.92);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
@@ -280,7 +280,7 @@ function shortName(name: string): string {
   align-items: center;
   gap: 3px;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: var(--fs-xs);
   font-weight: 700;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
 }

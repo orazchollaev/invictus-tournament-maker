@@ -398,7 +398,7 @@ function isBye(label: string) {
   border-radius: var(--radius);
 }
 .ds-slot-label {
-  font-size: 10px;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -479,7 +479,7 @@ function isBye(label: string) {
   border-radius: var(--radius);
 }
 .ds-match-label {
-  font-size: 10px;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;

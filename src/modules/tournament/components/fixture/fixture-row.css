@@ -57,7 +57,7 @@
 }
 
 .pen-sup {
-  font-size: 9px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   margin-inline-start: 2px;
 }

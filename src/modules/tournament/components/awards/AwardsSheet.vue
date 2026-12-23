@@ -90,5 +90,6 @@ const { rows, pitch } = useTournamentAwards(
   display: flex;
   justify-content: flex-end;
   gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-4) calc(var(--sp-3) + var(--safe-bottom));
 }
 </style>

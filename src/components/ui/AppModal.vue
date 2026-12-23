@@ -96,14 +96,15 @@ defineExpose({ close })
         @interact-outside="(e: Event) => !props.dismissOnOutsideClick && e.preventDefault()"
       >
         <div class="drawer-header">
-          <slot name="title">
-            <DialogTitle v-if="title" as-child>
-              <span class="drawer-title">{{ title }}</span>
-            </DialogTitle>
-            <VisuallyHidden v-else as-child>
-              <DialogTitle>{{ title }}</DialogTitle>
-            </VisuallyHidden>
-          </slot>
+          <DialogTitle v-if="$slots.title" as-child>
+            <slot name="title" />
+          </DialogTitle>
+          <DialogTitle v-else-if="title" as-child>
+            <span class="drawer-title">{{ title }}</span>
+          </DialogTitle>
+          <VisuallyHidden v-else as-child>
+            <DialogTitle>{{ title }}</DialogTitle>
+          </VisuallyHidden>
           <DialogClose v-if="closable" class="drawer-close" :aria-label="t('common.close')">
             <X :size="14" />
           </DialogClose>

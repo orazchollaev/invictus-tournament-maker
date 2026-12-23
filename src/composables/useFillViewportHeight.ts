@@ -15,7 +15,9 @@ export function useFillViewportHeight(anchor: Ref<HTMLElement | null>) {
     const el = anchor.value
     if (!el) return
     const top = Math.round(el.getBoundingClientRect().top + window.scrollY)
-    height.value = `calc(100dvh - ${top}px - var(--safe-bottom) - var(--sp-2))`
+    // --vh-full, not a literal dvh: a WebView without the unit drops the whole
+    // declaration, and the element collapsed to a couple of pixels.
+    height.value = `calc(var(--vh-full) - ${top}px - var(--safe-bottom) - var(--sp-2))`
   }
 
   onMounted(() => {

@@ -115,6 +115,28 @@
   color: var(--text-muted);
 }
 
+/* ── Tab panel helpers ───────────────────────────────────────────
+   A panel with nothing to show until an earlier stage is over, and the row of
+   sub-tabs above a panel that has several views. */
+.locked-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 160px;
+  padding: var(--sp-4);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.subtab-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sp-3);
+}
+
 /* ── Responsive ──────────────────────────────────────────────── */
 @media (max-width: 600px) {
   .phase-tab {

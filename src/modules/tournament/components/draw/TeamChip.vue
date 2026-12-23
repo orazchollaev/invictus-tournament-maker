@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from "vue-i18n"
 import { X } from "@lucide/vue"
 import { TeamBadge } from "@/modules/teams/components"
 import type { DrawItem } from "./types"
@@ -13,14 +14,32 @@ withDefaults(
   { size: 13, removable: false, armed: false }
 )
 
-defineEmits<{ remove: []; click: [] }>()
+const emit = defineEmits<{ remove: []; click: [] }>()
+
+const { t } = useI18n()
 </script>
 
 <template>
-  <div class="dc-chip" :class="{ 'dc-chip--armed': armed }" @click="$emit('click')">
+  <!-- Not a <button>: it is dragged as a whole and holds the remove button. -->
+  <div
+    class="dc-chip"
+    :class="{ 'dc-chip--armed': armed }"
+    role="button"
+    tabindex="0"
+    :aria-pressed="armed"
+    @click="emit('click')"
+    @keydown.enter.self="emit('click')"
+    @keydown.space.self.prevent="emit('click')"
+  >
     <TeamBadge :team="item.team" :size="size" class="dc-name" />
     <span v-if="item.subLabel" class="dc-sub">{{ item.subLabel }}</span>
-    <button v-if="removable" class="dc-remove" type="button" @click.stop="$emit('remove')">
+    <button
+      v-if="removable"
+      class="dc-remove"
+      type="button"
+      :aria-label="`${t('common.remove')}: ${item.team.name}`"
+      @click.stop="emit('remove')"
+    >
       <X :size="11" />
     </button>
   </div>
@@ -51,7 +70,7 @@ defineEmits<{ remove: []; click: [] }>()
   min-width: 0;
 }
 .dc-sub {
-  font-size: 10px;
+  font-size: var(--fs-xs);
   color: var(--text-muted);
   flex-shrink: 0;
   white-space: nowrap;

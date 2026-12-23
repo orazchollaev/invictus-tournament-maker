@@ -212,22 +212,29 @@ function submit() {
         <div
           class="crest"
           :class="{ 'crest--filled': flag || shownImage, 'crest--drawn': isDrawnCrest(shownImage) }"
-          @click="showSourceChooser = true"
         >
-          <img
-            v-if="shownImage && !imgError"
-            :src="shownImage"
-            class="crest-img"
-            alt=""
-            @error="imgError = true"
-          />
-          <FlagCircle v-else-if="flag" :code="flag" :size="52" class="crest-img" />
+          <button
+            type="button"
+            class="crest-pick"
+            :aria-label="t('teams.form.imageSourceTitle')"
+            @click="showSourceChooser = true"
+          >
+            <img
+              v-if="shownImage && !imgError"
+              :src="shownImage"
+              class="crest-img"
+              alt=""
+              @error="imgError = true"
+            />
+            <FlagCircle v-else-if="flag" :code="flag" :size="52" class="crest-img" />
+          </button>
           <button
             v-if="flag || shownImage"
             type="button"
             class="crest-clear"
             :title="t('teams.form.imageRemove')"
-            @click.stop="clearImage"
+            :aria-label="t('teams.form.imageRemove')"
+            @click="clearImage"
           >
             <AppIcon :icon="X" size="xs" />
           </button>
@@ -404,8 +411,16 @@ function submit() {
   background: var(--team-color);
   display: grid;
   place-items: center;
-  cursor: pointer;
   transition: background var(--dur) var(--ease);
+}
+.crest-pick {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
 }
 .crest--filled {
   background: transparent;

@@ -49,6 +49,14 @@
   border-radius: var(--radius-pill);
 }
 
+/* The keyboard's way into a table row that opens on click: the link holds the
+   focus, the row stays the pointer's target. */
+.row-link,
+.row-link:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
 .empty-text {
   color: var(--text-muted);
   font-size: var(--fs-base);

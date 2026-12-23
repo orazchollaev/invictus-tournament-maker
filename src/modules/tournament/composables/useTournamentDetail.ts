@@ -6,6 +6,7 @@ import { useTournamentStore } from "@/modules/tournament/store"
 import type { PlayoffSeedMode } from "@/modules/tournament/types"
 import { useSettingsStore } from "@/modules/settings/store"
 import { useHaptic } from "@/composables/useHaptic"
+import { streamConfetti } from "@/lib/confetti"
 import { showAlert } from "@/composables/useDialog"
 import { clonePhaseGraph, entryFieldIds, isCustomFormat, validatePhaseGraph } from "@/engine"
 
@@ -101,37 +102,6 @@ export function useTournamentDetail() {
 
   const hasAnyResults = computed(() => store.hasAnyResults(tournamentId.value))
 
-  async function fireTeamConfetti(color: string) {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    // Loaded on the first win, not at launch: most sessions never fire it.
-    const { default: confetti } = await import("canvas-confetti")
-    const end = Date.now() + 2500
-
-    const frame = () => {
-      confetti({
-        particleCount: 2,
-        angle: 60,
-        spread: 20,
-        origin: { x: 0, y: 0.6 },
-        colors: [color, "#ffffff"],
-        zIndex: 9999,
-      })
-
-      confetti({
-        particleCount: 2,
-        angle: 120,
-        spread: 20,
-        origin: { x: 1, y: 0.6 },
-        colors: [color, "#ffffff"],
-        zIndex: 9999,
-      })
-
-      if (Date.now() < end) requestAnimationFrame(frame)
-    }
-
-    frame()
-  }
-
   function playWinnerSound() {
     const audio = new Audio("/sfx/winning-sfx.mp3")
     audio.volume = 0.2
@@ -145,7 +115,7 @@ export function useTournamentDetail() {
       if (newId !== oldId) return
       if (newWinnerId === oldWinnerId) return
       const team = allTeams.value.find((t) => t.id === newWinnerId)
-      if (team && settings.confettiOnWin) void fireTeamConfetti(team.color)
+      if (team && settings.confettiOnWin) void streamConfetti(team.color)
       if (team && settings.soundOnWin) playWinnerSound()
       hapticSuccess()
     }

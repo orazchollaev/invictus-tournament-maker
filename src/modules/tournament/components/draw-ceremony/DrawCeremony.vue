@@ -8,6 +8,7 @@ import type { CeremonyContext, Pot, DrawPlan } from "@/engine"
 import { useSettingsStore } from "@/modules/settings/store"
 import { useDrawCeremony } from "@/modules/tournament/composables/useDrawCeremony"
 import { useHaptic } from "@/composables/useHaptic"
+import { burstConfetti, clearConfetti } from "@/lib/confetti"
 import PotEditor from "./PotEditor.vue"
 import DrawStage from "./DrawStage.vue"
 import DrawTeamPanel from "./DrawTeamPanel.vue"
@@ -60,7 +61,6 @@ function togglePause() {
   else pause()
 }
 
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
 const { tap: hapticTap, success: hapticSuccess } = useHaptic()
 
 // ── Team management ──────────────────────────────────────────
@@ -79,11 +79,7 @@ const canEditTeams = computed(() => phase.value === "pots" && !!props.allAvailab
 watch(phase, (p) => {
   if (p === "done") {
     hapticSuccess()
-    if (settings.confettiOnWin && !prefersReducedMotion) {
-      void import("canvas-confetti").then(({ default: confetti }) =>
-        confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 }, zIndex: 9999 })
-      )
-    }
+    if (settings.confettiOnWin) void burstConfetti()
   } else if (p === "drawing") {
     hapticTap()
   }
@@ -98,6 +94,8 @@ let settled = false
 
 function finish(action: () => void) {
   settled = true
+  // Not over the page that opens next: a big tournament has enough to draw there.
+  clearConfetti()
   modal.value?.close(action)
 }
 

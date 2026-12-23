@@ -226,7 +226,7 @@ const subtitle = computed(() => t("teams.friendly.title"))
 }
 .result-score small {
   font-family: var(--font-ui);
-  font-size: 10px;
+  font-size: var(--fs-xs);
   font-weight: 500;
   color: var(--text-muted);
 }

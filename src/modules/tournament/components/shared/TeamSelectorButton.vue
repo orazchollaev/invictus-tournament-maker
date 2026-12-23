@@ -145,7 +145,7 @@ const tooFew = computed(() => selectedTeams.value.length < 2)
   width: auto;
   min-width: 26px;
   padding: 0 6px;
-  font-size: 10px;
+  font-size: var(--fs-xs);
   font-weight: 700;
   color: var(--text-muted);
   background: color-mix(in srgb, var(--text) 10%, var(--surface));

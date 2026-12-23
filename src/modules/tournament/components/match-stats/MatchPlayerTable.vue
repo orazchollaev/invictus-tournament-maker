@@ -79,7 +79,15 @@ function open(playerId: string | null, known: boolean) {
               <span class="pos" :data-pos="row.line.position">{{ row.line.position }}</span>
               <span class="name">
                 <span v-if="row.number" class="shirt">{{ row.number }}</span>
-                {{ row.name }}
+                <RouterLink
+                  v-if="row.known"
+                  class="row-link"
+                  :to="`/players/${row.line.playerId}`"
+                  @click.stop
+                >
+                  {{ row.name }}
+                </RouterLink>
+                <template v-else>{{ row.name }}</template>
               </span>
               <Star
                 v-if="manOfTheMatch && row.line.playerId === manOfTheMatch"
@@ -149,7 +157,7 @@ function open(playerId: string | null, known: boolean) {
   border-radius: var(--radius-sm);
   background: var(--bg-hover);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-align: center;

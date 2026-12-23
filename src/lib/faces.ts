@@ -105,7 +105,7 @@ function render(face: FaceConfig): string {
     stage = document.createElement("div")
     stage.setAttribute("aria-hidden", "true")
     stage.style.cssText =
-      "position:absolute;left:-10000px;top:0;width:400px;height:600px;visibility:hidden;pointer-events:none"
+      "position:fixed;left:-10000px;top:0;width:400px;height:600px;visibility:hidden;pointer-events:none"
     document.body.appendChild(stage)
   }
   display(stage, face)
