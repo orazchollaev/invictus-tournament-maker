@@ -1,5 +1,24 @@
 # Changelog
 
+## [4.5.1](https://github.com/orazchollaev/invictus-tournament-maker/compare/v4.5.0...v4.5.1) (2026-12-24)
+
+### 🚀 New Features
+
+* **ads:** add an ad-free window after a rewarded ad ([d0f75fd](https://github.com/orazchollaev/invictus-tournament-maker/commit/d0f75fdcc97f0edf5b60785085febb7973db5fd3))
+* **i18n:** add pro strings to all locales ([f1f45f7](https://github.com/orazchollaev/invictus-tournament-maker/commit/f1f45f7ae6013fed9aa7ed58dfc4939f72c7e95b))
+* **poster:** add poster styles, background photo and signature with a live preview ([b86b3b2](https://github.com/orazchollaev/invictus-tournament-maker/commit/b86b3b2520746fbdc147b5ba0aaa4900a878159c))
+* **pro:** add a 24 hour pro pass with app themes and any accent color ([e46f72f](https://github.com/orazchollaev/invictus-tournament-maker/commit/e46f72ff71262f8f264447401ee59ccabe2a5918))
+* **pro:** use the dedicated pro rewarded ad unit ([fdb9faa](https://github.com/orazchollaev/invictus-tournament-maker/commit/fdb9faae1a224f2733c62fc366642986bc6d1354))
+
+### 🐛 Bug Fixes
+
+* **history:** stop the history page freezing on large libraries ([0e215a3](https://github.com/orazchollaev/invictus-tournament-maker/commit/0e215a3ad7b70a9005b633d41d09299c29b910b3))
+
+### 🔧 Maintenance
+
+* **android:** move the native project to capacitor 9 ([9de46cd](https://github.com/orazchollaev/invictus-tournament-maker/commit/9de46cd134de9dd1f4d24c3540b6cbfec7477ac5))
+* bump gradle ([64e8da4](https://github.com/orazchollaev/invictus-tournament-maker/commit/64e8da47ab88fd9b20ddb978f2ec0b3c07f1e9e8))
+
 ## [4.5.0](https://github.com/orazchollaev/invictus-tournament-maker/compare/v4.4.0...v4.5.0) (2026-12-23)
 
 ### 🚀 New Features
