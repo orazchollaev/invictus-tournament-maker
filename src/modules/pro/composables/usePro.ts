@@ -7,8 +7,8 @@ import { showRewardedAd, startAdFree } from "@/lib/admob"
 import { adConfig } from "@/lib/remoteConfig"
 import { useProStore } from "../store"
 
-// Shares the "Support Rewarded" unit until Pro has one of its own in the AdMob console.
-const PRO_REWARDED_AD_UNIT_ID = "ca-app-pub-5867331300737777/4331535703"
+// AdMob unit "Pro Rewarded".
+const PRO_REWARDED_AD_UNIT_ID = "ca-app-pub-5867331300737777/6264920082"
 
 export type ProSource = "settings" | "theme" | "color" | "poster"
 
