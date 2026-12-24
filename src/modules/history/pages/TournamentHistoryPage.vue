@@ -36,7 +36,8 @@ const store = useTournamentStore()
 const { t } = useI18n()
 const teamsStore = useTeamsStore()
 
-const name = computed(() => decodeURIComponent(route.params.name as string))
+// The router has already decoded it; a second pass threw on a name with a "%" in it.
+const name = computed(() => route.params.name as string)
 
 const allSeasons = computed(() =>
   store.tournaments.filter((t) => t.name === name.value).sort((a, b) => a.season - b.season)

@@ -3,13 +3,17 @@ import { ref } from "vue"
 import { ChevronDown, ChevronRight, Trophy } from "@lucide/vue"
 import { useI18n } from "vue-i18n"
 import { AppCard, AppIcon } from "@/components/ui"
+import { useRevealOnScroll } from "@/composables/useRevealOnScroll"
 import { TeamBadge } from "@/modules/teams/components"
 import type { TeamStatEntry } from "../types"
 
-defineProps<{ teams: TeamStatEntry[] }>()
+const props = defineProps<{ teams: TeamStatEntry[] }>()
 
 const { t } = useI18n()
 const expanded = ref<string | null>(null)
+
+const sentinel = ref<HTMLElement | null>(null)
+const { shown } = useRevealOnScroll(sentinel, () => props.teams, 50)
 
 function toggle(teamId: string) {
   expanded.value = expanded.value === teamId ? null : teamId
@@ -38,7 +42,7 @@ function toggle(teamId: string) {
           </tr>
         </thead>
         <tbody>
-          <template v-for="(row, i) in teams" :key="row.teamId">
+          <template v-for="(row, i) in shown" :key="row.teamId">
             <tr
               class="ts-row"
               :class="{ 'ts-row--expanded': expanded === row.teamId }"
@@ -121,6 +125,7 @@ function toggle(teamId: string) {
         </tbody>
       </table>
     </div>
+    <div ref="sentinel" />
   </AppCard>
 </template>
 

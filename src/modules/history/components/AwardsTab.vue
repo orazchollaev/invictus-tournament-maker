@@ -5,6 +5,7 @@
  */
 import { computed, defineAsyncComponent, ref } from "vue"
 import { AppCard } from "@/components/ui"
+import { useRevealOnScroll } from "@/composables/useRevealOnScroll"
 import type { Team } from "@/modules/teams/types"
 import type { ShareImageFormat, Tournament } from "@/modules/tournament/types"
 import AwardsSeasonRow from "./AwardsSeasonRow.vue"
@@ -26,6 +27,9 @@ const TournamentImage = defineAsyncComponent(
 )
 
 const rows = computed(() => [...props.seasons].reverse())
+// Each row works out its season's awards from every match played in it.
+const sentinel = ref<HTMLElement | null>(null)
+const { shown } = useRevealOnScroll(sentinel, () => rows.value, 10)
 const openId = ref<string | null>(null)
 const open = computed(() => props.seasons.find((s) => s.id === openId.value))
 
@@ -47,12 +51,13 @@ function onShare() {
 <template>
   <AppCard>
     <AwardsSeasonRow
-      v-for="season in rows"
+      v-for="season in shown"
       :key="season.id"
       :season="season"
       :teams="teams"
       @open="openId = season.id"
     />
+    <div ref="sentinel" />
   </AppCard>
 
   <AwardsSheet

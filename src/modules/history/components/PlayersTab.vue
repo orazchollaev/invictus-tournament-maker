@@ -1,19 +1,24 @@
 <script setup lang="ts">
 /** All-time player totals for one tournament series. */
+import { ref } from "vue"
 import { useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
 import { Goal } from "@lucide/vue"
 import { AppCard, AppEmptyState, AppTable } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"
 import { PlayerRatingChip } from "@/modules/players/components"
+import { useRevealOnScroll } from "@/composables/useRevealOnScroll"
 import { useTeamsStore } from "@/modules/teams/store"
 import type { AllTimePlayerRow } from "../composables/useHistoryPlayerStats"
 
-defineProps<{ players: AllTimePlayerRow[] }>()
+const props = defineProps<{ players: AllTimePlayerRow[] }>()
 
 const { t } = useI18n()
 const router = useRouter()
 const teamsStore = useTeamsStore()
+
+const sentinel = ref<HTMLElement | null>(null)
+const { shown } = useRevealOnScroll(sentinel, () => props.players, 50)
 
 function teamOf(teamId: string) {
   return teamsStore.teams.find((team) => team.id === teamId)
@@ -43,7 +48,7 @@ function teamOf(teamId: string) {
       </thead>
       <tbody>
         <tr
-          v-for="(row, i) in players"
+          v-for="(row, i) in shown"
           :key="row.playerId"
           class="hp-row"
           @click="router.push(`/players/${row.playerId}`)"
@@ -65,6 +70,7 @@ function teamOf(teamId: string) {
         </tr>
       </tbody>
     </AppTable>
+    <div ref="sentinel" />
   </AppCard>
 </template>
 
