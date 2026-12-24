@@ -1,17 +1,30 @@
 <script setup lang="ts">
-import { computed } from "vue"
+import { computed, ref } from "vue"
 import { useSettingsStore } from "../store"
 import type { Theme } from "../store"
 import { useI18n } from "vue-i18n"
-import { AppCard, AppField, AppButtonGroup } from "@/components/ui"
+import { Lock, Pipette } from "@lucide/vue"
+import { AppCard, AppColorPicker, AppField, AppButtonGroup, AppIcon } from "@/components/ui"
+import { ProThemePicker } from "@/modules/pro/components"
+import { usePro } from "@/modules/pro/composables/usePro"
 
 const { t } = useI18n()
 const settings = useSettingsStore()
+const { pro, ask } = usePro()
 
 const themes = computed<{ value: Theme; label: string }[]>(() => [
   { value: "light", label: t("settings.appearance.theme.light") },
   { value: "dark", label: t("settings.appearance.theme.dark") },
 ])
+
+/** Empty while a Pro theme is on, so neither free one reads as selected. */
+const theme = computed({
+  get: () => (pro.activeTheme ? "" : settings.theme),
+  set: (value: string) => {
+    settings.theme = value as Theme
+    pro.theme = null
+  },
+})
 
 /* Must stay in sync with --accent in assets/style/variables.css: picking
    this swatch clears the override rather than writing the same value. */
@@ -31,19 +44,41 @@ const COLOR_PRESETS = [
   "#4a5560",
 ]
 
+/** What the colour is right now: a Pro theme or a free-picked colour keeps its own, apart from the free setting. */
+const currentColor = computed(
+  () => pro.activeColor ?? (pro.activeTheme ? null : settings.primaryColor)
+)
+
 function isSelected(c: string) {
-  return c === DEFAULT_COLOR ? settings.primaryColor === null : settings.primaryColor === c
+  return currentColor.value === (c === DEFAULT_COLOR ? null : c)
 }
 
 function selectColor(c: string) {
-  settings.primaryColor = c === DEFAULT_COLOR ? null : c
+  const color = c === DEFAULT_COLOR ? null : c
+  if (pro.activeTheme) {
+    pro.color = color
+    return
+  }
+  pro.color = null
+  settings.primaryColor = color
+}
+
+const pickerOpen = ref(false)
+
+async function togglePicker() {
+  if (pickerOpen.value) pickerOpen.value = false
+  else pickerOpen.value = await ask("color")
 }
 </script>
 
 <template>
   <AppCard padding="md" :title="t('settings.appearance.title')">
     <AppField layout="split" :label="t('settings.appearance.theme.label')">
-      <AppButtonGroup v-model="settings.theme" :options="themes" />
+      <AppButtonGroup v-model="theme" :options="themes" />
+    </AppField>
+
+    <AppField layout="stack" :label="t('pro.themes')">
+      <ProThemePicker />
     </AppField>
 
     <AppField layout="split" :label="t('settings.appearance.primaryColor.label')">
@@ -58,7 +93,25 @@ function selectColor(c: string) {
           type="button"
           @click="selectColor(c)"
         />
+        <button
+          class="swatch swatch--any"
+          :class="{ selected: !!pro.activeColor && !COLOR_PRESETS.includes(pro.activeColor) }"
+          :title="t('pro.anyColor')"
+          :aria-label="t('pro.anyColor')"
+          :aria-expanded="pickerOpen"
+          type="button"
+          @click="togglePicker"
+        >
+          <AppIcon :icon="pro.active ? Pipette : Lock" size="xs" />
+        </button>
       </div>
+    </AppField>
+
+    <AppField v-if="pickerOpen && pro.active" layout="stack" :label="t('pro.anyColor')">
+      <AppColorPicker
+        :model-value="pro.color ?? DEFAULT_COLOR"
+        @update:model-value="pro.color = $event"
+      />
     </AppField>
   </AppCard>
 </template>
@@ -82,6 +135,13 @@ function selectColor(c: string) {
     border-color 0.1s;
   outline: none;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15) inset;
+}
+.swatch--any {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--fill-2);
+  color: var(--text);
 }
 .swatch:hover {
   transform: scale(1.12);

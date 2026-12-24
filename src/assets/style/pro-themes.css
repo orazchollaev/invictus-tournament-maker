@@ -1,0 +1,77 @@
+/* ── Pro themes ──────────────────────────────────────────────────
+   Each re-points the neutrals and the accent over the light or dark base it
+   stands on (PRO_THEMES in modules/pro/constants.ts). After design.css: same
+   specificity as its [data-theme="dark"], so source order decides. Selected by
+   attribute rather than on <html> only, so a picker can show a theme's colours
+   by putting the attribute on its own swatch. */
+[data-pro-theme="black"] {
+  --bg: #000000;
+  --surface: #0f0f10;
+  --border: #2c2c2e;
+  --border-light: #1f1f21;
+  --text: #ffffff;
+  --text-muted: #98989d;
+  --accent: #2fb5a1;
+  --accent-hover: #4ecbb8;
+  --on-accent: #12141a;
+}
+
+[data-pro-theme="stadium"] {
+  --bg: #07111c;
+  --surface: #0f1e2e;
+  --border: #2a4159;
+  --border-light: #1b2f43;
+  --text: #f2f8ff;
+  --text-muted: #8fa6bd;
+  --accent: #6fd98a;
+  --accent-hover: #92e6a7;
+  --on-accent: #07111c;
+}
+
+[data-pro-theme="gold"] {
+  --bg: #12100b;
+  --surface: #1f1b12;
+  --border: #4b4028;
+  --border-light: #332c1c;
+  --text: #fff8e6;
+  --text-muted: #b5a788;
+  --accent: #e3bd55;
+  --accent-hover: #f0d27c;
+  --on-accent: #1a1509;
+}
+
+[data-pro-theme="pitch"] {
+  --bg: #0a1a10;
+  --surface: #12291a;
+  --border: #2f5a3d;
+  --border-light: #1e3f2a;
+  --text: #f2fbf4;
+  --text-muted: #93b39d;
+  --accent: #b8e04a;
+  --accent-hover: #cdec76;
+  --on-accent: #0f1c08;
+}
+
+[data-pro-theme="ocean"] {
+  --bg: #061a24;
+  --surface: #0c2a38;
+  --border: #23566c;
+  --border-light: #153d4f;
+  --text: #effaff;
+  --text-muted: #8bb1c1;
+  --accent: #3cc4e6;
+  --accent-hover: #6cd6f0;
+  --on-accent: #04161f;
+}
+
+[data-pro-theme="retro"] {
+  --bg: #f1e4c8;
+  --surface: #fbf3df;
+  --border: #cdb68a;
+  --border-light: #e4d3ae;
+  --text: #35261a;
+  --text-muted: #7d6446;
+  --accent: #b9412a;
+  --accent-hover: #99331f;
+  --on-accent: #ffffff;
+}

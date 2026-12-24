@@ -5,6 +5,7 @@ import { APP_VERSION } from "@/constants"
 import { useSettingsStore } from "@/modules/settings/store"
 import { logEvent } from "@/composables/useAnalytics"
 import { openSupport } from "@/composables/useSupport"
+import { ProCard } from "@/modules/pro/components"
 import { isMarketAvailable } from "@/modules/market/services/authService"
 import { AppButton, AppCard, AppMenu } from "@/components/ui"
 import type { AppMenuItem } from "@/components/ui"
@@ -133,7 +134,7 @@ const CATEGORY_ICONS: Record<Category, Component> = {
 }
 
 const GROUPS: Record<Category, Component[]> = {
-  appearance: [SettingsSectionLanguage, SettingsSectionAppearance],
+  appearance: [ProCard, SettingsSectionLanguage, SettingsSectionAppearance],
   bracket: [SettingsSectionDisplay, SettingsSectionGraphics, SettingsSectionEffects],
   tournament: [
     SettingsSectionTableRules,

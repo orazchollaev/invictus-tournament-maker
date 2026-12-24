@@ -16,6 +16,7 @@ import { useTournamentStore } from "./modules/tournament/store"
 import { useTeamsStore } from "./modules/teams/store"
 import { usePlayersStore } from "./modules/players/store"
 import { useSettingsStore } from "./modules/settings/store"
+import { useProStore } from "./modules/pro/store"
 
 import "./assets/style/index.css"
 
@@ -120,7 +121,7 @@ async function bootstrap() {
     tournamentStore.migrateLegacyMatchStats()
   } catch {}
 
-  // teams/players/settings hydrate through the persistedstate plugin, which
+  // teams/players/settings/pro hydrate through the persistedstate plugin, which
   // reads idb asynchronously but starts persisting on mutation immediately —
   // if any code mutated one of these stores before its read resolved, that
   // mutation's $subscribe write would beat the read and permanently overwrite
@@ -130,6 +131,7 @@ async function bootstrap() {
   const teamsStore = useTeamsStore()
   const playersStore = usePlayersStore()
   const settingsStore = useSettingsStore()
+  const proStore = useProStore()
   try {
     // isReady() only ever resolves via the plugin's own internal callback —
     // if hydration throws before that callback runs, the promise never
@@ -141,6 +143,7 @@ async function bootstrap() {
         teamsStore.$persistedState.isReady(),
         playersStore.$persistedState.isReady(),
         settingsStore.$persistedState.isReady(),
+        proStore.$persistedState.isReady(),
       ]),
       timeout,
     ])

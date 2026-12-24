@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onMounted, onUnmounted, ref, watch } from "vue"
+import { computed, defineAsyncComponent, onMounted, onUnmounted, ref } from "vue"
 import { useRouter } from "vue-router"
 import { App } from "@capacitor/app"
 import { AppHeader, AppMobileBottomNav, AppOnboarding, ErrorBoundary } from "@/components/layout"
 import { AppDialog } from "@/components/ui"
 import { MusicController } from "@/modules/music/components"
+import { useProAppearance } from "@/modules/pro/composables/useProAppearance"
 import { useSettingsStore } from "@/modules/settings/store"
 import { useTeamsStore } from "@/modules/teams/store"
 import { useTournamentStore } from "@/modules/tournament/store"
-import { useStatusBar } from "@/composables/useStatusBar"
 import { scheduleSupportPrompt, supportOpen } from "@/composables/useSupport"
 import { scheduleOtherAppPrompt } from "@/composables/useOtherApp"
 import { scheduleWinterPrompt, useWinter } from "@/composables/useWinter"
@@ -47,8 +47,7 @@ if (
   settings.onboardingSeen = true
 }
 
-const { setTheme } = useStatusBar()
-watch(() => settings.theme, setTheme, { immediate: true })
+useProAppearance()
 
 const router = useRouter()
 const ROOT_PATHS = ["/tournaments", "/teams", "/history", "/settings"]

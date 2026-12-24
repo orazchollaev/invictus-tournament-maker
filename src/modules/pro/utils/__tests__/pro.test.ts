@@ -1,0 +1,53 @@
+import { describe, expect, it } from "vitest"
+import { FREE_LOOK } from "@/modules/pro/constants"
+import { needsDarkText } from "../color"
+import { formatRemaining, lookNeedsPro, passActive } from "../proPass"
+
+const HOUR = 3_600_000
+
+describe("passActive", () => {
+  const start = 1_000 * HOUR
+  const end = start + 24 * HOUR
+
+  it("runs from the moment it is earned until it ends", () => {
+    expect(passActive(start, start, end)).toBe(true)
+    expect(passActive(end - 1, start, end)).toBe(true)
+    expect(passActive(end, start, end)).toBe(false)
+  })
+
+  it("is off when nothing was earned or the clock was set back", () => {
+    expect(passActive(start, 0, 0)).toBe(false)
+    expect(passActive(start - HOUR, start, end)).toBe(false)
+  })
+})
+
+describe("formatRemaining", () => {
+  it("reads as hours and minutes, rounded up", () => {
+    expect(formatRemaining(24 * HOUR)).toBe("24:00")
+    expect(formatRemaining(HOUR + 61_000)).toBe("1:02")
+    expect(formatRemaining(1)).toBe("0:01")
+    expect(formatRemaining(-5)).toBe("0:00")
+  })
+})
+
+describe("lookNeedsPro", () => {
+  it("leaves the standard image free", () => {
+    expect(lookNeedsPro(FREE_LOOK)).toBe(false)
+    expect(lookNeedsPro({ ...FREE_LOOK, signature: "  " })).toBe(false)
+  })
+
+  it("asks for Pro for a style, a photo or a name", () => {
+    expect(lookNeedsPro({ ...FREE_LOOK, style: "neon" })).toBe(true)
+    expect(lookNeedsPro({ ...FREE_LOOK, photo: "data:," })).toBe(true)
+    expect(lookNeedsPro({ ...FREE_LOOK, signature: "Me" })).toBe(true)
+  })
+})
+
+describe("needsDarkText", () => {
+  it("picks the readable side", () => {
+    expect(needsDarkText("#ffffff")).toBe(true)
+    expect(needsDarkText("#f9c74f")).toBe(true)
+    expect(needsDarkText("#0f172a")).toBe(false)
+    expect(needsDarkText("#0b7264")).toBe(false)
+  })
+})

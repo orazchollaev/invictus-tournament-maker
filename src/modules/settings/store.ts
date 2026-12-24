@@ -14,6 +14,7 @@ import { detectLocale, i18n, isRtl, loadLocale } from "@/i18n"
 import type { Locale } from "@/i18n"
 import { usePlayersStore } from "@/modules/players/store"
 import { useRankingStore } from "@/modules/ranking/store"
+import { applyAccent } from "./utils/accent"
 
 export type Theme = "light" | "dark"
 export type DrawType = "random" | "seeded" | "manual"
@@ -117,22 +118,7 @@ export const useSettingsStore = defineStore("settings", () => {
     { immediate: true }
   )
 
-  watch(
-    primaryColor,
-    (val) => {
-      const root = document.documentElement.style
-      if (val) {
-        root.setProperty("--accent", val)
-        root.setProperty("--accent-hover", `color-mix(in srgb, ${val} 85%, black)`)
-        root.setProperty("--accent-subtle", `color-mix(in srgb, ${val} 10%, transparent)`)
-      } else {
-        root.removeProperty("--accent")
-        root.removeProperty("--accent-hover")
-        root.removeProperty("--accent-subtle")
-      }
-    },
-    { immediate: true }
-  )
+  watch(primaryColor, applyAccent, { immediate: true })
 
   watch(surpriseFactor, (val) => setSimConfig({ surpriseFactor: val }), { immediate: true })
   watch(
