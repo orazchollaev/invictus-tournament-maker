@@ -1,6 +1,6 @@
 import { ref } from "vue"
 import { Capacitor } from "@capacitor/core"
-import { fullscreenAllowed } from "./adPolicy"
+import { adFreeRunning, fullscreenAllowed } from "./adPolicy"
 import { adConfig } from "./remoteConfig"
 
 type AdMobModule = typeof import("@capacitor-community/admob")
@@ -63,6 +63,7 @@ export async function showPrivacyOptions() {
 const LAST_FULLSCREEN_KEY = "invictus_last_fullscreen_ad"
 const FIRST_LAUNCH_KEY = "invictus_first_launch"
 const LAUNCH_COUNT_KEY = "invictus_ad_launches"
+const AD_FREE_KEY = "invictus_ad_free_since"
 /** Written by the app-open ad since before this clock existed: its presence means "not a new install". */
 const LEGACY_APP_OPEN_KEY = "invictus_app_open_last_shown"
 
@@ -109,12 +110,18 @@ export function initAdClock() {
 /** Whether a full-screen ad the user did not ask for may show right now. */
 export function canShowFullscreen(): boolean {
   if (!Capacitor.isNativePlatform() || fullscreenBusy) return false
+  if (adFreeRunning(Date.now(), readNumber(AD_FREE_KEY), adConfig)) return false
   return fullscreenAllowed(
     Date.now(),
     readNumber(LAST_FULLSCREEN_KEY),
     readNumber(FIRST_LAUNCH_KEY),
     adConfig
   )
+}
+
+/** Starts the ad-free time that comes with Pro. */
+export function startAdFree() {
+  writeNumber(AD_FREE_KEY, Date.now())
 }
 
 /** Starts the gap. Called once an ad is loaded and about to show, not before: an unfilled request costs nothing. */

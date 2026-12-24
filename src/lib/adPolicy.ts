@@ -22,6 +22,10 @@ export interface AdConfig {
   ad_app_open_interval_hours: number
   /** From this launch on, a cold start may show an app-open ad too. 0 turns cold starts off. */
   ad_app_open_cold_start_from_launch: number
+  /** Hours of Pro one rewarded ad gives. */
+  ad_pro_hours: number
+  /** Hours without unrequested full-screen ads after that ad. */
+  ad_pro_ad_free_hours: number
 }
 
 export const AD_CONFIG_DEFAULTS: AdConfig = {
@@ -34,9 +38,22 @@ export const AD_CONFIG_DEFAULTS: AdConfig = {
   ad_simulation_end: true,
   ad_app_open_interval_hours: 2,
   ad_app_open_cold_start_from_launch: 3,
+  ad_pro_hours: 24,
+  ad_pro_ad_free_hours: 2,
 }
 
 const MINUTE = 60_000
+
+/** Whether the ad-free time a Pro ad gave is still running. A start in the future (clock set back) is not. */
+export function adFreeRunning(
+  now: number,
+  startedAt: number,
+  cfg: Pick<AdConfig, "ad_pro_ad_free_hours">
+): boolean {
+  return (
+    startedAt > 0 && now >= startedAt && now - startedAt < cfg.ad_pro_ad_free_hours * 60 * MINUTE
+  )
+}
 
 /**
  * Whether an unrequested full-screen ad may show now: never inside the grace

@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest"
-import { AD_CONFIG_DEFAULTS, countReached, fullscreenAllowed, parseAdConfig } from "../adPolicy"
+import {
+  AD_CONFIG_DEFAULTS,
+  adFreeRunning,
+  countReached,
+  fullscreenAllowed,
+  parseAdConfig,
+} from "../adPolicy"
 
 const MIN = 60_000
 const cfg = { ad_min_gap_minutes: 3, ad_grace_minutes: 10 }
@@ -19,6 +25,21 @@ describe("fullscreenAllowed", () => {
   it("keeps the gap after the last full-screen ad", () => {
     expect(fullscreenAllowed(now, now - 2 * MIN, 1, cfg)).toBe(false)
     expect(fullscreenAllowed(now, now - 3 * MIN, 1, cfg)).toBe(true)
+  })
+})
+
+describe("adFreeRunning", () => {
+  const now = 10_000 * MIN
+  const hours = { ad_pro_ad_free_hours: 2 }
+
+  it("lasts the configured hours from when it started", () => {
+    expect(adFreeRunning(now, now - 119 * MIN, hours)).toBe(true)
+    expect(adFreeRunning(now, now - 120 * MIN, hours)).toBe(false)
+  })
+
+  it("is off when never started or started in the future", () => {
+    expect(adFreeRunning(now, 0, hours)).toBe(false)
+    expect(adFreeRunning(now, now + MIN, hours)).toBe(false)
   })
 })
 
