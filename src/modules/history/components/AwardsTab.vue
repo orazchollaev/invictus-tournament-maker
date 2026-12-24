@@ -21,6 +21,10 @@ const TournamentPosterExport = defineAsyncComponent(
   () => import("@/modules/tournament/components/poster/TournamentPosterExport.vue")
 )
 
+const TournamentImage = defineAsyncComponent(
+  () => import("@/modules/tournament/components/poster/TournamentImage.vue")
+)
+
 const rows = computed(() => [...props.seasons].reverse())
 const openId = ref<string | null>(null)
 const open = computed(() => props.seasons.find((s) => s.id === openId.value))
@@ -28,6 +32,10 @@ const open = computed(() => props.seasons.find((s) => s.id === openId.value))
 const choosingFormat = ref(false)
 const exporting = ref<ShareImageFormat | null>(null)
 const exportSeason = ref<Tournament | null>(null)
+
+const championColor = computed(
+  () => props.teams.find((team) => team.id === exportSeason.value?.winnerId)?.color
+)
 
 function onShare() {
   exportSeason.value = open.value ?? null
@@ -58,6 +66,7 @@ function onShare() {
   <ShareImageSheet
     v-if="choosingFormat"
     :kinds="['awards']"
+    :team-color="championColor"
     @close="choosingFormat = false"
     @create="
       (_kind, format) => {
@@ -65,7 +74,17 @@ function onShare() {
         exporting = format
       }
     "
-  />
+  >
+    <template #preview="{ format }">
+      <TournamentImage
+        v-if="exportSeason"
+        :tournament="exportSeason"
+        :teams="teams"
+        kind="awards"
+        :format="format"
+      />
+    </template>
+  </ShareImageSheet>
   <TournamentPosterExport
     v-if="exporting && exportSeason"
     :tournament="exportSeason"

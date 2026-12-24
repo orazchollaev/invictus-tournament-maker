@@ -8,6 +8,7 @@ import { useI18n } from "vue-i18n"
 import type { Team } from "@/modules/teams/types"
 import type { Tournament } from "@/modules/tournament/types"
 import { TeamCrest } from "@/modules/teams/components"
+import PosterBrand from "./PosterBrand.vue"
 
 const props = defineProps<{
   tournament: Tournament
@@ -58,7 +59,7 @@ const top = computed(() => Math.max(...rows.value.map((r) => r.pct), 1))
         <span class="odds-pct">{{ row.pct.toFixed(1) }}%</span>
       </li>
     </ol>
-    <footer class="odds-foot">Invictus: Tournament Maker</footer>
+    <footer class="odds-foot"><PosterBrand /></footer>
   </article>
 </template>
 

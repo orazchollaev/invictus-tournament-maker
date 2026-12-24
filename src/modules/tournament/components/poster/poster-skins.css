@@ -1,0 +1,146 @@
+/* The looks a shared image can take, shared by the image and its picker. Each
+   re-points the tokens the posters are drawn with, so a poster needs no code of
+   its own per look. Colours are literal here because this is where they are
+   defined: an image looks the same whatever theme the app is in. */
+
+.skin {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.skin[data-skin="gold"] {
+  --bg: #120e06;
+  --surface: #1e180c;
+  --surface-2: #2a2212;
+  --border-light: #463819;
+  --text: #fff6df;
+  --text-muted: #c2ab78;
+  --accent: #e5bd4f;
+  --gold: #f0cd6a;
+  --gold-text: #f6d985;
+  --font: Georgia, "Noto Serif", "Times New Roman", serif;
+  background-image: radial-gradient(circle at 50% 0%, #59431a 0%, transparent 62%);
+}
+
+.skin[data-skin="neon"] {
+  --bg: #0a0618;
+  --surface: #150d2e;
+  --surface-2: #1f1442;
+  --border-light: #45288a;
+  --text: #f6f0ff;
+  --text-muted: #b1a2dc;
+  --accent: #ff3dcb;
+  --gold: #29e6ff;
+  --gold-text: #7df0ff;
+  background-image:
+    radial-gradient(circle at 0% 0%, #5a1270 0%, transparent 55%),
+    radial-gradient(circle at 100% 100%, #0c4a78 0%, transparent 55%);
+}
+.skin[data-skin="neon"] :deep(h1) {
+  text-shadow: 0 0 28px #ff3dcb;
+}
+
+.skin[data-skin="stadium"] {
+  --bg: #050e17;
+  --surface: #0d1f2f;
+  --surface-2: #142c41;
+  --border-light: #274660;
+  --text: #f2f8ff;
+  --text-muted: #9ab4cb;
+  --accent: #6fd98a;
+  --gold: #ffd75e;
+  --gold-text: #ffe28a;
+  background-image:
+    linear-gradient(115deg, #2c5f8a 0%, transparent 38%),
+    linear-gradient(245deg, #2c5f8a 0%, transparent 38%),
+    linear-gradient(0deg, #17472a 0%, transparent 30%);
+}
+
+.skin[data-skin="team"] {
+  --team: var(--skin-team, var(--accent));
+  --bg: color-mix(in srgb, var(--team) 26%, #0b0d11);
+  --surface: color-mix(in srgb, var(--team) 14%, #14171d);
+  --surface-2: color-mix(in srgb, var(--team) 20%, #1b1f27);
+  --border-light: color-mix(in srgb, var(--team) 38%, #2a2f39);
+  --text: #ffffff;
+  --text-muted: #c3c9d3;
+  --gold: color-mix(in srgb, var(--team) 60%, #ffffff);
+  --gold-text: color-mix(in srgb, var(--team) 45%, #ffffff);
+  background-image: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--team) 80%, #000000) 0%,
+    transparent 55%
+  );
+}
+/* Apart from the block above: an --accent that reads --team, which reads --accent, is a cycle. */
+.skin[data-skin="team"] .skin-body {
+  --accent: var(--gold);
+}
+
+.skin[data-skin="retro"] {
+  --bg: #f1e0ba;
+  --surface: #fbf1d8;
+  --surface-2: #f3e3bf;
+  --border-light: #d6bd8b;
+  --text: #35261a;
+  --text-muted: #7d6242;
+  --accent: #c2452d;
+  --gold: #d98a1e;
+  --gold-text: #a34f12;
+  background-image: linear-gradient(
+    180deg,
+    #c2452d 0 9px,
+    #d98a1e 9px 18px,
+    #2f7f79 18px 27px,
+    transparent 27px
+  );
+}
+
+.skin[data-skin="newspaper"] {
+  --bg: #f3efe6;
+  --surface: #f3efe6;
+  --surface-2: #e9e4d8;
+  --border-light: #a9a395;
+  --text: #161513;
+  --text-muted: #59554c;
+  --accent: #161513;
+  --gold: #161513;
+  --gold-text: #161513;
+  --radius: 0px;
+  --radius-lg: 0px;
+  --font: "Times New Roman", "Noto Serif", Georgia, serif;
+}
+
+.skin[data-skin="minimal"] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f5f5f6;
+  --border-light: #e6e6e9;
+  --text: #111113;
+  --text-muted: #77777d;
+  --accent: #111113;
+  --gold: #c8c8cd;
+  --gold-text: #111113;
+}
+
+.skin[data-skin="comic"] {
+  --bg: #ffd93d;
+  --surface: #ffffff;
+  --surface-2: #fff3bf;
+  --border-light: #17140c;
+  --text: #17140c;
+  --text-muted: #5b5130;
+  --accent: #e3342f;
+  --gold: #e3342f;
+  --gold-text: #b81f1b;
+  background-image: radial-gradient(#ffc61f 22%, transparent 24%);
+  background-size: 26px 26px;
+}
+
+/* Tokens mixed from the ones above. They were computed on <html>, so a skin has
+   to mix them again or they would keep the app's colours. */
+.skin[data-skin]:not([data-skin="standard"]) .skin-body {
+  --accent-subtle: color-mix(in srgb, var(--accent) 14%, transparent);
+  --gold-soft: color-mix(in srgb, var(--gold) 20%, transparent);
+  --gold-faint: color-mix(in srgb, var(--gold) 14%, transparent);
+}

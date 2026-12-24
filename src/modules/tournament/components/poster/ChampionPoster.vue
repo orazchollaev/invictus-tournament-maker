@@ -10,6 +10,7 @@ import { AppIcon } from "@/components/ui"
 import type { Team } from "@/modules/teams/types"
 import type { Tournament } from "@/modules/tournament/types"
 import { TeamCrest } from "@/modules/teams/components"
+import PosterBrand from "./PosterBrand.vue"
 
 const props = defineProps<{
   tournament: Tournament
@@ -40,7 +41,7 @@ const meta = computed(() =>
       <p class="champ-tournament">{{ tournament.name }}</p>
       <p class="champ-meta">{{ meta }}</p>
     </div>
-    <footer class="champ-foot">Invictus: Tournament Maker</footer>
+    <footer class="champ-foot"><PosterBrand /></footer>
   </article>
 </template>
 

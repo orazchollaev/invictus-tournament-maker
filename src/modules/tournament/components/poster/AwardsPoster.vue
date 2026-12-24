@@ -10,6 +10,7 @@ import type { Team } from "@/modules/teams/types"
 import type { Tournament } from "@/modules/tournament/types"
 import { useTournamentAwards } from "@/modules/tournament/composables/useTournamentAwards"
 import { AwardsList, AwardsPitch } from "../awards"
+import PosterBrand from "./PosterBrand.vue"
 
 const props = defineProps<{ tournament: Tournament; teams: Team[] }>()
 
@@ -38,7 +39,7 @@ const { rows, pitch } = useTournamentAwards(
       <AwardsPitch :slots="pitch" :teams="teams" large />
     </section>
 
-    <footer class="aw-foot">Invictus: Tournament Maker</footer>
+    <footer class="aw-foot"><PosterBrand /></footer>
   </article>
 </template>
 

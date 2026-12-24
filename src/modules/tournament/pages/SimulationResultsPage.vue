@@ -24,7 +24,11 @@ import { useTournamentStore } from "@/modules/tournament/store"
 import { useTeamsStore } from "@/modules/teams/store"
 import { getCachedSimResult } from "@/modules/tournament/utils/simulationCache"
 import { useSimResultExport } from "@/modules/tournament/composables/useSimResultExport"
-import { ShareImageSheet, SimOddsExport } from "@/modules/tournament/components/poster"
+import {
+  ShareImageSheet,
+  SimOddsExport,
+  SimOddsPoster,
+} from "@/modules/tournament/components/poster"
 import type { ShareImageFormat } from "@/modules/tournament/types"
 
 const route = useRoute()
@@ -343,9 +347,20 @@ const { saveJSON: handleSaveJSON, saveCSV: handleSaveCSV } = useSimResultExport(
       <ShareImageSheet
         v-if="showShareSheet"
         :kinds="['odds']"
+        :team-color="teamById(sortedStats[0]?.teamId)?.color"
         @close="showShareSheet = false"
         @create="onShareImage"
-      />
+      >
+        <template #preview="{ format }">
+          <SimOddsPoster
+            :tournament="tournament"
+            :stats="sortedStats"
+            :runs="runs"
+            :team-by-id="teamById"
+            :story="format === 'story'"
+          />
+        </template>
+      </ShareImageSheet>
       <SimOddsExport
         v-if="shareFormat"
         :tournament="tournament"

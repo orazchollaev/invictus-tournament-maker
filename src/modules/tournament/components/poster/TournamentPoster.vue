@@ -16,6 +16,7 @@ import { useTournamentPlayerStats } from "@/modules/tournament/composables/useTo
 import { buildPosterSections } from "@/modules/tournament/utils/posterSections"
 import PosterTable from "./PosterTable.vue"
 import PosterRoundList from "./PosterRoundList.vue"
+import PosterBrand from "./PosterBrand.vue"
 
 const props = defineProps<{
   tournament: Tournament
@@ -117,7 +118,7 @@ const subtitle = computed(() =>
     </section>
 
     <footer class="poster-foot">
-      <span>Invictus: Tournament Maker</span>
+      <PosterBrand />
       <span>{{ new Date().toLocaleDateString(locale) }}</span>
     </footer>
   </article>

@@ -1,17 +1,16 @@
 <script setup lang="ts">
 /**
- * Mount it to make the tournament image: the full poster or the champion
- * card, standard or as a 9:16 story, captured by PosterCapture.
+ * Mount it to make the tournament image: the full poster, the champion card or
+ * the awards, in the look the user picked, captured by PosterCapture.
  */
 import { computed } from "vue"
 import type { Team } from "@/modules/teams/types"
 import type { Tournament } from "@/modules/tournament/types"
 import type { ShareImageFormat, ShareImageKind } from "@/modules/tournament/types"
+import { useProStore } from "@/modules/pro/store"
 import PosterCapture from "./PosterCapture.vue"
-import PosterStoryFrame from "./PosterStoryFrame.vue"
-import TournamentPoster from "./TournamentPoster.vue"
-import ChampionPoster from "./ChampionPoster.vue"
-import AwardsPoster from "./AwardsPoster.vue"
+import PosterSkin from "./PosterSkin.vue"
+import TournamentImage from "./TournamentImage.vue"
 
 const props = defineProps<{
   tournament: Tournament
@@ -22,17 +21,17 @@ const props = defineProps<{
 
 const emit = defineEmits<{ done: [] }>()
 
-const story = computed(() => props.format === "story")
-const champion = computed(() =>
-  props.tournament.winnerId
-    ? props.teams.find((team) => team.id === props.tournament.winnerId)
-    : undefined
+// Read once: a pass that ends while the image is being made does not change it half way.
+const { look } = useProStore()
+
+const championColor = computed(
+  () => props.teams.find((team) => team.id === props.tournament.winnerId)?.color
 )
 const filename = computed(
   () =>
     `${props.tournament.name}-S${props.tournament.season}` +
     (props.kind === "champion" ? "-champion" : props.kind === "awards" ? "-awards" : "") +
-    (story.value ? "-story" : "")
+    (props.format === "story" ? "-story" : "")
 )
 </script>
 
@@ -43,21 +42,8 @@ const filename = computed(
     :kind="`${kind}-${format}`"
     @done="emit('done')"
   >
-    <ChampionPoster
-      v-if="kind === 'champion' && champion"
-      :tournament="tournament"
-      :champion="champion"
-      :story="story"
-    />
-    <template v-else-if="kind === 'awards'">
-      <PosterStoryFrame v-if="story">
-        <AwardsPoster :tournament="tournament" :teams="teams" />
-      </PosterStoryFrame>
-      <AwardsPoster v-else :tournament="tournament" :teams="teams" />
-    </template>
-    <PosterStoryFrame v-else-if="story">
-      <TournamentPoster :tournament="tournament" :teams="teams" story />
-    </PosterStoryFrame>
-    <TournamentPoster v-else :tournament="tournament" :teams="teams" />
+    <PosterSkin :look="look" :team-color="championColor">
+      <TournamentImage :tournament="tournament" :teams="teams" :kind="kind" :format="format" />
+    </PosterSkin>
   </PosterCapture>
 </template>

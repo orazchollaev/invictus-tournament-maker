@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { defineAsyncComponent, ref, watch } from "vue"
+import { computed, defineAsyncComponent, ref, watch } from "vue"
 import type { Team } from "@/modules/teams/types"
 import type { DetailSheet } from "@/modules/tournament/composables/useDetailSheets"
 import type { ShareImageFormat, ShareImageKind, Tournament } from "@/modules/tournament/types"
 
-defineProps<{ tournament: Tournament; teams: Team[] }>()
+const props = defineProps<{ tournament: Tournament; teams: Team[] }>()
 const emit = defineEmits<{ managerPicked: [] }>()
 /** Everything the header's menu opens over the tournament page. Each loads on its first tap. */
 const AwardsSheet = defineAsyncComponent(() => import("../awards/AwardsSheet.vue"))
@@ -19,6 +19,7 @@ const ShareImageSheet = defineAsyncComponent(() => import("../poster/ShareImageS
 const TournamentPosterExport = defineAsyncComponent(
   () => import("../poster/TournamentPosterExport.vue")
 )
+const TournamentImage = defineAsyncComponent(() => import("../poster/TournamentImage.vue"))
 const TransfersSheet = defineAsyncComponent(() => import("../transfers/TransfersSheet.vue"))
 
 const sheet = defineModel<DetailSheet | null>("sheet", { required: true })
@@ -29,6 +30,10 @@ const sharingImage = defineModel<boolean>("sharingImage", { required: true })
 const initialKind = ref<ShareImageKind>()
 const shareKind = ref<ShareImageKind>("poster")
 const shareFormat = ref<ShareImageFormat>("standard")
+
+const championColor = computed(
+  () => props.teams.find((team) => team.id === props.tournament.winnerId)?.color
+)
 
 watch(sheet, (open) => {
   if (open !== "share") initialKind.value = undefined
@@ -81,9 +86,14 @@ function onManagerConfirmed() {
     :kinds="['poster', 'champion', 'awards']"
     :disabled-kinds="tournament.winnerId ? [] : ['champion', 'awards']"
     :initial-kind="initialKind"
+    :team-color="championColor"
     @close="sheet = null"
     @create="createImage"
-  />
+  >
+    <template #preview="{ kind, format }">
+      <TournamentImage :tournament="tournament" :teams="teams" :kind="kind" :format="format" />
+    </template>
+  </ShareImageSheet>
 
   <MonteCarloSheet
     v-else-if="sheet === 'prediction'"
