@@ -16,6 +16,7 @@ interface SettingsToSave {
   valueOf: <K extends SettingsKey>(key: K) => SettingsValues[K]
   changed: (...keys: SettingsKey[]) => boolean
   isLeagueFormat: ComputedRef<boolean>
+  isSwissFormat: ComputedRef<boolean>
   usesStandings: ComputedRef<boolean>
 }
 
@@ -67,8 +68,14 @@ export function useSettingsSave(draft: SettingsToSave) {
     if (changed("leagueLegMode")) store.setLeagueLegMode(id, fields.leagueLegMode.value)
   }
 
-  function saveSwiss(id: string) {
-    if (!changed("swissOpponentCount", "swissPotCount", "swissBalanceHomeAway")) return
+  /**
+   * The draw type decides whether Swiss uses pots at all, so a change to it has
+   * to redraw the fixture — setDrawType alone only records the field.
+   */
+  function saveSwiss(id: string, drawTypeChanged: boolean) {
+    if (!draft.isSwissFormat.value) return
+    const shapeChanged = changed("swissOpponentCount", "swissPotCount", "swissBalanceHomeAway")
+    if (!shapeChanged && !drawTypeChanged) return
     store.changeSwissConfig(id, {
       opponentCount: fields.swissOpponentCount.value,
       potCount: fields.swissPotCount.value,
@@ -135,10 +142,12 @@ export function useSettingsSave(draft: SettingsToSave) {
     if (!draft.original.value) return
     const id = draft.tournamentId.value
     if (changed("name")) store.renameTournament(id, valueOf("name"))
+    // Asked before saveDraw writes it: `changed` follows the tournament.
+    const drawTypeChanged = changed("drawType")
     saveTeams(id)
     saveDraw(id)
     saveLegs(id)
-    saveSwiss(id)
+    saveSwiss(id, drawTypeChanged)
     saveDivisions(id)
     savePlayoff(id)
     saveRules(id)

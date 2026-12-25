@@ -100,6 +100,7 @@ export function useTournamentSettingsDraft(
     valueOf,
     changed,
     isLeagueFormat,
+    isSwissFormat,
     usesStandings,
   })
 
