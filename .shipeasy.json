@@ -1,0 +1,30 @@
+{
+  "$schema": "https://shipeasy.web.app/schema.json",
+  "git": {
+    "requireBranch": "main"
+  },
+  "npm": {
+    "publish": false
+  },
+  "github": {
+    "release": true,
+    "repo": "orazchollaev/invictus-tournament-maker"
+  },
+  "changelog": {
+    "heading": "## [${version}](https://github.com/orazchollaev/invictus-tournament-maker/compare/${previousTag}...${tagName}) (${date})",
+    "commitUrl": "https://github.com/orazchollaev/invictus-tournament-maker/commit/${hash}",
+    "otherTitle": false,
+    "sections": [
+      { "type": "feat", "title": "🚀 New Features" },
+      { "type": "fix", "title": "🐛 Bug Fixes" },
+      { "type": "refactor", "title": "♻️ Refactoring" },
+      { "type": "chore", "title": "🔧 Maintenance" },
+      { "type": "docs", "title": "📚 Documentation" },
+      { "type": "style", "title": "🎨 Styles" },
+      { "type": "test", "title": "✅ Tests" }
+    ]
+  },
+  "hooks": {
+    "beforeBump": ["pnpm lint", "pnpm exec vue-tsc -b", "pnpm test"]
+  }
+}

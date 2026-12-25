@@ -5,3 +5,5 @@ allowBuilds:
   protobufjs: true
   sharp: true
   vue-demi: true
+minimumReleaseAgeExclude:
+  - shipeasy@0.5.1
