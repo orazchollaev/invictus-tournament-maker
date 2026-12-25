@@ -7,6 +7,8 @@ import type {
   SwissConfigPayload,
   VenueConfigPayload,
 } from "@/features/format/utils/types"
+import { assignRefs } from "@/shared/composables/refsOf"
+import type { SettingsValues } from "../utils/settingsValues"
 import type { TournamentSettingsDraft } from "./useTournamentSettingsDraft"
 import { useVenueSummary } from "@/features/format/composables/useVenueSummary"
 import type { DrawRules } from "@/domain"
@@ -57,62 +59,35 @@ export function useSettingsFormatConfig(draft: TournamentSettingsDraft) {
 
   const venue = useVenueSummary(draft.homeAdvantage, draft.neutralFinal, draft.hasFinal)
 
-  function applyGroup(payload: GroupConfigPayload) {
-    draft.drawType.value = payload.drawType
-    draft.groupCount.value = payload.groupCount
-    draft.qualifiersPerGroup.value = payload.qualifiersPerGroup
-    draft.wildcardCount.value = payload.wildcardCount
-    draft.groupLegMode.value = payload.groupLegMode
-    draft.tiebreaker.value = payload.tiebreaker
-    draft.winPoints.value = payload.winPoints
-    draft.drawPoints.value = payload.drawPoints
-    draft.lossPoints.value = payload.lossPoints
-  }
+  const write = (values: Partial<SettingsValues>) => assignRefs<SettingsValues>(draft, values)
 
   function applyKnockout(payload: KnockoutConfigPayload) {
-    if (!draft.isGroupFormat.value) draft.drawType.value = payload.drawType
-    draft.hasThirdPlace.value = payload.hasThirdPlace
-    draft.roundLegModes.value = payload.roundLegModes
-    draft.thirdPlaceLegMode.value = payload.thirdPlaceLegMode
-    draft.awayGoals.value = payload.awayGoals
-    draft.redrawRounds.value = payload.redrawRounds
-    draft.finalLegMode.value = payload.finalLegMode
-    draft.playoffQualifierCount.value = payload.playoffQualifierCount
-    draft.leaguePlayoffSeedMode.value = payload.leaguePlayoffSeedMode
-    draft.playoffSeedMode.value = payload.groupPlayoffSeedMode
+    // A group stage has its own draw type, and an existing bracket keeps its kind.
+    const { drawType, doubleElim: _, groupPlayoffSeedMode, ...rest } = payload
+    if (!draft.isGroupFormat.value) write({ drawType })
+    write({ ...rest, playoffSeedMode: groupPlayoffSeedMode })
   }
 
   function applySwiss(payload: SwissConfigPayload) {
-    draft.swissOpponentCount.value = payload.opponentCount
-    draft.swissPotCount.value = payload.potCount
-    draft.leagueLegMode.value = payload.legMode
-    draft.swissBalanceHomeAway.value = payload.balanceHomeAway
-    draft.drawType.value = payload.drawType
-    draft.tiebreaker.value = payload.tiebreaker
-    draft.winPoints.value = payload.winPoints
-    draft.drawPoints.value = payload.drawPoints
-    draft.lossPoints.value = payload.lossPoints
+    const { opponentCount, potCount, balanceHomeAway, legMode, ...rest } = payload
+    write({
+      ...rest,
+      swissOpponentCount: opponentCount,
+      swissPotCount: potCount,
+      swissBalanceHomeAway: balanceHomeAway,
+      leagueLegMode: legMode,
+    })
   }
 
   function applyLeague(payload: LeagueConfigPayload) {
-    draft.leagueLegMode.value = payload.leagueLegMode
-    draft.tierCount.value = payload.tierCount
-    draft.promotionCount.value = payload.promotionCount
-    draft.promotionPlayoffSize.value = payload.promotionPlayoffSize
-    draft.tiebreaker.value = payload.tiebreaker
-    draft.winPoints.value = payload.winPoints
-    draft.drawPoints.value = payload.drawPoints
-    draft.lossPoints.value = payload.lossPoints
+    // Teams are only put in divisions by hand while the tournament is being made.
+    const { tierAssignments: _, ...rest } = payload
+    write(rest)
   }
 
-  function applyVenue(payload: VenueConfigPayload) {
-    draft.homeAdvantage.value = payload.homeAdvantage
-    draft.neutralFinal.value = payload.neutralFinal
-  }
-
-  function applyDrawRules(rules: DrawRules | null) {
-    draft.drawRules.value = rules
-  }
+  const applyGroup = (payload: GroupConfigPayload) => write(payload)
+  const applyVenue = (payload: VenueConfigPayload) => write(payload)
+  const applyDrawRules = (drawRules: DrawRules | null) => write({ drawRules })
 
   return {
     summaries: { group, knockout, swiss, league, venue },

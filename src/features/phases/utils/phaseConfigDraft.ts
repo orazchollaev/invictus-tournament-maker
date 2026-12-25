@@ -1,6 +1,6 @@
 // The settings of one custom phase while they are being edited: every optional
 // field filled in going in, and everything held to the phase's size coming out.
-import { clampSwissOpponentCount, normalizeTiebreaker } from "@/domain"
+import { KNOCKOUT_STAGES, clampSwissOpponentCount, normalizeTiebreaker } from "@/domain"
 import type {
   KnockoutStage,
   LegMode,
@@ -22,8 +22,6 @@ export type PhaseConfigDraft =
   | { kind: "swiss"; swiss: PhaseSwissConfig }
   | { kind: "knockout"; knockout: KnockoutDraft }
   | { kind: "playoff"; playoff: PhasePlayoffConfig }
-
-const KNOCKOUT_STAGES: KnockoutStage[] = ["r64", "r32", "r16", "quarterfinal", "semifinal"]
 
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(value, max))
 

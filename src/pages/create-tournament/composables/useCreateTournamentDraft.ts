@@ -1,36 +1,15 @@
 import { ref, computed, inject, provide, watch, type InjectionKey } from "vue"
-import { useI18n } from "vue-i18n"
 import { useTeamsStore } from "@/data/teams/store"
 import { useSettingsStore } from "@/data/settings/store"
-import {
-  entryPhases,
-  topoOrder,
-  validatePhaseGraph,
-  validateSwissConfig,
-  type DrawRules,
-} from "@/domain"
-import type {
-  KnockoutStage,
-  LegMode,
-  PlayoffSeedMode,
-  Tiebreaker,
-  LeaguePlayoffSeedMode,
-  TournamentFormat,
-} from "@/domain/types/tournament"
-import type {
-  GroupConfigPayload,
-  KnockoutConfigPayload,
-  LeagueConfigPayload,
-  SwissConfigPayload,
-  VenueConfigPayload,
-} from "@/features/format/utils/types"
+import { entryPhases, validatePhaseGraph, validateSwissConfig } from "@/domain"
+import { refsOf } from "@/shared/composables/refsOf"
 import { useVenueSummary } from "@/features/format/composables/useVenueSummary"
 import { useDrawRulesSummary } from "@/features/format/composables/useDrawRulesSummary"
 import type { PhaseGraphDraft } from "@/features/phases/composables/useCustomPhaseGraph"
-
-export type CreateDrawType = "random" | "seeded" | "manual"
-
-const KNOCKOUT_STAGES: KnockoutStage[] = ["r64", "r32", "r16", "quarterfinal", "semifinal"]
+import { initialCreateValues } from "../utils/createValues"
+import { pickSwissDefaults } from "../utils/swissDefaults"
+import { useCreateConfigHandlers } from "./useCreateConfigHandlers"
+import { useCreateSummaries } from "./useCreateSummaries"
 
 /**
  * Everything the create form holds before a tournament exists: the shape the
@@ -45,70 +24,30 @@ const KNOCKOUT_STAGES: KnockoutStage[] = ["r64", "r32", "r16", "quarterfinal", "
  * tournament that already exists.
  */
 export function useCreateTournamentDraft() {
-  const { t } = useI18n()
   const teamsStore = useTeamsStore()
   const settingsStore = useSettingsStore()
 
-  const name = ref("")
-  const selected = ref<string[]>([])
-  const format = ref<TournamentFormat>("bracket")
-  const drawType = ref<CreateDrawType>(settingsStore.newSeasonDrawType)
-
-  const groupCount = ref(4)
-  const qualifiersPerGroup = ref(2)
-  const wildcardCount = ref(0)
-  const groupLegMode = ref<LegMode>(settingsStore.groupLegMode)
-
-  const hasThirdPlace = ref(false)
-  const doubleElim = ref(false)
-  const playoffSeedMode = ref<PlayoffSeedMode>(settingsStore.newSeasonPlayoffSeedMode)
-  const roundLegModes = ref<Record<KnockoutStage, LegMode>>(
-    Object.fromEntries(KNOCKOUT_STAGES.map((s) => [s, settingsStore.knockoutLegMode])) as Record<
-      KnockoutStage,
-      LegMode
-    >
-  )
-  const thirdPlaceLegMode = ref<LegMode>(settingsStore.knockoutLegMode)
-  const awayGoals = ref(false)
-  const redrawRounds = ref(false)
-  const finalLegMode = ref<LegMode>(settingsStore.finalLegMode)
-
-  const leagueLegMode = ref<LegMode>("single")
-  const tierCount = ref(1)
-  const tierAssignments = ref<Record<string, number>>({})
-  const promotionCount = ref(1)
-  const promotionPlayoffSize = ref(0)
-  const playoffEnabled = ref(false)
-  const playoffQualifierCount = ref(4)
-  const leaguePlayoffSeedMode = ref<LeaguePlayoffSeedMode>("seeded")
-
-  // Swiss defaults mirror the Champions League league phase.
-  const swissOpponentCount = ref(8)
-  const swissPotCount = ref(4)
-  const swissLegMode = ref<LegMode>("single")
-  const swissBalanceHomeAway = ref(true)
-  const swissDrawType = ref<"random" | "seeded">("seeded")
-
-  const tiebreaker = ref<Tiebreaker>(settingsStore.tiebreaker)
-  const winPoints = ref(settingsStore.winPoints)
-  const drawPoints = ref(settingsStore.drawPoints)
-  const lossPoints = ref(settingsStore.lossPoints)
-
-  // Picked when a Swiss ceremony opens so the animated reveal and the fixture
-  // that gets committed on completion come from one seed; cleared after create.
-  const pendingSwissSeed = ref<number | null>(null)
-
-  // null = follow the app-wide home advantage, which is what most
-  // tournaments want; a number pins this one to its own.
-  const homeAdvantage = ref<number | null>(null)
-  const neutralFinal = ref(false)
-  /** A transfer window before every new season; see domain/season/transfers.ts. */
-  const autoTransfers = ref(false)
-  /** Category caps for the group draw and the first knockout round (domain/draw/drawRules.ts). */
-  const drawRules = ref<DrawRules | null>(null)
-
-  const teamPointAdjustments = ref<Record<string, number>>({})
-  const teamPowerAdjustments = ref<Record<string, number>>({})
+  const fields = refsOf(initialCreateValues(settingsStore))
+  const {
+    name,
+    selected,
+    format,
+    drawType,
+    groupCount,
+    qualifiersPerGroup,
+    wildcardCount,
+    playoffSeedMode,
+    tierCount,
+    tierAssignments,
+    playoffEnabled,
+    playoffQualifierCount,
+    swissOpponentCount,
+    swissPotCount,
+    swissDrawType,
+    homeAdvantage,
+    neutralFinal,
+    drawRules,
+  } = fields
 
   const allTeams = computed(() => teamsStore.teams)
   const selectedTeams = computed(() => {
@@ -152,16 +91,6 @@ export function useCreateTournamentDraft() {
     () => entryPhases(phaseGraph.value.phases, phaseGraph.value.phaseEdges)[0]
   )
 
-  const phasesSummary = computed(() => {
-    const phases = phaseGraph.value.phases
-    if (!phases.length) return t("tournament.phases.summaryEmpty")
-    // "3 phases · Groups -> League -> Cup", in the order the graph runs.
-    const ordered = topoOrder(phases, phaseGraph.value.phaseEdges) ?? phases
-    return `${t("tournament.phases.summary", { count: phases.length })} · ${ordered
-      .map((p) => p.name)
-      .join(" → ")}`
-  })
-
   const canCreate = computed(
     () =>
       !!name.value.trim() &&
@@ -197,50 +126,6 @@ export function useCreateTournamentDraft() {
     return buckets
   })
 
-  // ── Config-button summaries ────────────────────────────────────────────
-
-  const groupConfigSummary = computed(() => {
-    const base = t("tournament.create.config.groupsAndAdvance", {
-      groups: groupCount.value,
-      advance: qualifiersPerGroup.value * groupCount.value,
-    })
-    if (wildcardCount.value <= 0) return base
-    return `${base} · ${t("tournament.create.config.wildcardsShort", { n: wildcardCount.value })}`
-  })
-
-  const knockoutConfigSummary = computed(() => {
-    if (format.value === "league" || format.value === "swiss") {
-      return t("tournament.create.config.playoffShort", { n: playoffQualifierCount.value })
-    }
-    const seedLabels: Record<string, string> = {
-      cross: t("tournament.create.cross"),
-      "no-same-group": t("tournament.create.noRematch"),
-      random: t("common.random"),
-      manual: t("common.manual"),
-    }
-    const drawLabel =
-      format.value === "group+bracket"
-        ? seedLabels[playoffSeedMode.value]
-        : t(`common.${drawType.value}`)
-    const thirdPlace = doubleElim.value
-      ? t("tournament.create.doubleElim")
-      : hasThirdPlace.value
-        ? t("tournament.create.config.thirdPlaceOn")
-        : t("tournament.create.config.noThirdPlace")
-    return `${drawLabel} · ${thirdPlace}`
-  })
-
-  const swissConfigSummary = computed(() => {
-    const opponents = t("tournament.create.config.swissOpponentsShort", {
-      n: swissOpponentCount.value,
-    })
-    const draw =
-      swissDrawType.value === "seeded" && swissPotCount.value > 1
-        ? t("tournament.create.config.swissPotsShort", { n: swissPotCount.value })
-        : t("common.random")
-    return opponents + " · " + draw
-  })
-
   /**
    * A final to move to neutral ground: any bracket, or a league whose playoff
    * is on (Swiss always has one). A custom graph sets it per knockout phase.
@@ -269,93 +154,13 @@ export function useCreateTournamentDraft() {
   })
   const drawRulesSummary = useDrawRulesSummary(drawRules, drawRulesGroups)
 
-  const leagueConfigSummary = computed(() =>
-    tierCount.value > 1
-      ? t("tournament.create.config.divisionsShort", { n: tierCount.value })
-      : t("tournament.create.config.singleDivisionShort")
-  )
-
-  // ── Modal results ──────────────────────────────────────────────────────
-  // Each config modal edits its own draft and only reaches these on Save.
-
-  function applyGroupConfig(payload: GroupConfigPayload) {
-    drawType.value = payload.drawType
-    groupCount.value = payload.groupCount
-    qualifiersPerGroup.value = payload.qualifiersPerGroup
-    wildcardCount.value = payload.wildcardCount
-    groupLegMode.value = payload.groupLegMode
-    tiebreaker.value = payload.tiebreaker
-    winPoints.value = payload.winPoints
-    drawPoints.value = payload.drawPoints
-    lossPoints.value = payload.lossPoints
-  }
-
-  function applyKnockoutConfig(payload: KnockoutConfigPayload) {
-    if (format.value !== "group+bracket") drawType.value = payload.drawType
-    doubleElim.value = payload.doubleElim
-    hasThirdPlace.value = payload.hasThirdPlace && !payload.doubleElim
-    roundLegModes.value = payload.roundLegModes
-    thirdPlaceLegMode.value = payload.thirdPlaceLegMode
-    awayGoals.value = payload.awayGoals
-    redrawRounds.value = payload.redrawRounds
-    finalLegMode.value = payload.finalLegMode
-    playoffQualifierCount.value = payload.playoffQualifierCount
-    leaguePlayoffSeedMode.value = payload.leaguePlayoffSeedMode
-    playoffSeedMode.value = payload.groupPlayoffSeedMode
-  }
-
-  function applySwissConfig(payload: SwissConfigPayload) {
-    swissOpponentCount.value = payload.opponentCount
-    swissPotCount.value = payload.potCount
-    swissLegMode.value = payload.legMode
-    swissBalanceHomeAway.value = payload.balanceHomeAway
-    swissDrawType.value = payload.drawType === "random" ? "random" : "seeded"
-    drawType.value = swissDrawType.value
-    tiebreaker.value = payload.tiebreaker
-    winPoints.value = payload.winPoints
-    drawPoints.value = payload.drawPoints
-    lossPoints.value = payload.lossPoints
-  }
-
-  function applyVenueConfig(payload: VenueConfigPayload) {
-    homeAdvantage.value = payload.homeAdvantage
-    neutralFinal.value = payload.neutralFinal
-  }
-
-  function applyLeagueConfig(payload: LeagueConfigPayload) {
-    leagueLegMode.value = payload.leagueLegMode
-    tierCount.value = payload.tierCount
-    tierAssignments.value = payload.tierAssignments
-    promotionCount.value = payload.promotionCount
-    promotionPlayoffSize.value = payload.promotionPlayoffSize
-    tiebreaker.value = payload.tiebreaker
-    winPoints.value = payload.winPoints
-    drawPoints.value = payload.drawPoints
-    lossPoints.value = payload.lossPoints
-  }
-
   // ── Keeping the shape buildable ────────────────────────────────────────
 
-  /**
-   * Picks a Swiss shape that is actually buildable for this many teams,
-   * preferring the Champions League defaults (8 opponents, 4 pots) and stepping
-   * down from there. Without this, selecting Swiss with, say, 10 teams would
-   * leave the form in an invalid state the user has to go and fix by hand.
-   */
-  function pickSwissDefaults(teamCount: number) {
-    for (let opp = Math.min(8, teamCount - 1); opp >= 2; opp--) {
-      for (const pots of [4, 3, 2, 1]) {
-        if (!validateSwissConfig(teamCount, opp, pots).length) return { opp, pots }
-      }
-    }
-    return { opp: 0, pots: 1 }
-  }
-
   function applySwissDefaults() {
-    const { opp, pots } = pickSwissDefaults(selectedTeams.value.length)
-    if (!opp) return
-    swissOpponentCount.value = opp
-    swissPotCount.value = pots
+    const shape = pickSwissDefaults(selectedTeams.value.length)
+    if (!shape) return
+    swissOpponentCount.value = shape.opponents
+    swissPotCount.value = shape.pots
   }
 
   watch(format, (f) => {
@@ -388,57 +193,19 @@ export function useCreateTournamentDraft() {
   )
 
   return {
-    name,
-    selected,
-    format,
+    ...fields,
+    ...useCreateSummaries(fields, phaseGraph),
+    ...useCreateConfigHandlers(fields),
     phaseGraph,
     phaseGraphErrors,
     graphEdited,
     templateTeams,
     entryPhase,
-    phasesSummary,
-    drawType,
-    groupCount,
-    qualifiersPerGroup,
-    wildcardCount,
-    groupLegMode,
-    hasThirdPlace,
-    doubleElim,
-    playoffSeedMode,
-    roundLegModes,
-    thirdPlaceLegMode,
-    awayGoals,
-    redrawRounds,
-    finalLegMode,
-    leagueLegMode,
-    tierCount,
-    tierAssignments,
-    promotionCount,
-    promotionPlayoffSize,
-    playoffEnabled,
-    playoffQualifierCount,
-    leaguePlayoffSeedMode,
-    swissOpponentCount,
-    swissPotCount,
-    swissLegMode,
-    swissBalanceHomeAway,
-    swissDrawType,
-    tiebreaker,
-    winPoints,
-    drawPoints,
-    lossPoints,
-    pendingSwissSeed,
-    homeAdvantage,
-    neutralFinal,
-    autoTransfers,
     hasFinal,
     venueConfigSummary,
-    drawRules,
     hasDrawRules,
     drawRulesGroupCount,
     drawRulesSummary,
-    teamPointAdjustments,
-    teamPowerAdjustments,
     allTeams,
     selectedTeams,
     swissErrors,
@@ -446,15 +213,6 @@ export function useCreateTournamentDraft() {
     bracketTeamCount,
     tierNames,
     teamsPerTier,
-    groupConfigSummary,
-    knockoutConfigSummary,
-    swissConfigSummary,
-    leagueConfigSummary,
-    applyGroupConfig,
-    applyKnockoutConfig,
-    applySwissConfig,
-    applyLeagueConfig,
-    applyVenueConfig,
   }
 }
 

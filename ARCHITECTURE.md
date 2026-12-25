@@ -144,8 +144,9 @@ types lie next to it. Team, player and tournament types are the domain's (`@/dom
 the composition root that wires everything and holds no rules of its own. Two kinds of file
 sit next to it:
 
-- **Slices** — one set of rules each, taking the tournament id first: `crud.ts`,
-  `seasons.ts`, `play.ts` (results and simulation, in every format), `groups.ts`,
+- **Slices** — one set of rules each, taking the tournament id first: `create.ts`
+  (one action per format), `seasons.ts`, `crud.ts` (find, rename, reset, delete), `tiers.ts`,
+  `play.ts` (results and simulation, in every format), `groups.ts`,
   `third-place.ts`, `scoring.ts`, `phases.ts`, …
 - **Machinery** — what every action goes through: `library.ts` (the list and its saving),
   `transaction.ts` (one action, one draft, one commit), `undo.ts`, `matchStats.ts` (reports
@@ -153,7 +154,22 @@ sit next to it:
   (the manager's own result, and playing a whole tournament). `index.ts` marks which
   actions are queries, simulations and draws; a mark on an unknown action is a type error.
 
-If an action needs more than dispatching across slices, it belongs in a slice.
+If an action needs more than dispatching across slices, it belongs in a slice. A rule about the
+tournament itself (is it finished, what does a reset clear) belongs in `domain/`.
+
+`data/tournament/persistence/` is the library on disk: `records.ts` (the format), `saveQueue.ts`
+(every write), `load.ts`, `meta.ts`, `replaceLibrary.ts` (delete everything, restore a backup).
+
+**Adding a setting** takes two lines: its type in `data/settings/types.ts` and its start value
+in `defaults.ts`. The store, saving and "reset all" pick it up from there. If it changes
+something outside the store, add that to `effects.ts`.
+
+### Long forms
+
+A form with many fields lists them once, as an interface plus a function that returns their
+start values, and makes the refs with `refsOf` (`shared/composables/refsOf.ts`). See
+`pages/create-tournament/utils/createValues.ts` and
+`pages/tournament-settings/utils/settingsValues.ts`.
 
 **One way to play a fixture.** A match is named by a `FixtureRef` (group, league, knockout
 or third place, plus `phaseId` in a custom format or `tierIdx` in a pyramid). Every result
@@ -192,9 +208,11 @@ An import may skip levels but never goes back up. Pages do not import each other
 not form a cycle, and no two files import each other at runtime.
 
 dependency-cruiser checks this in `pnpm lint:deps`, which `pnpm lint` runs. The rules are in
-`.dependency-cruiser.mjs`. One older violation is left, the teams and tournament stores
-reading each other, and it is listed in `.dependency-cruiser-known-violations.json`. The list
-may only get shorter: after fixing one, run `pnpm lint:deps:shrink`.
+`.dependency-cruiser.mjs`, and there are no exceptions.
+
+When two stores seem to need each other, the action that needs both is a file of its own next
+to them. Deleting a team has to look at the tournaments, so it is `data/teams/deleteTeam.ts`
+and not an action of the teams store.
 
 ### No barrels
 
