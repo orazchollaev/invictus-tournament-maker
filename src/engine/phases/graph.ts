@@ -24,6 +24,7 @@ import type {
   Tournament,
 } from "@/modules/tournament/types"
 import { SWISS_MIN_TEAMS } from "@/engine/formats/swissPairing"
+import { DOUBLE_ELIM_MIN_TEAMS } from "@/engine/formats/doubleElim"
 
 /** The fewest teams each kind of phase can be run with. */
 export const PHASE_MIN_TEAMS: Record<PhaseKind, number> = {
@@ -41,6 +42,21 @@ export function phaseSeedMode(phase: TournamentPhase): PhaseSeedMode | undefined
   if (cfg.kind === "knockout") return cfg.knockout.seedMode
   if (cfg.kind === "playoff") return cfg.playoff.seedMode
   return undefined
+}
+
+/**
+ * Whether a phase's rounds are actually laid out as a double elimination.
+ *
+ * The setting alone does not say so: a field too small for a losers bracket is
+ * drawn as a plain knockout, and reading those rounds with the double-elimination
+ * layout finds no final in them, so the phase would end without a champion.
+ */
+export function isDoubleElimPhase(phase: TournamentPhase): boolean {
+  return (
+    phase.config.kind === "knockout" &&
+    !!phase.config.knockout.doubleElim &&
+    phase.teamIds.length >= DOUBLE_ELIM_MIN_TEAMS
+  )
 }
 
 /** How many teams join a phase directly, as the graph says. */

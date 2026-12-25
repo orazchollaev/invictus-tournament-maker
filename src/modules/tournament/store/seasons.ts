@@ -16,6 +16,8 @@ import {
   isCustomFormat,
   createCustomTournament,
   clonePhaseGraph,
+  isCustomFinished,
+  repairSwissPhases,
   entryFieldIds,
   randomSeed,
   uid,
@@ -103,7 +105,9 @@ export function useSeasonActions(
     // No promotion or relegation: a custom graph has no notion of tiers, and
     // guessing one would change a shape the user set deliberately.
     if (isCustomFormat(t)) {
+      if (!isCustomFinished(t)) return
       const graph = clonePhaseGraph(t)
+      repairSwissPhases(graph.phases, graph.phaseEdges, selected.length)
       const newT = createCustomTournament(t.name, selected, {
         phases: graph.phases,
         phaseEdges: graph.phaseEdges,

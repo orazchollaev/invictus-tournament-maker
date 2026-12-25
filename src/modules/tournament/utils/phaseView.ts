@@ -1,5 +1,6 @@
 // modules/tournament/utils/phaseView.ts
 import type { Tournament, TournamentPhase } from "@/modules/tournament/types"
+import { isDoubleElimPhase, isPhaseLocked } from "@/engine"
 
 /**
  * A tournament-shaped view of one phase.
@@ -42,14 +43,14 @@ export function phaseTournamentView(t: Tournament, phase: TournamentPhase): Tour
             ? "bracket"
             : "league",
 
-    // Reused as "this stage is settled": once the phase has been advanced out
-    // of, its group results are what the next phase was seeded from, so editing
-    // them would leave the two disagreeing.
-    groupsDone: phase.status === "done",
+    // Reused as "this stage is settled": once a later phase has been drawn from
+    // this one's results, editing them would leave the two disagreeing. Finishing
+    // the phase is not enough — until the next one starts, a typo can be put right.
+    groupsDone: isPhaseLocked(t, phase.id),
     groups: phase.groups,
     league: phase.league,
     rounds: phase.rounds ?? [],
-    doubleElim: phase.config.kind === "knockout" && !!phase.config.knockout.doubleElim,
+    doubleElim: isDoubleElimPhase(phase),
     redrawRounds: phase.config.kind === "knockout" && !!phase.config.knockout.redrawRounds,
     thirdPlaceMatch: phase.thirdPlaceMatch,
     hasThirdPlace: !!phase.thirdPlaceMatch,

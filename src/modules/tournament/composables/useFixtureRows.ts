@@ -80,6 +80,8 @@ export function useFixtureRows(tournament: () => Tournament) {
   const stageLocked = computed(() => {
     const stage = selectedStage.value
     if (stage?.kind === "group-week") return !!tournament().groupsDone
+    // Only a custom phase's view says this of a table or a bare bracket.
+    if (tournament().format !== "group+bracket" && tournament().groupsDone) return true
     if (stage?.kind === "league" && !stage.tierIdx)
       return !!getLeaguePlayoffData(tournament())?.started
     return false

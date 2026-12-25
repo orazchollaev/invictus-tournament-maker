@@ -6,6 +6,7 @@ import type { Team } from "@/modules/teams/types"
 import type { Tournament, TournamentPhase } from "@/modules/tournament/types"
 import { phaseTournamentView } from "@/modules/tournament/utils/phaseView"
 import FixturesPanel from "../fixture/FixturesPanel.vue"
+import PhaseLockNote from "../phases/PhaseLockNote.vue"
 
 /**
  * The fixtures, one phase at a time where there are phases: a custom
@@ -61,6 +62,7 @@ const phaseView = computed(() => {
   <div v-if="options.length > 1" class="subtab-row">
     <AppSubTabBar v-model="phaseId" :options="options" />
   </div>
+  <PhaseLockNote v-if="phaseView" :tournament="tournament" :phase-id="phaseId" />
   <FixturesPanel
     v-if="phaseView"
     :key="phaseId"

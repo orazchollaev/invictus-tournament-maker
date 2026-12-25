@@ -72,6 +72,47 @@ export function resetPhase(phase: TournamentPhase, t?: Tournament) {
   phase.status = "pending"
 }
 
+// ─── Results a later phase was drawn from ────────────────────────
+
+/** Every phase fed by this one, directly or through others, that has started. */
+export function startedDownstream(t: Tournament, phaseId: string): TournamentPhase[] {
+  const phases = t.phases ?? []
+  const edges = t.phaseEdges ?? []
+  const reached = new Set<string>()
+  const queue = [phaseId]
+  while (queue.length) {
+    for (const edge of outgoingEdges(edges, queue.pop()!)) {
+      if (reached.has(edge.toPhaseId)) continue
+      reached.add(edge.toPhaseId)
+      queue.push(edge.toPhaseId)
+    }
+  }
+  reached.delete(phaseId)
+  return phases.filter((p) => reached.has(p.id) && p.status !== "pending")
+}
+
+/**
+ * True once another phase has been drawn from this one's results. From then on
+ * they cannot change on their own: the next phase would keep teams that no
+ * longer qualified. `reopenPhase` is the way back in.
+ */
+export function isPhaseLocked(t: Tournament, phaseId: string): boolean {
+  return outgoingEdges(t.phaseEdges ?? [], phaseId).some((edge) => {
+    const target = findPhase(t, edge.toPhaseId)
+    return !!target && target.status !== "pending"
+  })
+}
+
+/** Undoes every phase drawn from this one, so its results can be edited again. */
+export function reopenPhase(t: Tournament, phaseId: string): boolean {
+  const later = startedDownstream(t, phaseId)
+  if (!later.length) return false
+  for (const phase of later) resetPhase(phase, t)
+  refreshPhaseStatuses(t)
+  t.winnerId = customWinnerId(t)
+  return true
+}
+
 // ─── Progressing the graph ───────────────────────────────────────
 
 /** True when every source of `phaseId` has finished and it has not started. */
@@ -280,9 +321,7 @@ export function customWinnerId(t: Tournament): string | null {
 export function isCustomFinished(t: Tournament): boolean {
   const phases = t.phases ?? []
   if (!phases.length) return false
-  const phase = finalPhase(t)
-  if (!phase || !isPhaseComplete(phase)) return false
-  return !!t.winnerId
+  return !!t.winnerId && phases.every(isPhaseComplete)
 }
 
 /** Which phase a match belongs to, by match id. */

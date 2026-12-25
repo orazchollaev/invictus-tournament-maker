@@ -9,6 +9,7 @@ import { getWinnerId, leg2Offset } from "@/engine"
 import { useSettingsStore } from "@/modules/settings/store"
 import { useManagedTeamId } from "@/composables/useManagedTeam"
 import { useBracketTeams } from "@/modules/tournament/composables/useBracketTeams"
+import { useBracketLock } from "@/modules/tournament/composables/useBracketLock"
 import { MatchScoreModal } from "@/modules/tournament/components/match-stats"
 import { Pencil } from "@lucide/vue"
 
@@ -88,8 +89,14 @@ const closingPicker = ref(false)
 /** Managing a side makes the bracket watch-only — the manager plays their own
  *  ties from the manager tab, and nobody else's. */
 const managedTeamId = useManagedTeamId()
+const locked = useBracketLock()
 const canEdit = computed(
-  () => !props.isExporting && !managedTeamId.value && !!props.match.homeId && !!props.match.awayId
+  () =>
+    !props.isExporting &&
+    !locked.value &&
+    !managedTeamId.value &&
+    !!props.match.homeId &&
+    !!props.match.awayId
 )
 
 /** Leg 2 is played reversed, so its rows read away-first against this card. */

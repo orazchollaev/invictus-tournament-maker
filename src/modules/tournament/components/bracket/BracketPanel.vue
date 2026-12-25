@@ -16,6 +16,7 @@ import { useBracketExport, canNativeShare } from "@/modules/tournament/composabl
 import { useBracketViewport } from "@/modules/tournament/composables/useBracketViewport"
 import { useBracketZoomHint } from "@/modules/tournament/composables/useBracketZoomHint"
 import { provideBracketTeams } from "@/modules/tournament/composables/useBracketTeams"
+import { provideBracketLock } from "@/modules/tournament/composables/useBracketLock"
 import { Download, Maximize2, Shuffle, Share2 } from "@lucide/vue"
 
 const props = defineProps<{
@@ -41,6 +42,8 @@ const settings = useSettingsStore()
 
 // One team lookup for every card and connector, inline and full view alike.
 provideBracketTeams(() => props.teams)
+// A play-off phase whose survivors are already in the next phase.
+provideBracketLock(() => props.tournament.format === "bracket" && !!props.tournament.groupsDone)
 
 const bracketActions = useBracketActions(
   () => props.tournament.id,

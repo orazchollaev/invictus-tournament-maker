@@ -7,6 +7,7 @@
 import type { Match, Tournament, TournamentPhase } from "@/modules/tournament/types"
 import type { KnockoutHost, VenueHost } from "./hosts"
 import { doubleElimLayout } from "@/engine/formats/doubleElim"
+import { isDoubleElimPhase } from "@/engine/phases/graph"
 import { allMatches } from "./matchIterator"
 
 /** Whether round `ri` decides the bracket: the final, or a double bracket's grand final and reset. */
@@ -58,7 +59,7 @@ export function matchHomeAdvantage(t: Tournament, matchId: string): number | und
   const host: KnockoutHost = phase
     ? {
         rounds: phase.rounds ?? [],
-        doubleElim: phase.config.kind === "knockout" && !!phase.config.knockout.doubleElim,
+        doubleElim: isDoubleElimPhase(phase),
         ...phaseVenue(phase, t),
       }
     : t

@@ -14,6 +14,7 @@ import {
   PHASE_MIN_TEAMS,
   playoffRoundCount,
 } from "./graph"
+import { validateSwissConfig } from "@/engine/formats/swissPairing"
 
 // ─── Validation ──────────────────────────────────────────────────
 
@@ -199,6 +200,12 @@ export function validatePhaseGraph(
           phaseId: phase.id,
           params: { opponents, max: Math.max(1, intake - 1) },
         })
+      } else {
+        // The draw falls back to fewer opponents or a single pot when the numbers
+        // do not fit, so they are refused here rather than quietly changed there.
+        for (const code of validateSwissConfig(intake, opponents, phase.config.swiss.potCount)) {
+          errors.push({ code: `swiss.${code}`, phaseId: phase.id })
+        }
       }
     }
     if (phase.config.kind !== phase.kind) {

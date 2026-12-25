@@ -983,6 +983,14 @@ export default {
       summaryCustom: "Ventaja local {n}",
     },
     phases: {
+      undo: "Deshacer",
+      saveUnfinished: "Guardar sin terminar",
+      locked: {
+        note: "La siguiente fase se formó con estos resultados, por eso están bloqueados.",
+        edit: "Editar resultados",
+        confirm:
+          "Si editas estos resultados, se reinician las fases formadas con ellos: {phases}. Sus partidos se perderán.",
+      },
       title: "Fases",
       addPhase: "Añadir fase",
       help: "Arrastra el puerto derecho de una fase hasta el puerto izquierdo de la siguiente.",
@@ -1004,6 +1012,7 @@ export default {
         knockout: "Un cuadro jugado hasta el campeón; la rama termina aquí",
       },
       node: {
+        duplicate: "Duplicar esta fase",
         name: "Nombre de la fase",
         teams: "{count} equipos",
         entrants: "+{count} entran directamente",

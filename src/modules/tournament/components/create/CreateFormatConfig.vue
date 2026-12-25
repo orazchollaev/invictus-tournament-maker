@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { defineAsyncComponent, ref } from "vue"
 import { useI18n } from "vue-i18n"
+import { phaseErrorText } from "@/modules/tournament/utils/phaseErrorText"
 import {
   House,
   LayoutGrid,
@@ -126,7 +127,7 @@ function onTemplate(format: PortableFormat) {
       :key="err.code + (err.phaseId ?? err.edgeId ?? '')"
       class="config-error"
     >
-      {{ t(`tournament.phases.errors.${err.code}`, err.params ?? {}) }}
+      {{ phaseErrorText(t, err) }}
     </p>
     <AppConfigButton
       v-if="format === 'group+bracket'"

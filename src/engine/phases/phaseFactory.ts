@@ -19,10 +19,10 @@ import type {
   TournamentPhase,
 } from "@/modules/tournament/types"
 import { randomSeed, uid } from "@/engine/core/utils"
-import { clampSwissOpponentCount } from "@/engine/formats/swissPairing"
+import { clampSwissOpponentCount, validateSwissConfig } from "@/engine/formats/swissPairing"
 import { DEFAULT_TIEBREAKER } from "@/engine/core/tiebreak"
 import { buildPhase } from "./buildPhase"
-import { entryPhases, inferPlayoffEdgeSets } from "./graph"
+import { entryPhases, inferPlayoffEdgeSets, phaseIntakeSizes } from "./graph"
 import { isPhaseGraphValid } from "./validateGraph"
 
 export interface PhaseScoringDefaults {
@@ -186,6 +186,38 @@ export function createCustomTournament(
   return tournament
 }
 
+/** A copy of a phase's settings, with a new Swiss draw: the old seed would repeat the fixture. */
+function freshConfig(config: PhaseConfig): PhaseConfig {
+  const copy = JSON.parse(JSON.stringify(config)) as PhaseConfig
+  if (copy.kind === "swiss") copy.swiss.seed = randomSeed()
+  return copy
+}
+
+/**
+ * Brings Swiss settings that cannot be drawn down to what was really being
+ * played: graphs saved before validation knew the rule carry them, and a new
+ * season would otherwise be refused. Mutates; returns how many it repaired.
+ */
+export function repairSwissPhases(
+  phases: TournamentPhase[],
+  edges: PhaseEdge[],
+  teamCount: number
+): number {
+  const sizes = phaseIntakeSizes(phases, edges, teamCount)
+  if (!sizes) return 0
+  let repaired = 0
+  for (const phase of phases) {
+    if (phase.config.kind !== "swiss") continue
+    const { swiss } = phase.config
+    const intake = sizes.get(phase.id) ?? 0
+    if (!validateSwissConfig(intake, swiss.opponentCount, swiss.potCount).length) continue
+    swiss.opponentCount = clampSwissOpponentCount(intake, swiss.opponentCount)
+    if (validateSwissConfig(intake, swiss.opponentCount, swiss.potCount).length) swiss.potCount = 1
+    repaired++
+  }
+  return repaired
+}
+
 /**
  * A fresh copy of an existing graph, every phase back to pending. Used by the
  * next season, which keeps the shape the user designed and replays it.
@@ -203,8 +235,8 @@ export function clonePhaseGraph(t: Pick<Tournament, "phases" | "phaseEdges">): {
     // A JSON round trip, not structuredClone: by the time this runs the phase
     // is a Vue reactive proxy, which structuredClone refuses outright. A phase
     // config is plain numbers, strings and records, so the round trip is both
-    // safe and total.
-    config: JSON.parse(JSON.stringify(p.config)),
+    // safe and total. See freshConfig.
+    config: freshConfig(p.config),
     ...(p.entrants ? { entrants: { ...p.entrants } } : {}),
     // Last season's direct entrants come back as the picker's suggestion, not
     // as a decision: the new season's phase still asks before it starts.

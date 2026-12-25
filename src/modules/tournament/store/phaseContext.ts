@@ -2,7 +2,13 @@
 import type { Ref } from "vue"
 import type { Tournament, TournamentPhase } from "../types"
 import type { Team } from "@/modules/teams/types"
-import { customWinnerId, isCustomFormat, recalcPhase, refreshPhaseStatuses } from "@/engine"
+import {
+  customWinnerId,
+  isCustomFormat,
+  isPhaseLocked,
+  recalcPhase,
+  refreshPhaseStatuses,
+} from "@/engine"
 import { adjustedTeams } from "./helpers"
 
 /** How every phase action reaches its phase; see `withPhase`. */
@@ -28,6 +34,8 @@ export function usePhaseContext(tournaments: Ref<Tournament[]>, getTeams: () => 
     if (!t) return undefined
     const phase = t.phases?.find((p) => p.id === phaseId)
     if (!phase) return undefined
+    // The next phase was drawn from these results; `reopenPhase` undoes that first.
+    if (isPhaseLocked(t, phaseId)) return undefined
     const out = fn(phase, t, adjustedTeams(getTeams(), t))
     recalcPhase(phase)
     refreshPhaseStatuses(t)

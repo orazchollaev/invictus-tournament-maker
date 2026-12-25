@@ -984,6 +984,14 @@ export default {
       summaryCustom: "Vantagem de casa {n}",
     },
     phases: {
+      undo: "Anular",
+      saveUnfinished: "Guardar inacabado",
+      locked: {
+        note: "A fase seguinte foi formada a partir destes resultados, por isso estão bloqueados.",
+        edit: "Editar resultados",
+        confirm:
+          "Editar estes resultados repõe as fases formadas a partir deles: {phases}. Os respetivos jogos serão perdidos.",
+      },
       title: "Fases",
       addPhase: "Adicionar fase",
       help: "Arraste a porta direita de uma fase até à porta esquerda da fase seguinte.",
@@ -1005,6 +1013,7 @@ export default {
         knockout: "Um quadro disputado até ao campeão; o ramo termina aqui",
       },
       node: {
+        duplicate: "Duplicar esta fase",
         name: "Nome da fase",
         teams: "{count} equipas",
         entrants: "+{count} entram diretamente",

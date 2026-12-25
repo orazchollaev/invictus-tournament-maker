@@ -13,6 +13,7 @@ import type {
 import { phaseVenue } from "@/engine/core/venue"
 import { recalcStandings } from "@/engine/formats/groups"
 import { recalcLeagueStandings } from "@/engine/formats/league"
+import { isDoubleElimPhase } from "./graph"
 
 // ─── Container hosts ─────────────────────────────────────────────
 //
@@ -64,7 +65,7 @@ export function knockoutHostOf(phase: TournamentPhase, venue?: VenueHost): Knock
     // An unbuilt phase has no rounds yet; the empty array keeps every read
     // safe without quietly giving the phase a container it has not earned.
     rounds: phase.rounds ?? [],
-    doubleElim: phase.config.kind === "knockout" ? !!phase.config.knockout.doubleElim : false,
+    doubleElim: isDoubleElimPhase(phase),
     redrawRounds: phase.config.kind === "knockout" ? !!phase.config.knockout.redrawRounds : false,
     hasThirdPlace: phase.config.kind === "knockout" ? phase.config.knockout.hasThirdPlace : false,
     thirdPlaceMatch: phase.thirdPlaceMatch,

@@ -68,9 +68,12 @@ describe("phaseTournamentView", () => {
   })
 
   it("reports a phase as settled only once it has been advanced out of", () => {
-    const { t, group } = custom()
+    const { t, group, cup } = custom()
     expect(phaseTournamentView(t, group).groupsDone).toBe(false)
+    // Finished is not enough: until the cup is drawn, a score can still be corrected.
     group.status = "done"
+    expect(phaseTournamentView(t, group).groupsDone).toBe(false)
+    cup.status = "active"
     expect(phaseTournamentView(t, group).groupsDone).toBe(true)
   })
 

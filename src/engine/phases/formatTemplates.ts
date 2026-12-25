@@ -12,6 +12,7 @@ import type {
 } from "@/modules/tournament/types"
 import { createPhase, createPhaseEdge } from "./phaseFactory"
 import { DEFAULT_TIEBREAKER } from "@/engine/core/tiebreak"
+import { randomSeed } from "@/engine/core/utils"
 
 /** A tournament shape with no teams in it. */
 export interface PortableFormat {
@@ -126,7 +127,7 @@ function swissLeaguePhase(names: TemplatePhaseNames): PortableFormat {
         potCount: 4,
         legMode: "single",
         balanceHomeAway: true,
-        seed: 1,
+        seed: randomSeed(),
         ...SCORING,
         tiebreaker: [...SCORING.tiebreaker],
       },

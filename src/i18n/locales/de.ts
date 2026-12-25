@@ -988,6 +988,14 @@ export default {
       summaryCustom: "Heimvorteil {n}",
     },
     phases: {
+      undo: "Rückgängig",
+      saveUnfinished: "Unfertig speichern",
+      locked: {
+        note: "Die nächste Phase wurde aus diesen Ergebnissen gebildet, daher sind sie gesperrt.",
+        edit: "Ergebnisse bearbeiten",
+        confirm:
+          "Wenn du diese Ergebnisse bearbeitest, werden die daraus gebildeten Phasen zurückgesetzt: {phases}. Ihre Spiele gehen verloren.",
+      },
       title: "Phasen",
       addPhase: "Phase hinzufügen",
       help: "Ziehe den rechten Port einer Phase auf den linken Port der nächsten Phase.",
@@ -1009,6 +1017,7 @@ export default {
         knockout: "Turnierbaum bis zum Titel; hier endet der Zweig",
       },
       node: {
+        duplicate: "Diese Phase duplizieren",
         name: "Phasenname",
         teams: "{count} Teams",
         entrants: "+{count} steigen direkt ein",

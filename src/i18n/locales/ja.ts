@@ -977,6 +977,14 @@ export default {
       summaryCustom: "ホーム補正 {n}",
     },
     phases: {
+      undo: "元に戻す",
+      saveUnfinished: "未完成のまま保存",
+      locked: {
+        note: "次のフェーズはこの結果をもとに組まれたため、ロックされています。",
+        edit: "結果を編集",
+        confirm:
+          "この結果を編集すると、それをもとに組まれたフェーズがリセットされます：{phases}。その試合は失われます。",
+      },
       title: "フェーズ",
       addPhase: "フェーズを追加",
       help: "フェーズの右ポートを次のフェーズの左ポートへドラッグします。",
@@ -998,6 +1006,7 @@ export default {
         knockout: "優勝まで戦うトーナメント — ここで流れが終わる",
       },
       node: {
+        duplicate: "このフェーズを複製",
         name: "フェーズ名",
         teams: "{count} チーム",
         entrants: "+{count} 直接参加",

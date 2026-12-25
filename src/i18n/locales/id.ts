@@ -983,6 +983,14 @@ export default {
       summaryCustom: "Keuntungan kandang {n}",
     },
     phases: {
+      undo: "Urungkan",
+      saveUnfinished: "Simpan belum selesai",
+      locked: {
+        note: "Fase berikutnya disusun dari hasil ini, jadi hasilnya dikunci.",
+        edit: "Edit hasil",
+        confirm:
+          "Mengedit hasil ini akan mengatur ulang fase yang disusun darinya: {phases}. Pertandingannya akan hilang.",
+      },
       title: "Fase",
       addPhase: "Tambah fase",
       help: "Tarik port kanan sebuah fase ke port kiri fase berikutnya.",
@@ -1004,6 +1012,7 @@ export default {
         knockout: "Bagan dimainkan hingga juara; cabang berakhir di sini",
       },
       node: {
+        duplicate: "Duplikat fase ini",
         name: "Nama fase",
         teams: "{count} tim",
         entrants: "+{count} masuk langsung",

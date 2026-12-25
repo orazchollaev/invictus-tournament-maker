@@ -982,6 +982,14 @@ export default {
       summaryCustom: "Przewaga gospodarza {n}",
     },
     phases: {
+      undo: "Cofnij",
+      saveUnfinished: "Zapisz nieukończone",
+      locked: {
+        note: "Następna faza powstała na podstawie tych wyników, dlatego są zablokowane.",
+        edit: "Edytuj wyniki",
+        confirm:
+          "Edycja tych wyników zresetuje fazy, które z nich powstały: {phases}. Ich mecze przepadną.",
+      },
       title: "Fazy",
       addPhase: "Dodaj fazę",
       help: "Przeciągnij prawy port fazy do lewego portu następnej fazy.",
@@ -1003,6 +1011,7 @@ export default {
         knockout: "Drabinka rozgrywana do mistrza; tu kończy się gałąź",
       },
       node: {
+        duplicate: "Powiel tę fazę",
         name: "Nazwa fazy",
         teams: "Drużyny: {count}",
         entrants: "Bezpośrednio: +{count}",

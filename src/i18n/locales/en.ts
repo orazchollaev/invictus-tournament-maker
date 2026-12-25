@@ -969,6 +969,14 @@
       summaryCustom: "Home edge {n}",
     },
     phases: {
+      undo: "Undo",
+      saveUnfinished: "Save unfinished",
+      locked: {
+        note: "The next phase was drawn from these results, so they are locked.",
+        edit: "Edit results",
+        confirm:
+          "Editing these results resets the phases drawn from them: {phases}. Their matches will be lost.",
+      },
       title: "Phases",
       addPhase: "Add phase",
       help: "Drag a phase’s right port to the next phase’s left port.",
@@ -990,6 +998,7 @@
         knockout: "A bracket played to a champion; the branch ends here",
       },
       node: {
+        duplicate: "Duplicate this phase",
         name: "Phase name",
         teams: "{count} teams",
         entrants: "+{count} join directly",

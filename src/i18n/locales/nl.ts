@@ -983,6 +983,14 @@ export default {
       summaryCustom: "Thuisvoordeel {n}",
     },
     phases: {
+      undo: "Ongedaan maken",
+      saveUnfinished: "Onvoltooid opslaan",
+      locked: {
+        note: "De volgende fase is op basis van deze uitslagen gevormd, daarom zijn ze vergrendeld.",
+        edit: "Uitslagen bewerken",
+        confirm:
+          "Als je deze uitslagen bewerkt, worden de fasen die ervan afhangen gereset: {phases}. Hun wedstrijden gaan verloren.",
+      },
       title: "Fasen",
       addPhase: "Fase toevoegen",
       help: "Sleep de rechterpoort van een fase naar de linkerpoort van de volgende fase.",
@@ -1004,6 +1012,7 @@ export default {
         knockout: "Een schema tot aan de kampioen; hier eindigt de tak",
       },
       node: {
+        duplicate: "Deze fase dupliceren",
         name: "Naam van fase",
         teams: "{count} teams",
         entrants: "+{count} stromen direct in",

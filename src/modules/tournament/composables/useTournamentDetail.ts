@@ -9,6 +9,7 @@ import { useHaptic } from "@/composables/useHaptic"
 import { streamConfetti } from "@/lib/confetti"
 import { showAlert } from "@/composables/useDialog"
 import { clonePhaseGraph, entryFieldIds, isCustomFormat, validatePhaseGraph } from "@/engine"
+import { phaseErrorText } from "@/modules/tournament/utils/phaseErrorText"
 
 export function useTournamentDetail() {
   const { t } = useI18n()
@@ -94,7 +95,7 @@ export function useTournamentDetail() {
     const graph = clonePhaseGraph(tr)
     const fieldSize = (teamIds ?? entryFieldIds(tr)).length
     const [first] = validatePhaseGraph(graph.phases, graph.phaseEdges, fieldSize)
-    const reason = first ? t(`tournament.phases.errors.${first.code}`, first.params ?? {}) : ""
+    const reason = first ? phaseErrorText(t, first) : ""
     void showAlert(t("tournament.phases.newSeasonFailed", { reason }))
   }
 

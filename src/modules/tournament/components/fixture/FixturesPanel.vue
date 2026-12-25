@@ -209,7 +209,7 @@ async function simStage() {
               v-if="match.leg2Result !== undefined"
               :match="match"
               :teams="teams"
-              :locked="rowLocked(match.id)"
+              :locked="stageLocked || rowLocked(match.id)"
               @set-result="results.setTieLeg"
               @clear-result="results.clearTieLeg"
             />
@@ -217,7 +217,7 @@ async function simStage() {
               v-else
               :match="match"
               :teams="teams"
-              :locked="rowLocked(match.id)"
+              :locked="stageLocked || rowLocked(match.id)"
               @set-result="results.setTie"
               @clear-result="results.clearTie"
             />

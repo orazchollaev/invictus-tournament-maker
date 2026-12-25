@@ -17,6 +17,7 @@ import {
   isPhaseComplete,
   phaseEntrantCount,
   refreshPhaseStatuses,
+  reopenPhase as reopenPhaseInEngine,
   seedPhaseFrom,
   setPhaseEntrants as setPhaseEntrantsInEngine,
   topoOrder,
@@ -77,6 +78,16 @@ export function usePhasesActions(tournaments: Ref<Tournament[]>, getTeams: () =>
       t.winnerId = customWinnerId(t)
     }
     return seeded
+  }
+
+  /**
+   * Makes a phase's results editable again after later ones were drawn from it.
+   * Those later phases go back to waiting, results and all. Not offered while a
+   * side is managed: its own matches would be among what is thrown away.
+   */
+  function reopenPhase(tournamentId: string, phaseId: string): boolean {
+    const t = getT(tournamentId)
+    return t && !t.manager ? reopenPhaseInEngine(t, phaseId) : false
   }
 
   /**
@@ -144,6 +155,7 @@ export function usePhasesActions(tournaments: Ref<Tournament[]>, getTeams: () =>
     advancePhase,
     setPhaseEntrants,
     advancePhaseManual,
+    reopenPhase,
     simAllActivePhases,
     simulateCustomTournament,
   }

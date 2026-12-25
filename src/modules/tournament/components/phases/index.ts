@@ -1,4 +1,5 @@
 export { default as PhaseGraphModal } from "./PhaseGraphModal.vue"
+export { default as PhaseLockNote } from "./PhaseLockNote.vue"
 export { default as PhasePanel } from "./PhasePanel.vue"
 export { default as PhaseGraphCanvas } from "./PhaseGraphCanvas.vue"
 export { default as PhaseConfigSheet } from "./PhaseConfigSheet.vue"

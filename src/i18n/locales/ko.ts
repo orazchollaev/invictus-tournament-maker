@@ -975,6 +975,14 @@ export default {
       summaryCustom: "홈 보정 {n}",
     },
     phases: {
+      undo: "실행 취소",
+      saveUnfinished: "미완성으로 저장",
+      locked: {
+        note: "다음 단계가 이 결과로 편성되어 잠겨 있습니다.",
+        edit: "결과 수정",
+        confirm:
+          "이 결과를 수정하면 이를 바탕으로 편성된 단계가 초기화됩니다: {phases}. 해당 경기는 사라집니다.",
+      },
       title: "단계",
       addPhase: "단계 추가",
       help: "단계의 오른쪽 포트를 다음 단계의 왼쪽 포트로 드래그하세요.",
@@ -996,6 +1004,7 @@ export default {
         knockout: "우승팀이 나올 때까지 진행 — 흐름이 여기서 끝남",
       },
       node: {
+        duplicate: "이 단계 복제",
         name: "단계 이름",
         teams: "팀 {count}개",
         entrants: "직행 +{count}",

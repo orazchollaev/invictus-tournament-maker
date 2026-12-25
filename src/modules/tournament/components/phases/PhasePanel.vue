@@ -17,6 +17,7 @@ import type { Tournament, TournamentPhase } from "@/modules/tournament/types"
 import { AppSubTabBar } from "@/components/ui"
 import { phaseDestinations, playoffWinnerCount } from "@/engine"
 import { phaseTournamentView } from "@/modules/tournament/utils/phaseView"
+import PhaseLockNote from "./PhaseLockNote.vue"
 import { BracketPanel } from "@/modules/tournament/components/bracket"
 import { GroupStage, WildcardRankings } from "@/modules/tournament/components/group"
 import { LeagueView } from "@/modules/tournament/components/league"
@@ -95,6 +96,8 @@ const groupView = ref<"groups" | "wildcards">("groups")
 
 <template>
   <div v-if="phase && view" class="phase-panel">
+    <!-- Only a bracket is edited here; tables are edited from the fixtures tab. -->
+    <PhaseLockNote v-if="phase.kind === 'playoff'" :tournament="tournament" :phase-id="phase.id" />
     <div v-if="phase.status === 'pending'" class="locked-panel">
       {{ t("tournament.phases.notStarted") }}
     </div>

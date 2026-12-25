@@ -973,6 +973,14 @@
       summaryCustom: "Ev avantajı {n}",
     },
     phases: {
+      undo: "Geri al",
+      saveUnfinished: "Yarım haliyle kaydet",
+      locked: {
+        note: "Sonraki aşama bu sonuçlara göre kuruldu, bu yüzden sonuçlar kilitli.",
+        edit: "Sonuçları düzenle",
+        confirm:
+          "Bu sonuçları düzenlersen onlardan kurulan aşamalar sıfırlanır: {phases}. Oradaki maçlar silinir.",
+      },
       title: "Aşamalar",
       addPhase: "Aşama ekle",
       help: "Bir aşamanın sağ portunu sonraki aşamanın sol portuna sürükle.",
@@ -994,6 +1002,7 @@
         knockout: "Şampiyona kadar oynanır; dal burada biter",
       },
       node: {
+        duplicate: "Bu aşamayı kopyala",
         name: "Aşama adı",
         teams: "{count} takım",
         entrants: "+{count} doğrudan katılır",

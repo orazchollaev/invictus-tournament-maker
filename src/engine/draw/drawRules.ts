@@ -21,6 +21,7 @@ import { buildGroupFixture } from "@/engine/formats/groups"
 import { legModeToCount } from "@/engine/core/legs"
 import { resolvePower } from "@/engine/core/power"
 import { shuffleWith } from "@/engine/core/utils"
+import { isDoubleElimPhase } from "@/engine/phases/graph"
 
 export interface DrawRules {
   /** The team category the rules read, e.g. "Confederation". */
@@ -317,7 +318,7 @@ export function applyDrawRules(
             rng
           )
         )
-      } else if (cfg.kind === "knockout" && !cfg.knockout.doubleElim && phase.rounds) {
+      } else if (cfg.kind === "knockout" && !isDoubleElimPhase(phase) && phase.rounds) {
         out = worst(out, enforceFirstRound(phase.rounds, rules, teams, rng))
       }
     }

@@ -21,7 +21,7 @@ import { allLeagueDone } from "@/engine/formats/league"
 import { knockoutComplete } from "@/engine/formats/knockoutOps"
 import { knockoutHostOf } from "./phaseHosts"
 import type { Team } from "@/modules/teams/types"
-import { edgeRange } from "./graph"
+import { edgeRange, isDoubleElimPhase } from "./graph"
 
 /**
  * A group phase's field ranked as one list: every group winner first (best of
@@ -106,7 +106,7 @@ export function phaseStandingIds(phase: TournamentPhase): string[] {
   if (phase.league) return phase.league.standings.map((s) => s.teamId)
   if (phase.rounds && phase.kind === "playoff") return playoffPhaseOrder(phase)
   if (phase.rounds) {
-    return phase.config.kind === "knockout" && phase.config.knockout.doubleElim
+    return isDoubleElimPhase(phase)
       ? doubleElimPlacements(phase.rounds)
       : knockoutPhaseOrder(phase.rounds, phase.thirdPlaceMatch)
   }

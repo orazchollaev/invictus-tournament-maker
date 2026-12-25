@@ -982,6 +982,14 @@ export default {
       summaryCustom: "Mando {n}",
     },
     phases: {
+      undo: "Desfazer",
+      saveUnfinished: "Salvar inacabado",
+      locked: {
+        note: "A próxima fase foi formada a partir destes resultados, por isso eles estão bloqueados.",
+        edit: "Editar resultados",
+        confirm:
+          "Editar estes resultados reinicia as fases formadas a partir deles: {phases}. Os jogos delas serão perdidos.",
+      },
       title: "Fases",
       addPhase: "Adicionar fase",
       help: "Arraste a porta direita de uma fase até a porta esquerda da fase seguinte.",
@@ -1003,6 +1011,7 @@ export default {
         knockout: "Chaveamento disputado até o campeão; o ramo termina aqui",
       },
       node: {
+        duplicate: "Duplicar esta fase",
         name: "Nome da fase",
         teams: "{count} times",
         entrants: "+{count} entram direto",

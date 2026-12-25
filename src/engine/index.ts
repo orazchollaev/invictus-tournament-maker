@@ -331,6 +331,7 @@ export {
   playoffRoundCount,
   playoffWinnerCount,
   phaseSeedMode,
+  isDoubleElimPhase,
 } from "./phases/graph"
 export {
   groupQualifierIds,
@@ -365,6 +366,9 @@ export {
   setPhaseEntrants,
   phaseFieldIds,
   phaseAwaitsEntrants,
+  isPhaseLocked,
+  startedDownstream,
+  reopenPhase,
 } from "./phases/advance"
 export type { PhaseGraphError } from "./phases/validateGraph"
 export {
@@ -373,6 +377,7 @@ export {
   createPhaseEdge,
   createCustomTournament,
   clonePhaseGraph,
+  repairSwissPhases,
 } from "./phases/phaseFactory"
 export type {
   PhaseScoringDefaults,

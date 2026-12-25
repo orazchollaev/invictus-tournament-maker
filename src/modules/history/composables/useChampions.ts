@@ -7,6 +7,7 @@ import {
   doubleElimDecidingMatch,
   finalPhase,
   isCustomFormat,
+  isDoubleElimPhase,
   isLeagueLike,
   phaseStandingIds,
 } from "@/engine"
@@ -23,7 +24,7 @@ function decidingMatch(t: Tournament): Match | undefined {
   if (isCustomFormat(t)) {
     const phase = finalPhase(t)
     if (phase?.kind !== "knockout" || !phase.rounds?.length) return undefined
-    return phase.config.kind === "knockout" && phase.config.knockout.doubleElim
+    return isDoubleElimPhase(phase)
       ? doubleElimDecidingMatch(phase.rounds)
       : phase.rounds[phase.rounds.length - 1].matches[0]
   }

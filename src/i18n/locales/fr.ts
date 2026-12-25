@@ -987,6 +987,14 @@ export default {
       summaryCustom: "Avantage domicile {n}",
     },
     phases: {
+      undo: "Annuler",
+      saveUnfinished: "Enregistrer l’ébauche",
+      locked: {
+        note: "La phase suivante a été établie à partir de ces résultats, ils sont donc verrouillés.",
+        edit: "Modifier les résultats",
+        confirm:
+          "Modifier ces résultats réinitialise les phases qui en découlent : {phases}. Leurs matchs seront perdus.",
+      },
       title: "Phases",
       addPhase: "Ajouter une phase",
       help: "Faites glisser le port droit d’une phase vers le port gauche de la suivante.",
@@ -1008,6 +1016,7 @@ export default {
         knockout: "Un tableau joué jusqu’au titre — la branche s’arrête ici",
       },
       node: {
+        duplicate: "Dupliquer cette phase",
         name: "Nom de la phase",
         teams: "{count} équipes",
         entrants: "+{count} entrent directement",

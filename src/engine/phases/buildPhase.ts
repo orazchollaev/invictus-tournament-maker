@@ -23,11 +23,11 @@ import {
   applyThirdPlaceLegMode,
   bracketOrder,
 } from "@/engine/formats/bracket"
-import { DOUBLE_ELIM_MIN_TEAMS, finalizeBracket } from "@/engine/formats/doubleElim"
+import { finalizeBracket } from "@/engine/formats/doubleElim"
 import { updateThirdPlaceSlotsIn } from "@/engine/formats/knockoutOps"
 import { knockoutHostOf } from "./phaseHosts"
 import type { Pot, DrawPlan } from "@/engine/draw/drawCeremony"
-import { playoffRoundCount } from "./graph"
+import { isDoubleElimPhase, playoffRoundCount } from "./graph"
 
 function zeroStandings(teamIds: string[]): GroupStanding[] {
   return teamIds.map((teamId) => ({
@@ -166,7 +166,8 @@ function buildKnockoutPhase(
       : [...seedBase.slice(0, byeCount), ...seedPairOrder(seedBase.slice(byeCount))]
 
   const rounds = buildBracketRounds(packDirectSlots(idsForSlots, byeCount, matchSlotCount, teams))
-  const doubleElim = !!cfg.doubleElim && ids.length >= DOUBLE_ELIM_MIN_TEAMS
+  // `phase.teamIds` is already the field being drawn; see buildPhase.
+  const doubleElim = isDoubleElimPhase(phase)
   phase.rounds = finalizeBracket(
     rounds,
     {

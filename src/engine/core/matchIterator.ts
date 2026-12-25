@@ -1,4 +1,11 @@
-import type { Tournament, Match, GroupMatch, MatchResult } from "@/modules/tournament/types"
+import type {
+  Tournament,
+  Match,
+  GroupMatch,
+  MatchResult,
+  TournamentPhase,
+} from "@/modules/tournament/types"
+import { topoOrder } from "@/engine/phases/graph"
 
 /**
  * A tournament stores its matches in five containers with two different
@@ -95,6 +102,12 @@ function groupEntry(match: GroupMatch, source: MatchSource): MatchEntry {
   }
 }
 
+function phasesInPlayOrder(t: Tournament): TournamentPhase[] {
+  const phases = t.phases ?? []
+  if (phases.length < 2) return phases
+  return topoOrder(phases, t.phaseEdges ?? []) ?? phases
+}
+
 /** Visit every match in a tournament. Order is container order, not chronological. */
 export function forEachMatch(t: Tournament, visit: (entry: MatchEntry) => void) {
   t.groups?.forEach((group, groupIdx) => {
@@ -139,7 +152,11 @@ export function forEachMatch(t: Tournament, visit: (entry: MatchEntry) => void) 
   // of them inside each phase instead. Walking them here is what makes phase
   // fixtures visible to manager mode, team history, the participants table and
   // the stats sweep without any of them learning what a phase is.
-  t.phases?.forEach((phase) => {
+  //
+  // In the order the graph runs, not the order the phases were added in: a
+  // team's last match decides its suspensions and fatigue, and a cup drawn on
+  // the canvas before its qualifying league is still played after it.
+  phasesInPlayOrder(t).forEach((phase) => {
     const ref = { phaseId: phase.id, phaseName: phase.name }
 
     phase.groups?.forEach((group, groupIdx) => {

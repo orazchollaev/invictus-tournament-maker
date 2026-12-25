@@ -987,6 +987,14 @@ export default {
       summaryCustom: "Uy ustunligi {n}",
     },
     phases: {
+      undo: "Bekor qilish",
+      saveUnfinished: "Tugallanmagan holda saqlash",
+      locked: {
+        note: "Keyingi bosqich shu natijalar asosida tuzilgan, shuning uchun ular qulflangan.",
+        edit: "Natijalarni tahrirlash",
+        confirm:
+          "Bu natijalarni tahrirlasangiz, ular asosida tuzilgan bosqichlar qayta tiklanadi: {phases}. Ulardagi oʻyinlar oʻchadi.",
+      },
       title: "Bosqichlar",
       addPhase: "Bosqich qo‘shish",
       help: "Bosqichning o'ng portini keyingi bosqichning chap portiga suring.",
@@ -1008,6 +1016,7 @@ export default {
         knockout: "Chempion aniqlanguncha o'ynaladi; tarmoq shu yerda tugaydi",
       },
       node: {
+        duplicate: "Bu bosqichdan nusxa olish",
         name: "Bosqich nomi",
         teams: "{count} ta jamoa",
         entrants: "+{count} ta to'g'ridan-to'g'ri qo'shiladi",

@@ -978,6 +978,14 @@ export default {
       summaryCustom: "Lợi thế sân nhà {n}",
     },
     phases: {
+      undo: "Hoàn tác",
+      saveUnfinished: "Lưu bản chưa xong",
+      locked: {
+        note: "Giai đoạn sau được xếp từ các kết quả này nên chúng đã bị khóa.",
+        edit: "Sửa kết quả",
+        confirm:
+          "Sửa các kết quả này sẽ đặt lại những giai đoạn được xếp từ chúng: {phases}. Các trận ở đó sẽ bị mất.",
+      },
       title: "Giai đoạn",
       addPhase: "Thêm giai đoạn",
       help: "Kéo cổng phải của một giai đoạn tới cổng trái của giai đoạn tiếp theo.",
@@ -999,6 +1007,7 @@ export default {
         knockout: "Nhánh đấu đến khi có nhà vô địch; nhánh kết thúc tại đây",
       },
       node: {
+        duplicate: "Nhân đôi giai đoạn này",
         name: "Tên giai đoạn",
         teams: "{count} đội",
         entrants: "+{count} vào thẳng",
