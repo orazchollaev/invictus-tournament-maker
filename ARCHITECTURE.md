@@ -19,7 +19,7 @@ src/
   composables/    App-wide composables (haptics, dialogs, status bar, push, swipe).
   constants/      App-wide constants, split by subject.
   admin/          The admin console (announcements), a second page of the build at /admin/.
-  engine/         Pure tournament domain logic. No Vue, no stores, no DOM.
+  domain/         Pure football logic and its types. No Vue, no stores, no DOM.
   examples/       Bundled sample data (JSON).
   i18n/           vue-i18n setup and locale files.
   lib/            App-wide infrastructure adapters (IndexedDB storage, …).
@@ -27,15 +27,17 @@ src/
   router/         Route table.
 ```
 
-`engine/` is the heart of the app and the only part with meaningful test coverage today.
+`domain/` is the heart of the app and the only part with meaningful test coverage today.
 It stays free of Vue and framework concerns so it can be tested as plain functions.
 
-### Inside the engine
+### Inside the domain
 
 One folder per subject, each with its own `__tests__/`:
 
 ```
-src/engine/
+src/domain/
+  types/        The shapes everything is written in: player, team, tournament. They import
+                nothing but each other, the crest's own types and facesjs's face type.
   core/         What everything else stands on: ids, power, periods, match iteration,
                 table rules and tiebreakers, venues.
   formats/      One tournament format per file: bracket, double elimination, groups,
@@ -47,10 +49,10 @@ src/engine/
   season/       Around the matches: calendar, promotion, links, transfers, awards, Elo.
   events/       Match reports: goals, cards, substitutions, ratings.
   crest/        The generated club crests.
-  index.ts      The public surface. Code outside the engine imports from "@/engine".
+  index.ts      The public surface. Code outside the domain imports from "@/domain".
 ```
 
-Inside the engine, a file imports the file it needs (`@/engine/core/power`), never the
+Inside the domain, a file imports the file it needs (`@/domain/core/power`), never the
 `index.ts` barrel — that would make every file depend on every other.
 
 ---
@@ -69,7 +71,7 @@ src/modules/<name>/
   store.ts        Pinia store — OR store/ for a store split into slices. Never both.
   utils/          Pure helpers. No Vue reactivity, no IO.
   constants.ts    Module-scoped constants.
-  types.ts        Module-scoped types.
+  types.ts        Module-scoped types. Team, player and tournament types are the domain's.
 ```
 
 Current modules: `announcements`, `core`, `history`, `market`, `music`, `players`,
@@ -131,6 +133,20 @@ files inside the same folder or its parent — they read as "next to me". Two le
 more (`../../`) means you have left your neighbourhood: use `@/`.
 
 `no-restricted-imports` enforces this.
+
+### Direction
+
+Imports point one way, down:
+
+- `domain/` imports nothing from the rest of `src/`, and no Vue, Pinia or UI library.
+- Shared code (`components/ui`, `composables`, `constants`, `i18n`, `lib`) never imports a
+  module.
+- No two files import each other at runtime, directly or through others.
+
+dependency-cruiser checks this in `pnpm lint:deps`, which `pnpm lint` runs. The rules are in
+`.dependency-cruiser.mjs`. Violations older than the rules are listed in
+`.dependency-cruiser-known-violations.json` so that only new ones fail. The list may only
+get shorter: after fixing one, run `pnpm lint:deps:shrink`.
 
 ### Barrels
 
@@ -235,9 +251,9 @@ Do not add a fourth place.
 
 Tests live in `__tests__/` next to the code they cover, run by Vitest.
 
-The engine's tests are the model: plain function tests, no mounting, no mocks beyond
+The domain's tests are the model: plain function tests, no mounting, no mocks beyond
 fixtures. Store slices and non-trivial composables should follow it. UI components are
-not unit-tested today — the value is in the engine and the store rules.
+not unit-tested today — the value is in the domain and the store rules.
 
 `pnpm build` runs `vue-tsc -b && vite build`. It does not run the tests: run `pnpm test`
 before a release.

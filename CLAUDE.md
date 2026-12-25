@@ -9,7 +9,7 @@ Full reasoning behind these rules: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ```bash
 pnpm dev                # vite dev server on :2008
-pnpm lint               # eslint
+pnpm lint               # eslint + import rules (dependency-cruiser)
 pnpm exec vue-tsc -b    # type check
 pnpm test               # vitest run
 pnpm build              # vue-tsc -b && vite build (does not run the tests)
@@ -26,8 +26,10 @@ src/
   composables/    App-wide composables.
   constants/      App-wide constants, split by subject.
   admin/          Admin console, a separate entry point.
-  engine/         Pure domain logic. No Vue, no stores, no DOM. Well tested. Grouped into
-                  core, formats, draw, phases, simulation, season, events, crest.
+  domain/         Pure football logic and the types it is written in (types/player, team,
+                  tournament). No Vue, no stores, no DOM, no import from the rest of
+                  src. Well tested. Grouped into types, core, formats, draw,
+                  phases, simulation, season, events, crest.
   i18n/           vue-i18n setup + locales.
   lib/            App-wide infrastructure adapters.
   modules/        Feature modules (announcements, core, history, market, music, players,
@@ -47,12 +49,19 @@ src/modules/<name>/
   store.ts        Pinia store — OR store/ when split into slices. Never both.
   utils/          Pure helpers. No reactivity, no IO.
   constants.ts
-  types.ts
+  types.ts        Only this module's own types. Team, player and tournament types live in
+                  @/domain/types.
 ```
 
 ## Rules
 
 **Imports** — always `@/`. `./sibling` and `../types` are fine; `../../` or deeper is not.
+
+**Dependency direction** — `domain` imports nothing from the app; `components/ui`,
+`composables`, `constants`, `i18n` and `lib` never import a module; no runtime import
+cycles. `pnpm lint:deps` enforces it. Old violations are listed in
+`.dependency-cruiser-known-violations.json`: never add to it, and run
+`pnpm lint:deps:shrink` after fixing one.
 
 **UI** — feature modules never import `reka-ui`. Compose the wrappers in
 `@/components/ui`. If a wrapper does not cover the case, extend the wrapper; do not
@@ -75,8 +84,8 @@ Use `var(--token)`, never literal hex.
 **Size** — not linted. A long `<style>` is often fine; a long script or template
 usually means two jobs. Split the second one out.
 
-**Tests** — `__tests__/` next to the code. The engine's tests are the model: plain
-function tests, no mounting. Shared fixtures are in `src/engine/__tests__/helpers.ts`.
+**Tests** — `__tests__/` next to the code. The domain's tests are the model: plain
+function tests, no mounting. Shared fixtures are in `src/domain/__tests__/helpers.ts`.
 
 ## Conventions
 

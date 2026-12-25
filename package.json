@@ -19,7 +19,9 @@
     "release:major": "release-it major",
     "release:dry": "release-it --dry-run",
     "prepare": "husky",
-    "lint": "eslint .",
+    "lint": "eslint . && pnpm lint:deps",
+    "lint:deps": "depcruise src --config .dependency-cruiser.mjs --ignore-known",
+    "lint:deps:shrink": "depcruise src --config .dependency-cruiser.mjs --baseline --baseline-mode shrink-only",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
@@ -73,6 +75,7 @@
     "@types/qrcode": "^1.5.6",
     "@vitejs/plugin-vue": "^6.1.2",
     "@vue/tsconfig": "^0.9.1",
+    "dependency-cruiser": "^18.9.1",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
