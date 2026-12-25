@@ -15,7 +15,8 @@ import {
   stageForDistance,
 } from "@/domain/formats/bracket"
 import { updateThirdPlaceSlotsIn } from "@/domain/formats/knockoutOps"
-import { createTournament, seedBracketFromGroups } from "@/domain/formats/tournament"
+import { seedBracketFromGroups } from "@/domain/formats/seedBracket"
+import { createTournament } from "@/domain/formats/tournament"
 import { makeTeams, playGroupByRule, powerWins } from "@tests/domain/helpers"
 
 describe("stageForDistance / resolveRoundLegMode", () => {
@@ -271,7 +272,12 @@ describe("seedBracketFromGroups", () => {
   } {
     const teams = makeTeams(12)
     // orderedTeams pins group composition: g0=[t1,t4,t7,t10], g1=[t2,t5,t8,t11], g2=[t3,t6,t9,t12]
-    const t = createTournament("T", teams, 1, false, teams, 3, 2, wildcardCount) as Tournament
+    const t = createTournament("T", teams, {
+      orderedTeams: teams,
+      groupCount: 3,
+      qualifiersPerGroup: 2,
+      wildcardCount,
+    }) as Tournament
     for (const g of t.groups!) playGroupByRule(g, teams, powerWins)
     return { t, teams }
   }

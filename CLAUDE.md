@@ -55,9 +55,8 @@ Import the file itself: no `index.ts` barrels except `shared/ui`, `shared/consta
 
 **Dependency direction** — `app` → `pages` → `features` → `data` → `shared` → `domain`, never
 back up. Pages never import each other; features may, one way only; no runtime import cycles.
-`pnpm lint:deps` enforces it. One old violation is listed in
-`.dependency-cruiser-known-violations.json`: never add to it, and run
-`pnpm lint:deps:shrink` after fixing one.
+`pnpm lint:deps` enforces it. When two stores need each other, the action that needs both is
+a file of its own (`data/teams/deleteTeam.ts`).
 
 **Playing a match** — every result and simulation, in every format, goes through
 `domain/phases/stages.ts` with a `FixtureRef`. Do not add a second action for custom phases.

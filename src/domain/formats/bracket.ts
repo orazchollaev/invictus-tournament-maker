@@ -4,6 +4,9 @@ import type { KnockoutStage, LegMode, Match, Round, Tournament } from "@/domain/
 import { uid, getRoundName, shuffle } from "@/domain/core/utils"
 import { resolvePower } from "@/domain/core/power"
 
+/** Every stage that can be given its own leg mode, first to last. The final has a setting of its own. */
+export const KNOCKOUT_STAGES: KnockoutStage[] = ["r64", "r32", "r16", "quarterfinal", "semifinal"]
+
 // Maps a round's distance from the final (1 = semifinal, 2 = quarterfinal, …)
 // to a named stage. Distances >= 5 all collapse into "r64" — bracket sizes
 // beyond 128 share that setting rather than needing their own stage.

@@ -109,7 +109,7 @@ async function bootstrap() {
   //
   // The tournament store opts out of the plugin above entirely and persists
   // everything (`tournaments`, `active`, `statsMigrated`) by hand — see
-  // data/tournament/store/index.ts and data/tournament/persistence.ts. Pinia's
+  // data/tournament/store/index.ts and data/tournament/persistence/. Pinia's
   // own `$subscribe`, which the plugin relies on, deep-watches the whole
   // store state regardless of `includePaths`, which made every match save
   // pay for a full traversal of every loaded tournament.

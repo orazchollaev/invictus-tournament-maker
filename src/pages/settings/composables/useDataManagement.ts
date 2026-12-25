@@ -8,9 +8,9 @@ import { usePlayersStore } from "@/data/players/store"
 import { useTeamsStore } from "@/data/teams/store"
 import {
   clearAllTournaments,
-  freezeWrites,
   replaceAllTournaments,
-} from "@/data/tournament/persistence"
+} from "@/data/tournament/persistence/replaceLibrary"
+import { freezeWrites } from "@/data/tournament/persistence/saveQueue"
 import { loadSavedFormats, SAVED_FORMATS_KEY } from "@/data/tournament/savedFormats"
 import { useTournamentStore } from "@/data/tournament/store"
 import {

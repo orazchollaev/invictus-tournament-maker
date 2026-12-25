@@ -215,6 +215,7 @@ export {
   buildBracketRounds,
   buildEmptyBracketRounds,
   buildPureBracket,
+  KNOCKOUT_STAGES,
   stageForDistance,
   resolveRoundLegMode,
   applyLegModes,
@@ -269,12 +270,14 @@ export {
 } from "./formats/groups"
 export {
   createTournament,
-  seedBracketFromGroups,
-  crossPlayoffOrder,
   createLeague,
   createMultiTierLeague,
   legModeToCount,
 } from "./formats/tournament"
+export type { CreateTournamentOptions } from "./formats/tournament"
+export { blankStanding } from "./core/standings"
+export { isFinished, resetTournamentResults } from "./phases/progress"
+export { crossPlayoffOrder, seedBracketFromGroups } from "./formats/seedBracket"
 export {
   buildLeagueMatchdays,
   recalcLeagueStandings,

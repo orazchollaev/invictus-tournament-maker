@@ -30,7 +30,7 @@ describe("predictionShape", () => {
   })
 
   it("offers each group's order and the knockout for groups + bracket", () => {
-    const t = createTournament("wc", makeTeams(16), 1, false, undefined, 4)
+    const t = createTournament("wc", makeTeams(16), { groupCount: 4 })
     const shape = predictionShape(t)!
     expect(shape.tables).toHaveLength(4)
     expect(shape.tables[0].qualify).toBe(2)
@@ -38,7 +38,7 @@ describe("predictionShape", () => {
   })
 
   it("scores a first round with byes and caps its picks at the real field", () => {
-    const t = createTournament("wc", makeTeams(12), 1, false, undefined, 3)
+    const t = createTournament("wc", makeTeams(12), { groupCount: 3 })
     const shape = predictionShape(t)!
     expect(shape.reach).toEqual([2, 1, 0])
     expect(reachCount(shape, 2)).toBe(6)
@@ -91,7 +91,7 @@ describe("scorePredictions", () => {
   })
 
   it("scores a finished group by exact place and qualification", () => {
-    const t = createTournament("wc", makeTeams(8), 1, false, undefined, 2)
+    const t = createTournament("wc", makeTeams(8), { groupCount: 2 })
     const g = t.groups![0]
     g.matches.forEach((m) => (m.result = { home: 1, away: 0 }))
     g.standings = g.teamIds.map((teamId) => ({

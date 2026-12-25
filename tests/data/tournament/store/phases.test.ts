@@ -12,6 +12,7 @@ import type { Team } from "@/domain/types/team"
 import type { Tournament, TournamentPhase } from "@/domain/types/tournament"
 import { makeTeams } from "@tests/domain/helpers"
 import { createPhase, createPhaseEdge, isPhaseComplete, phaseStandingIds } from "@/domain"
+import { useCreateActions } from "@/data/tournament/store/create"
 import { useCrudActions } from "@/data/tournament/store/crud"
 import { useSeasonActions } from "@/data/tournament/store/seasons"
 import { usePlayActions } from "@/data/tournament/store/play"
@@ -41,6 +42,7 @@ function setup(teams: Team[] = makeTeams(TEAMS)) {
   const active = ref<string | null>(null)
   const getTeams = () => teams
   const crud = {
+    ...useCreateActions(tournaments, active, getTeams),
     ...useCrudActions(tournaments, active, getTeams),
     ...useSeasonActions(tournaments, active, getTeams),
   }

@@ -1,4 +1,4 @@
-// tests/data/teams/removeInUse.test.ts
+// tests/data/teams/deleteTeam.test.ts
 //
 // A team playing in a tournament cannot be deleted. The check has to read the
 // tournaments as they are now: deleting one replaces the store's whole list.
@@ -17,10 +17,11 @@ vi.mock("idb-keyval", () => ({
   }),
   keys: vi.fn(async () => [...db.keys()]),
 }))
-vi.mock("@/shared/composables/useDialog", () => ({ showAlert: vi.fn(), showConfirm: vi.fn() }))
 
 const { useTournamentStore } = await import("@/data/tournament/store")
 const { useTeamsStore } = await import("@/data/teams/store")
+const { deleteTeam } = await import("@/data/teams/deleteTeam")
+const { usePlayersStore } = await import("@/data/players/store")
 
 function record(id: string, teamIds: string[]) {
   return {
@@ -55,23 +56,33 @@ beforeEach(() => {
 
 describe("deleting a team", () => {
   it("is refused while a tournament uses it", async () => {
-    const { teams, ids } = await loaded()
-    teams.remove("a")
+    const { ids } = await loaded()
+    expect(deleteTeam("a")).toBe(false)
     expect(ids()).toEqual(["a", "b", "c"])
   })
 
   it("is allowed once that tournament has been deleted", async () => {
-    const { tournaments, teams, ids } = await loaded()
+    const { tournaments, ids } = await loaded()
     tournaments.remove("t1")
-    teams.remove("a")
+    expect(deleteTeam("a")).toBe(true)
     expect(ids()).toEqual(["b", "c"])
   })
 
   it("is refused for a tournament added after another was deleted", async () => {
-    const { tournaments, teams, ids } = await loaded()
+    const { tournaments, ids } = await loaded()
     tournaments.remove("t1")
     tournaments.tournaments.push(record("t3", ["c"]))
-    teams.remove("c")
+    expect(deleteTeam("c")).toBe(false)
     expect(ids()).toEqual(["a", "b", "c"])
+  })
+
+  it("takes the club's players with it, and only those", async () => {
+    await loaded()
+    const players = usePlayersStore()
+    const player = (id: string, teamId: string) =>
+      ({ id, teamId, name: id, position: "MID", power: 50 }) as const
+    players.players = [player("p1", "c"), player("p2", "a")]
+    deleteTeam("c")
+    expect(players.players.map((p) => p.id)).toEqual(["p2"])
   })
 })

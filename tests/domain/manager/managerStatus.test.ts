@@ -4,6 +4,7 @@ import type { Team } from "@/domain/types/team"
 import type { Tournament } from "@/domain/types/tournament"
 import { makeTeams } from "@tests/domain/helpers"
 import { usePlayActions } from "@/data/tournament/store/play"
+import { useCreateActions } from "@/data/tournament/store/create"
 import { useCrudActions } from "@/data/tournament/store/crud"
 import { nextManagedFixture } from "@/domain/manager/managerFixtures"
 import { managerStatus } from "@/domain/manager/managerStatus"
@@ -12,7 +13,10 @@ function setup(teams: Team[] = makeTeams(8)) {
   const tournaments = ref<Tournament[]>([])
   const active = ref<string | null>(null)
   const getTeams = () => teams
-  const crud = useCrudActions(tournaments, active, getTeams)
+  const crud = {
+    ...useCreateActions(tournaments, active, getTeams),
+    ...useCrudActions(tournaments, active, getTeams),
+  }
   const play = usePlayActions(tournaments, getTeams)
   const ids = teams.map((t) => t.id)
   return { tournaments, crud, play, ids }
@@ -50,7 +54,7 @@ describe("managerStatus", () => {
 
   it("puts a league side at its table position", () => {
     const { crud, tournaments, ids } = setup()
-    crud.createLeagueTournament("Liga", ids, "single")
+    crud.createLeagueTournament("Liga", ids)
     const t = tournaments.value[0]
     manage(t, "t3")
     const status = managerStatus(t)
@@ -108,7 +112,7 @@ describe("managerStatus", () => {
 
   it("marks a finished group as through or out while the bracket waits on its draw", () => {
     const { crud, play, tournaments, ids } = setup()
-    const id = crud.create("Cup", ids, false, undefined, 2)!
+    const id = crud.create("Cup", ids, { groupCount: 2 })!
     const t = tournaments.value[0]
     play.simulateStage(id, { kind: "group" })
     const [group] = t.groups!
@@ -123,7 +127,7 @@ describe("managerStatus", () => {
 
   it("leaves a group still in play without a verdict", () => {
     const { crud, tournaments, ids } = setup()
-    crud.create("Cup", ids, false, undefined, 2)
+    crud.create("Cup", ids, { groupCount: 2 })
     const t = tournaments.value[0]
     manage(t, "t1")
     const status = managerStatus(t)

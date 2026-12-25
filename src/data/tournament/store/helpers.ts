@@ -1,5 +1,5 @@
 import { ref, type Ref } from "vue"
-import type { Tournament } from "@/domain/types/tournament"
+import type { Tiebreaker, Tournament } from "@/domain/types/tournament"
 import type { Team } from "@/domain/types/team"
 import { applyDrawRules, type DrawRulesOutcome } from "@/domain"
 
@@ -12,6 +12,37 @@ export function makeWithTournament(tournaments: Ref<Tournament[]>) {
     const t = tournaments.value.find((x) => x.id === id)
     return t ? fn(t) : undefined
   }
+}
+
+/** The teams with these ids, in the club list's own order. */
+export function teamsWithIds(teams: Team[], ids: string[]): Team[] {
+  return teams.filter((t) => ids.includes(t.id))
+}
+
+/** The teams with these ids, in the order the ids are given. */
+export function teamsInOrder(teams: Team[], ids: string[]): Team[] {
+  return ids.map((id) => teams.find((t) => t.id === id)).filter((t) => t !== undefined)
+}
+
+/** Tournaments are seasons of one competition when they share a name. */
+export function nextSeasonNumber(tournaments: Tournament[], name: string): number {
+  const seasons = tournaments.filter((t) => t.name === name).map((t) => t.season)
+  return Math.max(0, ...seasons) + 1
+}
+
+export interface ScoringOptions {
+  tiebreaker?: Tiebreaker
+  winPoints?: number
+  drawPoints?: number
+  lossPoints?: number
+}
+
+/** Copies the scoring rules that are set; the rest stay at the app's defaults. */
+export function applyScoring(t: Tournament, from: ScoringOptions) {
+  if (from.tiebreaker) t.tiebreaker = from.tiebreaker
+  if (from.winPoints !== undefined) t.winPoints = from.winPoints
+  if (from.drawPoints !== undefined) t.drawPoints = from.drawPoints
+  if (from.lossPoints !== undefined) t.lossPoints = from.lossPoints
 }
 
 /**

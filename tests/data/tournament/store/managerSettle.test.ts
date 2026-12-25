@@ -52,7 +52,7 @@ function cupWithManager(
   managedResult: (managedHome: boolean) => [number, number]
 ) {
   const teamIds = useTeamsStore().teams.map((t) => t.id)
-  const id = store.create("Cup", teamIds, false, undefined, 4, 2)!
+  const id = store.create("Cup", teamIds, { groupCount: 4, qualifiersPerGroup: 2 })!
   const t = store.tournaments.find((x) => x.id === id)!
   const managedId = t.groups![0].teamIds[0]
 
@@ -80,10 +80,7 @@ describe("the knockout auto-settle after the draw", () => {
     const id = store.create(
       "Cup",
       useTeamsStore().teams.map((t) => t.id),
-      false,
-      undefined,
-      4,
-      2
+      { groupCount: 4, qualifiersPerGroup: 2 }
     )!
     const t = store.tournaments.find((x) => x.id === id)!
     playGroups(store, id, () => [1, 0])

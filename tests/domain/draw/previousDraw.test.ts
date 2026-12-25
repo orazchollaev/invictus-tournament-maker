@@ -15,18 +15,20 @@ describe("previousDrawOrder", () => {
     ["a seeded bracket with byes", 11, true],
   ])("draws %s again as it was", (_, count, seeded) => {
     const teams = makeTeams(count)
-    const first = createTournament("Cup", teams, 1, seeded)
+    const first = createTournament("Cup", teams, { seeded })
     const byId = new Map(teams.map((tm) => [tm.id, tm]))
     const order = previousDrawOrder(first).map((id) => byId.get(id)!)
-    expect(pairs(createTournament("Cup", teams, 2, false, order))).toEqual(pairs(first))
+    expect(pairs(createTournament("Cup", teams, { season: 2, orderedTeams: order }))).toEqual(
+      pairs(first)
+    )
   })
 
   it("draws the groups again as they were", () => {
     const teams = makeTeams(14)
-    const first = createTournament("Cup", teams, 1, true, undefined, 4)
+    const first = createTournament("Cup", teams, { seeded: true, groupCount: 4 })
     const byId = new Map(teams.map((tm) => [tm.id, tm]))
     const order = previousDrawOrder(first).map((id) => byId.get(id)!)
-    const again = createTournament("Cup", teams, 2, false, order, 4)
+    const again = createTournament("Cup", teams, { season: 2, orderedTeams: order, groupCount: 4 })
     expect(again.groups!.map((g) => g.teamIds)).toEqual(first.groups!.map((g) => g.teamIds))
   })
 

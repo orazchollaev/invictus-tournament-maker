@@ -113,7 +113,7 @@ describe("useTournamentStats", () => {
   })
 
   it("counts the third-place match, which the container walk used to miss", () => {
-    const t = createTournament("Cup", TEAMS.slice(0, 4), 1, false) as Tournament
+    const t = createTournament("Cup", TEAMS.slice(0, 4)) as Tournament
     t.hasThirdPlace = true
     t.thirdPlaceMatch = { id: "tp", homeId: "t3", awayId: "t4", result: { home: 4, away: 0 } }
 

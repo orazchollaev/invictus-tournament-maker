@@ -14,8 +14,8 @@
 // Both are always constructible once `validateSwissConfig` passes, so the
 // draw can never fail or hang. Randomness comes from shuffling the team order
 // inside each pot and from picking the rotation offsets.
+import { blankStanding } from "@/domain/core/standings"
 import type {
-  GroupStanding,
   SwissConfig,
   LegMode,
   DrawType,
@@ -38,20 +38,6 @@ import { packSwissRounds, assignHomeAway, buildSwissMatchdays } from "./swissFix
 
 // ─── League assembly ─────────────────────────────────────────────
 
-function zeroStandings(teamIds: string[]): GroupStanding[] {
-  return teamIds.map((teamId) => ({
-    teamId,
-    played: 0,
-    won: 0,
-    drawn: 0,
-    lost: 0,
-    gf: 0,
-    ga: 0,
-    gd: 0,
-    pts: 0,
-  }))
-}
-
 export interface SwissDrawInput extends SwissConfig {
   legMode: LegMode
   drawType?: DrawType
@@ -66,7 +52,7 @@ export function buildSwissLeague(teams: Team[], cfg: SwissDrawInput): League {
   const teamIds = teams.map((t) => t.id)
   const legMode = cfg.legMode
   const legs = legModeToCount(legMode)
-  const empty: League = { matchdays: [], standings: zeroStandings(teamIds), legMode }
+  const empty: League = { matchdays: [], standings: teamIds.map(blankStanding), legMode }
   const opponents = clampSwissOpponentCount(teamIds.length, cfg.opponentCount)
   if (teamIds.length < 2 || opponents < 1) return empty
 
@@ -91,7 +77,7 @@ export function buildSwissLeague(teams: Team[], cfg: SwissDrawInput): League {
 
   return {
     matchdays: buildSwissMatchdays(directedRounds, legs),
-    standings: zeroStandings(teamIds),
+    standings: teamIds.map(blankStanding),
     legMode,
   }
 }

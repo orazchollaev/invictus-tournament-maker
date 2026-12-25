@@ -1,20 +1,15 @@
 // tests/domain/formats/tournament.test.ts
 import { describe, expect, it } from "vitest"
 import type { Tournament } from "@/domain/types/tournament"
-import {
-  createLeague,
-  createMultiTierLeague,
-  createTournament,
-  crossPlayoffOrder,
-  seedBracketFromGroups,
-} from "@/domain/formats/tournament"
+import { crossPlayoffOrder, seedBracketFromGroups } from "@/domain/formats/seedBracket"
+import { createLeague, createMultiTierLeague, createTournament } from "@/domain/formats/tournament"
 import { simulateAllGroups } from "@/domain/formats/groups"
 import { simulateKnockoutAll } from "@/domain/formats/knockoutOps"
 import { makeTeams, playGroupByRule, powerWins } from "@tests/domain/helpers"
 
 describe("createTournament — bracket", () => {
   it("builds a pure knockout bracket for a power-of-two field", () => {
-    const t = createTournament("Cup", makeTeams(8), 1, false) as Tournament
+    const t = createTournament("Cup", makeTeams(8)) as Tournament
     expect(t.format).toBe("bracket")
     expect(t.rounds).toHaveLength(3)
     expect(t.rounds[0].matches).toHaveLength(4)
@@ -23,7 +18,7 @@ describe("createTournament — bracket", () => {
   })
 
   it("adds byes for a non-power-of-two field", () => {
-    const t = createTournament("Cup", makeTeams(7), 1, false) as Tournament
+    const t = createTournament("Cup", makeTeams(7)) as Tournament
     expect(t.rounds[0].matches).toHaveLength(4)
     const placed = t.rounds[0].matches.flatMap((m) => [m.homeId, m.awayId]).filter(Boolean)
     expect(placed).toHaveLength(7)
@@ -31,7 +26,7 @@ describe("createTournament — bracket", () => {
   })
 
   it("tracks season and name", () => {
-    const t = createTournament("Cup", makeTeams(4), 3, false) as Tournament
+    const t = createTournament("Cup", makeTeams(4), { season: 3 }) as Tournament
     expect(t.season).toBe(3)
     expect(t.name).toBe("Cup")
   })
@@ -40,7 +35,11 @@ describe("createTournament — bracket", () => {
 describe("createTournament — group + bracket", () => {
   it("splits teams evenly across the requested groups", () => {
     const teams = makeTeams(12)
-    const t = createTournament("Euro", teams, 1, false, teams, 3, 2) as Tournament
+    const t = createTournament("Euro", teams, {
+      orderedTeams: teams,
+      groupCount: 3,
+      qualifiersPerGroup: 2,
+    }) as Tournament
 
     expect(t.format).toBe("group+bracket")
     expect(t.groups).toHaveLength(3)
@@ -58,13 +57,21 @@ describe("createTournament — group + bracket", () => {
 
   it("clamps qualifiersPerGroup to the group size", () => {
     const teams = makeTeams(12)
-    const t = createTournament("Euro", teams, 1, false, teams, 3, 5) as Tournament
+    const t = createTournament("Euro", teams, {
+      orderedTeams: teams,
+      groupCount: 3,
+      qualifiersPerGroup: 5,
+    }) as Tournament
     expect(t.qualifiersPerGroup).toBe(4)
   })
 
   it("distributes ordered teams round-robin across groups", () => {
     const teams = makeTeams(12)
-    const t = createTournament("Euro", teams, 1, false, teams, 3, 2) as Tournament
+    const t = createTournament("Euro", teams, {
+      orderedTeams: teams,
+      groupCount: 3,
+      qualifiersPerGroup: 2,
+    }) as Tournament
     const g0 = new Set(t.groups![0].teamIds)
     // t1 → group 0, t2 → group 1, t3 → group 2, t4 → group 0, …
     expect(g0.has("t1")).toBe(true)
@@ -109,7 +116,11 @@ describe("createLeague / createMultiTierLeague", () => {
 describe("crossPlayoffOrder", () => {
   it("returns the rotating cross with byes to the strongest winners", () => {
     const teams = makeTeams(12)
-    const t = createTournament("T", teams, 1, false, teams, 3, 2) as Tournament
+    const t = createTournament("T", teams, {
+      orderedTeams: teams,
+      groupCount: 3,
+      qualifiersPerGroup: 2,
+    }) as Tournament
     for (const g of t.groups!) playGroupByRule(g, teams, powerWins)
 
     const order = crossPlayoffOrder(t, teams)
@@ -120,10 +131,14 @@ describe("crossPlayoffOrder", () => {
   })
 
   it("returns null for formats without groups or qpg ≠ 2", () => {
-    const t = createTournament("T", makeTeams(8), 1, false) as Tournament
+    const t = createTournament("T", makeTeams(8)) as Tournament
     expect(crossPlayoffOrder(t, makeTeams(8))).toBeNull()
 
-    const g = createTournament("T", makeTeams(12), 1, false, makeTeams(12), 3, 3) as Tournament
+    const g = createTournament("T", makeTeams(12), {
+      orderedTeams: makeTeams(12),
+      groupCount: 3,
+      qualifiersPerGroup: 3,
+    }) as Tournament
     expect(crossPlayoffOrder(g, makeTeams(12))).toBeNull()
   })
 })
@@ -136,7 +151,11 @@ describe("seedBracketFromGroups — wildcard balance", () => {
         for (let wc = 0; wc <= Math.min(gc, 7); wc++) {
           for (const mode of ["cross", "no-same-group", "random"] as const) {
             const teams = makeTeams(n)
-            const t = createTournament("T", teams, 1, false, undefined, gc, 1, wc) as Tournament
+            const t = createTournament("T", teams, {
+              groupCount: gc,
+              qualifiersPerGroup: 1,
+              wildcardCount: wc,
+            }) as Tournament
             simulateAllGroups(t, teams)
             seedBracketFromGroups(t, teams, mode)
             const emptyR1 = t.rounds[0].matches.some((m) => !m.homeId && !m.awayId)

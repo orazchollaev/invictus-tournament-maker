@@ -16,7 +16,7 @@ import { makeTeams } from "@tests/domain/helpers"
 
 describe("allMatches", () => {
   it("walks every knockout match as a single entry for single-leg ties", () => {
-    const t = createTournament("Cup", makeTeams(8), 1, false) as Tournament
+    const t = createTournament("Cup", makeTeams(8)) as Tournament
     const matches = allMatches(t)
     // 4 + 2 + 1 knockout ties, no leg2 → one entry each
     expect(matches).toHaveLength(7)
@@ -24,7 +24,7 @@ describe("allMatches", () => {
   })
 
   it("emits two entries for a played double-leg tie, with the second leg flipped", () => {
-    const t = createTournament("Cup", makeTeams(8), 1, false) as Tournament
+    const t = createTournament("Cup", makeTeams(8)) as Tournament
     const m = t.rounds[0].matches[0]
     m.homeId = "a"
     m.awayId = "b"
@@ -47,7 +47,11 @@ describe("allMatches", () => {
 
   it("covers groups, leagues, tiers and third-place matches", () => {
     const teams = makeTeams(12)
-    const t = createTournament("T", teams, 1, false, teams, 3, 2) as Tournament
+    const t = createTournament("T", teams, {
+      orderedTeams: teams,
+      groupCount: 3,
+      qualifiersPerGroup: 2,
+    }) as Tournament
     t.hasThirdPlace = true
     t.thirdPlaceMatch = { id: "tp", homeId: "a", awayId: "b", result: null }
 
@@ -60,7 +64,7 @@ describe("allMatches", () => {
 
 describe("playedMatches / matchesForTeam", () => {
   function completedBracket(): Tournament {
-    const t = createTournament("Cup", makeTeams(8), 1, false) as Tournament
+    const t = createTournament("Cup", makeTeams(8)) as Tournament
     // Play every round, propagating winners between rounds.
     for (const round of t.rounds) {
       for (const m of round.matches) m.result = { home: 1, away: 0 }
@@ -70,7 +74,7 @@ describe("playedMatches / matchesForTeam", () => {
   }
 
   it("excludes byes and unplayed ties", () => {
-    const t = createTournament("Cup", makeTeams(5), 1, false) as Tournament
+    const t = createTournament("Cup", makeTeams(5)) as Tournament
     // Round 1 has 3 byes auto-resolved (walkovers) + 1 real tie; later rounds are empty.
     expect(playedMatches(t)).toHaveLength(0)
 
@@ -84,7 +88,7 @@ describe("playedMatches / matchesForTeam", () => {
   it("filters matches for a single team across the tournament", () => {
     // orderedTeams pins the bracket: (t1,t2) and (t3,t4).
     const teams = makeTeams(4)
-    const t = createTournament("Cup", teams, 1, false, teams) as Tournament
+    const t = createTournament("Cup", teams, { orderedTeams: teams }) as Tournament
     expect([t.rounds[0].matches[0].homeId, t.rounds[0].matches[0].awayId]).toEqual(["t1", "t2"])
 
     t.rounds[0].matches[0].result = { home: 1, away: 0 } // t1 beats t2
@@ -192,7 +196,7 @@ describe("custom format phases", () => {
   })
 
   it("leaves the source untagged for every fixed format", () => {
-    const t = createTournament("Cup", makeTeams(8), 1, false) as Tournament
+    const t = createTournament("Cup", makeTeams(8)) as Tournament
     expect(allMatches(t).every((e) => e.source.phaseId === undefined)).toBe(true)
   })
 })

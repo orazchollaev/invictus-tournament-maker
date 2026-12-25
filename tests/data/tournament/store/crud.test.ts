@@ -3,6 +3,7 @@ import { ref } from "vue"
 import type { Team } from "@/domain/types/team"
 import type { Tournament } from "@/domain/types/tournament"
 import { makeTeams } from "@tests/domain/helpers"
+import { useCreateActions } from "@/data/tournament/store/create"
 import { useCrudActions } from "@/data/tournament/store/crud"
 import { useSeasonActions } from "@/data/tournament/store/seasons"
 import { usePlayActions } from "@/data/tournament/store/play"
@@ -12,6 +13,7 @@ function setup(teams: Team[] = makeTeams(8)) {
   const tournaments = ref<Tournament[]>([])
   const active = ref<string | null>(null)
   const crud = {
+    ...useCreateActions(tournaments, active, () => teams),
     ...useCrudActions(tournaments, active, () => teams),
     ...useSeasonActions(tournaments, active, () => teams),
   }
@@ -52,8 +54,8 @@ describe("create", () => {
   it("records how the bracket was drawn", () => {
     const { crud, tournaments, ids } = setup()
     crud.create("Random", ids)
-    crud.create("Seeded", ids, true)
-    crud.create("Manual", ids, false, ids)
+    crud.create("Seeded", ids, { seeded: true })
+    crud.create("Manual", ids, { orderedIds: ids })
 
     expect(tournaments.value.map((t) => t.drawType)).toEqual(["random", "seeded", "manual"])
   })
@@ -152,7 +154,7 @@ describe("resetResults", () => {
 
   it("keeps byes resolved so the bracket can be played again", () => {
     const { crud, play, third, ids } = setup(makeTeams(6))
-    const id = crud.create("Cup", ids, true)
+    const id = crud.create("Cup", ids, { seeded: true })
     const t = crud.getById(id)!
     third.toggleThirdPlace(id)
     third.setThirdPlaceLegMode(id, "double")

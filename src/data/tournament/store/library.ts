@@ -5,15 +5,14 @@
 // are not saved yet.
 import { nextTick, reactive, ref, watch } from "vue"
 import type { Tournament } from "@/domain/types/tournament"
+import { loadTournaments } from "@/data/tournament/persistence/load"
+import { loadPersistedMeta, saveMeta } from "@/data/tournament/persistence/meta"
 import {
   deleteTournamentRecord,
-  loadPersistedMeta,
-  loadTournaments,
   saveIndex,
-  saveMeta,
   saveTournament,
   saveTournamentNow,
-} from "@/data/tournament/persistence"
+} from "@/data/tournament/persistence/saveQueue"
 
 export function useLibrary(onRemoved: (id: string) => void) {
   const tournaments = ref<Tournament[]>([])

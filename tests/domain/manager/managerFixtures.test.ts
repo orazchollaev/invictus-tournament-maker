@@ -4,6 +4,7 @@ import type { Team } from "@/domain/types/team"
 import type { Tournament } from "@/domain/types/tournament"
 import { makeTeams } from "@tests/domain/helpers"
 import { usePlayActions } from "@/data/tournament/store/play"
+import { useCreateActions } from "@/data/tournament/store/create"
 import { useCrudActions } from "@/data/tournament/store/crud"
 import {
   hasPendingManagedFixture,
@@ -19,7 +20,10 @@ function setup(teams: Team[] = makeTeams(8)) {
   const tournaments = ref<Tournament[]>([])
   const active = ref<string | null>(null)
   const getTeams = () => teams
-  const crud = useCrudActions(tournaments, active, getTeams)
+  const crud = {
+    ...useCreateActions(tournaments, active, getTeams),
+    ...useCrudActions(tournaments, active, getTeams),
+  }
   const play = usePlayActions(tournaments, getTeams)
   const ids = teams.map((t) => t.id)
   return { tournaments, crud, play, teams, ids }
@@ -132,7 +136,7 @@ describe("a knockout bracket", () => {
 describe("a league season", () => {
   it("walks the matchdays in order", () => {
     const { crud, tournaments, ids } = setup()
-    crud.createLeagueTournament("Liga", ids, "single")
+    crud.createLeagueTournament("Liga", ids)
     const t = tournaments.value[0]
     manage(t, "t3")
 
@@ -145,7 +149,7 @@ describe("a league season", () => {
 
   it("empties as the season is played out", () => {
     const { crud, play, tournaments, ids } = setup()
-    const id = crud.createLeagueTournament("Liga", ids, "single")!
+    const id = crud.createLeagueTournament("Liga", ids)!
     const t = tournaments.value[0]
     manage(t, "t3")
 
@@ -159,7 +163,7 @@ describe("a league season", () => {
 describe("a group stage", () => {
   it("finds the managed team's group matches", () => {
     const { crud, tournaments, ids } = setup()
-    crud.create("Cup", ids, false, undefined, 2)
+    crud.create("Cup", ids, { groupCount: 2 })
     const t = tournaments.value[0]
     expect(t.groups?.length).toBe(2)
     manage(t, "t1")
@@ -171,7 +175,7 @@ describe("a group stage", () => {
 
   it("is clear once the group is done and the bracket has not been seeded", () => {
     const { crud, play, tournaments, ids } = setup()
-    const id = crud.create("Cup", ids, false, undefined, 2)!
+    const id = crud.create("Cup", ids, { groupCount: 2 })!
     const t = tournaments.value[0]
     manage(t, "t1")
 
@@ -191,7 +195,7 @@ describe("a group stage", () => {
 describe("managedUnavailability", () => {
   it("suspends the player who was sent off in the team's last played match", () => {
     const { crud, tournaments, ids } = setup()
-    crud.createLeagueTournament("Liga", ids, "single")
+    crud.createLeagueTournament("Liga", ids)
     const t = tournaments.value[0]
     manage(t, "t3")
 
@@ -225,7 +229,7 @@ describe("managedUnavailability", () => {
 
   it("never suspends anyone before the team has played a match", () => {
     const { crud, tournaments, ids } = setup()
-    crud.createLeagueTournament("Liga", ids, "single")
+    crud.createLeagueTournament("Liga", ids)
     const t = tournaments.value[0]
     manage(t, "t3")
 

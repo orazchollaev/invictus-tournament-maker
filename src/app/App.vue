@@ -17,7 +17,7 @@ import { scheduleOtherAppPrompt } from "@/features/announcements/composables/use
 import { scheduleWinterPrompt, useWinter } from "@/features/winter/composables/useWinter"
 import { logEvent } from "@/shared/composables/useAnalytics"
 import { handleBackButton } from "@/shared/composables/useBackStack"
-import { flushPendingSaves } from "@/data/tournament/persistence"
+import { flushPendingSaves } from "@/data/tournament/persistence/saveQueue"
 import { showUnreadableNotice } from "@/app/composables/useUnreadableNotice"
 import {
   currentAnnouncement,

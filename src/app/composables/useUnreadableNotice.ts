@@ -1,6 +1,6 @@
 import { showAlert } from "@/shared/composables/useDialog"
 import { i18n } from "@/shared/i18n"
-import { unreadableTournamentIds } from "@/data/tournament/persistence"
+import { unreadableTournamentIds } from "@/data/tournament/persistence/load"
 
 /** Ids the user has already been told about, so one bad record is not news forever. */
 const TOLD_KEY = "invictus_unreadable_told"

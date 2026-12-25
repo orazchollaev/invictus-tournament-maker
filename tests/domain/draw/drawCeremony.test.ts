@@ -50,7 +50,11 @@ describe("buildPots", () => {
 describe("buildPlayoffPots", () => {
   it("derives pots from the current group standings", () => {
     const teams = makeTeams(12)
-    const t = createTournament("T", teams, 1, false, teams, 3, 2) as Tournament
+    const t = createTournament("T", teams, {
+      orderedTeams: teams,
+      groupCount: 3,
+      qualifiersPerGroup: 2,
+    }) as Tournament
     for (const g of t.groups!) playGroupByRule(g, teams, powerWins)
 
     const pots = buildPlayoffPots(t, teams)
@@ -145,7 +149,11 @@ describe("computeDrawPlan", () => {
 describe("computeCrossDrawPlan", () => {
   it("matches crossPlayoffOrder and labels byes then matches", () => {
     const teams = makeTeams(12)
-    const t = createTournament("T", teams, 1, false, teams, 3, 2) as Tournament
+    const t = createTournament("T", teams, {
+      orderedTeams: teams,
+      groupCount: 3,
+      qualifiersPerGroup: 2,
+    }) as Tournament
     for (const g of t.groups!) playGroupByRule(g, teams, powerWins)
 
     const plan = computeCrossDrawPlan(t, teams)

@@ -15,6 +15,7 @@
 //
 // First-round pairings keep every home side where it is and re-deal the away
 // sides, so a seeded draw keeps its pot-one-against-pot-two shape.
+import { blankStanding } from "@/domain/core/standings"
 import type { Team } from "@/domain/types/team"
 import type { DrawRules, DrawType, Group, Round, Tournament } from "@/domain/types/tournament"
 import { buildGroupFixture } from "@/domain/formats/groups"
@@ -237,17 +238,7 @@ export function enforceGroupRules(
   groups.forEach((g, i) => {
     g.teamIds = drawn[i]
     g.matches = buildGroupFixture(drawn[i], opts.legs)
-    g.standings = drawn[i].map((teamId) => ({
-      teamId,
-      played: 0,
-      won: 0,
-      drawn: 0,
-      lost: 0,
-      gf: 0,
-      ga: 0,
-      gd: 0,
-      pts: 0,
-    }))
+    g.standings = drawn[i].map(blankStanding)
   })
   return "redrawn"
 }

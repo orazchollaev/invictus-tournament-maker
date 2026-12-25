@@ -54,21 +54,7 @@ describe("isFinalRound", () => {
   })
 
   it("is the grand final and its reset in a double bracket", () => {
-    const t = createTournament(
-      "cup",
-      makeTeams(8),
-      1,
-      false,
-      undefined,
-      undefined,
-      2,
-      0,
-      "single",
-      "single",
-      "single",
-      undefined,
-      true
-    )
+    const t = createTournament("cup", makeTeams(8), { doubleElim: true })
     const n = t.rounds.length
     expect(isFinalRound(t, n - 1)).toBe(true)
     expect(isFinalRound(t, n - 2)).toBe(true)

@@ -115,7 +115,7 @@ describe("results in a bracket", () => {
 describe("per-tournament power adjustments", () => {
   it("are applied when a knockout tie is simulated", () => {
     const teams = makeTeams(8)
-    const t = createTournament("B", teams, 1, true) as Tournament
+    const t = createTournament("B", teams, { seeded: true }) as Tournament
     const actions = actionsFor(t, teams)
     const mi = t.rounds[0].matches.findIndex((m) => m.homeId === "t1" || m.awayId === "t1")
     const m = t.rounds[0].matches[mi]

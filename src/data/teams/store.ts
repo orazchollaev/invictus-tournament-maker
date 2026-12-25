@@ -2,10 +2,6 @@ import { defineStore } from "pinia"
 import { computed, ref } from "vue"
 import type { Coach, Team } from "@/domain/types/team"
 import type { CrestSpec } from "@/domain/crest/types"
-import { useTournamentStore } from "@/data/tournament/store"
-import { usePlayersStore } from "@/data/players/store"
-import { showAlert } from "@/shared/composables/useDialog"
-import { i18n } from "@/shared/i18n"
 import { uid } from "@/domain"
 
 const COLORS = [
@@ -22,8 +18,6 @@ const COLORS = [
 ]
 
 export const useTeamsStore = defineStore("teams", () => {
-  const playersStore = usePlayersStore()
-
   const teams = ref<Team[]>([])
   /** Keys created in the form but not yet carried by any team — kept so they stay pickable. */
   const savedCategoryKeys = ref<string[]>([])
@@ -56,16 +50,6 @@ export const useTeamsStore = defineStore("teams", () => {
     teams.value.push(entry)
   }
 
-  function remove(id: string) {
-    if (isTeamInTournament(id)) {
-      showAlert(i18n.global.t("teams.deleteInUse"))
-      return
-    }
-
-    teams.value = teams.value.filter((t) => t.id !== id)
-    playersStore.removeByTeam(id)
-  }
-
   function update(id: string, data: Partial<Omit<Team, "id">>) {
     const t = teams.value.find((t) => t.id === id)
     if (!t) return
@@ -85,11 +69,6 @@ export const useTeamsStore = defineStore("teams", () => {
   /** A whole generation run at once — mirrors players' `addMany`. */
   function setCoaches(specs: Array<Coach & { teamId: string }>) {
     for (const { teamId, ...coach } of specs) setCoach(teamId, coach)
-  }
-
-  function isTeamInTournament(id: string) {
-    // Read on every call: deleting a tournament replaces the list, so a copy from setup goes stale.
-    return useTournamentStore().tournaments.some((t) => t.teamIds.includes(id))
   }
 
   /** Every category key in use, in first-seen order. */
@@ -121,7 +100,6 @@ export const useTeamsStore = defineStore("teams", () => {
     teams,
     savedCategoryKeys,
     add,
-    remove,
     update,
     setCoach,
     setCoaches,

@@ -47,7 +47,7 @@ describe("buildCalendar", () => {
   })
 
   it("puts group matchdays before the knockout", () => {
-    const t = createTournament("wc", makeTeams(8), 1, false, undefined, 2)
+    const t = createTournament("wc", makeTeams(8), { groupCount: 2 })
     t.schedule = { startDate: "2026-06-01", daysBetween: 1 }
     const cal = buildCalendar(t)
     const groupDates = new Set(cal.filter((e) => e.stage.includes("Group")).map((e) => e.date))

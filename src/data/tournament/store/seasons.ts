@@ -5,8 +5,14 @@ import type { Ref } from "vue"
 import type { Tournament, PlayoffSeedMode } from "@/domain/types/tournament"
 import type { Team } from "@/domain/types/team"
 import { applyAwayGoals, applyRedrawRounds } from "./scoring"
-import { enforceDrawRules } from "./helpers"
-import { deriveDrawType } from "./crud"
+import {
+  applyScoring,
+  enforceDrawRules,
+  nextSeasonNumber,
+  teamsInOrder,
+  teamsWithIds,
+} from "./helpers"
+import { deriveDrawType } from "./create"
 import {
   createTournament,
   createLeague,
@@ -64,6 +70,18 @@ function carryOver(previous: Tournament, next: Tournament, linked: string[] = []
   if (viaLinks.length) next.linkedTeamIds = viaLinks
 }
 
+/**
+ * A league's play-off bracket keeps its leg modes. They live on the tournament
+ * (shared with group+bracket), not on LeaguePlayoff.
+ */
+function carryPlayoffLegs(previous: Tournament, next: Tournament) {
+  if (previous.knockoutLegMode) next.knockoutLegMode = previous.knockoutLegMode
+  if (previous.finalLegMode) next.finalLegMode = previous.finalLegMode
+  if (previous.roundLegModes) next.roundLegModes = { ...previous.roundLegModes }
+  if (previous.thirdPlaceLegMode) next.thirdPlaceLegMode = previous.thirdPlaceLegMode
+  if (previous.doubleElim) next.doubleElim = true
+}
+
 export function useSeasonActions(
   tournaments: Ref<Tournament[]>,
   active: Ref<string | null>,
@@ -95,11 +113,8 @@ export function useSeasonActions(
     // directly. They are not part of next season's starting field — their phase
     // asks for its entrants again when it starts — so only the field carries on.
     const effectiveTeamIds = overrideTeamIds ?? (isCustomFormat(t) ? entryFieldIds(t) : t.teamIds)
-    const selected = allTeams.filter((tm) => effectiveTeamIds.includes(tm.id))
-    const season =
-      tournaments.value
-        .filter((tr) => tr.name === t.name)
-        .reduce((max, tr) => Math.max(max, tr.season), 0) + 1
+    const selected = teamsWithIds(allTeams, effectiveTeamIds)
+    const season = nextSeasonNumber(tournaments.value, t.name)
 
     // Custom new season — the graph the user designed, replayed from scratch.
     // No promotion or relegation: a custom graph has no notion of tiers, and
@@ -127,9 +142,7 @@ export function useSeasonActions(
 
     // Swiss new season — same shape, fresh draw (new seed), results cleared.
     if (isSwiss(t) && t.swiss) {
-      const teamIds = overrideTeamIds ?? t.teamIds
-      const swissTeams = allTeams.filter((tm) => teamIds.includes(tm.id))
-      const newT = createSwissTournament(t.name, swissTeams, season, {
+      const newT = createSwissTournament(t.name, selected, season, {
         opponentCount: t.swiss.opponentCount,
         potCount: t.swiss.potCount,
         balanceHomeAway: t.swiss.balanceHomeAway,
@@ -157,13 +170,8 @@ export function useSeasonActions(
 
     // League new season
     if (t.format === "league") {
-      const teamIds = overrideTeamIds ?? t.teamIds
-      const leagueTeams = allTeams.filter((tm) => teamIds.includes(tm.id))
-      const newT = createLeague(t.name, leagueTeams, season, t.league?.legMode ?? "single")
-      if (t.tiebreaker) newT.tiebreaker = t.tiebreaker
-      if (t.winPoints !== undefined) newT.winPoints = t.winPoints
-      if (t.drawPoints !== undefined) newT.drawPoints = t.drawPoints
-      if (t.lossPoints !== undefined) newT.lossPoints = t.lossPoints
+      const newT = createLeague(t.name, selected, season, t.league?.legMode ?? "single")
+      applyScoring(newT, t)
       if (t.leaguePlayoff?.enabled) {
         newT.leaguePlayoff = {
           enabled: true,
@@ -171,13 +179,7 @@ export function useSeasonActions(
           seedMode: t.leaguePlayoff.seedMode,
           started: false,
         }
-        // Carry the playoff bracket's leg-mode config over too — it lives on
-        // the tournament (shared with group+bracket), not on LeaguePlayoff.
-        if (t.knockoutLegMode) newT.knockoutLegMode = t.knockoutLegMode
-        if (t.finalLegMode) newT.finalLegMode = t.finalLegMode
-        if (t.roundLegModes) newT.roundLegModes = { ...t.roundLegModes }
-        if (t.thirdPlaceLegMode) newT.thirdPlaceLegMode = t.thirdPlaceLegMode
-        if (t.doubleElim) newT.doubleElim = true
+        carryPlayoffLegs(t, newT)
       }
       carryOver(t, newT, linked)
       tournaments.value.push(newT)
@@ -185,27 +187,22 @@ export function useSeasonActions(
       return newT.id
     }
 
-    const ordered = orderedIds
-      ? (orderedIds.map((oid) => allTeams.find((tm) => tm.id === oid)).filter(Boolean) as Team[])
-      : undefined
     const effectiveGroupCount =
       groupCount ?? (t.format === "group+bracket" ? t.groups?.length : undefined)
     const effectiveQpg = t.format === "group+bracket" ? (t.qualifiersPerGroup ?? 2) : undefined
-    const newT = createTournament(
-      t.name,
-      selected,
+    const newT = createTournament(t.name, selected, {
       season,
       seeded,
-      ordered,
-      effectiveGroupCount,
-      effectiveQpg,
-      t.wildcardCount ?? 0,
-      t.groupLegMode ?? "single",
-      t.knockoutLegMode ?? "single",
-      t.finalLegMode ?? "single",
-      t.roundLegModes,
-      !!t.doubleElim
-    )
+      orderedTeams: orderedIds && teamsInOrder(allTeams, orderedIds),
+      groupCount: effectiveGroupCount,
+      qualifiersPerGroup: effectiveQpg,
+      wildcardCount: t.wildcardCount,
+      groupLegMode: t.groupLegMode,
+      knockoutLegMode: t.knockoutLegMode,
+      finalLegMode: t.finalLegMode,
+      roundLegModes: t.roundLegModes,
+      doubleElim: t.doubleElim,
+    })
     newT.drawType = t.drawType ?? deriveDrawType(seeded, orderedIds)
     if (playoffSeedMode) newT.playoffSeedMode = playoffSeedMode
     else if (t.playoffSeedMode) newT.playoffSeedMode = t.playoffSeedMode
@@ -227,16 +224,11 @@ export function useSeasonActions(
     const t = tournaments.value.find((t) => t.id === id)
     if (!t || !t.winnerId || !t.tiers?.length) return
     const allTeams = getTeams()
-    const season =
-      tournaments.value
-        .filter((tr) => tr.name === t.name)
-        .reduce((max, tr) => Math.max(max, tr.season), 0) + 1
+    const season = nextSeasonNumber(tournaments.value, t.name)
 
     const tierDefs = t.tiers.map((tier, i) => ({
       name: tier.name,
-      teams: (newTierTeamIds[i] ?? [])
-        .map((tid) => allTeams.find((tm) => tm.id === tid))
-        .filter(Boolean) as (typeof allTeams)[0][],
+      teams: teamsInOrder(allTeams, newTierTeamIds[i] ?? []),
     }))
 
     const newT = createMultiTierLeague(
@@ -247,10 +239,7 @@ export function useSeasonActions(
       t.promotionCount ?? 1,
       t.promotionPlayoffSize ?? 0
     )
-    if (t.tiebreaker) newT.tiebreaker = t.tiebreaker
-    if (t.winPoints !== undefined) newT.winPoints = t.winPoints
-    if (t.drawPoints !== undefined) newT.drawPoints = t.drawPoints
-    if (t.lossPoints !== undefined) newT.lossPoints = t.lossPoints
+    applyScoring(newT, t)
     const prevPlayoff = t.tiers[0]?.playoff
     if (prevPlayoff?.enabled && newT.tiers?.length) {
       newT.tiers[0].playoff = {
@@ -259,13 +248,7 @@ export function useSeasonActions(
         seedMode: prevPlayoff.seedMode,
         started: false,
       }
-      // Carry the playoff bracket's leg-mode config over too — it lives on
-      // the tournament (shared with group+bracket), not on LeaguePlayoff.
-      if (t.knockoutLegMode) newT.knockoutLegMode = t.knockoutLegMode
-      if (t.finalLegMode) newT.finalLegMode = t.finalLegMode
-      if (t.roundLegModes) newT.roundLegModes = { ...t.roundLegModes }
-      if (t.thirdPlaceLegMode) newT.thirdPlaceLegMode = t.thirdPlaceLegMode
-      if (t.doubleElim) newT.doubleElim = true
+      carryPlayoffLegs(t, newT)
     }
     carryOver(t, newT)
     tournaments.value.push(newT)

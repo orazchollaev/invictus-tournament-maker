@@ -10,6 +10,7 @@ import { applyTransferDeals, planTransferWindow, resolvePower } from "@/domain"
 import { useTeamsStore } from "@/data/teams/store"
 import { usePlayersStore } from "@/data/players/store"
 import { useCalendarActions } from "./calendar"
+import { useCreateActions } from "./create"
 import { useCrudActions } from "./crud"
 import { useDrawActions } from "./draw"
 import { useFixtureActions } from "./fixtures"
@@ -27,6 +28,7 @@ import { usePredictionActions } from "./predictions"
 import { useScoringActions } from "./scoring"
 import { useSeasonActions } from "./seasons"
 import { useThirdPlaceActions } from "./third-place"
+import { useTierActions } from "./tiers"
 import { useTransaction } from "./transaction"
 import { useUndo } from "./undo"
 
@@ -69,6 +71,8 @@ export const useTournamentStore = defineStore(
     // ─── Slices ──────────────────────────────────────────────────────
     const play = usePlayActions(working, getTeams)
     const thirdPlace = useThirdPlaceActions(working)
+    const create = useCreateActions(working, active, getTeams)
+    const tiers = useTierActions(working, getTeams)
     // Renaming reaches every season and every link naming the competition;
     // those other records are written straight away, as nothing else would.
     const crud = useCrudActions(working, active, getTeams, library.touchAndSave)
@@ -85,6 +89,8 @@ export const useTournamentStore = defineStore(
 
     if (import.meta.env.DEV) {
       assertNoSliceCollisions({
+        create,
+        tiers,
         crud,
         seasons,
         play,
@@ -118,7 +124,7 @@ export const useTournamentStore = defineStore(
      * more than a plain change does; the compiler checks the names.
      *
      * Every slice action takes the tournament id first, so the wrapper knows
-     * what to sweep. Actions that take something else first (crud.create takes
+     * what to sweep. Actions that take something else first (create.create takes
      * a name) simply find no tournament and sweep nothing — which is correct,
      * since a tournament being created has no results yet.
      */
@@ -194,6 +200,8 @@ export const useTournamentStore = defineStore(
       saveNow: library.saveNow,
       hasUnsaved: library.hasUnsaved,
       revision: library.revision,
+      ...actions(create),
+      ...actions(tiers),
       ...actions(crud, { getById: "query", isTournamentFinished: "query" }),
       newSeason: (...args: Parameters<typeof seasons.newSeason>) =>
         runTransferWindow(seasonActions.newSeason(...args)),

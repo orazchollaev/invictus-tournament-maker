@@ -11,11 +11,9 @@ import type { CreateTournamentDraft } from "./useCreateTournamentDraft"
 /**
  * Turns a finished create-form draft into a real tournament.
  *
- * Every format ends at a different store call with a different argument list,
- * and each one then has the same tail: apply the per-team adjustments, log the
- * event, go to the new tournament. Keeping that switch here leaves the page
- * with the flow -- manual draw, ceremony, or straight to creation -- and
- * nothing else.
+ * Each format has its own store call; what follows is the same for all of them:
+ * the per-team adjustments, the event log, and opening the new tournament. The
+ * page keeps the flow before this -- manual draw, ceremony, or straight here.
  */
 export function useCreateTournamentSubmit(draft: CreateTournamentDraft) {
   const router = useRouter()
@@ -108,136 +106,98 @@ export function useCreateTournamentSubmit(draft: CreateTournamentDraft) {
     )
   }
 
-  function doCreate(orderedIds?: string[]) {
-    hapticSuccess()
-    if (format.value === "custom") {
-      const id = store.createCustom(
-        name.value.trim(),
-        selected.value,
-        {
-          phases: phaseGraph.value.phases,
-          phaseEdges: phaseGraph.value.phaseEdges,
-        },
-        // Present only when a draw ceremony ran: the order it produced is how
-        // the entry phase is laid out, so the fixture matches what was shown.
-        orderedIds
-      )
-      // The store validates the graph again and refuses an unbuildable one.
-      // The button is disabled on the same check, so this is the backstop.
-      if (!id) return
-      applyAdjustments(id, orderedIds)
-      void logEvent("create_tournament", {
-        format: "custom",
-        team_count: selectedTeams.value.length,
-      })
-      void onTournamentCreated()
-      router.push("/tournaments/" + id)
-      return
+  const scoring = () => ({
+    tiebreaker: tiebreaker.value,
+    winPoints: winPoints.value,
+    drawPoints: drawPoints.value,
+    lossPoints: lossPoints.value,
+  })
+
+  function createCustom(teamIds: string[], orderedIds?: string[]) {
+    const { phases, phaseEdges } = phaseGraph.value
+    // orderedIds is present only when a draw ceremony ran: the order it produced
+    // is how the entry phase is laid out, so the fixture matches what was shown.
+    return store.createCustom(name.value.trim(), teamIds, { phases, phaseEdges }, orderedIds)
+  }
+
+  function createSwiss(teamIds: string[]) {
+    const id = store.createSwiss(name.value.trim(), teamIds, {
+      ...scoring(),
+      opponentCount: swissOpponentCount.value,
+      potCount: swissPotCount.value,
+      balanceHomeAway: swissBalanceHomeAway.value,
+      legMode: swissLegMode.value,
+      drawType: swissDrawType.value,
+      seed: pendingSwissSeed.value ?? randomSeed(),
+      playoffEnabled: true,
+      playoffQualifierCount: playoffQualifierCount.value,
+      playoffSeedMode: leaguePlayoffSeedMode.value,
+      knockoutLegMode: settingsStore.knockoutLegMode,
+      finalLegMode: finalLegMode.value,
+      roundLegModes: roundLegModes.value,
+      doubleElim: doubleElim.value,
+    })
+    pendingSwissSeed.value = null
+    return id
+  }
+
+  function createLeague(teamIds: string[]) {
+    const options = { ...scoring(), legMode: leagueLegMode.value }
+    if (tierCount.value <= 1) {
+      return store.createLeagueTournament(name.value.trim(), teamIds, options)
     }
-    if (format.value === "swiss") {
-      const id = store.createSwiss(name.value.trim(), selected.value, {
-        opponentCount: swissOpponentCount.value,
-        potCount: swissPotCount.value,
-        balanceHomeAway: swissBalanceHomeAway.value,
-        legMode: swissLegMode.value,
-        drawType: swissDrawType.value,
-        seed: pendingSwissSeed.value ?? randomSeed(),
-        playoffEnabled: true,
-        playoffQualifierCount: playoffQualifierCount.value,
-        playoffSeedMode: leaguePlayoffSeedMode.value,
-        knockoutLegMode: settingsStore.knockoutLegMode,
-        finalLegMode: finalLegMode.value,
-        roundLegModes: roundLegModes.value,
-        doubleElim: doubleElim.value,
-        tiebreaker: tiebreaker.value,
-        winPoints: winPoints.value,
-        drawPoints: drawPoints.value,
-        lossPoints: lossPoints.value,
-      })
-      pendingSwissSeed.value = null
-      applyAdjustments(id)
-      void logEvent("create_tournament", {
-        format: "swiss",
-        team_count: selectedTeams.value.length,
-      })
-      void onTournamentCreated()
-      router.push("/tournaments/" + id)
-      return
-    }
-    if (format.value === "league") {
-      if (tierCount.value > 1) {
-        const tierDefs = teamsPerTier.value.map((ids, i) => ({
-          name: tierNames.value[i],
-          teamIds: ids,
-        }))
-        const id = store.createMultiTierLeagueTournament(
-          name.value.trim(),
-          tierDefs,
-          leagueLegMode.value,
-          promotionCount.value,
-          tiebreaker.value,
-          winPoints.value,
-          drawPoints.value,
-          lossPoints.value,
-          promotionPlayoffSize.value
-        )
-        applyAdjustments(id)
-        applyLeaguePlayoffSettings(id)
-        void logEvent("create_tournament", {
-          format: "league",
-          team_count: selectedTeams.value.length,
-        })
-        void onTournamentCreated()
-        router.push(`/tournaments/${id}`)
-        return
-      }
-      const id = store.createLeagueTournament(
-        name.value.trim(),
-        selected.value,
-        leagueLegMode.value,
-        tiebreaker.value,
-        winPoints.value,
-        drawPoints.value,
-        lossPoints.value
-      )
-      applyAdjustments(id)
-      applyLeaguePlayoffSettings(id)
-      void logEvent("create_tournament", {
-        format: "league",
-        team_count: selectedTeams.value.length,
-      })
-      void onTournamentCreated()
-      router.push(`/tournaments/${id}`)
-      return
-    }
+    const tiers = teamsPerTier.value.map((ids, i) => ({ name: tierNames.value[i], teamIds: ids }))
+    return store.createMultiTierLeagueTournament(name.value.trim(), tiers, {
+      ...options,
+      promotionCount: promotionCount.value,
+      promotionPlayoffSize: promotionPlayoffSize.value,
+    })
+  }
+
+  /** A bracket, or groups with a bracket after them. */
+  function createCup(teamIds: string[], orderedIds?: string[]) {
     const isGroup = format.value === "group+bracket"
-    const gc = isGroup ? groupCount.value : undefined
-    const qpg = isGroup ? qualifiersPerGroup.value : undefined
-    const isSeeded = drawType.value === "seeded"
-    const gLeg = isGroup ? groupLegMode.value : "single"
-    const id = store.create(
-      name.value.trim(),
-      selected.value,
-      isSeeded,
+    const id = store.create(name.value.trim(), teamIds, {
+      seeded: drawType.value === "seeded",
       orderedIds,
-      gc,
-      qpg,
-      isGroup ? wildcardCount.value : 0,
-      gLeg,
-      settingsStore.knockoutLegMode,
-      finalLegMode.value,
-      tiebreaker.value,
-      isGroup ? winPoints.value : undefined,
-      isGroup ? drawPoints.value : undefined,
-      isGroup ? lossPoints.value : undefined,
-      roundLegModes.value,
-      thirdPlaceLegMode.value,
-      doubleElim.value
-    )
+      knockoutLegMode: settingsStore.knockoutLegMode,
+      finalLegMode: finalLegMode.value,
+      roundLegModes: roundLegModes.value,
+      thirdPlaceLegMode: thirdPlaceLegMode.value,
+      doubleElim: doubleElim.value,
+      tiebreaker: tiebreaker.value,
+      // Points and groups mean nothing to a plain bracket.
+      ...(isGroup && {
+        ...scoring(),
+        groupCount: groupCount.value,
+        qualifiersPerGroup: qualifiersPerGroup.value,
+        wildcardCount: wildcardCount.value,
+        groupLegMode: groupLegMode.value,
+      }),
+    })
     store.setDrawType(id, drawType.value)
     if (isGroup) store.setPlayoffSeedMode(id, playoffSeedMode.value)
     if (hasThirdPlace.value && !doubleElim.value) store.toggleThirdPlace(id)
-    applyAdjustments(id, orderedIds)
+    return id
+  }
+
+  function createByFormat(orderedIds?: string[]) {
+    if (format.value === "custom") return createCustom(selected.value, orderedIds)
+    if (format.value === "swiss") return createSwiss(selected.value)
+    if (format.value === "league") return createLeague(selected.value)
+    return createCup(selected.value, orderedIds)
+  }
+
+  function doCreate(orderedIds?: string[]) {
+    hapticSuccess()
+    const id = createByFormat(orderedIds)
+    // Only a custom graph can be refused: the store validates it again. The
+    // button is disabled on the same check, so this is the backstop.
+    if (!id) return
+    // A Swiss or league table is not laid out by a drawn order.
+    const drawn = format.value === "swiss" || format.value === "league" ? undefined : orderedIds
+    applyAdjustments(id, drawn)
+    if (format.value === "league") applyLeaguePlayoffSettings(id)
     void logEvent("create_tournament", {
       format: format.value,
       team_count: selectedTeams.value.length,
@@ -245,5 +205,6 @@ export function useCreateTournamentSubmit(draft: CreateTournamentDraft) {
     void onTournamentCreated()
     router.push(`/tournaments/${id}`)
   }
+
   return { doCreate }
 }

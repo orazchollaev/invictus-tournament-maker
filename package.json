@@ -20,8 +20,7 @@
     "release:dry": "release-it --dry-run",
     "prepare": "husky",
     "lint": "eslint . && pnpm lint:deps",
-    "lint:deps": "depcruise src --config .dependency-cruiser.mjs --ignore-known",
-    "lint:deps:shrink": "depcruise src --config .dependency-cruiser.mjs --baseline --baseline-mode shrink-only",
+    "lint:deps": "depcruise src --config .dependency-cruiser.mjs",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

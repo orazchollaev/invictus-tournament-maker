@@ -1,8 +1,4 @@
 // Import rules, checked by `pnpm lint:deps` (part of `pnpm lint`). See ARCHITECTURE.md.
-//
-// Violations that were there before a rule was added are listed in
-// .dependency-cruiser-known-violations.json. New ones fail. After fixing an old
-// one, run `pnpm lint:deps:shrink` to take it off the list.
 /** @type {import('dependency-cruiser').IConfiguration} */
 export default {
   forbidden: [

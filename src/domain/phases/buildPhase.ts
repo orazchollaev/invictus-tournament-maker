@@ -1,14 +1,8 @@
 // domain/phases/buildPhase.ts
 //
 // Turning a phase's config and its teams into fixtures.
-import type {
-  GroupStanding,
-  TournamentPhase,
-  Group,
-  League,
-  Match,
-  Round,
-} from "@/domain/types/tournament"
+import { blankStanding } from "@/domain/core/standings"
+import type { TournamentPhase, Group, League, Match, Round } from "@/domain/types/tournament"
 import type { Team } from "@/domain/types/team"
 import { resolvePower } from "@/domain/core/power"
 import { shuffle, groupName, uid } from "@/domain/core/utils"
@@ -28,20 +22,6 @@ import { updateThirdPlaceSlotsIn } from "@/domain/formats/knockoutOps"
 import { knockoutHostOf } from "./phaseHosts"
 import type { Pot, DrawPlan } from "@/domain/draw/drawCeremony"
 import { isDoubleElimPhase, playoffRoundCount } from "./graph"
-
-function zeroStandings(teamIds: string[]): GroupStanding[] {
-  return teamIds.map((teamId) => ({
-    teamId,
-    played: 0,
-    won: 0,
-    drawn: 0,
-    lost: 0,
-    gf: 0,
-    ga: 0,
-    gd: 0,
-    pts: 0,
-  }))
-}
 
 // ─── Building a phase ────────────────────────────────────────────
 
@@ -98,7 +78,7 @@ function buildGroupPhase(
   toPlace.forEach((id, i) => groups[i % groupCount].teamIds.push(id))
   for (const group of groups) {
     group.matches = buildGroupFixture(group.teamIds, legModeToCount(cfg.legMode))
-    group.standings = zeroStandings(group.teamIds)
+    group.standings = group.teamIds.map(blankStanding)
   }
   phase.groups = groups
   phase.league = undefined
@@ -110,7 +90,7 @@ function buildLeaguePhase(phase: TournamentPhase, ids: string[]) {
   if (phase.config.kind !== "league") return
   const cfg = phase.config.league
   const matchdays = buildLeagueMatchdays(ids, legModeToCount(cfg.legMode))
-  const league: League = { matchdays, standings: zeroStandings(ids), legMode: cfg.legMode }
+  const league: League = { matchdays, standings: ids.map(blankStanding), legMode: cfg.legMode }
   phase.league = league
   phase.groups = undefined
   phase.rounds = undefined

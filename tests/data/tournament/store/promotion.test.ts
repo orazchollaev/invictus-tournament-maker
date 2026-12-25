@@ -3,6 +3,7 @@ import { ref } from "vue"
 import type { Tournament } from "@/domain/types/tournament"
 import { makeTeams } from "@tests/domain/helpers"
 import { computeSeasonMoves, createMultiTierLeague, promotionPlayoffOf } from "@/domain"
+import { useCreateActions } from "@/data/tournament/store/create"
 import { useCrudActions } from "@/data/tournament/store/crud"
 import { useSeasonActions } from "@/data/tournament/store/seasons"
 import { usePlayActions } from "@/data/tournament/store/play"
@@ -28,6 +29,7 @@ function setup() {
     id: t.id,
     t: () => tournaments.value[0],
     crud: {
+      ...useCreateActions(tournaments, active, getTeams),
       ...useCrudActions(tournaments, active, getTeams),
       ...useSeasonActions(tournaments, active, getTeams),
     },

@@ -11,21 +11,7 @@ import { makeTeams } from "@tests/domain/helpers"
 
 function make(n: number) {
   const teams = makeTeams(n)
-  const t = createTournament(
-    "T",
-    teams,
-    1,
-    false,
-    undefined,
-    undefined,
-    2,
-    0,
-    "single",
-    "single",
-    "single",
-    undefined,
-    true
-  )
+  const t = createTournament("T", teams, { doubleElim: true })
   return { t, teams }
 }
 

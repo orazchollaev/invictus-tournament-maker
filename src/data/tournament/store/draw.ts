@@ -10,6 +10,7 @@ import type { Team } from "@/domain/types/team"
 import {
   createTournament,
   createLeague,
+  blankStanding,
   buildLeagueMatchdays,
   buildSwissLeague,
   clampSwissOpponentCount,
@@ -24,7 +25,7 @@ import {
   type DrawRules,
   type DrawRulesOutcome,
 } from "@/domain"
-import { enforceDrawRules } from "./helpers"
+import { enforceDrawRules, teamsInOrder } from "./helpers"
 
 export function useDrawActions(tournaments: Ref<Tournament[]>, getTeams: () => Team[]) {
   /**
@@ -113,17 +114,7 @@ export function useDrawActions(tournaments: Ref<Tournament[]>, getTeams: () => T
           tier.teamIds,
           legModeToCount(tier.league.legMode)
         )
-        tier.league.standings = tier.teamIds.map((teamId) => ({
-          teamId,
-          played: 0,
-          won: 0,
-          drawn: 0,
-          lost: 0,
-          gf: 0,
-          ga: 0,
-          gd: 0,
-          pts: 0,
-        }))
+        tier.league.standings = tier.teamIds.map(blankStanding)
       })
       t.teamIds = buckets.flat()
       // Promotion play-offs are drawn from finished tables, which no longer exist.
@@ -146,24 +137,19 @@ export function useDrawActions(tournaments: Ref<Tournament[]>, getTeams: () => T
         : undefined
     const resolvedQpg =
       t.format === "group+bracket" ? (qualifiersPerGroup ?? t.qualifiersPerGroup ?? 2) : undefined
-    const ordered = orderedIds
-      ? (orderedIds.map((id) => allTeams.find((tm) => tm.id === id)).filter(Boolean) as Team[])
-      : undefined
-    const fresh = createTournament(
-      t.name,
-      selected,
-      t.season,
+    const fresh = createTournament(t.name, selected, {
+      season: t.season,
       seeded,
-      ordered,
-      resolvedGroupCount,
-      resolvedQpg,
-      t.wildcardCount ?? 0,
-      t.groupLegMode ?? "single",
-      t.knockoutLegMode ?? "single",
-      t.finalLegMode ?? "single",
-      t.roundLegModes,
-      !!t.doubleElim
-    )
+      orderedTeams: orderedIds && teamsInOrder(allTeams, orderedIds),
+      groupCount: resolvedGroupCount,
+      qualifiersPerGroup: resolvedQpg,
+      wildcardCount: t.wildcardCount,
+      groupLegMode: t.groupLegMode,
+      knockoutLegMode: t.knockoutLegMode,
+      finalLegMode: t.finalLegMode,
+      roundLegModes: t.roundLegModes,
+      doubleElim: t.doubleElim,
+    })
     t.rounds = fresh.rounds
     t.winnerId = null
     if (fresh.groups) {

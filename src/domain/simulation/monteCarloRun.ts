@@ -21,7 +21,7 @@ import {
 } from "@/domain/formats/leaguePlayoff"
 import { type Tally, recordKnockout, recordPositions } from "./monteCarloTally"
 import { simulateAllGroups } from "@/domain/formats/groups"
-import { seedBracketFromGroups } from "@/domain/formats/tournament"
+import { seedBracketFromGroups } from "@/domain/formats/seedBracket"
 import { recalcLeagueStandings } from "@/domain/formats/league"
 
 /**

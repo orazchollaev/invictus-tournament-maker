@@ -258,7 +258,7 @@ describe("setGroupMatchResult / clearGroupMatchResult", () => {
   it("updates standings when a result is set and resets when cleared", () => {
     const teams = makeTeams(4)
     // groupCount must be >= 2 to produce a group+bracket tournament.
-    const t = createTournament("T", teams, 1, false, undefined, 2) as Tournament
+    const t = createTournament("T", teams, { groupCount: 2 }) as Tournament
 
     setGroupMatchResult(t, 0, 0, 3, 1)
     const home = t.groups![0].standings.find((s) => s.teamId === t.groups![0].matches[0].homeId)!
@@ -277,7 +277,11 @@ describe("setGroupMatchResult / clearGroupMatchResult", () => {
 describe("simulateGroup / simulateAllGroups", () => {
   it("simulates every group match and keeps standings consistent", () => {
     const teams = makeTeams(12)
-    const t = createTournament("T", teams, 1, false, teams, 3, 2) as Tournament
+    const t = createTournament("T", teams, {
+      orderedTeams: teams,
+      groupCount: 3,
+      qualifiersPerGroup: 2,
+    }) as Tournament
 
     expect(allGroupsDone(t)).toBe(false)
     simulateAllGroups(t, teams)
@@ -294,7 +298,11 @@ describe("simulateGroup / simulateAllGroups", () => {
 
   it("simulateGroup only fills the requested group", () => {
     const teams = makeTeams(8)
-    const t = createTournament("T", teams, 1, false, teams, 2, 2) as Tournament
+    const t = createTournament("T", teams, {
+      orderedTeams: teams,
+      groupCount: 2,
+      qualifiersPerGroup: 2,
+    }) as Tournament
 
     simulateGroup(t, 0, teams)
     expect(allGroupsDone(t)).toBe(false)
@@ -323,7 +331,11 @@ describe("simulateGroupWeek / simulateWeek", () => {
 
   it("simulateWeek advances every group at the same pace", () => {
     const teams = makeTeams(12)
-    const t = createTournament("T", teams, 1, false, teams, 3, 2) as Tournament
+    const t = createTournament("T", teams, {
+      orderedTeams: teams,
+      groupCount: 3,
+      qualifiersPerGroup: 2,
+    }) as Tournament
 
     expect(simulateWeek(t, teams)).toBe(0)
     for (const g of t.groups!) {

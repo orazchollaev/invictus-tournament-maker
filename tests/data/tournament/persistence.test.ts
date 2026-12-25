@@ -69,21 +69,21 @@ vi.mock("@/shared/lib/idbStorage", () => ({
   },
 }))
 
+const { loadTournaments, unreadableTournamentIds } =
+  await import("@/data/tournament/persistence/load")
+const { loadPersistedMeta } = await import("@/data/tournament/persistence/meta")
+const { clearAllTournaments, replaceAllTournaments } =
+  await import("@/data/tournament/persistence/replaceLibrary")
 const {
-  loadTournaments,
   saveTournament,
   saveIndex,
   deleteTournamentRecord,
-  clearAllTournaments,
-  replaceAllTournaments,
   saveTournamentNow,
   freezeWrites,
-  unreadableTournamentIds,
-  loadPersistedMeta,
   flushPendingSaves,
   SAVE_DEBOUNCE_MS,
   SAVE_MAX_WAIT_MS,
-} = await import("@/data/tournament/persistence")
+} = await import("@/data/tournament/persistence/saveQueue")
 const idb = await import("idb-keyval")
 
 const ITEM = "tournament:item:"

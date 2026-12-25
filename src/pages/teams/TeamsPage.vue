@@ -2,6 +2,8 @@
 import { ref, computed, watch } from "vue"
 import { useRouter } from "vue-router"
 import { useTeamsStore } from "@/data/teams/store"
+import { deleteTeam } from "@/data/teams/deleteTeam"
+import { showAlert } from "@/shared/composables/useDialog"
 import { useSettingsStore } from "@/data/settings/store"
 import GenerateCoachesModal from "@/pages/teams/components/GenerateCoachesModal.vue"
 import TeamCrest from "@/features/teams/components/TeamCrest.vue"
@@ -58,7 +60,7 @@ function onMenu(team: Team, key: MenuKey) {
   else if (key === "compare") router.push({ path: "/teams/compare", query: { a: team.id } })
   else if (key === "friendly")
     router.push({ path: "/teams/compare", query: { a: team.id, friendly: "1" } })
-  else store.remove(team.id)
+  else if (!deleteTeam(team.id)) showAlert(t("teams.deleteInUse"))
 }
 
 type PageMenuKey = "ranking" | "compare" | "coaches"
