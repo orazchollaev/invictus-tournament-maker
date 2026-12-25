@@ -1499,6 +1499,20 @@ export default {
     },
   },
   manager: {
+    matchup: {
+      good: "Vantagem",
+      even: "Equilibrado",
+      bad: "Desvantagem",
+      shapeRule:
+        "Um ataque com três supera um meio-campo povoado, um meio-campo povoado supera o 4-4-2 e as defesas com cinco, e estes superam um ataque com três.",
+      styleRule:
+        "Ofensivo supera equilibrado, equilibrado supera defensivo, defensivo supera ofensivo.",
+    },
+    opponent: {
+      title: "Adversário: {name}",
+      keyPlayer: "Jogador-chave",
+      missing: "Lesionados",
+    },
     match: {
       title: "Técnico",
       manage: "Gerenciar",
@@ -1510,6 +1524,8 @@ export default {
       apply: "Aplicar",
     },
     sub: {
+      injured: "{name} se machucou. Quem entra?",
+      auto: "Escolher por mim",
       title: "Substituição",
       pickOut: "Quem sai?",
       pickIn: "Quem entra?",

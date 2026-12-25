@@ -32,11 +32,13 @@ import { teamFormation, DEFAULT_STYLE, tacticsProfile, aiStyleFor } from "./tact
 import { buildLineup, UNKNOWN_POWER, type LineupSlot } from "@/engine/events/lineup"
 import { fatigueTeamPowerMalus } from "./fatigue"
 import { resolvePower } from "@/engine/core/power"
-import { planAiSubs, aiSubstitutionIfDue } from "./liveSubs"
+import { planAiSubs, aiSubstitutionIfDue, resolveInjury } from "./liveSubs"
+import { countMinute, createLiveStats, liveTeamStats } from "./liveStats"
 import { FULL_TIME_MINUTES, REGULATION_MINUTES } from "@/engine/core/periods"
 import {
   rollDiscipline,
   rollInjury,
+  currentAttack,
   currentLambdas,
   goalChance,
   rollGoal,
@@ -61,6 +63,12 @@ export interface CreateLiveMatchInput {
   /** How tired each side's players are coming in (see engine/simulation/fatigue.ts). */
   homeFatigue?: Map<string, number>
   awayFatigue?: Map<string, number>
+  /**
+   * Hold an injury on the managed side for the user to answer (`resolveInjury`)
+   * instead of sending on the best replacement. Left unanswered, the next minute
+   * makes that change itself.
+   */
+  askOnInjury?: boolean
   requiresWinner?: boolean
   /** Leg 2 of a tie: the first leg's score, in this match's home/away frame. */
   aggregateOffset?: AggregateOffset | null
@@ -128,6 +136,8 @@ export function createLiveMatch(
     ...(input.homeAdvantage !== undefined ? { homeAdvantage: input.homeAdvantage } : {}),
     finished: false,
     tempoRoll: rng(),
+    stats: createLiveStats(rng),
+    askOnInjury: input.askOnInjury ?? false,
   }
 }
 
@@ -149,6 +159,8 @@ export function advanceMinute(
 ): MatchEvent[] {
   if (state.finished) return []
 
+  if (state.pendingInjury) resolveInjury(state)
+
   state.minute++
   const fresh: MatchEvent[] = []
 
@@ -165,7 +177,20 @@ export function advanceMinute(
   }
 
   state.events.push(...fresh)
+  countMinute(
+    state.stats,
+    {
+      homePower: currentPower(state, "home"),
+      awayPower: currentPower(state, "away"),
+      attack: currentAttack(state),
+      score: state.score,
+      events: fresh,
+    },
+    rng
+  )
   advanceStage(state, rng)
+  // Nobody is left to ask once the whistle has gone.
+  if (state.finished && state.pendingInjury) resolveInjury(state)
   return fresh
 }
 
@@ -227,6 +252,7 @@ export function finishLiveMatch(
       homeGoals: score.home,
       awayGoals: score.away,
       events: state.events,
+      team: liveTeamStats(state.stats),
       hasExtraTime: state.extraTime,
       ...(shootout
         ? { penHome: shootout.penHome, penAway: shootout.penAway, shootoutOutcome: shootout }

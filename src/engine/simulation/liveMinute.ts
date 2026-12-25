@@ -11,7 +11,8 @@ import {
   isInjuryFatigueImpactEnabled,
 } from "./simulation"
 import { RED_IN_MATCH_POWER_COST, RED_CHANCE } from "./discipline"
-import { tacticsProfile } from "./tactics"
+import { lambdaMultipliers, tacticsProfile } from "./tactics"
+import { matchupPower } from "./matchup"
 import type { MatchEvent } from "@/modules/tournament/types"
 import {
   OWN_GOAL_CHANCE,
@@ -28,7 +29,14 @@ import {
 } from "@/engine/events/picking"
 import { REGULATION_MINUTES } from "@/engine/core/periods"
 import { averageFatigue, fatigueInjuryMultiplier } from "./fatigue"
-import { liveFatigueByPlayer, benchFor, applySubstitution, popEvent } from "./liveSubs"
+import {
+  MAX_SUBSTITUTIONS,
+  liveFatigueByPlayer,
+  benchFor,
+  applySubstitution,
+  bestReplacement,
+  popEvent,
+} from "./liveSubs"
 import { INJURY_CHANCE, rollInjuryDuration } from "./injuries"
 
 /** How much of a swing the eleven on the pitch is worth, against the eleven that started. */
@@ -44,9 +52,9 @@ const RED_MIN_MINUTE = 15
 /**
  * What each side is worth right now.
  *
- * Three parts: the rating it started with, what the eleven currently on the
- * pitch is worth against the squad's own average, and the cost of being a
- * man short. A weaker-than-average lineup therefore plays below the side's
+ * Four parts: the rating it started with, what the eleven currently on the
+ * pitch is worth against the squad's own average, how its tactics suit it
+ * against the other side's, and the cost of being a man short. A weaker-than-average lineup therefore plays below the side's
  * rating, and a stronger one above it — a red card hurts less for a weak
  * player than a good one, since the man-down cost is flat but the mean it
  * is applied to goes up.
@@ -59,9 +67,20 @@ export function currentPower(state: LiveMatchState, which: Side): number {
     -MAX_LINEUP_DELTA,
     MAX_LINEUP_DELTA
   )
+  const opponent = state[which === "home" ? "away" : "home"]
+  const matchup =
+    side.managed || opponent.managed ? matchupPower(side.tactics, opponent.tactics) : 0
   const missing = Math.max(0, LINEUP_SIZE - pitch.length)
   const manDown = isRedCardImpactEnabled() ? missing * RED_IN_MATCH_POWER_COST : 0
-  return Math.max(1, side.basePower + delta - manDown)
+  return Math.max(1, side.basePower + delta + matchup / 2 - manDown)
+}
+
+/** How much each side's attack is scaled by the tactics being played right now. */
+export function currentAttack(state: LiveMatchState): { home: number; away: number } {
+  return lambdaMultipliers(
+    tacticsProfile(state.home.tactics, state.home.coachPower),
+    tacticsProfile(state.away.tactics, state.away.coachPower)
+  )
 }
 
 /** One minute's worth of goal rate for each side, at the current settings. */
@@ -201,17 +220,15 @@ export function rollInjury(state: LiveMatchState, which: Side, rng: () => number
 
   const slot = pickSlot(pitch, CARD_WEIGHT, rng)
   const bench = benchFor(state, which)
-  if (!slot || !bench.length) return []
+  if (!slot || !bench.length || side.subsUsed >= MAX_SUBSTITUTIONS) return []
 
-  const replacement = bench[Math.floor(rng() * bench.length)]
-  const event = applySubstitution(
-    state,
-    which,
-    slot,
-    replacement,
-    "injury",
-    rollInjuryDuration(rng)
-  )
+  const matches = rollInjuryDuration(rng)
+  if (side.managed && state.askOnInjury) {
+    state.pendingInjury = { side: which, slot, matches }
+    return []
+  }
+  const replacement = bestReplacement(bench, slot.position)
+  const event = applySubstitution(state, which, slot, replacement, "injury", matches)
   return event ? popEvent(state, event) : []
 }
 

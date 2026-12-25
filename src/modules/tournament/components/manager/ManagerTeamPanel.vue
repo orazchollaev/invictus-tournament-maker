@@ -23,6 +23,7 @@ import {
 import { TeamBadge } from "@/modules/teams/components"
 import MatchScoreModal from "../match-stats/MatchScoreModal.vue"
 import ManagerCareerCard from "./ManagerCareerCard.vue"
+import ManagerOpponentCard from "./ManagerOpponentCard.vue"
 import ManagerSeasonSummary from "./ManagerSeasonSummary.vue"
 import ManagerLineupPitch from "./ManagerLineupPitch.vue"
 import ManagerLineupSlotSheet from "./ManagerLineupSlotSheet.vue"
@@ -145,6 +146,14 @@ const style = computed({
   set: (value: PlayStyle) => store.setManagerTactics(props.tournamentId, { style: value }),
 })
 
+/** The side across from the manager in his next match. */
+const opponent = computed(() => {
+  const entry = fixture.value
+  if (!entry || !manager.value) return undefined
+  const id = entry.homeId === manager.value.teamId ? entry.awayId : entry.homeId
+  return teamsStore.teams.find((tm) => tm.id === id)
+})
+
 function standDown() {
   store.setManagerTeam(props.tournamentId, null)
 }
@@ -244,6 +253,14 @@ function open11() {
         <p v-else class="mp-empty">{{ emptyMessage }}</p>
       </div>
     </section>
+
+    <ManagerOpponentCard
+      v-if="tournament && fixture && opponent"
+      :tournament="tournament"
+      :fixture="fixture"
+      :opponent="opponent"
+      :tactics="{ formation, style }"
+    />
 
     <AppCard padding="md">
       <template #title>{{ t("manager.panel.tactics") }}</template>

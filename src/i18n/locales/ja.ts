@@ -1483,6 +1483,18 @@ export default {
     },
   },
   manager: {
+    matchup: {
+      good: "有利",
+      even: "互角",
+      bad: "不利",
+      shapeRule: "3トップは厚い中盤に強く、厚い中盤は4-4-2と5バックに強く、それらは3トップに強い。",
+      styleRule: "攻撃的はバランスに、バランスは守備的に、守備的は攻撃的に強い。",
+    },
+    opponent: {
+      title: "対戦相手：{name}",
+      keyPlayer: "キープレーヤー",
+      missing: "負傷者",
+    },
     match: {
       title: "監督",
       manage: "指揮する",
@@ -1494,6 +1506,8 @@ export default {
       apply: "適用",
     },
     sub: {
+      injured: "{name}が負傷しました。誰を入れますか？",
+      auto: "おまかせ",
       title: "選手交代",
       pickOut: "誰を下げますか？",
       pickIn: "誰を投入しますか？",

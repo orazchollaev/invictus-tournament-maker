@@ -96,6 +96,7 @@ const state: LiveMatchState = createLiveMatch({
   awaySquad: props.awaySquad,
   managedSide: props.managedSide,
   managedTactics: props.tactics,
+  askOnInjury: true,
   managedStartingXI: props.startingXi ?? null,
   homeFatigue: props.homeFatigue,
   awayFatigue: props.awayFatigue,
@@ -155,8 +156,17 @@ function openSub() {
 function closeSheet() {
   tacticsOpen.value = false
   subOpen.value = false
+  // Closed without a choice: the bench makes it.
+  if (match.injured.value) match.resolveInjury()
   if (match.paused.value && !match.finished.value) match.toggle()
 }
+
+/** An injury opens the bench by itself; the clock is already waiting. */
+watch(match.injured, (slot) => {
+  if (!slot) return
+  hapticError()
+  subOpen.value = true
+})
 
 function applyTactics(next: LiveTactics) {
   match.changeTactics(next)
@@ -169,7 +179,9 @@ const subError = ref(false)
 let subErrorTimer: ReturnType<typeof setTimeout> | undefined
 
 function substitute(outSlot: Parameters<typeof match.substitute>[0], inPlayer: Player) {
-  const ok = match.substitute(outSlot, inPlayer)
+  const ok = match.injured.value
+    ? match.resolveInjury(inPlayer)
+    : match.substitute(outSlot, inPlayer)
   if (ok) {
     hapticSuccess()
     subError.value = false
@@ -334,8 +346,12 @@ onMounted(match.start)
     </div>
 
     <template #footer>
+      <AppButton v-if="match.awaitingResume.value" variant="filled" @click="match.resume">
+        <Play :size="14" />
+        {{ t("liveMatch.resume") }}
+      </AppButton>
       <AppButton
-        v-if="!match.finished.value"
+        v-else-if="!match.finished.value"
         icon-only
         :aria-label="match.paused.value ? t('liveMatch.resume') : t('liveMatch.pause')"
         :title="match.paused.value ? t('liveMatch.resume') : t('liveMatch.pause')"
@@ -388,12 +404,14 @@ onMounted(match.start)
   <ManagerTacticsSheet
     v-if="tacticsOpen"
     :tactics="match.tactics.value"
+    :opponent="match.opponentTactics.value"
     @apply="applyTactics"
     @close="closeSheet"
   />
   <ManagerSubSheet
     v-if="subOpen"
     :pitch="match.pitch.value"
+    :injured="match.injured.value"
     :bench="match.bench.value"
     :subs-left="match.subsLeft.value"
     :fatigue-by-player="match.fatigue.value"

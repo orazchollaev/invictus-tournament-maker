@@ -1476,6 +1476,19 @@
     },
   },
   manager: {
+    matchup: {
+      good: "Avantaj",
+      even: "Dengeli",
+      bad: "Dezavantaj",
+      shapeRule:
+        "Üçlü hücum kalabalık orta sahayı, kalabalık orta saha 4-4-2 ve beşli savunmayı, onlar da üçlü hücumu yener.",
+      styleRule: "Hücum dengeliyi, dengeli savunmayı, savunma hücumu yener.",
+    },
+    opponent: {
+      title: "Rakip: {name}",
+      keyPlayer: "Kilit oyuncu",
+      missing: "Sakat",
+    },
     match: {
       title: "Menajer",
       manage: "Yönet",
@@ -1487,6 +1500,8 @@
       apply: "Uygula",
     },
     sub: {
+      injured: "{name} sakatlandı. Yerine kim girsin?",
+      auto: "Benim yerime seç",
       title: "Oyuncu Değişikliği",
       pickOut: "Kim çıkıyor?",
       pickIn: "Kim giriyor?",

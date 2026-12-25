@@ -17,6 +17,8 @@ const props = defineProps<{
   pitch: LineupSlot[]
   bench: Player[]
   subsLeft: number
+  /** The man who has to come off, when the change is forced by an injury. */
+  injured?: LineupSlot | null
   /**
    * How tired each squad member is right now, 0-1 — live for whoever is on
    * the pitch, the fixed pre-match figure for anyone still on the bench (see
@@ -37,7 +39,8 @@ const sheet = ref<InstanceType<typeof AppSheet> | null>(null)
  * proxy would never be found there and every substitution would silently
  * fail. `shallowRef` keeps whatever is assigned exactly as it is.
  */
-const outSlot = shallowRef<LineupSlot | null>(null)
+const outSlot = shallowRef<LineupSlot | null>(props.injured ?? null)
+const forced = !!props.injured
 
 /** The strongest replacements for the chosen shirt come first. */
 const candidates = computed(() => {
@@ -65,12 +68,18 @@ function choose(player: Player) {
   <AppSheet ref="sheet" :layer="30" :title="t('manager.sub.title')" @close="emit('close')">
     <div class="ms-body">
       <div class="ms-head">
-        <AppButton v-if="outSlot" variant="text" size="xs" @click="outSlot = null">
+        <AppButton v-if="outSlot && !forced" variant="text" size="xs" @click="outSlot = null">
           <ArrowLeft :size="14" />
           {{ t("manager.sub.back") }}
         </AppButton>
         <span class="ms-step">
-          {{ outSlot ? t("manager.sub.pickIn") : t("manager.sub.pickOut") }}
+          {{
+            forced && outSlot
+              ? t("manager.sub.injured", { name: nameOf(outSlot.playerId) })
+              : outSlot
+                ? t("manager.sub.pickIn")
+                : t("manager.sub.pickOut")
+          }}
         </span>
         <AppChip square size="xs">{{ t("manager.sub.left", { count: subsLeft }) }}</AppChip>
       </div>
@@ -102,6 +111,9 @@ function choose(player: Player) {
 
       <AppEmptyState v-else :title="t('manager.sub.emptyBench')" />
     </div>
+    <template v-if="forced" #footer>
+      <AppButton block @click="sheet?.close()">{{ t("manager.sub.auto") }}</AppButton>
+    </template>
   </AppSheet>
 </template>
 

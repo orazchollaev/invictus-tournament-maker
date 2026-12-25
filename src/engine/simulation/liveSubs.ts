@@ -2,7 +2,7 @@
 //
 // Substitutions in a live match, the user's and the ones the other bench makes by itself.
 import type { LiveMatchState, Side } from "./liveState"
-import type { Player } from "@/modules/players/types"
+import type { Player, PlayerPosition } from "@/modules/players/types"
 import { type LineupSlot, slotPower } from "@/engine/events/lineup"
 import { onPitch } from "@/engine/events/sideState"
 import { fatigueAfterMinutes } from "./fatigue"
@@ -108,6 +108,36 @@ export function applySubstitution(
   // A change the user makes between minutes is its own event; one made during
   // `advanceMinute` is returned to the caller and appended with the rest.
   if (!state.events.includes(event)) state.events.push(event)
+  return event
+}
+
+/**
+ * Who comes on for a man in this position: a player of the same position if there
+ * is one, however strong the others are, so an outfielder only goes in goal when
+ * no keeper is left. `bench` must not be empty.
+ */
+export function bestReplacement(bench: Player[], position: PlayerPosition): Player {
+  const own = bench.filter((p) => p.position === position)
+  return (own.length ? own : bench).reduce((best, p) =>
+    slotPower(p, position) > slotPower(best, position) ? p : best
+  )
+}
+
+/**
+ * Sends somebody on for the injured man the match is waiting on: the player the
+ * manager chose, or the best replacement when he made no choice.
+ */
+export function resolveInjury(state: LiveMatchState, inPlayer?: Player): MatchEvent | null {
+  const injury = state.pendingInjury
+  if (!injury) return null
+  const bench = benchFor(state, injury.side)
+  const replacement =
+    inPlayer ?? (bench.length ? bestReplacement(bench, injury.slot.position) : null)
+  const event = replacement
+    ? applySubstitution(state, injury.side, injury.slot, replacement, "injury", injury.matches)
+    : null
+  // A choice that could not be made leaves the question open.
+  if (event || !inPlayer) state.pendingInjury = undefined
   return event
 }
 

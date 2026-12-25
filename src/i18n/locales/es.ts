@@ -1494,6 +1494,20 @@ export default {
     },
   },
   manager: {
+    matchup: {
+      good: "Ventaja",
+      even: "Igualado",
+      bad: "Desventaja",
+      shapeRule:
+        "Tres delanteros superan a un medio campo poblado, un medio campo poblado supera al 4-4-2 y a las defensas de cinco, y estos superan a tres delanteros.",
+      styleRule:
+        "Ofensivo supera a equilibrado, equilibrado supera a defensivo y defensivo supera a ofensivo.",
+    },
+    opponent: {
+      title: "Rival: {name}",
+      keyPlayer: "Jugador clave",
+      missing: "Lesionados",
+    },
     match: {
       title: "Entrenador",
       manage: "Gestionar",
@@ -1505,6 +1519,8 @@ export default {
       apply: "Aplicar",
     },
     sub: {
+      injured: "{name} está lesionado. ¿Quién entra?",
+      auto: "Elegir por mí",
       title: "Sustitución",
       pickOut: "¿Quién sale?",
       pickIn: "¿Quién entra?",

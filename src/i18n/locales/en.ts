@@ -1473,6 +1473,19 @@
     },
   },
   manager: {
+    matchup: {
+      good: "Advantage",
+      even: "Even",
+      bad: "Disadvantage",
+      shapeRule:
+        "A front three beats a packed midfield, a packed midfield beats 4-4-2 and five-man defences, and those beat a front three.",
+      styleRule: "Attacking beats balanced, balanced beats defensive, defensive beats attacking.",
+    },
+    opponent: {
+      title: "Opponent: {name}",
+      keyPlayer: "Key player",
+      missing: "Injured",
+    },
     match: {
       title: "Manager",
       manage: "Manage",
@@ -1484,6 +1497,8 @@
       apply: "Apply",
     },
     sub: {
+      injured: "{name} is injured. Who comes on?",
+      auto: "Choose for me",
       title: "Substitution",
       pickOut: "Who comes off?",
       pickIn: "Who comes on?",

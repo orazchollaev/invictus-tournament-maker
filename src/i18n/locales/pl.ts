@@ -1490,6 +1490,20 @@ export default {
     },
   },
   manager: {
+    matchup: {
+      good: "Przewaga",
+      even: "Wyrównanie",
+      bad: "Niekorzyść",
+      shapeRule:
+        "Trójka napastników pokonuje zagęszczony środek, zagęszczony środek pokonuje 4-4-2 i obronę piątką, a one pokonują trójkę napastników.",
+      styleRule:
+        "Ofensywny pokonuje zrównoważony, zrównoważony pokonuje defensywny, defensywny pokonuje ofensywny.",
+    },
+    opponent: {
+      title: "Rywal: {name}",
+      keyPlayer: "Kluczowy zawodnik",
+      missing: "Kontuzjowani",
+    },
     match: {
       title: "Menedżer",
       manage: "Zarządzaj",
@@ -1501,6 +1515,8 @@ export default {
       apply: "Zastosuj",
     },
     sub: {
+      injured: "{name} ma kontuzję. Kto wchodzi?",
+      auto: "Wybierz za mnie",
       title: "Zmiana",
       pickOut: "Kto schodzi?",
       pickIn: "Kto wchodzi?",

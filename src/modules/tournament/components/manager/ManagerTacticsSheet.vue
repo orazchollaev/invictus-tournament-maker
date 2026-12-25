@@ -4,9 +4,10 @@ import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppButton, AppButtonGroup, AppField, AppSelect, AppSheet } from "@/components/ui"
 import { FORMATION_LIST, PLAY_STYLES, type LiveTactics } from "@/engine"
+import ManagerMatchup from "./ManagerMatchup.vue"
 import type { Formation, PlayStyle } from "@/modules/teams/types"
 
-const props = defineProps<{ tactics: LiveTactics }>()
+const props = defineProps<{ tactics: LiveTactics; opponent: LiveTactics }>()
 const emit = defineEmits<{ apply: [tactics: LiveTactics]; close: [] }>()
 
 const { t } = useI18n()
@@ -42,6 +43,8 @@ function apply() {
       >
         <AppButtonGroup v-model="style" :options="styleOptions" block />
       </AppField>
+
+      <ManagerMatchup :mine="{ formation, style }" :theirs="opponent" />
     </div>
 
     <template #footer>

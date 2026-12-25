@@ -22,9 +22,10 @@ import {
   benchFor,
   endMinute,
   finishLiveMatch,
-  generateTeamStats,
   liveFatigueByPlayer,
+  liveTeamStats,
   onPitchFor,
+  resolveInjury as resolveInjuryInEngine,
   setTactics,
   type LiveMatchState,
   type LiveTactics,
@@ -59,6 +60,7 @@ function prefersReducedMotion(): boolean {
 }
 
 export function useManagerMatch(state: LiveMatchState, managed: Side, speed: Ref<LiveSpeed>) {
+  const opponent: Side = managed === "home" ? "away" : "home"
   const clock = ref(0)
   const stage = ref<ManagerStage>("kickoff")
   const paused = ref(false)
@@ -88,68 +90,13 @@ export function useManagerMatch(state: LiveMatchState, managed: Side, speed: Ref
   const finished = ref(false)
   const extraTime = ref(false)
   const last = ref<number>(endMinute(state))
+  /** The managed player who has to come off. The clock waits until somebody replaces him. */
+  const injured = shallowRef<LineupSlot | null>(null)
+  /** The other side's tactics, which its bench changes during the match. */
+  const opponentTactics = ref<LiveTactics>({ ...state[opponent].tactics })
 
-  /**
-   * A live read of the comparison bars — possession, shots, corners — for
-   * whoever wants to see them before the final report exists. The engine
-   * only knows a match's shape in full once it is over (`assembleMatchStats`
-   * needs a finished timeline), so this rolls the same generator a bulk
-   * simulation would use for the *whole* match and scales the counting
-   * stats down by how much of it has actually been played. Possession and
-   * xG-per-shot are rates, not counts, so they stand as rolled — a side
-   * dominating the ball in minute five is a fair read of minute five.
-   *
-   * The full-match roll itself is cached and only redrawn when the score
-   * changes — rerolling it every tick, at 90 rolls a match, would have shots
-   * and possession jumping to a new random total each second rather than
-   * growing toward one, which reads as broken rather than live.
-   */
-  let cachedFullKey = ""
-  let cachedFull: TeamMatchStats | null = null
-  function fullTeamStats(): TeamMatchStats {
-    const key = `${state.score.home}-${state.score.away}`
-    if (cachedFull && cachedFullKey === key) return cachedFull
-    cachedFullKey = key
-    cachedFull = generateTeamStats(
-      state.home.basePower,
-      state.away.basePower,
-      state.score.home,
-      state.score.away
-    )
-    return cachedFull
-  }
-
-  function liveTeamStats(): TeamMatchStats {
-    const full = fullTeamStats()
-    const span = endMinute(state)
-    const fraction = span > 0 ? Math.min(1, Math.max(0.05, state.minute / span)) : 1
-    const scale = (n: number) => Math.round(n * fraction)
-
-    const shots: [number, number] = [
-      Math.max(scale(full.shots[0]), state.score.home),
-      Math.max(scale(full.shots[1]), state.score.away),
-    ]
-    const onTarget: [number, number] = [
-      Math.min(Math.max(scale(full.onTarget[0]), state.score.home), shots[0]),
-      Math.min(Math.max(scale(full.onTarget[1]), state.score.away), shots[1]),
-    ]
-
-    return {
-      possession: full.possession,
-      shots,
-      onTarget,
-      corners: [scale(full.corners[0]), scale(full.corners[1])],
-      fouls: [scale(full.fouls[0]), scale(full.fouls[1])],
-      xg: [
-        Math.round(full.xg[0] * fraction * 10) / 10,
-        Math.round(full.xg[1] * fraction * 10) / 10,
-      ],
-      bigChances: [scale(full.bigChances[0]), scale(full.bigChances[1])],
-      offsides: [scale(full.offsides[0]), scale(full.offsides[1])],
-    }
-  }
-
-  const teamStats = ref<TeamMatchStats>(liveTeamStats())
+  /** The comparison bars, counted up by the engine: what the final report will show. */
+  const teamStats = ref<TeamMatchStats>(liveTeamStats(state.stats))
 
   function sync() {
     // Chronological, exactly as the timeline component expects it.
@@ -158,11 +105,13 @@ export function useManagerMatch(state: LiveMatchState, managed: Side, speed: Ref
     pitch.value = onPitchFor(state, managed)
     bench.value = benchFor(state, managed)
     tactics.value = { ...state[managed].tactics }
+    opponentTactics.value = { ...state[opponent].tactics }
+    injured.value = state.pendingInjury?.slot ?? null
     subsUsed.value = state[managed].subsUsed
     finished.value = state.finished
     extraTime.value = state.extraTime
     last.value = endMinute(state)
-    teamStats.value = liveTeamStats()
+    teamStats.value = liveTeamStats(state.stats)
     fatigue.value = liveFatigueByPlayer(state, managed)
   }
   sync()
@@ -199,6 +148,14 @@ export function useManagerMatch(state: LiveMatchState, managed: Side, speed: Ref
   let holdUntil = 0
   let nextKickAt = 0
   let taken = new Set<number>()
+
+  /**
+   * Half-time, and the end of normal time, wait for the manager: they are where
+   * he makes his changes. The turnaround in extra time is only a beat.
+   */
+  const awaitingResume = computed(
+    () => stage.value === "break" && breakAt.value !== EXTRA_TIME_HALF_MINUTE
+  )
 
   /** Intervals, in the order they arrive. Extra time adds its own two. */
   function breaks(): number[] {
@@ -267,6 +224,7 @@ export function useManagerMatch(state: LiveMatchState, managed: Side, speed: Ref
       advanceShootout(ts)
       return
     }
+    if (injured.value || awaitingResume.value) return
     if (ts < holdUntil) return
 
     elapsed += delta
@@ -304,6 +262,7 @@ export function useManagerMatch(state: LiveMatchState, managed: Side, speed: Ref
     breakAt.value = null
     stage.value = "playing"
     holdUntil = 0
+    lastTs = 0
   }
 
   /**
@@ -327,6 +286,13 @@ export function useManagerMatch(state: LiveMatchState, managed: Side, speed: Ref
 
   function substitute(outSlot: LineupSlot, inPlayer: Player): boolean {
     const done = applySubstitution(state, managed, outSlot, inPlayer)
+    sync()
+    return done !== null
+  }
+
+  /** Replace the injured man: with the given player, or with the best one there is. */
+  function resolveInjury(inPlayer?: Player): boolean {
+    const done = resolveInjuryInEngine(state, inPlayer)
     sync()
     return done !== null
   }
@@ -366,7 +332,11 @@ export function useManagerMatch(state: LiveMatchState, managed: Side, speed: Ref
     toggle,
     resume,
     skip,
+    injured,
+    awaitingResume,
+    opponentTactics,
     substitute,
+    resolveInjury,
     changeTactics,
     finish,
   }

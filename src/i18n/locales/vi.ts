@@ -1484,6 +1484,19 @@ export default {
     },
   },
   manager: {
+    matchup: {
+      good: "Lợi thế",
+      even: "Cân bằng",
+      bad: "Bất lợi",
+      shapeRule:
+        "Ba tiền đạo thắng hàng tiền vệ đông, hàng tiền vệ đông thắng 4-4-2 và hàng thủ năm người, còn hai kiểu này thắng ba tiền đạo.",
+      styleRule: "Tấn công thắng cân bằng, cân bằng thắng phòng ngự, phòng ngự thắng tấn công.",
+    },
+    opponent: {
+      title: "Đối thủ: {name}",
+      keyPlayer: "Cầu thủ chủ chốt",
+      missing: "Chấn thương",
+    },
     match: {
       title: "HLV trưởng",
       manage: "Chỉ đạo",
@@ -1495,6 +1508,8 @@ export default {
       apply: "Áp dụng",
     },
     sub: {
+      injured: "{name} bị chấn thương. Ai vào sân?",
+      auto: "Chọn giúp tôi",
       title: "Thay người",
       pickOut: "Ai rời sân?",
       pickIn: "Ai vào sân?",

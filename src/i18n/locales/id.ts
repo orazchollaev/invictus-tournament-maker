@@ -1491,6 +1491,20 @@ export default {
     },
   },
   manager: {
+    matchup: {
+      good: "Unggul",
+      even: "Seimbang",
+      bad: "Kalah unggul",
+      shapeRule:
+        "Tiga penyerang mengalahkan lini tengah padat, lini tengah padat mengalahkan 4-4-2 dan pertahanan lima bek, dan keduanya mengalahkan tiga penyerang.",
+      styleRule:
+        "Menyerang mengalahkan seimbang, seimbang mengalahkan bertahan, bertahan mengalahkan menyerang.",
+    },
+    opponent: {
+      title: "Lawan: {name}",
+      keyPlayer: "Pemain kunci",
+      missing: "Cedera",
+    },
     match: {
       title: "Manajer",
       manage: "Kelola",
@@ -1502,6 +1516,8 @@ export default {
       apply: "Terapkan",
     },
     sub: {
+      injured: "{name} cedera. Siapa yang masuk?",
+      auto: "Pilihkan untuk saya",
       title: "Pergantian Pemain",
       pickOut: "Siapa yang keluar?",
       pickIn: "Siapa yang masuk?",

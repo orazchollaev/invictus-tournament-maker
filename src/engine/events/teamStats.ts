@@ -18,8 +18,8 @@
 import type { TeamMatchStats } from "@/modules/tournament/types"
 import { getSimConfig } from "@/engine/simulation/simulation"
 
-const MIN_POSSESSION = 18
-const MAX_POSSESSION = 82
+export const MIN_POSSESSION = 18
+export const MAX_POSSESSION = 82
 
 /** How far possession can swing from even, before damping. */
 const POSSESSION_SWING = 29
@@ -32,10 +32,11 @@ function clamp(value: number, min: number, max: number): number {
 
 /**
  * -1 … +1. Saturating, so 40 points of power gap is decisively one-sided
- * without a 70-point gap producing an impossible 100% of the ball.
+ * without a 70-point gap producing an impossible 100% of the ball. The surprise
+ * setting pulls it back towards even.
  */
-function dominanceOf(homePower: number, awayPower: number): number {
-  return Math.tanh((homePower - awayPower) / 22)
+export function dominanceOf(homePower: number, awayPower: number): number {
+  return Math.tanh((homePower - awayPower) / 22) * surpriseDamping(getSimConfig().surpriseFactor)
 }
 
 /**
@@ -119,8 +120,7 @@ export function generateTeamStats(
   awayGoals: number,
   rng: () => number = Math.random
 ): TeamMatchStats {
-  const damping = surpriseDamping(getSimConfig().surpriseFactor)
-  const dominance = dominanceOf(homePower, awayPower) * damping
+  const dominance = dominanceOf(homePower, awayPower)
   const scoreEdge = Math.tanh((homeGoals - awayGoals) / 2.5)
 
   const possession = Math.round(

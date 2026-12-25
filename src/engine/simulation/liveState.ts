@@ -8,6 +8,7 @@ import type { LineupSlot } from "@/engine/events/lineup"
 import type { MatchEvent, RedCard } from "@/modules/tournament/types"
 import type { ShootoutOutcome } from "./shootout"
 import type { AggregateOffset } from "./knockout"
+import type { LiveStats } from "./liveStats"
 
 export type Side = "home" | "away"
 
@@ -50,6 +51,14 @@ export interface LiveSide {
   fatigueByPlayer?: Map<string, number>
 }
 
+/** A managed player who has to come off, waiting for the manager to say who comes on. */
+export interface PendingInjury {
+  side: Side
+  slot: LineupSlot
+  /** Matches he will miss afterwards. */
+  matches: number
+}
+
 export interface LiveMatchState {
   minute: number
   home: LiveSide
@@ -67,6 +76,11 @@ export interface LiveMatchState {
   /** This fixture's home edge, fixed at kick-off. Unset uses the app-wide setting. */
   homeAdvantage?: number
   finished: boolean
+  /** Shots, possession and the rest, counted minute by minute. */
+  stats: LiveStats
+  /** Leave the replacement for an injured managed player to `resolveInjury`. */
+  askOnInjury: boolean
+  pendingInjury?: PendingInjury
   /**
    * The kind of afternoon it is, drawn once at kick-off.
    *

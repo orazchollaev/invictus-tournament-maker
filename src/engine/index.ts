@@ -66,8 +66,13 @@ export {
   benchFor,
   onPitchFor,
   applySubstitution,
+  bestReplacement,
+  resolveInjury,
   liveFatigueByPlayer,
 } from "./simulation/liveSubs"
+export { liveTeamStats } from "./simulation/liveStats"
+export { MATCHUP_POWER, SHAPE_FAMILY, matchupPower, tacticalMatchup } from "./simulation/matchup"
+export type { Matchup, MatchupVerdict } from "./simulation/matchup"
 export {
   createLiveMatch,
   advanceMinute,

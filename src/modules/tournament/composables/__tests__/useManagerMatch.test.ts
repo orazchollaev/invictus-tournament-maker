@@ -1,11 +1,22 @@
-import { describe, expect, it } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vitest"
 import { effectScope, ref } from "vue"
 import type { Player } from "@/modules/players/types"
 import type { Team } from "@/modules/teams/types"
-import { createLiveMatch } from "@/engine"
+import { createLiveMatch, HALF_TIME_MINUTE } from "@/engine"
 import { useManagerMatch } from "../useManagerMatch"
 
-const POSITION_CYCLE = ["GK", "DEF", "DEF", "DEF", "DEF", "MID", "MID", "MID", "FWD", "FWD"] as const
+const POSITION_CYCLE = [
+  "GK",
+  "DEF",
+  "DEF",
+  "DEF",
+  "DEF",
+  "MID",
+  "MID",
+  "MID",
+  "FWD",
+  "FWD",
+] as const
 
 function squad(teamId: string, size = 16): Player[] {
   return Array.from({ length: size }, (_, i) => ({
@@ -92,5 +103,95 @@ describe("useManagerMatch.substitute", () => {
 
       expect(ok).toBe(false)
     })
+  })
+})
+
+describe("useManagerMatch, running", () => {
+  afterEach(() => vi.unstubAllGlobals())
+
+  /** Runs the clock by hand: each call plays `frames` animation frames, 100 ms apart. */
+  function running(
+    fn: (match: ReturnType<typeof useManagerMatch>, run: (n: number) => void) => void
+  ) {
+    let next: FrameRequestCallback | null = null
+    let now = 1000
+    vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => {
+      next = cb
+      return 1
+    })
+    vi.stubGlobal("cancelAnimationFrame", () => (next = null))
+    vi.spyOn(performance, "now").mockReturnValue(now)
+    const run = (frames: number) => {
+      for (let i = 0; i < frames; i++) {
+        const cb = next
+        next = null
+        cb?.((now += 100))
+      }
+    }
+    const scope = effectScope()
+    scope.run(() => {
+      const state = createLiveMatch({
+        homeTeam: team("h"),
+        awayTeam: team("a"),
+        homeSquad: squad("h"),
+        awaySquad: squad("a"),
+        managedSide: "home",
+        askOnInjury: true,
+      })
+      const match = useManagerMatch(state, "home", ref(10))
+      match.start()
+      fn(match, run)
+    })
+    scope.stop()
+  }
+
+  /** Runs until `done`, answering any injury on the way. */
+  function runUntil(
+    match: ReturnType<typeof useManagerMatch>,
+    run: (n: number) => void,
+    done: () => boolean
+  ) {
+    for (let i = 0; i < 5000 && !done(); i++) {
+      if (match.injured.value) match.resolveInjury()
+      run(1)
+    }
+  }
+
+  it("waits at half-time until the manager carries on", () => {
+    running((match, run) => {
+      runUntil(match, run, () => match.awaitingResume.value)
+      if (match.injured.value) match.resolveInjury()
+      expect(match.clock.value).toBe(HALF_TIME_MINUTE)
+
+      run(300)
+      expect(match.clock.value).toBe(HALF_TIME_MINUTE)
+
+      match.resume()
+      run(20)
+      expect(match.clock.value).toBeGreaterThan(HALF_TIME_MINUTE)
+    })
+  })
+
+  it("holds the clock while an injured player waits to be replaced", () => {
+    // Injuries are rare, so matches are played until one turns up.
+    let seen = false
+    for (let i = 0; i < 200 && !seen; i++) {
+      running((match, run) => {
+        for (let f = 0; f < 5000 && !match.finished.value && !match.injured.value; f++) {
+          if (match.awaitingResume.value) match.resume()
+          run(1)
+        }
+        if (!match.injured.value) return
+        seen = true
+        const minute = match.clock.value
+        run(300)
+        expect(match.clock.value).toBe(minute)
+        const before = match.subsLeft.value
+        expect(match.resolveInjury(match.bench.value[0])).toBe(true)
+        expect(match.injured.value).toBeNull()
+        expect(match.subsLeft.value).toBe(before - 1)
+      })
+    }
+    expect(seen).toBe(true)
   })
 })

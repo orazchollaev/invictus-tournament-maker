@@ -1498,6 +1498,19 @@ export default {
     },
   },
   manager: {
+    matchup: {
+      good: "Ustunlik",
+      even: "Teng",
+      bad: "Noqulay",
+      shapeRule:
+        "Uch hujumchi gavjum yarim himoyani, gavjum yarim himoya 4-4-2 va beshlik himoyani, ular esa uch hujumchini yengadi.",
+      styleRule: "Hujumkor muvozanatlini, muvozanatli himoyaviyni, himoyaviy hujumkorni yengadi.",
+    },
+    opponent: {
+      title: "Raqib: {name}",
+      keyPlayer: "Asosiy oʻyinchi",
+      missing: "Jarohatlanganlar",
+    },
     match: {
       title: "Murabbiy",
       manage: "Boshqarish",
@@ -1509,6 +1522,8 @@ export default {
       apply: "Qo'llash",
     },
     sub: {
+      injured: "{name} jarohat oldi. Oʻrniga kim tushadi?",
+      auto: "Men uchun tanla",
       title: "Almashtirish",
       pickOut: "Kim chiqadi?",
       pickIn: "Kim kiradi?",

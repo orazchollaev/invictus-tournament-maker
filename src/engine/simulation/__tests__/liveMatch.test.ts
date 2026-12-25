@@ -9,7 +9,10 @@ import {
   benchFor,
   liveFatigueByPlayer,
   onPitchFor,
+  resolveInjury,
 } from "../liveSubs"
+import { liveTeamStats } from "../liveStats"
+import { generateTeamStats } from "@/engine/events/teamStats"
 import {
   advanceMinute,
   createLiveMatch,
@@ -807,5 +810,103 @@ describe("fatigue raises injury risk", () => {
     const fresh = injuryCount(0)
     const exhausted = injuryCount(1)
     expect(exhausted).toBeGreaterThan(fresh)
+  })
+})
+
+describe("the statistics counted during a match", () => {
+  it("only ever grow, and never show fewer shots than goals", () => {
+    for (let seed = 1; seed <= 60; seed++) {
+      const rng = makeRng(seed)
+      const state = kickoff({}, rng)
+      let before = liveTeamStats(state.stats)
+      while (!state.finished) {
+        advanceMinute(state, rng)
+        const now = liveTeamStats(state.stats)
+        for (const key of ["shots", "onTarget", "corners", "fouls", "xg", "bigChances"] as const) {
+          expect(now[key][0]).toBeGreaterThanOrEqual(before[key][0])
+          expect(now[key][1]).toBeGreaterThanOrEqual(before[key][1])
+        }
+        expect(now.onTarget[0]).toBeGreaterThanOrEqual(state.score.home)
+        expect(now.onTarget[1]).toBeGreaterThanOrEqual(state.score.away)
+        expect(now.shots[0]).toBeGreaterThanOrEqual(now.onTarget[0])
+        expect(now.shots[1]).toBeGreaterThanOrEqual(now.onTarget[1])
+        before = now
+      }
+    }
+  })
+
+  it("are the ones the final report shows", () => {
+    const state = kickoff()
+    playToEnd(state)
+    expect(finishLiveMatch(state).stats.team).toEqual(liveTeamStats(state.stats))
+  })
+
+  it("average what a simulated match of the same score gets", () => {
+    const rng = makeRng(7)
+    // Neutral tactics: the bulk generator does not know what either side plays.
+    const coach: Coach = { name: "c", power: 50, formation: "4-4-2", style: "balanced" }
+    const sides = { homeTeam: team("h", 60, coach), awayTeam: team("a", 60, coach) }
+    const total = { live: { shots: 0, onTarget: 0 }, bulk: { shots: 0, onTarget: 0 } }
+    for (let i = 0; i < 600; i++) {
+      const state = kickoff({ ...sides, homeAdvantage: 0 }, rng)
+      playToEnd(state, rng)
+      const live = liveTeamStats(state.stats)
+      const bulk = generateTeamStats(60, 60, state.score.home, state.score.away, rng)
+      for (const key of ["shots", "onTarget"] as const) {
+        total.live[key] += live[key][0] + live[key][1]
+        total.bulk[key] += bulk[key][0] + bulk[key][1]
+      }
+    }
+    expect(Math.abs(total.live.shots / total.bulk.shots - 1)).toBeLessThan(0.1)
+    expect(Math.abs(total.live.onTarget / total.bulk.onTarget - 1)).toBeLessThan(0.1)
+  })
+})
+
+describe("an injury on the managed side", () => {
+  /** Plays seeded matches until the managed side has somebody hurt. */
+  function untilInjured(): LiveMatchState {
+    for (let seed = 1; seed < 500; seed++) {
+      const rng = makeRng(seed)
+      const state = kickoff({ managedSide: "home", askOnInjury: true }, rng)
+      while (!state.finished && !state.pendingInjury) advanceMinute(state, rng)
+      if (state.pendingInjury && !state.finished) return state
+    }
+    throw new Error("nobody was ever injured")
+  }
+
+  it("waits for the manager's choice, and sends that player on", () => {
+    const state = untilInjured()
+    const { slot } = state.pendingInjury!
+    expect(onPitchFor(state, "home")).toContain(slot)
+
+    const choice = benchFor(state, "home")[0]
+    resolveInjury(state, choice)
+
+    expect(state.pendingInjury).toBeUndefined()
+    expect(state.home.state.subs.at(-1)).toMatchObject({
+      outSlot: slot,
+      reason: "injury",
+      inSlot: { playerId: choice.id },
+    })
+  })
+
+  it("is answered by the bench when the match plays on", () => {
+    const state = untilInjured()
+    const { slot } = state.pendingInjury!
+    advanceMinute(state)
+    expect(state.home.state.subs.some((s) => s.outSlot === slot)).toBe(true)
+  })
+
+  it("brings on a player of the same position whenever there is one", () => {
+    for (let seed = 1; seed <= 400; seed++) {
+      const rng = makeRng(seed)
+      // Outfielders strong enough to beat the reserve keeper even with the penalty.
+      const homeSquad = squad("h", 18, 90).map((p, i) => (i === 11 ? { ...p, power: 30 } : p))
+      const state = kickoff({ homeSquad, managedSide: "home" }, rng)
+      const at = new Map(homeSquad.map((p) => [p.id, p.position]))
+      playToEnd(state, rng)
+      const [first] = state.home.state.subs
+      if (first) expect(at.get(first.inSlot.playerId!)).toBe(first.outSlot.position)
+    }
   })
 })

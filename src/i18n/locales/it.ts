@@ -1498,6 +1498,20 @@ export default {
     },
   },
   manager: {
+    matchup: {
+      good: "Vantaggio",
+      even: "In equilibrio",
+      bad: "Svantaggio",
+      shapeRule:
+        "Il tridente batte un centrocampo folto, un centrocampo folto batte il 4-4-2 e le difese a cinque, e questi battono il tridente.",
+      styleRule:
+        "Offensivo batte equilibrato, equilibrato batte difensivo, difensivo batte offensivo.",
+    },
+    opponent: {
+      title: "Avversario: {name}",
+      keyPlayer: "Giocatore chiave",
+      missing: "Infortunati",
+    },
     match: {
       title: "Allenatore",
       manage: "Gestisci",
@@ -1509,6 +1523,8 @@ export default {
       apply: "Applica",
     },
     sub: {
+      injured: "{name} è infortunato. Chi entra?",
+      auto: "Scegli per me",
       title: "Sostituzione",
       pickOut: "Chi esce?",
       pickIn: "Chi entra?",

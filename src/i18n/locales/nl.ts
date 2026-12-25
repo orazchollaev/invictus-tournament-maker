@@ -1501,6 +1501,20 @@ export default {
     },
   },
   manager: {
+    matchup: {
+      good: "Voordeel",
+      even: "Gelijk",
+      bad: "Nadeel",
+      shapeRule:
+        "Drie aanvallers verslaan een vol middenveld, een vol middenveld verslaat 4-4-2 en vijf verdedigers, en die verslaan drie aanvallers.",
+      styleRule:
+        "Aanvallend verslaat gebalanceerd, gebalanceerd verslaat verdedigend, verdedigend verslaat aanvallend.",
+    },
+    opponent: {
+      title: "Tegenstander: {name}",
+      keyPlayer: "Sleutelspeler",
+      missing: "Geblesseerd",
+    },
     match: {
       title: "Trainer",
       manage: "Coachen",
@@ -1512,6 +1526,8 @@ export default {
       apply: "Toepassen",
     },
     sub: {
+      injured: "{name} is geblesseerd. Wie komt erin?",
+      auto: "Kies voor mij",
       title: "Wissel",
       pickOut: "Wie gaat eruit?",
       pickIn: "Wie komt erin?",

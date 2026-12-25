@@ -1503,6 +1503,20 @@ export default {
     },
   },
   manager: {
+    matchup: {
+      good: "Vorteil",
+      even: "Ausgeglichen",
+      bad: "Nachteil",
+      shapeRule:
+        "Ein Dreiersturm schlägt ein volles Mittelfeld, ein volles Mittelfeld schlägt 4-4-2 und Fünferketten, und diese schlagen einen Dreiersturm.",
+      styleRule:
+        "Offensiv schlägt ausgewogen, ausgewogen schlägt defensiv, defensiv schlägt offensiv.",
+    },
+    opponent: {
+      title: "Gegner: {name}",
+      keyPlayer: "Schlüsselspieler",
+      missing: "Verletzt",
+    },
     match: {
       title: "Manager",
       manage: "Verwalten",
@@ -1514,6 +1528,8 @@ export default {
       apply: "Anwenden",
     },
     sub: {
+      injured: "{name} ist verletzt. Wer kommt rein?",
+      auto: "Für mich wählen",
       title: "Auswechslung",
       pickOut: "Wer geht raus?",
       pickIn: "Wer kommt rein?",

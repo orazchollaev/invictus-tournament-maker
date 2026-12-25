@@ -1476,6 +1476,19 @@ export default {
     },
   },
   manager: {
+    matchup: {
+      good: "유리",
+      even: "대등",
+      bad: "불리",
+      shapeRule:
+        "스리톱은 두터운 중원에, 두터운 중원은 4-4-2와 파이브백에, 이들은 스리톱에 강합니다.",
+      styleRule: "공격적은 균형에, 균형은 수비적에, 수비적은 공격적에 강합니다.",
+    },
+    opponent: {
+      title: "상대: {name}",
+      keyPlayer: "핵심 선수",
+      missing: "부상자",
+    },
     match: {
       title: "감독",
       manage: "지휘하기",
@@ -1487,6 +1500,8 @@ export default {
       apply: "적용",
     },
     sub: {
+      injured: "{name} 선수가 부상당했습니다. 누구를 투입할까요?",
+      auto: "자동 선택",
       title: "선수 교체",
       pickOut: "누가 나갑니까?",
       pickIn: "누가 들어옵니까?",

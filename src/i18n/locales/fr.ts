@@ -1505,6 +1505,19 @@ export default {
     },
   },
   manager: {
+    matchup: {
+      good: "Avantage",
+      even: "Équilibré",
+      bad: "Désavantage",
+      shapeRule:
+        "Un trio offensif bat un milieu dense, un milieu dense bat le 4-4-2 et les défenses à cinq, et ceux-ci battent un trio offensif.",
+      styleRule: "Offensif bat équilibré, équilibré bat défensif, défensif bat offensif.",
+    },
+    opponent: {
+      title: "Adversaire : {name}",
+      keyPlayer: "Joueur clé",
+      missing: "Blessés",
+    },
     match: {
       title: "Manager",
       manage: "Gérer",
@@ -1516,6 +1529,8 @@ export default {
       apply: "Appliquer",
     },
     sub: {
+      injured: "{name} est blessé. Qui entre ?",
+      auto: "Choisir pour moi",
       title: "Remplacement",
       pickOut: "Qui sort ?",
       pickIn: "Qui entre ?",
