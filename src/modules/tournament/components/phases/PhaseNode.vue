@@ -11,6 +11,7 @@
  */
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
+import { phaseErrorText } from "@/modules/tournament/utils/phaseErrorText"
 import { Handle, Position } from "@vue-flow/core"
 import {
   LayoutGrid,
@@ -21,6 +22,7 @@ import {
   Settings2,
   Flag,
   X,
+  Copy,
   UserPlus,
 } from "@lucide/vue"
 import { phaseEntrantCount } from "@/engine"
@@ -39,6 +41,7 @@ const props = defineProps<{
 const emit = defineEmits<{
   rename: [string]
   configure: []
+  duplicate: []
   remove: []
   markFinal: []
 }>()
@@ -91,7 +94,18 @@ function onNameInput(event: Event) {
       <button
         v-if="!data.readonly"
         type="button"
-        class="phase-node-action phase-node-action--remove"
+        class="phase-node-action phase-node-action--icon"
+        :title="t('tournament.phases.node.duplicate')"
+        :aria-label="t('tournament.phases.node.duplicate')"
+        @click.stop="emit('duplicate')"
+      >
+        <Copy :size="13" />
+      </button>
+
+      <button
+        v-if="!data.readonly"
+        type="button"
+        class="phase-node-action phase-node-action--icon phase-node-action--remove"
         :aria-label="t('tournament.phases.node.remove')"
         @click.stop="emit('remove')"
       >
@@ -133,7 +147,7 @@ function onNameInput(event: Event) {
 
     <ul v-if="hasError" class="phase-node-errors">
       <li v-for="(err, i) in data.errors" :key="i">
-        {{ t(`tournament.phases.errors.${err.code}`, err.params ?? {}) }}
+        {{ phaseErrorText(t, err) }}
       </li>
     </ul>
 

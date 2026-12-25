@@ -19,12 +19,16 @@ import {
   defaultPhaseConfig,
   phaseIntakeSizes,
   phaseOutputCount,
+  randomSeed,
   validatePhaseGraph,
 } from "@/engine"
 
 /** Laid out left to right, so a new phase lands beside the last one. */
 const COLUMN_WIDTH = 240
 const ROW_HEIGHT = 150
+
+/** Steps the editor can take back. */
+const MAX_UNDO = 50
 
 export interface PhaseGraphDraft {
   phases: TournamentPhase[]
@@ -34,6 +38,30 @@ export interface PhaseGraphDraft {
 export function useCustomPhaseGraph(teamCount: Ref<number>) {
   const phases = ref<TournamentPhase[]>([])
   const edges = ref<PhaseEdge[]>([])
+
+  // ─── Undo ────────────────────────────────────────────────────────
+  const history = ref<{ key: string; graph: string }[]>([])
+  const canUndo = computed(() => history.value.length > 0)
+
+  /**
+   * Remembers the graph as it is, just before it changes. Changes sharing a
+   * `key` in a row are one step: a name is typed a letter at a time, and undo
+   * should not take it back that way.
+   */
+  function record(key = "") {
+    if (key && history.value.at(-1)?.key === key) return
+    const graph = JSON.stringify({ phases: phases.value, phaseEdges: edges.value })
+    history.value = [...history.value.slice(1 - MAX_UNDO), { key, graph }]
+  }
+
+  function undo() {
+    const last = history.value.at(-1)
+    if (!last) return
+    history.value = history.value.slice(0, -1)
+    const graph = JSON.parse(last.graph) as PhaseGraphDraft
+    phases.value = graph.phases
+    edges.value = graph.phaseEdges
+  }
 
   /** How many teams reach each phase — the number every limit is measured against. */
   const intakeSizes = computed(
@@ -59,6 +87,7 @@ export function useCustomPhaseGraph(teamCount: Ref<number>) {
   }
 
   function addPhase(kind: PhaseKind, name: string): TournamentPhase {
+    record()
     const phase = createPhase(kind, {
       name,
       pos: nextPosition(),
@@ -71,32 +100,60 @@ export function useCustomPhaseGraph(teamCount: Ref<number>) {
   }
 
   function removePhase(phaseId: string) {
+    record()
     phases.value = phases.value.filter((p) => p.id !== phaseId)
     // An edge with only one end left is what would crash on advance later.
     edges.value = edges.value.filter((e) => e.fromPhaseId !== phaseId && e.toPhaseId !== phaseId)
   }
 
+  /**
+   * The same phase again, settings and all, beside the original. Its
+   * connections stay behind: two phases cannot claim the same places.
+   */
+  function duplicatePhase(phaseId: string, name: string): TournamentPhase | undefined {
+    const source = phases.value.find((p) => p.id === phaseId)
+    if (!source) return undefined
+    record()
+    const config = JSON.parse(JSON.stringify(source.config)) as PhaseConfig
+    if (config.kind === "swiss") config.swiss.seed = randomSeed()
+    const copy = createPhase(source.kind, {
+      name,
+      pos: { x: source.pos.x, y: source.pos.y + ROW_HEIGHT },
+      config,
+    })
+    if (source.entrants) copy.entrants = { ...source.entrants }
+    phases.value.push(copy)
+    return copy
+  }
+
   function renamePhase(phaseId: string, name: string) {
+    record(`rename:${phaseId}`)
     const phase = phases.value.find((p) => p.id === phaseId)
     if (phase) phase.name = name
   }
 
   /** Exactly one phase decides the tournament, so marking one unmarks the rest. */
   function setFinal(phaseId: string) {
+    record()
     for (const phase of phases.value) phase.isFinal = phase.id === phaseId
   }
 
   function movePhase(phaseId: string, pos: { x: number; y: number }) {
+    record()
     const phase = phases.value.find((p) => p.id === phaseId)
     if (phase) phase.pos = { x: Math.round(pos.x), y: Math.round(pos.y) }
   }
 
   function setConfig(phaseId: string, config: PhaseConfig) {
+    record()
     const phase = phases.value.find((p) => p.id === phaseId)
     if (phase) phase.config = config
   }
 
-  /** Sets how many teams join a phase directly; none clears it. */
+  /**
+   * Sets how many teams join a phase directly; none clears it. Saved together
+   * with `setConfig`, so undo takes both back in that one step.
+   */
   function setEntrants(phaseId: string, entrants?: PhaseEntrants) {
     const phase = phases.value.find((p) => p.id === phaseId)
     if (!phase) return
@@ -119,6 +176,7 @@ export function useCustomPhaseGraph(teamCount: Ref<number>) {
       (e) => e.fromPhaseId === fromPhaseId && e.toPhaseId === toPhaseId
     )
     if (exists) return undefined
+    record()
 
     const source = phases.value.find((p) => p.id === fromPhaseId)
     const available = source ? phaseOutputCount(source, intakeOf(fromPhaseId)) : 0
@@ -158,6 +216,7 @@ export function useCustomPhaseGraph(teamCount: Ref<number>) {
   }
 
   function disconnect(edgeId: string) {
+    record()
     edges.value = edges.value.filter((e) => e.id !== edgeId)
   }
 
@@ -167,6 +226,7 @@ export function useCustomPhaseGraph(teamCount: Ref<number>) {
    * leaving it out makes the range a fixed one the user typed.
    */
   function setRange(edgeId: string, fromRank: number, toRank: number, carries?: PhaseEdgeCarries) {
+    record()
     const edge = edges.value.find((e) => e.id === edgeId)
     if (!edge) return
     edge.fromRank = Math.max(1, Math.round(fromRank))
@@ -183,6 +243,7 @@ export function useCustomPhaseGraph(teamCount: Ref<number>) {
       ...(p.entrants ? { entrants: { ...p.entrants } } : {}),
     }))
     edges.value = draft.phaseEdges.map((e) => ({ ...e }))
+    history.value = []
   }
 
   function toDraft(): PhaseGraphDraft {
@@ -203,6 +264,7 @@ export function useCustomPhaseGraph(teamCount: Ref<number>) {
   function reset() {
     phases.value = []
     edges.value = []
+    history.value = []
   }
 
   return {
@@ -212,7 +274,10 @@ export function useCustomPhaseGraph(teamCount: Ref<number>) {
     errorsFor,
     isValid,
     intakeOf,
+    canUndo,
+    undo,
     addPhase,
+    duplicatePhase,
     removePhase,
     renamePhase,
     setFinal,

@@ -38,6 +38,7 @@ const emit = defineEmits<{
   move: [phaseId: string, pos: { x: number; y: number }]
   rename: [phaseId: string, name: string]
   configure: [phaseId: string]
+  duplicate: [phaseId: string]
   remove: [phaseId: string]
   markFinal: [phaseId: string]
   editEdge: [edgeId: string]
@@ -118,6 +119,7 @@ function onNodeDragStop({ node }: NodeDragEvent) {
           :data="nodeProps.data"
           @rename="emit('rename', nodeProps.id, $event)"
           @configure="emit('configure', nodeProps.id)"
+          @duplicate="emit('duplicate', nodeProps.id)"
           @remove="emit('remove', nodeProps.id)"
           @mark-final="emit('markFinal', nodeProps.id)"
         />

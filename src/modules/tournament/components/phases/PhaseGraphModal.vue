@@ -6,7 +6,8 @@
  * An AppModal rather than an AppSheet because this is a panel the user works
  * inside for a while, and it deliberately does not dismiss on an outside click
  * — a stray tap on the backdrop would throw away a graph that took a minute to
- * draw. Save applies the draft; closing any other way discards it.
+ * draw. Save applies the draft, finished or not: what is still wrong stays listed on the
+ * create page, which will not start a tournament from it. Closing any other way discards it.
  */
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
@@ -19,6 +20,7 @@ import {
   Shuffle,
   Swords,
   Trophy,
+  Undo2,
   X,
 } from "@lucide/vue"
 import { AppModal, AppButton, AppIcon, AppMenu, type AppMenuItem } from "@/components/ui"
@@ -30,6 +32,7 @@ import type {
   PhaseKind,
 } from "@/modules/tournament/types"
 import { edgeIntake, entryPhases, phaseOutputCount, playoffWinnerCount } from "@/engine"
+import { phaseErrorText } from "@/modules/tournament/utils/phaseErrorText"
 import { phaseEdgeLabel } from "@/modules/tournament/utils/phaseEdgeLabel"
 import {
   useCustomPhaseGraph,
@@ -134,6 +137,16 @@ function addPhase(kind: PhaseKind) {
   graph.addPhase(kind, count ? `${base} ${count + 1}` : base)
 }
 
+function duplicatePhase(phaseId: string) {
+  const source = graph.phases.value.find((p) => p.id === phaseId)
+  if (!source) return
+  const taken = new Set(graph.phases.value.map((p) => p.name))
+  const base = source.name.replace(/ \d+$/, "")
+  let n = 2
+  while (taken.has(`${base} ${n}`)) n++
+  graph.duplicatePhase(phaseId, `${base} ${n}`)
+}
+
 function applyConfig(config: PhaseConfig, entrants?: PhaseEntrants) {
   if (configuringId.value) {
     graph.setConfig(configuringId.value, config)
@@ -167,7 +180,6 @@ function removeEdge() {
 }
 
 function handleSave() {
-  if (!graph.isValid.value) return
   emit("save", graph.toDraft())
   modalRef.value?.close()
 }
@@ -197,6 +209,15 @@ function handleSave() {
             </AppButton>
           </template>
         </AppMenu>
+        <AppButton
+          icon-only
+          :disabled="!graph.canUndo.value"
+          :title="t('tournament.phases.undo')"
+          :aria-label="t('tournament.phases.undo')"
+          @click="graph.undo"
+        >
+          <AppIcon :icon="Undo2" size="sm" />
+        </AppButton>
       </div>
 
       <PhaseGuide v-if="showGuide" @dismiss="dismissGuide" />
@@ -216,6 +237,7 @@ function handleSave() {
         @move="graph.movePhase"
         @rename="graph.renamePhase"
         @configure="configuringId = $event"
+        @duplicate="duplicatePhase"
         @remove="graph.removePhase"
         @mark-final="graph.setFinal"
         @edit-edge="editingEdgeId = $event"
@@ -257,14 +279,14 @@ function handleSave() {
 
       <ul v-if="generalErrors.length" class="phase-errors">
         <li v-for="(err, i) in generalErrors" :key="i">
-          {{ t(`tournament.phases.errors.${err.code}`, err.params ?? {}) }}
+          {{ phaseErrorText(t, err) }}
         </li>
       </ul>
     </div>
 
     <template #footer>
-      <AppButton variant="filled" block :disabled="!graph.isValid.value" @click="handleSave">
-        {{ t("common.save") }}
+      <AppButton variant="filled" block :disabled="!graph.phases.value.length" @click="handleSave">
+        {{ graph.isValid.value ? t("common.save") : t("tournament.phases.saveUnfinished") }}
       </AppButton>
     </template>
   </AppModal>

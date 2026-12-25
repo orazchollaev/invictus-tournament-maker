@@ -19,6 +19,9 @@
 
 /* One "Add phase" button; the kinds open in its menu. */
 .phase-palette {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
   flex-shrink: 0;
 }
 
@@ -208,7 +211,7 @@
   color: var(--accent);
 }
 
-.phase-node-action--remove {
+.phase-node-action--icon {
   flex-shrink: 0;
   padding: 3px;
   background: transparent;
@@ -275,7 +278,7 @@
     font-size: var(--fs-xs);
   }
 
-  .phase-node-action--remove {
+  .phase-node-action--icon {
     min-width: 30px;
     padding: 6px;
   }
