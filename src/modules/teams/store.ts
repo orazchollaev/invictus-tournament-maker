@@ -22,7 +22,6 @@ const COLORS = [
 ]
 
 export const useTeamsStore = defineStore("teams", () => {
-  const { tournaments } = useTournamentStore()
   const playersStore = usePlayersStore()
 
   const teams = ref<Team[]>([])
@@ -89,7 +88,8 @@ export const useTeamsStore = defineStore("teams", () => {
   }
 
   function isTeamInTournament(id: string) {
-    return tournaments.some((t) => t.teamIds.find((tmId) => tmId == id))
+    // Read on every call: deleting a tournament replaces the list, so a copy from setup goes stale.
+    return useTournamentStore().tournaments.some((t) => t.teamIds.includes(id))
   }
 
   /** Every category key in use, in first-seen order. */
