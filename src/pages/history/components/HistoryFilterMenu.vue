@@ -2,7 +2,7 @@
 /** Sort filter for the history series list — thin wrapper around the shared AppSortFilterMenu. */
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
-import type { HistorySortKey } from "@/data/settings/store"
+import type { HistorySortKey } from "@/data/settings/types"
 import { AppSortFilterMenu } from "@/shared/ui"
 
 const sortKey = defineModel<HistorySortKey>("sortKey", { required: true })

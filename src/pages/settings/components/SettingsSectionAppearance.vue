@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
 import { useSettingsStore } from "@/data/settings/store"
-import type { Theme } from "@/data/settings/store"
+import type { Theme } from "@/data/settings/types"
 import { useI18n } from "vue-i18n"
 import { Lock, Pipette } from "@lucide/vue"
 import { AppCard, AppColorPicker, AppField, AppButtonGroup, AppIcon } from "@/shared/ui"

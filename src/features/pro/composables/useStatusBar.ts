@@ -1,5 +1,5 @@
 import { Capacitor, SystemBars, SystemBarsStyle } from "@capacitor/core"
-import type { Theme } from "@/data/settings/store"
+import type { Theme } from "@/data/settings/types"
 
 /**
  * Native system-bar icon style. The app draws edge to edge, so the bars

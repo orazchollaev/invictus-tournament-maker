@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue"
 import { useSettingsStore } from "@/data/settings/store"
-import type { BracketStyle } from "@/data/settings/store"
+import type { BracketStyle } from "@/data/settings/types"
 import { useI18n } from "vue-i18n"
 import { AppCard, AppField, AppButtonGroup, AppToggle } from "@/shared/ui"
 import type { MatchEventType } from "@/domain/types/tournament"

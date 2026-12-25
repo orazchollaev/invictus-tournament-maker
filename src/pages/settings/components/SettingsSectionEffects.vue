@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue"
-import { useSettingsStore, type LiveMatchSpeed } from "@/data/settings/store"
+import { useSettingsStore } from "@/data/settings/store"
+import type { LiveMatchSpeed } from "@/data/settings/types"
 import { useI18n } from "vue-i18n"
 import { AppCard, AppField, AppButtonGroup, AppToggle } from "@/shared/ui"
 import { markWinterAnswered, useWinter } from "@/features/winter/composables/useWinter"

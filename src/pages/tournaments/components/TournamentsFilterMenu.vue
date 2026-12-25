@@ -3,7 +3,7 @@
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { useListViewOptions } from "@/shared/composables/useListViewOptions"
-import type { TournamentsSortKey, TournamentListView } from "@/data/settings/store"
+import type { TournamentsSortKey, TournamentListView } from "@/data/settings/types"
 import { AppSortFilterMenu } from "@/shared/ui"
 
 const sortKey = defineModel<TournamentsSortKey>("sortKey", { required: true })
