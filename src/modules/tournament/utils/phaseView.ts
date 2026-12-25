@@ -8,7 +8,7 @@ import { isDoubleElimPhase, isPhaseLocked } from "@/domain"
  * Every panel in the app reads its fixture off a `tournament` prop, so the way
  * to show a phase is to hand those panels a tournament whose containers are the
  * phase's own. Only writes have to know better, and they go through one of two
- * seams: `phaseId` on the bracket and fixtures panels, and `setFixtureResult`,
+ * seams: `phaseId` on the bracket and fixtures panels, and `fixtureRefOf`,
  * which reads the phase off the match entry's own source.
  *
  * Deliberately lists the fields it copies instead of spreading the tournament.

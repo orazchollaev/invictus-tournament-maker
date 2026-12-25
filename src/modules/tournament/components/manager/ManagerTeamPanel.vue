@@ -40,6 +40,7 @@ import {
   MORALE_STEP,
   PLAY_STYLES,
   computeMoraleAdjustments,
+  fixtureRefOf,
   isMoraleFactorEnabled,
   leg2Offset,
 } from "@/domain"
@@ -123,7 +124,9 @@ const aggregateOffset = computed(() => {
 function save(home: number, away: number, penHome?: number, penAway?: number) {
   const entry = playing.value
   if (!entry) return
-  store.setFixtureResult(props.tournamentId, entry, home, away, penHome, penAway)
+  const t = store.getById(props.tournamentId)
+  const fixture = t && fixtureRefOf(t, entry)
+  if (fixture) store.setManagedResult(t.id, fixture, { home, away, penHome, penAway })
 }
 
 function closeMatch() {

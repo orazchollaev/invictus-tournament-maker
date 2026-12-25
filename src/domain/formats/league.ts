@@ -204,110 +204,17 @@ function getTier(tournament: Tournament, tierIdx: number): LeagueTier | undefine
   return tournament.tiers?.[tierIdx]
 }
 
-export function setTierMatchResult(
-  tournament: Tournament,
-  tierIdx: number,
-  matchdayIdx: number,
-  matchIdx: number,
-  home: number,
-  away: number
-) {
-  writeTierMatchResult(tournament, tierIdx, matchdayIdx, matchIdx, { home, away })
-}
-
-/** Back to unplayed — the score modal offers this for a mis-entered result. */
-export function clearTierMatchResult(
-  tournament: Tournament,
-  tierIdx: number,
-  matchdayIdx: number,
-  matchIdx: number
-) {
-  writeTierMatchResult(tournament, tierIdx, matchdayIdx, matchIdx, null)
-}
-
-function writeTierMatchResult(
-  tournament: Tournament,
-  tierIdx: number,
-  matchdayIdx: number,
-  matchIdx: number,
-  result: MatchResult | null
-) {
-  const tier = getTier(tournament, tierIdx)
-  if (!tier) return
-  tier.league.matchdays[matchdayIdx].matches[matchIdx].result = result
-  recalcLeagueStandings(
-    tier.league,
-    tournament.tiebreaker,
-    tournament.winPoints ?? 3,
-    tournament.drawPoints ?? 1,
-    tournament.lossPoints ?? 0,
-    tournament.teamPointAdjustments
-  )
-}
-
-export function simulateTierMatch(
-  tournament: Tournament,
-  tierIdx: number,
-  matchdayIdx: number,
-  matchIdx: number,
-  teams: Team[]
-) {
-  const tier = getTier(tournament, tierIdx)
-  if (!tier) return
-  const match = tier.league.matchdays[matchdayIdx].matches[matchIdx]
-  const adjustments = fixtureAdjustments(
-    tier.teamIds,
-    tier.league.matchdays.flatMap((md) => md.matches)
-  )
-  match.result = simulateMatch(match as any, teams, adjustments, tournament.homeAdvantage)
-  recalcLeagueStandings(
-    tier.league,
-    tournament.tiebreaker,
-    tournament.winPoints ?? 3,
-    tournament.drawPoints ?? 1,
-    tournament.lossPoints ?? 0,
-    tournament.teamPointAdjustments
-  )
-}
-
-export function simulateTierMatchday(
-  tournament: Tournament,
-  tierIdx: number,
-  matchdayIdx: number,
-  teams: Team[]
-) {
-  const tier = getTier(tournament, tierIdx)
-  if (!tier) return
-  const adjustments = fixtureAdjustments(
-    tier.teamIds,
-    tier.league.matchdays.flatMap((md) => md.matches)
-  )
-  for (const match of tier.league.matchdays[matchdayIdx].matches) {
-    if (!match.result)
-      match.result = simulateMatch(match as any, teams, adjustments, tournament.homeAdvantage)
-  }
-  recalcLeagueStandings(
-    tier.league,
-    tournament.tiebreaker,
-    tournament.winPoints ?? 3,
-    tournament.drawPoints ?? 1,
-    tournament.lossPoints ?? 0,
-    tournament.teamPointAdjustments
-  )
-}
-
-export function simulateAllTier(tournament: Tournament, tierIdx: number, teams: Team[]) {
-  const tier = getTier(tournament, tierIdx)
-  if (!tier) return
-  for (let i = 0; i < tier.league.matchdays.length; i++) {
-    simulateTierMatchday(tournament, tierIdx, i, teams)
-  }
-}
-
-export function simulateAllTiers(tournament: Tournament, teams: Team[]) {
-  if (!tournament.tiers?.length) return
-  for (let i = 0; i < tournament.tiers.length; i++) {
-    simulateAllTier(tournament, i, teams)
+/** One division seen as a league of its own, under the pyramid's rules. */
+export function tierHostOf(tournament: Tournament, tier: LeagueTier): LeagueHost {
+  return {
+    tiebreaker: tournament.tiebreaker,
+    winPoints: tournament.winPoints,
+    drawPoints: tournament.drawPoints,
+    lossPoints: tournament.lossPoints,
+    teamPointAdjustments: tournament.teamPointAdjustments,
+    homeAdvantage: tournament.homeAdvantage,
+    teamIds: tier.teamIds,
+    league: tier.league,
   }
 }
 

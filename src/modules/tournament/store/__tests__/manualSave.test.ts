@@ -115,7 +115,7 @@ describe("actions run on a draft", () => {
   it("a played match marks the tournament unsaved and shows up on the live object", async () => {
     const store = await loaded()
     const match = store.tournaments[0].rounds[0].matches[0]
-    store.setResult("a", 0, 0, 2, 1)
+    store.setResult("a", { kind: "knockout", roundIdx: 0, matchIdx: 0 }, { home: 2, away: 1 })
     expect(store.hasUnsaved("a")).toBe(true)
     // Patched in place: the object a component holds is the one that changed.
     expect(store.tournaments[0].rounds[0].matches[0]).toBe(match)
@@ -132,7 +132,7 @@ describe("actions run on a draft", () => {
 
   it("a new season started from an action reaches the live list", async () => {
     const store = await loaded()
-    store.setResult("a", 0, 0, 2, 1)
+    store.setResult("a", { kind: "knockout", roundIdx: 0, matchIdx: 0 }, { home: 2, away: 1 })
     const id = store.newSeason("a", false)
     expect(id).toBeTruthy()
     expect(store.tournaments.map((t) => t.id)).toContain(id)

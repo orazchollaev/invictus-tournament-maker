@@ -5,7 +5,7 @@ import type { Tournament } from "@/domain/types/tournament"
 import { makeTeams } from "@/domain/__tests__/helpers"
 import { useCrudActions } from "../crud"
 import { useSeasonActions } from "../seasons"
-import { useBracketActions } from "../bracket"
+import { usePlayActions } from "../play"
 import { useThirdPlaceActions } from "../third-place"
 
 function setup(teams: Team[] = makeTeams(8)) {
@@ -15,10 +15,10 @@ function setup(teams: Team[] = makeTeams(8)) {
     ...useCrudActions(tournaments, active, () => teams),
     ...useSeasonActions(tournaments, active, () => teams),
   }
-  const third = useThirdPlaceActions(tournaments, () => teams)
-  const bracket = useBracketActions(tournaments, () => teams, third.simulateThirdPlace)
+  const third = useThirdPlaceActions(tournaments)
+  const play = usePlayActions(tournaments, () => teams)
   const ids = teams.map((t) => t.id)
-  return { tournaments, active, crud, bracket, third, teams, ids }
+  return { tournaments, active, crud, play, third, teams, ids }
 }
 
 describe("create", () => {
@@ -87,14 +87,15 @@ describe("renameTournament, remove and getById", () => {
 
 describe("resetResults", () => {
   it("returns a played bracket to unplayed and drops the champion", () => {
-    const { crud, bracket, ids } = setup()
+    const { crud, play, ids } = setup()
     const id = crud.create("Cup", ids)
     const t = crud.getById(id)!
 
-    for (let m = 0; m < t.rounds[0].matches.length; m++) bracket.setResult(id, 0, m, 2, 0)
-    bracket.setResult(id, 1, 0, 1, 0)
-    bracket.setResult(id, 1, 1, 1, 0)
-    bracket.setResult(id, 2, 0, 1, 0)
+    for (let m = 0; m < t.rounds[0].matches.length; m++)
+      play.setResult(id, { kind: "knockout", roundIdx: 0, matchIdx: m }, { home: 2, away: 0 })
+    play.setResult(id, { kind: "knockout", roundIdx: 1, matchIdx: 0 }, { home: 1, away: 0 })
+    play.setResult(id, { kind: "knockout", roundIdx: 1, matchIdx: 1 }, { home: 1, away: 0 })
+    play.setResult(id, { kind: "knockout", roundIdx: 2, matchIdx: 0 }, { home: 1, away: 0 })
     expect(t.winnerId).not.toBeNull()
     expect(crud.isTournamentFinished(id)).toBe(true)
 
@@ -109,10 +110,11 @@ describe("resetResults", () => {
    * filled by results and has to empty out again.
    */
   it("keeps the first-round pairings and empties the later rounds", () => {
-    const { crud, bracket, ids } = setup()
+    const { crud, play, ids } = setup()
     const id = crud.create("Cup", ids)
     const t = crud.getById(id)!
-    for (let m = 0; m < t.rounds[0].matches.length; m++) bracket.setResult(id, 0, m, 2, 0)
+    for (let m = 0; m < t.rounds[0].matches.length; m++)
+      play.setResult(id, { kind: "knockout", roundIdx: 0, matchIdx: m }, { home: 2, away: 0 })
 
     crud.resetResults(id)
     expect(t.rounds[0].matches.every((m) => m.homeId && m.awayId)).toBe(true)
@@ -120,14 +122,15 @@ describe("resetResults", () => {
   })
 
   it("empties the third-place match too", () => {
-    const { crud, bracket, third, ids } = setup()
+    const { crud, play, third, ids } = setup()
     const id = crud.create("Cup", ids)
     const t = crud.getById(id)!
-    for (let m = 0; m < t.rounds[0].matches.length; m++) bracket.setResult(id, 0, m, 2, 0)
+    for (let m = 0; m < t.rounds[0].matches.length; m++)
+      play.setResult(id, { kind: "knockout", roundIdx: 0, matchIdx: m }, { home: 2, away: 0 })
     third.toggleThirdPlace(id)
-    bracket.setResult(id, 1, 0, 1, 0)
-    bracket.setResult(id, 1, 1, 1, 0)
-    third.setThirdPlaceResult(id, 3, 0)
+    play.setResult(id, { kind: "knockout", roundIdx: 1, matchIdx: 0 }, { home: 1, away: 0 })
+    play.setResult(id, { kind: "knockout", roundIdx: 1, matchIdx: 1 }, { home: 1, away: 0 })
+    play.setResult(id, { kind: "third-place" }, { home: 3, away: 0 })
     expect(t.thirdPlaceMatch!.result).not.toBeNull()
 
     crud.resetResults(id)
@@ -136,29 +139,29 @@ describe("resetResults", () => {
   })
 
   it("is not finished while a two-legged third-place tie still owes leg 2", () => {
-    const { crud, bracket, third, ids } = setup()
+    const { crud, play, third, ids } = setup()
     const id = crud.create("Cup", ids)
     third.toggleThirdPlace(id)
     third.setThirdPlaceLegMode(id, "double")
-    bracket.simulateAll(id)
+    play.simulateStage(id, { kind: "knockout" })
     expect(crud.isTournamentFinished(id)).toBe(true)
 
-    third.clearThirdPlaceLeg2Result(id)
+    play.clearResult(id, { kind: "third-place", leg: 2 })
     expect(crud.isTournamentFinished(id)).toBe(false)
   })
 
   it("keeps byes resolved so the bracket can be played again", () => {
-    const { crud, bracket, third, ids } = setup(makeTeams(6))
+    const { crud, play, third, ids } = setup(makeTeams(6))
     const id = crud.create("Cup", ids, true)
     const t = crud.getById(id)!
     third.toggleThirdPlace(id)
     third.setThirdPlaceLegMode(id, "double")
-    bracket.simulateAll(id)
+    play.simulateStage(id, { kind: "knockout" })
     expect(t.winnerId).not.toBeNull()
 
     crud.resetResults(id)
     expect(t.thirdPlaceMatch!.leg2Result).toBeNull()
-    bracket.simulateAll(id)
+    play.simulateStage(id, { kind: "knockout" })
     expect(t.winnerId).not.toBeNull()
   })
 })

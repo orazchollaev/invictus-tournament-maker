@@ -12,10 +12,7 @@
 // alone. Memory only: an undo does not survive a restart.
 import { reactive, toRaw, type Ref } from "vue"
 import type { Tournament } from "@/domain/types/tournament"
-import { SIMULATION_ACTIONS } from "./actionNames"
 import { clonePlain } from "./draft"
-
-const UNDOABLE_ACTIONS = new Set([...SIMULATION_ACTIONS, "simulateTournament"])
 
 export function useUndo(library: {
   tournaments: Ref<Tournament[]>
@@ -29,13 +26,11 @@ export function useUndo(library: {
     undoReady.delete(id)
   }
 
-  /** Run a top-level action, keeping or dropping the undo step depending on what it was. */
-  function trackUndo<T>(name: string, id: unknown, run: () => T): T {
+  /** Run a top-level action: a simulation leaves an undo step behind, anything else drops it. */
+  function trackUndo<T>(simulates: boolean, id: unknown, run: () => T): T {
     if (typeof id !== "string") return run()
     const before = library.revision(id)
-    const live = UNDOABLE_ACTIONS.has(name)
-      ? library.tournaments.value.find((x) => x.id === id)
-      : null
+    const live = simulates ? library.tournaments.value.find((x) => x.id === id) : null
     const snapshot = live ? clonePlain(toRaw(live)) : null
     const out = run()
     if (library.revision(id) !== before) {

@@ -4,11 +4,8 @@
 // the rounds after it, how a two-legged tie is settled on aggregate, how the
 // third-place tie tracks the semifinals, and how far a bulk simulation runs.
 //
-// This used to live in the tournament store's bracket slice, reachable only
-// through `t.rounds`. The custom format has a bracket *per phase*, and a
-// second copy of aggregate-and-penalties logic is exactly the kind of thing
-// that drifts, so the rules moved here and take the container instead. The
-// store slice is now a thin adapter over these.
+// The custom format has a bracket *per phase*, so these take the container
+// rather than the tournament. phases/stages.ts picks the container.
 import type { Team } from "@/domain/types/team"
 import type { Match, MatchResult } from "@/domain/types/tournament"
 import type { KnockoutHost } from "@/domain/core/hosts"
@@ -198,42 +195,6 @@ function playDoubleLeg(
     match.leg2Result = decideLeg2Result(match, teams, adjustments, edge)
 }
 
-/** Leg 1 only, dropping any leg 2 already played — it belonged to the old score. */
-export function simulateKnockoutLeg1(
-  host: KnockoutHost,
-  ri: number,
-  mi: number,
-  teams: Team[],
-  adjustments?: Map<string, number>
-): string | null {
-  const match = host.rounds[ri]?.matches[mi]
-  if (!match || !match.homeId || !match.awayId) return knockoutWinnerId(host)
-  if (match.leg2Result === undefined) return knockoutWinnerId(host)
-  match.result = simulateMatch(match, teams, adjustments, knockoutHomeAdvantage(host, ri, match))
-  match.leg2Result = null
-  invalidateFrom(host, ri, mi)
-  return settleKnockout(host, teams)
-}
-
-export function simulateKnockoutLeg2(
-  host: KnockoutHost,
-  ri: number,
-  mi: number,
-  teams: Team[],
-  adjustments?: Map<string, number>
-): string | null {
-  const match = host.rounds[ri]?.matches[mi]
-  if (!match || !match.homeId || !match.awayId || !match.result) return knockoutWinnerId(host)
-  if (match.leg2Result === undefined) return knockoutWinnerId(host)
-  match.leg2Result = decideLeg2Result(
-    match,
-    teams,
-    adjustments,
-    knockoutHomeAdvantage(host, ri, match)
-  )
-  return settleKnockout(host, teams)
-}
-
 /** One tie, single- or double-legged. */
 export function simulateKnockoutTie(
   host: KnockoutHost,
@@ -258,32 +219,6 @@ export function simulateKnockoutTie(
     }).result,
     teams
   )
-}
-
-export function simulateKnockoutRound(
-  host: KnockoutHost,
-  ri: number,
-  teams: Team[],
-  adjustments?: Map<string, number>
-): string | null {
-  const round = host.rounds[ri]
-  if (!round) return knockoutWinnerId(host)
-  propagateHost(host, teams)
-  round.matches.forEach((match, mi) => {
-    if (!match.homeId || !match.awayId) return
-    if (!match.result) {
-      if (match.leg2Result !== undefined) playDoubleLeg(host, ri, mi, teams, adjustments)
-      else
-        match.result = decideKnockoutResult(match, teams, {
-          adjustments,
-          homeAdvantage: knockoutHomeAdvantage(host, ri, match),
-        }).result
-    } else if (match.leg2Result === null) {
-      // Leg 1 done, leg 2 outstanding.
-      playDoubleLeg(host, ri, mi, teams, adjustments)
-    }
-  })
-  return settleKnockout(host, teams)
 }
 
 export interface SimulateAllOptions {
@@ -341,6 +276,17 @@ export function hasTieFrom(host: KnockoutHost, fromRound: number, teamId?: strin
     if (hit) return true
   }
   return false
+}
+
+/**
+ * Writes one leg of the third-place tie, or clears it with null. Leg 1 owns the
+ * tie, so touching it reopens leg 2 — the same rule as in the bracket itself.
+ */
+export function setThirdPlaceLeg(host: KnockoutHost, leg: 1 | 2, result: MatchResult | null) {
+  const m = host.thirdPlaceMatch
+  if (!m) return
+  if (leg === 1) m.result = result
+  if (m.leg2Result !== undefined) m.leg2Result = leg === 1 ? null : result
 }
 
 /** The third-place tie, single- or double-legged. */

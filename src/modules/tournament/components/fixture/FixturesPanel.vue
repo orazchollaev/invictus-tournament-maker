@@ -26,7 +26,7 @@ const props = defineProps<{
    * `tournament` prop is then a phase-scoped view — its containers are the
    * phase's — so every read below is already right and only the writes have to
    * be routed to the phase actions. The manager path needs no branch at all:
-   * `setFixtureResult` reads the phase off the match entry's own source.
+   * `fixtureRefOf` reads the phase off the match entry's own source.
    */
   phaseId?: string
 }>()

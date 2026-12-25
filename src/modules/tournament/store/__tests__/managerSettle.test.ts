@@ -36,7 +36,7 @@ function playGroups(
   t.groups!.forEach((g, gi) => {
     g.matches.forEach((m, mi) => {
       const [home, away] = score(gi, m.homeId, m.awayId)
-      store.setGroupResult(id, gi, mi, home, away)
+      store.setResult(id, { kind: "group", groupIdx: gi, matchIdx: mi }, { home, away })
     })
   })
 }
@@ -113,19 +113,10 @@ describe("the knockout auto-settle after the draw", () => {
     const mi = t.rounds[0].matches.findIndex(
       (m) => m.homeId === managedId || m.awayId === managedId
     )
-    const match = t.rounds[0].matches[mi]
-    store.setFixtureResult(
+    store.setManagedResult(
       id,
-      {
-        homeId: match.homeId,
-        awayId: match.awayId,
-        result: null,
-        match,
-        source: { kind: "knockout", roundIdx: 0, roundName: t.rounds[0].name, leg: 1 },
-        isDoubleLeg: false,
-      },
-      2,
-      1
+      { kind: "knockout", roundIdx: 0, matchIdx: mi, leg: 1 },
+      { home: 2, away: 1 }
     )
 
     expect(t.rounds[0].matches.every((m) => !!m.result)).toBe(true)

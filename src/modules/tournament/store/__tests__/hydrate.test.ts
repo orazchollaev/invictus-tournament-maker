@@ -211,7 +211,13 @@ describe("hydrate", () => {
     expect(store.tournaments[0].phases).toHaveLength(1)
     expect(store.tournaments[0].phases?.[0].league?.matchdays).toHaveLength(1)
     // Usable, not just loaded.
-    expect(() => store.setPhaseLeagueResult("custom", "p1", 0, 0, 1, 0)).not.toThrow()
+    expect(() =>
+      store.setResult(
+        "custom",
+        { kind: "league", phaseId: "p1", matchdayIdx: 0, matchIdx: 0 },
+        { home: 1, away: 0 }
+      )
+    ).not.toThrow()
     const saved = store.tournaments[0].phases?.[0].league?.matchdays[0].matches[0].result
     expect(saved).toMatchObject({ home: 1, away: 0 })
     // The store's stats sweep reaches inside a phase too — it walks the match

@@ -14,6 +14,7 @@ import { makeTeams } from "@/domain/__tests__/helpers"
 import { createPhase, createPhaseEdge, isPhaseComplete, phaseStandingIds } from "@/domain"
 import { useCrudActions } from "../crud"
 import { useSeasonActions } from "../seasons"
+import { usePlayActions } from "../play"
 import { usePhasesActions } from "../phases"
 
 const TEAMS = 16
@@ -43,8 +44,9 @@ function setup(teams: Team[] = makeTeams(TEAMS)) {
     ...useCrudActions(tournaments, active, getTeams),
     ...useSeasonActions(tournaments, active, getTeams),
   }
-  const phases = usePhasesActions(tournaments, getTeams)
-  return { tournaments, active, crud, phases, teams, ids: teams.map((t) => t.id) }
+  const play = usePlayActions(tournaments, getTeams)
+  const phases = usePhasesActions(tournaments, getTeams, play)
+  return { tournaments, active, crud, play, phases, teams, ids: teams.map((t) => t.id) }
 }
 
 function create(s: ReturnType<typeof setup>, g = graph()) {
@@ -61,9 +63,9 @@ function phaseOf(t: Tournament, id: string): TournamentPhase {
 function playPhase(s: ReturnType<typeof setup>, id: string, phaseId: string) {
   const t = s.tournaments.value.find((x) => x.id === id)!
   const phase = phaseOf(t, phaseId)
-  if (phase.groups) s.phases.simAllPhaseGroups(id, phaseId)
-  else if (phase.league) s.phases.simAllPhaseLeague(id, phaseId)
-  else if (phase.rounds) s.phases.simAllPhaseBracket(id, phaseId)
+  if (phase.groups) s.play.simulateStage(id, { kind: "group", phaseId: phaseId })
+  else if (phase.league) s.play.simulateStage(id, { kind: "league", phaseId: phaseId })
+  else if (phase.rounds) s.play.simulateStage(id, { kind: "knockout", phaseId: phaseId })
 }
 
 describe("createCustom", () => {
@@ -105,7 +107,11 @@ describe("entering results into a phase", () => {
     const phase = phaseOf(t, g.group.id)
     const first = phase.groups![0].matches[0]
 
-    s.phases.setPhaseGroupResult(id, g.group.id, 0, 0, 3, 1)
+    s.play.setResult(
+      id,
+      { kind: "group", phaseId: g.group.id, groupIdx: 0, matchIdx: 0 },
+      { home: 3, away: 1 }
+    )
 
     expect(first.result).toEqual({ home: 3, away: 1 })
     const row = phase.groups![0].standings.find((r) => r.teamId === first.homeId)!
@@ -118,8 +124,12 @@ describe("entering results into a phase", () => {
   it("clears a result and re-ranks the table", () => {
     const s = setup()
     const { id, t, g } = create(s)
-    s.phases.setPhaseGroupResult(id, g.group.id, 0, 0, 3, 1)
-    s.phases.clearPhaseGroupResult(id, g.group.id, 0, 0)
+    s.play.setResult(
+      id,
+      { kind: "group", phaseId: g.group.id, groupIdx: 0, matchIdx: 0 },
+      { home: 3, away: 1 }
+    )
+    s.play.clearResult(id, { kind: "group", phaseId: g.group.id, groupIdx: 0, matchIdx: 0 })
 
     const phase = phaseOf(t, g.group.id)
     expect(phase.groups![0].matches[0].result).toBeNull()
@@ -135,7 +145,11 @@ describe("entering results into a phase", () => {
     })!
     const t = s.tournaments.value.find((x) => x.id === id)!
 
-    s.phases.setPhaseLeagueResult(id, league.id, 0, 0, 2, 0)
+    s.play.setResult(
+      id,
+      { kind: "league", phaseId: league.id, matchdayIdx: 0, matchIdx: 0 },
+      { home: 2, away: 0 }
+    )
     const match = phaseOf(t, league.id).league!.matchdays[0].matches[0]
     expect(match.result).toEqual({ home: 2, away: 0 })
     const row = phaseOf(t, league.id).league!.standings.find((r) => r.teamId === match.homeId)!
@@ -145,7 +159,13 @@ describe("entering results into a phase", () => {
   it("ignores an action aimed at a phase that does not exist", () => {
     const s = setup()
     const { id, t, g } = create(s)
-    expect(() => s.phases.setPhaseGroupResult(id, "ghost", 0, 0, 1, 0)).not.toThrow()
+    expect(() =>
+      s.play.setResult(
+        id,
+        { kind: "group", phaseId: "ghost", groupIdx: 0, matchIdx: 0 },
+        { home: 1, away: 0 }
+      )
+    ).not.toThrow()
     expect(phaseOf(t, g.group.id).groups![0].matches[0].result).toBeNull()
   })
 
@@ -154,7 +174,13 @@ describe("entering results into a phase", () => {
     const { id, t, g } = create(s)
     playPhase(s, id, g.group.id)
     s.phases.advancePhase(id, g.league.id)
-    expect(() => s.phases.setPhaseGroupResult(id, g.league.id, 0, 0, 1, 0)).not.toThrow()
+    expect(() =>
+      s.play.setResult(
+        id,
+        { kind: "group", phaseId: g.league.id, groupIdx: 0, matchIdx: 0 },
+        { home: 1, away: 0 }
+      )
+    ).not.toThrow()
     expect(phaseOf(t, g.league.id).groups).toBeUndefined()
   })
 })
@@ -163,7 +189,11 @@ describe("advancePhase", () => {
   it("refuses while the source phase is unfinished", () => {
     const s = setup()
     const { id, t, g } = create(s)
-    s.phases.setPhaseGroupResult(id, g.group.id, 0, 0, 1, 0)
+    s.play.setResult(
+      id,
+      { kind: "group", phaseId: g.group.id, groupIdx: 0, matchIdx: 0 },
+      { home: 1, away: 0 }
+    )
 
     expect(s.phases.advancePhase(id, g.league.id)).toBe(false)
     expect(phaseOf(t, g.league.id).status).toBe("pending")
@@ -188,7 +218,11 @@ describe("advancePhase", () => {
     const { id, t, g } = create(s)
     playPhase(s, id, g.group.id)
     s.phases.advancePhase(id, g.league.id)
-    s.phases.setPhaseLeagueResult(id, g.league.id, 0, 0, 4, 0)
+    s.play.setResult(
+      id,
+      { kind: "league", phaseId: g.league.id, matchdayIdx: 0, matchIdx: 0 },
+      { home: 4, away: 0 }
+    )
 
     expect(s.phases.advancePhase(id, g.league.id)).toBe(false)
     expect(phaseOf(t, g.league.id).league!.matchdays[0].matches[0].result).toEqual({

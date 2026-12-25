@@ -3,21 +3,19 @@
 // Playing on around the side the user manages: its own matches are never
 // simulated for it, and everyone else's catch up once it has played.
 import type { Ref } from "vue"
-import { getLeaguePlayoffData, isCustomFormat, isLeagueLike, type MatchEntry } from "@/domain"
+import { getLeaguePlayoffData, isCustomFormat, isLeagueLike, type FixtureRef } from "@/domain"
 import type { Tournament } from "@/domain/types/tournament"
 import { hasPendingManagedFixture } from "../utils/managerFixtures"
-import type { useBracketActions } from "./bracket"
 import type { useCrudActions } from "./crud"
 import type { useGroupActions } from "./groups"
 import { makeWithTournament } from "./helpers"
-import type { useLeagueActions } from "./league"
 import type { usePhasesActions } from "./phases"
+import type { usePlayActions } from "./play"
 
 export interface PlaySlices {
   crud: ReturnType<typeof useCrudActions>
-  bracket: ReturnType<typeof useBracketActions>
+  play: ReturnType<typeof usePlayActions>
   groups: ReturnType<typeof useGroupActions>
-  league: ReturnType<typeof useLeagueActions>
   phases: ReturnType<typeof usePhasesActions>
 }
 
@@ -36,7 +34,7 @@ function bracketIsSeeded(t: Tournament): boolean {
 
 export function useManagedPlay(
   working: Ref<Tournament[]>,
-  { crud, bracket, groups, league, phases }: PlaySlices,
+  { crud, play, phases }: PlaySlices,
   ensureStatsFor: (id: string) => void
 ) {
   const withTournament = makeWithTournament(working)
@@ -62,74 +60,39 @@ export function useManagedPlay(
    * no such ceremony left to skip, so playing the rest of *that* out is
    * fair game.
    */
-  function syncManagerWeek(tournamentId: string, src: MatchEntry["source"]) {
+  function syncManagerWeek(tournamentId: string, played: FixtureRef) {
+    const settled = (t: Tournament) =>
+      hasPendingManagedFixture(t) || crud.isTournamentFinished(tournamentId)
+
     withTournament(tournamentId, (t) => {
-      // Custom format: the same three cases, scoped to the phase the fixture
-      // came from, and then the rest of whatever phases are already underway.
-      // Never the next phase — advancing into it is the draw the user presses
-      // the header button for, exactly as with group -> bracket below.
-      // A multi-tier league's promotion play-off is a phase as well, and is
-      // settled the same way: by the time it exists its division is done.
-      if (src.phaseId) {
-        const phaseId = src.phaseId
-        if (src.kind === "group") {
-          phases.simPhaseWeek(tournamentId, phaseId)
-        } else if (src.kind === "league") {
-          phases.simPhaseLeagueMatchday(tournamentId, phaseId, src.matchdayIdx)
-        } else if (src.kind === "knockout") {
-          phases.simPhaseRoundExceptManager(tournamentId, phaseId, src.roundIdx)
-        }
-        if (hasPendingManagedFixture(t) || crud.isTournamentFinished(tournamentId)) return
+      const { phaseId } = played
+      if (played.kind === "group") {
+        play.simulateMatchday(tournamentId, { kind: "group", phaseId })
+      } else if (played.kind === "league") {
+        // No tierIdx: every division plays the same matchday.
+        const { matchdayIdx } = played
+        play.simulateMatchday(tournamentId, { kind: "league", phaseId, matchdayIdx })
+      } else if (played.kind === "knockout") {
+        const { roundIdx } = played
+        play.simulateMatchday(tournamentId, { kind: "knockout", phaseId, roundIdx })
+      }
+      if (settled(t)) return
+
+      // The rest of whatever phases are underway, never the next one:
+      // advancing into it is the draw the header button is for. A pyramid's
+      // promotion play-off is a phase as well, and its division is done by then.
+      if (phaseId) {
         phases.simAllActivePhases(tournamentId)
         return
       }
 
-      if (src.kind === "group") {
-        groups.simWeek(tournamentId)
-      } else if (src.kind === "league") {
-        if (src.tierIdx === undefined) {
-          league.simLeagueMatchday(tournamentId, src.matchdayIdx)
-        } else {
-          t.tiers?.forEach((tier, ti) => {
-            if (tier.league.matchdays[src.matchdayIdx]) {
-              league.simTierMatchday(tournamentId, ti, src.matchdayIdx)
-            }
-          })
-        }
-      } else if (src.kind === "knockout") {
-        // Not `bracket.simulateRound`: it plays out *everything* left in
-        // the round, leg 2 of the manager's own tie included — which would
-        // rob him of the second leg the instant the first one is saved.
-        simulateRoundExceptManager(tournamentId, src.roundIdx)
+      if (isLeagueLike(t)) play.simulateStage(tournamentId, { kind: "league" })
+      else if (t.format === "group+bracket" && !t.groupsDone) {
+        play.simulateStage(tournamentId, { kind: "group" })
       }
+      if (settled(t)) return
 
-      if (hasPendingManagedFixture(t) || crud.isTournamentFinished(tournamentId)) return
-
-      if (isLeagueLike(t)) {
-        if (t.tiers?.length) league.simAllTiers(tournamentId)
-        else league.simAllLeague(tournamentId)
-      } else if (t.format === "group+bracket" && !t.groupsDone) {
-        groups.simAllGroups(tournamentId)
-      }
-
-      if (hasPendingManagedFixture(t) || crud.isTournamentFinished(tournamentId)) return
-
-      if (bracketIsSeeded(t)) bracket.simulateAll(tournamentId)
-    })
-  }
-
-  /**
-   * A knockout round, minus whichever tie is the manager's own — used
-   * right after he plays one leg of it, so the other leg stays his to
-   * play rather than being swept up with the rest of the round.
-   */
-  function simulateRoundExceptManager(tournamentId: string, roundIdx: number) {
-    withTournament(tournamentId, (t) => {
-      const teamId = t.manager?.teamId
-      t.rounds[roundIdx]?.matches.forEach((match, mi) => {
-        if (teamId && (match.homeId === teamId || match.awayId === teamId)) return
-        bracket.simulateBracketMatch(tournamentId, roundIdx, mi)
-      })
+      if (bracketIsSeeded(t)) play.simulateStage(tournamentId, { kind: "knockout" })
     })
   }
 
@@ -151,7 +114,7 @@ export function useManagedPlay(
       if (!t.manager) return
       if (hasPendingManagedFixture(t) || crud.isTournamentFinished(tournamentId)) return
       if (isCustomFormat(t)) phases.simAllActivePhases(tournamentId)
-      else bracket.simulateAll(tournamentId)
+      else play.simulateStage(tournamentId, { kind: "knockout" })
     })
     ensureStatsFor(tournamentId)
   }

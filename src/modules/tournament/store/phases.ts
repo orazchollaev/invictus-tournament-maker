@@ -1,16 +1,9 @@
 // modules/tournament/store/phases.ts
 //
-// The custom format's result entry and simulation, one action per thing the UI
-// can do to a phase. Every action takes the tournament id first and the phase
-// id second: the first because the store's stats sweep and manager guard read
-// it off argument zero, the second because a custom tournament has as many
-// group stages, tables and brackets as the user drew.
-//
-// No fixture rules live here. Each action resolves the phase's container into
-// the matching engine host and hands off — the same helpers the fixed formats
-// use, on a phase's arrays instead of the tournament's.
+// Moving a custom tournament through its graph: starting a phase, reopening
+// one, and playing the graph out. Results inside a phase go through ./play.ts.
 import type { Ref } from "vue"
-import type { Tournament } from "@/domain/types/tournament"
+import type { Tournament, TournamentPhase } from "@/domain/types/tournament"
 import type { Team } from "@/domain/types/team"
 import {
   customWinnerId,
@@ -20,19 +13,25 @@ import {
   reopenPhase as reopenPhaseInEngine,
   seedPhaseFrom,
   setPhaseEntrants as setPhaseEntrantsInEngine,
+  stageOfPhase,
   topoOrder,
 } from "@/domain"
 import { adjustedTeams, enforceDrawRules } from "./helpers"
-import { usePhaseContext } from "./phaseContext"
-import { usePhaseKnockoutActions } from "./phaseKnockouts"
-import { usePhaseTableActions } from "./phaseTables"
+import type { usePlayActions } from "./play"
 
-export function usePhasesActions(tournaments: Ref<Tournament[]>, getTeams: () => Team[]) {
-  const { getT, withPhase } = usePhaseContext(tournaments, getTeams)
-  const tables = usePhaseTableActions(withPhase)
-  const knockouts = usePhaseKnockoutActions(withPhase)
-  const { simAllPhaseGroups, simAllPhaseLeague } = tables
-  const { simAllPhaseBracket } = knockouts
+export function usePhasesActions(
+  tournaments: Ref<Tournament[]>,
+  getTeams: () => Team[],
+  play: Pick<ReturnType<typeof usePlayActions>, "simulateStage">
+) {
+  function getT(tournamentId: string) {
+    return tournaments.value.find((t) => t.id === tournamentId)
+  }
+
+  function simulatePhase(tournamentId: string, phase: TournamentPhase) {
+    const stage = stageOfPhase(phase)
+    if (stage) play.simulateStage(tournamentId, stage)
+  }
 
   /**
    * Starts the named phase from whatever its sources produced. This is the
@@ -104,9 +103,7 @@ export function usePhasesActions(tournaments: Ref<Tournament[]>, getTeams: () =>
     if (!t?.phases?.length) return
     for (const phase of t.phases) {
       if (phase.status === "pending" || isPhaseComplete(phase)) continue
-      if (phase.groups) simAllPhaseGroups(tournamentId, phase.id)
-      else if (phase.league) simAllPhaseLeague(tournamentId, phase.id)
-      else if (phase.rounds) simAllPhaseBracket(tournamentId, phase.id)
+      simulatePhase(tournamentId, phase)
     }
   }
 
@@ -137,9 +134,7 @@ export function usePhasesActions(tournaments: Ref<Tournament[]>, getTeams: () =>
           else continue
         }
         if (isPhaseComplete(phase)) continue
-        if (phase.groups) simAllPhaseGroups(tournamentId, phase.id)
-        else if (phase.league) simAllPhaseLeague(tournamentId, phase.id)
-        else if (phase.rounds) simAllPhaseBracket(tournamentId, phase.id)
+        simulatePhase(tournamentId, phase)
         if (isPhaseComplete(phase)) progressed = true
         // A phase the manager is still playing in stops the whole run: the rest
         // of the graph depends on a result only the user can enter.
@@ -150,8 +145,6 @@ export function usePhasesActions(tournaments: Ref<Tournament[]>, getTeams: () =>
   }
 
   return {
-    ...tables,
-    ...knockouts,
     advancePhase,
     setPhaseEntrants,
     advancePhaseManual,

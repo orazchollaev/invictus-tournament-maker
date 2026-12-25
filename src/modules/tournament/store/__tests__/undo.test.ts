@@ -85,7 +85,7 @@ describe("undo last simulation", () => {
 
   it("covers a single simulated match too", async () => {
     const store = await loaded()
-    store.simulateBracketMatch("a", 0, 0)
+    store.simulateFixture("a", { kind: "knockout", roundIdx: 0, matchIdx: 0 })
     expect(store.canUndo("a")).toBe(true)
     store.undoLastSimulation("a")
     expect(final(store).result).toBeNull()
@@ -103,7 +103,7 @@ describe("undo last simulation", () => {
   it("is dropped by a result typed in by hand", async () => {
     const store = await loaded()
     store.simulateTournament("a")
-    store.setResult("a", 0, 0, 3, 0)
+    store.setResult("a", { kind: "knockout", roundIdx: 0, matchIdx: 0 }, { home: 3, away: 0 })
     expect(store.canUndo("a")).toBe(false)
   })
 })

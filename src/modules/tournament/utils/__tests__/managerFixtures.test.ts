@@ -3,11 +3,8 @@ import { ref } from "vue"
 import type { Team } from "@/domain/types/team"
 import type { Tournament } from "@/domain/types/tournament"
 import { makeTeams } from "@/domain/__tests__/helpers"
+import { usePlayActions } from "@/modules/tournament/store/play"
 import { useCrudActions } from "@/modules/tournament/store/crud"
-import { useThirdPlaceActions } from "@/modules/tournament/store/third-place"
-import { useBracketActions } from "@/modules/tournament/store/bracket"
-import { useGroupActions } from "@/modules/tournament/store/groups"
-import { useLeagueActions } from "@/modules/tournament/store/league"
 import {
   hasPendingManagedFixture,
   isManagedMatch,
@@ -23,12 +20,9 @@ function setup(teams: Team[] = makeTeams(8)) {
   const active = ref<string | null>(null)
   const getTeams = () => teams
   const crud = useCrudActions(tournaments, active, getTeams)
-  const third = useThirdPlaceActions(tournaments, getTeams)
-  const bracket = useBracketActions(tournaments, getTeams, third.simulateThirdPlace)
-  const groups = useGroupActions(tournaments, getTeams)
-  const league = useLeagueActions(tournaments, getTeams)
+  const play = usePlayActions(tournaments, getTeams)
   const ids = teams.map((t) => t.id)
-  return { tournaments, crud, bracket, groups, league, teams, ids }
+  return { tournaments, crud, play, teams, ids }
 }
 
 function manage(t: Tournament, teamId: string) {
@@ -74,21 +68,26 @@ describe("a knockout bracket", () => {
   })
 
   it("waits for an opponent before offering the next round", () => {
-    const { crud, bracket, tournaments, ids } = setup()
+    const { crud, play, tournaments, ids } = setup()
     const id = crud.create("Cup", ids)!
     const t = tournaments.value[0]
     manage(t, "t1")
 
     const first = nextManagedFixture(t)!
     const matchIdx = t.rounds[0].matches.findIndex((m) => m.id === first.match.id)
-    bracket.setResult(id, 0, matchIdx, first.homeId === "t1" ? 3 : 0, first.homeId === "t1" ? 0 : 3)
+    play.setResult(
+      id,
+      { kind: "knockout", roundIdx: 0, matchIdx },
+      { home: first.homeId === "t1" ? 3 : 0, away: first.homeId === "t1" ? 0 : 3 }
+    )
 
     // Through, but the semi-final slot opposite is still empty — there is no
     // fixture to manage until somebody fills it.
     expect(hasPendingManagedFixture(t)).toBe(false)
 
     t.rounds[0].matches.forEach((_, i) => {
-      if (i !== matchIdx) bracket.setResult(id, 0, i, 2, 0)
+      if (i !== matchIdx)
+        play.setResult(id, { kind: "knockout", roundIdx: 0, matchIdx: i }, { home: 2, away: 0 })
     })
 
     const second = nextManagedFixture(t)!
@@ -112,7 +111,7 @@ describe("a knockout bracket", () => {
   })
 
   it("sees the second leg of a two-legged tie as its own fixture", () => {
-    const { crud, bracket, tournaments, ids } = setup()
+    const { crud, play, tournaments, ids } = setup()
     const id = crud.create("Cup", ids)!
     const t = tournaments.value[0]
     t.rounds[0].matches.forEach((m) => (m.leg2Result = null))
@@ -120,7 +119,7 @@ describe("a knockout bracket", () => {
 
     const leg1 = nextManagedFixture(t)!
     const matchIdx = t.rounds[0].matches.findIndex((m) => m.id === leg1.match.id)
-    bracket.setResult(id, 0, matchIdx, 1, 1)
+    play.setResult(id, { kind: "knockout", roundIdx: 0, matchIdx }, { home: 1, away: 1 })
 
     const leg2 = nextManagedFixture(t)!
     expect(leg2.match.id).toBe(leg1.match.id)
@@ -145,12 +144,12 @@ describe("a league season", () => {
   })
 
   it("empties as the season is played out", () => {
-    const { crud, league, tournaments, ids } = setup()
+    const { crud, play, tournaments, ids } = setup()
     const id = crud.createLeagueTournament("Liga", ids, "single")!
     const t = tournaments.value[0]
     manage(t, "t3")
 
-    league.simAllLeague(id)
+    play.simulateStage(id, { kind: "league" })
     expect(pendingManagedFixtures(t)).toEqual([])
     expect(nextManagedFixture(t)).toBeNull()
     expect(hasPendingManagedFixture(t)).toBe(false)
@@ -171,12 +170,12 @@ describe("a group stage", () => {
   })
 
   it("is clear once the group is done and the bracket has not been seeded", () => {
-    const { crud, groups, tournaments, ids } = setup()
+    const { crud, play, tournaments, ids } = setup()
     const id = crud.create("Cup", ids, false, undefined, 2)!
     const t = tournaments.value[0]
     manage(t, "t1")
 
-    groups.simAllGroups(id)
+    play.simulateStage(id, { kind: "group" })
     expect(hasPendingManagedFixture(t)).toBe(false)
   })
 })

@@ -261,39 +261,14 @@ export function simulateGroupWeek(tournament: GroupHost, groupIdx: number, teams
   return roundIdx
 }
 
+/** The next week of every group: one matchday of the stage. Returns its index, -1 when all are done. */
 export function simulateWeek(tournament: GroupHost, teams: Team[]): number {
-  if (!tournament.groups) return -1
-  let simulatedRound = -1
-  for (const group of tournament.groups) {
-    const n = group.teamIds.length
-    const matchesPerRound = Math.floor(n / 2)
-    if (matchesPerRound < 1) continue
-    const firstUnplayed = group.matches.findIndex((m) => !m.result)
-    if (firstUnplayed === -1) continue
-    const roundIdx = Math.floor(firstUnplayed / matchesPerRound)
-    const start = roundIdx * matchesPerRound
-    const end = start + matchesPerRound
-    const adjustments = fixtureAdjustments(group.teamIds, group.matches)
-    for (let i = start; i < Math.min(end, group.matches.length); i++) {
-      if (!group.matches[i].result)
-        group.matches[i].result = simulateMatch(
-          group.matches[i] as any,
-          teams,
-          adjustments,
-          tournament.homeAdvantage
-        )
-    }
-    recalcStandings(
-      group,
-      tournament.tiebreaker,
-      tournament.winPoints ?? 3,
-      tournament.drawPoints ?? 1,
-      tournament.lossPoints ?? 0,
-      tournament.teamPointAdjustments
-    )
-    simulatedRound = roundIdx
-  }
-  return simulatedRound
+  let week = -1
+  tournament.groups?.forEach((_, groupIdx) => {
+    const played = simulateGroupWeek(tournament, groupIdx, teams)
+    if (played !== -1) week = played
+  })
+  return week
 }
 
 export function allGroupsDone(tournament: GroupHost): boolean {

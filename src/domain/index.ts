@@ -244,10 +244,7 @@ export {
   setKnockoutLeg2,
   clearKnockoutLeg2,
   decideLeg2Result,
-  simulateKnockoutLeg1,
-  simulateKnockoutLeg2,
   simulateKnockoutTie,
-  simulateKnockoutRound,
   simulateKnockoutAll,
   simulateThirdPlaceTie,
   hasTieFrom,
@@ -288,12 +285,6 @@ export {
   simulateAllLeague,
   allLeagueDone,
   getLeagueWinner,
-  setTierMatchResult,
-  clearTierMatchResult,
-  simulateTierMatch,
-  simulateTierMatchday,
-  simulateAllTier,
-  simulateAllTiers,
   allTiersDone,
   getTiersWinner,
   isTierDone,
@@ -343,6 +334,17 @@ export {
   isPhaseComplete,
   resolvePhaseQualifiers,
 } from "./phases/qualifiers"
+export {
+  setFixtureResult,
+  clearFixtureResult,
+  simulateFixture,
+  simulateMatchday,
+  simulateStage,
+  stageOfPhase,
+  fixtureRefOf,
+  sidesOf,
+} from "./phases/stages"
+export type { FixtureRef, MatchdayRef, Score, StageRef } from "./phases/stages"
 export { validatePhaseGraph, isPhaseGraphValid } from "./phases/validateGraph"
 export {
   phaseScoring,

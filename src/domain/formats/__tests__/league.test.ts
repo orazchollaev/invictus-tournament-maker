@@ -11,12 +11,11 @@ import {
   isTierDone,
   recalcLeagueStandings,
   setLeagueMatchResult,
-  setTierMatchResult,
   simulateAllLeague,
-  simulateAllTiers,
   simulateLeagueMatchday,
 } from "../league"
 import { createLeague, createMultiTierLeague } from "../tournament"
+import { setFixtureResult, simulateStage } from "@/domain/phases/stages"
 import { expectStandingsConsistent, makeTeams, playLeagueByPower } from "@/domain/__tests__/helpers"
 
 describe("buildLeagueMatchdays", () => {
@@ -195,7 +194,7 @@ describe("multi-tier leagues", () => {
     expect(allTiersDone(t)).toBe(false)
     expect(isTierDone(t, 0)).toBe(false)
 
-    simulateAllTiers(t, teams)
+    simulateStage(t, { kind: "league" }, teams)
 
     expect(allTiersDone(t)).toBe(true)
     expect(isTierDone(t, 0)).toBe(true)
@@ -210,13 +209,18 @@ describe("multi-tier leagues", () => {
     expect(getTiersWinner(fresh)).toBe("t1")
   })
 
-  it("setTierMatchResult only affects the targeted tier", () => {
+  it("a result only affects the targeted tier", () => {
     const { t } = tiered()
     const tier0 = t.tiers![0]
     const m = tier0.league.matchdays[0].matches[0]
     const homeId = m.homeId
 
-    setTierMatchResult(t, 0, 0, 0, 3, 0)
+    setFixtureResult(
+      t,
+      { kind: "league", tierIdx: 0, matchdayIdx: 0, matchIdx: 0 },
+      { home: 3, away: 0 },
+      makeTeams(8)
+    )
     const row = tier0.league.standings.find((s) => s.teamId === homeId)!
     expect(row.won).toBe(1)
     expect(row.pts).toBe(3)

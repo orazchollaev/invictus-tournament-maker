@@ -8,7 +8,7 @@ import { DEFAULT_FORMATION, DEFAULT_STYLE } from "@/domain"
 import { useCrudActions } from "../crud"
 import { useSeasonActions } from "../seasons"
 import { useManagerActions } from "../manager"
-import { useLeagueActions } from "../league"
+import { usePlayActions } from "../play"
 import { hasPendingManagedFixture } from "@/modules/tournament/utils/managerFixtures"
 
 function squadFor(teamId: string): Player[] {
@@ -36,9 +36,9 @@ function setup(teams: Team[] = makeTeams(8), players: Player[] = []) {
     ...useSeasonActions(tournaments, active, getTeams),
   }
   const manager = useManagerActions(tournaments, getTeams, getPlayers)
-  const league = useLeagueActions(tournaments, getTeams)
+  const play = usePlayActions(tournaments, getTeams)
   const ids = teams.map((t) => t.id)
-  return { tournaments, crud, manager, league, teams, ids }
+  return { tournaments, crud, manager, play, teams, ids }
 }
 
 function filled(slots: ManagerLineupSlot[] | undefined): ManagerLineupSlot[] {
@@ -198,10 +198,10 @@ describe("manager.lineup", () => {
 
 describe("a new season", () => {
   it("keeps the user in charge of the same club", () => {
-    const { crud, manager, league, tournaments, ids } = setup()
+    const { crud, manager, play, tournaments, ids } = setup()
     const id = crud.createLeagueTournament("Liga", ids, "single")!
     manager.setManagerTeam(id, "t4")
-    league.simAllLeague(id)
+    play.simulateStage(id, { kind: "league" })
 
     const nextId = crud.newSeason(id)!
     const next = tournaments.value.find((t) => t.id === nextId)!
@@ -209,11 +209,11 @@ describe("a new season", () => {
   })
 
   it("carries the tactics the user was actually using, not the coach's", () => {
-    const { crud, manager, league, tournaments, ids } = setup(coached())
+    const { crud, manager, play, tournaments, ids } = setup(coached())
     const id = crud.createLeagueTournament("Liga", ids, "single")!
     manager.setManagerTeam(id, "t1")
     manager.setManagerTactics(id, { formation: "4-2-3-1", style: "defensive" })
-    league.simAllLeague(id)
+    play.simulateStage(id, { kind: "league" })
 
     const nextId = crud.newSeason(id)!
     const next = tournaments.value.find((t) => t.id === nextId)!
@@ -221,10 +221,10 @@ describe("a new season", () => {
   })
 
   it("stands the user down when his club is no longer in the competition", () => {
-    const { crud, manager, league, tournaments, ids } = setup()
+    const { crud, manager, play, tournaments, ids } = setup()
     const id = crud.createLeagueTournament("Liga", ids, "single")!
     manager.setManagerTeam(id, "t8")
-    league.simAllLeague(id)
+    play.simulateStage(id, { kind: "league" })
 
     // Relegated: the next season is played without him.
     const nextId = crud.newSeason(id, false, undefined, undefined, undefined, undefined, [
@@ -252,10 +252,10 @@ describe("the bulk-simulation guard", () => {
   })
 
   it("releases once the whole season has been played", () => {
-    const { crud, manager, league, tournaments, ids } = setup()
+    const { crud, manager, play, tournaments, ids } = setup()
     const id = crud.createLeagueTournament("Liga", ids, "single")!
     manager.setManagerTeam(id, "t4")
-    league.simAllLeague(id)
+    play.simulateStage(id, { kind: "league" })
 
     expect(hasPendingManagedFixture(tournaments.value[0])).toBe(false)
   })

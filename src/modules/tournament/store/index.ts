@@ -9,15 +9,12 @@ import { toRaw } from "vue"
 import { applyTransferDeals, planTransferWindow, resolvePower } from "@/domain"
 import { useTeamsStore } from "@/modules/teams/store"
 import { usePlayersStore } from "@/modules/players/store"
-import { BRACKET_SEED_ACTIONS, QUERIES, SIMULATION_ACTIONS } from "./actionNames"
-import { useBracketActions } from "./bracket"
 import { useCalendarActions } from "./calendar"
 import { useCrudActions } from "./crud"
 import { useDrawActions } from "./draw"
 import { useFixtureActions } from "./fixtures"
 import { useGroupActions } from "./groups"
 import { assertNoSliceCollisions } from "./helpers"
-import { useLeagueActions } from "./league"
 import { useLeaguePlayoffActions } from "./leaguePlayoff"
 import { useLibrary } from "./library"
 import { useLinkActions } from "./links"
@@ -25,6 +22,7 @@ import { useManagedPlay } from "./managedPlay"
 import { useManagerActions } from "./manager"
 import { useMatchStats } from "./matchStats"
 import { usePhasesActions } from "./phases"
+import { usePlayActions } from "./play"
 import { usePredictionActions } from "./predictions"
 import { useScoringActions } from "./scoring"
 import { useSeasonActions } from "./seasons"
@@ -33,6 +31,19 @@ import { useTransaction } from "./transaction"
 import { useUndo } from "./undo"
 
 type ActionSlice = Record<string, (...args: never[]) => unknown>
+
+/**
+ * What sets an action apart from a plain change:
+ *
+ * - query: only reads. Called from computeds on every render, so it must read
+ *   the reactive object and never sweep for match reports.
+ * - simulation: plays matches. Undoable, and refused while the managed side
+ *   still owes one of its own: there are a dozen ways into a bulk simulation,
+ *   and a guard on each button would eventually miss one.
+ * - draw: has just drawn a knockout stage, which then plays on around the
+ *   managed side.
+ */
+type ActionKind = "query" | "simulation" | "draw"
 
 export const useTournamentStore = defineStore(
   "tournament",
@@ -56,32 +67,30 @@ export const useTournamentStore = defineStore(
     const stats = useMatchStats(working, mutate, getTeams, getPlayers)
 
     // ─── Slices ──────────────────────────────────────────────────────
-    const thirdPlace = useThirdPlaceActions(working, getTeams)
+    const play = usePlayActions(working, getTeams)
+    const thirdPlace = useThirdPlaceActions(working)
     // Renaming reaches every season and every link naming the competition;
     // those other records are written straight away, as nothing else would.
     const crud = useCrudActions(working, active, getTeams, library.touchAndSave)
     const seasons = useSeasonActions(working, active, getTeams)
-    const bracket = useBracketActions(working, getTeams, thirdPlace.simulateThirdPlace)
     const groups = useGroupActions(working, getTeams)
     const draw = useDrawActions(working, getTeams)
-    const league = useLeagueActions(working, getTeams)
     const leaguePlayoff = useLeaguePlayoffActions(working, getTeams)
     const scoring = useScoringActions(working, getTeams)
     const calendar = useCalendarActions(working)
     const predictions = usePredictionActions(working)
     const links = useLinkActions(working)
     const manager = useManagerActions(working, getTeams, getPlayers)
-    const phases = usePhasesActions(working, getTeams)
+    const phases = usePhasesActions(working, getTeams, play)
 
     if (import.meta.env.DEV) {
       assertNoSliceCollisions({
         crud,
         seasons,
-        bracket,
+        play,
         thirdPlace,
         groups,
         draw,
-        league,
         leaguePlayoff,
         scoring,
         calendar,
@@ -92,70 +101,48 @@ export const useTournamentStore = defineStore(
       })
     }
 
-    const play = { crud, bracket, groups, league, phases }
-    const managed = useManagedPlay(working, play, stats.ensureStatsFor)
-    const fixtures = useFixtureActions(
-      working,
-      getTeams,
-      { ...play, thirdPlace },
-      managed,
-      stats.ensureStatsFor
-    )
+    const slices = { crud, play, groups, phases }
+    const managed = useManagedPlay(working, slices, stats.ensureStatsFor)
+    const fixtures = useFixtureActions(working, getTeams, slices, managed, stats.ensureStatsFor)
 
     // ─── Wrappers ────────────────────────────────────────────────────
     /** One user-level action: drafted, committed in one pass, and undoable if it simulates. */
-    function run<T>(name: string, id: unknown, fn: () => T): T {
+    function run<T>(simulates: boolean, id: unknown, fn: () => T): T {
       const action = () => mutate(id, fn)
       // Inside another action, that one is the step to undo.
-      return typeof id !== "string" || isOpen() ? action() : undo.trackUndo(name, id, action)
+      return typeof id !== "string" || isOpen() ? action() : undo.trackUndo(simulates, id, action)
     }
 
     /**
+     * A slice's functions as store actions. `kinds` names the ones that need
+     * more than a plain change does; the compiler checks the names.
+     *
      * Every slice action takes the tournament id first, so the wrapper knows
      * what to sweep. Actions that take something else first (crud.create takes
      * a name) simply find no tournament and sweep nothing — which is correct,
      * since a tournament being created has no results yet.
      */
-    function withStats<T extends ActionSlice>(slice: T): T {
+    function actions<T extends ActionSlice>(
+      slice: T,
+      kinds: Partial<Record<keyof T, ActionKind>> = {}
+    ): T {
       const wrapped: ActionSlice = {}
       for (const [name, action] of Object.entries(slice)) {
-        // Queries are called from computeds on every render: they must read
-        // the reactive object (so they are tracked) and must not sweep, which
-        // walks every match and may write.
-        if (QUERIES.has(name)) {
+        const kind = kinds[name]
+        if (kind === "query") {
           wrapped[name] = action
           continue
         }
+        const simulates = kind === "simulation"
         wrapped[name] = (...args: never[]) =>
-          run(name, args[0], () => {
-            const out = action(...args)
-            if (typeof args[0] === "string") stats.sweepStats(args[0])
+          run(simulates, args[0], () => {
+            const id: unknown = args[0]
+            const out = simulates && managed.isManagerBlocked(id) ? undefined : action(...args)
+            if (typeof id !== "string") return out
+            if (kind === "draw") managed.settleAfterBracketSeed(id)
+            stats.sweepStats(id)
             return out
           })
-      }
-      return wrapped as T
-    }
-
-    function withManagerGuard<T extends ActionSlice>(slice: T): T {
-      const wrapped: ActionSlice = {}
-      for (const [name, action] of Object.entries(slice)) {
-        wrapped[name] = SIMULATION_ACTIONS.has(name)
-          ? (...args: never[]) => (managed.isManagerBlocked(args[0]) ? undefined : action(...args))
-          : action
-      }
-      return wrapped as T
-    }
-
-    function withManagerBracketSettle<T extends ActionSlice>(slice: T): T {
-      const wrapped: ActionSlice = {}
-      for (const [name, action] of Object.entries(slice)) {
-        wrapped[name] = BRACKET_SEED_ACTIONS.has(name)
-          ? (...args: never[]) => {
-              const out = action(...args)
-              if (typeof args[0] === "string") managed.settleAfterBracketSeed(args[0])
-              return out
-            }
-          : action
       }
       return wrapped as T
     }
@@ -197,7 +184,7 @@ export const useTournamentStore = defineStore(
       return newId
     }
 
-    const seasonActions = withStats(seasons)
+    const seasonActions = actions(seasons)
 
     return {
       tournaments,
@@ -207,27 +194,33 @@ export const useTournamentStore = defineStore(
       saveNow: library.saveNow,
       hasUnsaved: library.hasUnsaved,
       revision: library.revision,
-      ...withStats(crud),
+      ...actions(crud, { getById: "query", isTournamentFinished: "query" }),
       newSeason: (...args: Parameters<typeof seasons.newSeason>) =>
         runTransferWindow(seasonActions.newSeason(...args)),
       newMultiTierSeason: (...args: Parameters<typeof seasons.newMultiTierSeason>) =>
         runTransferWindow(seasonActions.newMultiTierSeason(...args)),
-      ...withStats(withManagerGuard(bracket)),
-      ...withStats(withManagerGuard(thirdPlace)),
-      ...withStats(withManagerGuard(withManagerBracketSettle(groups))),
-      ...withStats(draw),
-      ...withStats(withManagerGuard(league)),
-      ...withStats(withManagerBracketSettle(leaguePlayoff)),
-      ...withStats(scoring),
-      ...withStats(calendar),
-      ...withStats(predictions),
-      ...withStats(links),
-      ...withStats(manager),
-      ...withStats(withManagerGuard(withManagerBracketSettle(phases))),
-      setFixtureResult: (...args: Parameters<typeof fixtures.setFixtureResult>) =>
-        run("setFixtureResult", args[0], () => fixtures.setFixtureResult(...args)),
-      simulateTournament: (id: string) =>
-        run("simulateTournament", id, () => fixtures.simulateTournament(id)),
+      ...actions(play, {
+        simulateFixture: "simulation",
+        simulateMatchday: "simulation",
+        simulateStage: "simulation",
+      }),
+      ...actions(thirdPlace),
+      ...actions(groups, { advanceToBracket: "draw", advanceToBracketManual: "draw" }),
+      ...actions(draw, { hasAnyResults: "query" }),
+      ...actions(leaguePlayoff, { startLeaguePlayoffBracket: "draw", canStartPlayoff: "query" }),
+      ...actions(scoring),
+      ...actions(calendar),
+      ...actions(predictions),
+      ...actions(links),
+      ...actions(manager),
+      ...actions(phases, {
+        advancePhase: "draw",
+        advancePhaseManual: "draw",
+        simulateCustomTournament: "simulation",
+      }),
+      setManagedResult: (...args: Parameters<typeof fixtures.setManagedResult>) =>
+        run(false, args[0], () => fixtures.setManagedResult(...args)),
+      simulateTournament: (id: string) => run(true, id, () => fixtures.simulateTournament(id)),
       canUndo: undo.canUndo,
       undoLastSimulation,
       migrateLegacyMatchStats: () => stats.migrateLegacyMatchStats(statsMigrated),

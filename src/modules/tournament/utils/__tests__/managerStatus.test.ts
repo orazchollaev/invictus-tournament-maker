@@ -3,11 +3,8 @@ import { ref } from "vue"
 import type { Team } from "@/domain/types/team"
 import type { Tournament } from "@/domain/types/tournament"
 import { makeTeams } from "@/domain/__tests__/helpers"
+import { usePlayActions } from "@/modules/tournament/store/play"
 import { useCrudActions } from "@/modules/tournament/store/crud"
-import { useThirdPlaceActions } from "@/modules/tournament/store/third-place"
-import { useBracketActions } from "@/modules/tournament/store/bracket"
-import { useLeagueActions } from "@/modules/tournament/store/league"
-import { useGroupActions } from "@/modules/tournament/store/groups"
 import { nextManagedFixture } from "../managerFixtures"
 import { managerStatus } from "../managerStatus"
 
@@ -16,12 +13,9 @@ function setup(teams: Team[] = makeTeams(8)) {
   const active = ref<string | null>(null)
   const getTeams = () => teams
   const crud = useCrudActions(tournaments, active, getTeams)
-  const third = useThirdPlaceActions(tournaments, getTeams)
-  const bracket = useBracketActions(tournaments, getTeams, third.simulateThirdPlace)
-  const league = useLeagueActions(tournaments, getTeams)
-  const groups = useGroupActions(tournaments, getTeams)
+  const play = usePlayActions(tournaments, getTeams)
   const ids = teams.map((t) => t.id)
-  return { tournaments, crud, bracket, league, groups, ids }
+  return { tournaments, crud, play, ids }
 }
 
 function manage(t: Tournament, teamId: string) {
@@ -30,7 +24,7 @@ function manage(t: Tournament, teamId: string) {
 
 /** Plays the managed side's next knockout tie, won or lost. */
 function playOwnTie(
-  bracket: ReturnType<typeof setup>["bracket"],
+  play: ReturnType<typeof setup>["play"],
   id: string,
   t: Tournament,
   win: boolean
@@ -40,7 +34,11 @@ function playOwnTie(
   const mi = t.rounds[src.roundIdx].matches.findIndex((m) => m.id === entry.match.id)
   const home = entry.homeId === t.manager!.teamId
   const [h, a] = home === win ? [3, 0] : [0, 3]
-  bracket.setResult(id, src.roundIdx, mi, h, a)
+  play.setResult(
+    id,
+    { kind: "knockout", roundIdx: src.roundIdx, matchIdx: mi },
+    { home: h, away: a }
+  )
 }
 
 describe("managerStatus", () => {
@@ -74,11 +72,11 @@ describe("managerStatus", () => {
   })
 
   it("moves on to the next round after a win", () => {
-    const { crud, bracket, tournaments, ids } = setup()
+    const { crud, play, tournaments, ids } = setup()
     const id = crud.create("Cup", ids)!
     const t = tournaments.value[0]
     manage(t, "t1")
-    playOwnTie(bracket, id, t, true)
+    playOwnTie(play, id, t, true)
     expect(managerStatus(t)).toEqual({
       kind: "knockout",
       stage: t.rounds[1].name,
@@ -87,11 +85,11 @@ describe("managerStatus", () => {
   })
 
   it("says where the side went out", () => {
-    const { crud, bracket, tournaments, ids } = setup()
+    const { crud, play, tournaments, ids } = setup()
     const id = crud.create("Cup", ids)!
     const t = tournaments.value[0]
     manage(t, "t1")
-    playOwnTie(bracket, id, t, false)
+    playOwnTie(play, id, t, false)
     expect(managerStatus(t)).toEqual({
       kind: "knockout",
       stage: t.rounds[0].name,
@@ -109,10 +107,10 @@ describe("managerStatus", () => {
   })
 
   it("marks a finished group as through or out while the bracket waits on its draw", () => {
-    const { crud, groups, tournaments, ids } = setup()
+    const { crud, play, tournaments, ids } = setup()
     const id = crud.create("Cup", ids, false, undefined, 2)!
     const t = tournaments.value[0]
-    groups.simAllGroups(id)
+    play.simulateStage(id, { kind: "group" })
     const [group] = t.groups!
     const top = group.standings[0].teamId
     const bottom = group.standings[group.standings.length - 1].teamId

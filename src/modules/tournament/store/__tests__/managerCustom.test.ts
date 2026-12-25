@@ -8,7 +8,7 @@
 import { beforeEach, describe, expect, it } from "vitest"
 import { createPinia, setActivePinia } from "pinia"
 import { makeTeams } from "@/domain/__tests__/helpers"
-import { createPhase, createPhaseEdge, isPhaseComplete } from "@/domain"
+import { createPhase, createPhaseEdge, fixtureRefOf, isPhaseComplete } from "@/domain"
 import type { Tournament, TournamentPhase } from "@/domain/types/tournament"
 import { useTeamsStore } from "@/modules/teams/store"
 import { useTournamentStore } from "../index"
@@ -74,7 +74,7 @@ function playOwnFixture(store: Store, id: string, scored = 1, conceded = 0) {
   expect(entry).toBeDefined()
   const side = managedSideOf(t, entry!)
   const [home, away] = side === "away" ? [conceded, scored] : [scored, conceded]
-  store.setFixtureResult(id, entry!, home, away)
+  store.setManagedResult(id, fixtureRefOf(t, entry!)!, { home, away })
   return entry!
 }
 
@@ -87,7 +87,7 @@ describe("the manager guard", () => {
     const { store, id, g } = setup()
     manage(store, id, g.table.id)
 
-    store.simAllPhaseLeague(id, g.table.id)
+    store.simulateStage(id, { kind: "league", phaseId: g.table.id })
 
     const phase = phaseOf(store, id, g.table.id)
     expect(phase.league!.matchdays[0].matches.every((m) => m.result === null)).toBe(true)
@@ -117,7 +117,7 @@ describe("the manager guard", () => {
 
   it("does not block a tournament with no manager", () => {
     const { store, id, g } = setup()
-    store.simAllPhaseLeague(id, g.table.id)
+    store.simulateStage(id, { kind: "league", phaseId: g.table.id })
     expect(isPhaseComplete(phaseOf(store, id, g.table.id))).toBe(true)
   })
 })
@@ -203,7 +203,7 @@ describe("advancing into a phase with a manager", () => {
 
   it("does not auto-settle a tournament with no manager", () => {
     const { store, id, g } = setup()
-    store.simAllPhaseLeague(id, g.table.id)
+    store.simulateStage(id, { kind: "league", phaseId: g.table.id })
     store.advancePhase(id, g.cup.id)
 
     // The draw has just happened; nothing should have been played yet.

@@ -5,8 +5,7 @@ import { makeTeams } from "@/domain/__tests__/helpers"
 import { computeSeasonMoves, createMultiTierLeague, promotionPlayoffOf } from "@/domain"
 import { useCrudActions } from "../crud"
 import { useSeasonActions } from "../seasons"
-import { useLeagueActions } from "../league"
-import { usePhasesActions } from "../phases"
+import { usePlayActions } from "../play"
 
 function setup() {
   const teams = makeTeams(12)
@@ -24,6 +23,7 @@ function setup() {
   const tournaments = ref<Tournament[]>([t])
   const active = ref<string | null>(t.id)
   const getTeams = () => teams
+  const play = usePlayActions(tournaments, getTeams)
   return {
     id: t.id,
     t: () => tournaments.value[0],
@@ -31,16 +31,15 @@ function setup() {
       ...useCrudActions(tournaments, active, getTeams),
       ...useSeasonActions(tournaments, active, getTeams),
     },
-    league: useLeagueActions(tournaments, getTeams),
-    phases: usePhasesActions(tournaments, getTeams),
+    play,
   }
 }
 
 describe("multi-tier promotion play-off through the store", () => {
   it("is drawn when the lower division ends and holds the season open", () => {
-    const { id, t, crud, league, phases } = setup()
+    const { id, t, crud, play } = setup()
 
-    league.simAllTiers(id)
+    play.simulateStage(id, { kind: "league" })
     const playoff = promotionPlayoffOf(t(), 1)
     expect(playoff).toBeDefined()
     expect(playoff!.teamIds).toHaveLength(4)
@@ -48,16 +47,16 @@ describe("multi-tier promotion play-off through the store", () => {
     expect(t().winnerId).not.toBeNull()
     expect(crud.isTournamentFinished(id)).toBe(false)
 
-    phases.simAllPhaseBracket(id, playoff!.id)
+    play.simulateStage(id, { kind: "knockout", phaseId: playoff!.id })
     expect(crud.isTournamentFinished(id)).toBe(true)
     // A phase result must not overwrite the league's own champion.
     expect(t().winnerId).toBe(t().tiers![0].league.standings[0].teamId)
   })
 
   it("carries the play-off setting into the next season and swaps two teams", () => {
-    const { id, t, crud, league, phases } = setup()
-    league.simAllTiers(id)
-    phases.simAllPhaseBracket(id, promotionPlayoffOf(t(), 1)!.id)
+    const { id, t, crud, play } = setup()
+    play.simulateStage(id, { kind: "league" })
+    play.simulateStage(id, { kind: "knockout", phaseId: promotionPlayoffOf(t(), 1)!.id })
 
     const moves = computeSeasonMoves(t())
     // One direct place plus the play-off winner each way.
@@ -70,8 +69,8 @@ describe("multi-tier promotion play-off through the store", () => {
   })
 
   it("clears play-offs when results are reset", () => {
-    const { id, t, crud, league } = setup()
-    league.simAllTiers(id)
+    const { id, t, crud, play } = setup()
+    play.simulateStage(id, { kind: "league" })
     expect(t().phases?.length).toBe(1)
     crud.resetResults(id)
     expect(t().phases).toBeUndefined()

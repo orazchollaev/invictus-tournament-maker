@@ -94,15 +94,20 @@ composition root that wires everything and holds no rules of its own. Two kinds 
 sit next to it:
 
 - **Slices** — one set of rules each, taking the tournament id first: `crud.ts`,
-  `seasons.ts`, `bracket.ts`, `groups.ts`, `league.ts`, `scoring.ts`, `phases.ts` (with
-  `phaseTables.ts` and `phaseKnockouts.ts`), …
+  `seasons.ts`, `play.ts` (results and simulation, in every format), `groups.ts`,
+  `third-place.ts`, `scoring.ts`, `phases.ts`, …
 - **Machinery** — what every action goes through: `library.ts` (the list and its saving),
   `transaction.ts` (one action, one draft, one commit), `undo.ts`, `matchStats.ts` (reports
   written after a result), `managedPlay.ts` (the manager's own fixtures) and `fixtures.ts`
-  (a result addressed by match rather than by format). `actionNames.ts` lists which actions
-  are queries, simulations and undoable.
+  (the manager's own result, and playing a whole tournament). `index.ts` marks which
+  actions are queries, simulations and draws; a mark on an unknown action is a type error.
 
 If an action needs more than dispatching across slices, it belongs in a slice.
+
+**One way to play a fixture.** A match is named by a `FixtureRef` (group, league, knockout
+or third place, plus `phaseId` in a custom format or `tierIdx` in a pyramid). Every result
+and simulation goes through `domain/phases/stages.ts`, which finds the container and
+settles what follows from it. Never add a second action for "the same thing in a phase".
 
 ### Pages
 

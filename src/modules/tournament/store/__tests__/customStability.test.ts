@@ -61,7 +61,7 @@ describe("results a later phase was drawn from", () => {
   function advanced() {
     const { league, cup, edge } = leagueThenCup()
     const s = start(8, [league, cup], [edge])
-    s.store.simAllPhaseLeague(s.id, league.id)
+    s.store.simulateStage(s.id, { kind: "league", phaseId: league.id })
     s.store.advancePhase(s.id, cup.id)
     return { ...s, league, cup }
   }
@@ -69,22 +69,30 @@ describe("results a later phase was drawn from", () => {
   it("can still be corrected until the next phase starts", () => {
     const { league, cup, edge } = leagueThenCup()
     const { store, id, phase } = start(8, [league, cup], [edge])
-    store.simAllPhaseLeague(id, league.id)
-    store.setPhaseLeagueResult(id, league.id, 0, 0, 7, 0)
+    store.simulateStage(id, { kind: "league", phaseId: league.id })
+    store.setResult(
+      id,
+      { kind: "league", phaseId: league.id, matchdayIdx: 0, matchIdx: 0 },
+      { home: 7, away: 0 }
+    )
     expect(phase(league).league!.matchdays[0].matches[0].result).toMatchObject({ home: 7, away: 0 })
   })
 
   it("cannot be changed afterwards", () => {
     const { store, id, phase, league } = advanced()
     const before = JSON.stringify(phase(league))
-    store.setPhaseLeagueResult(id, league.id, 0, 0, 9, 0)
-    store.clearPhaseLeagueResult(id, league.id, 0, 1)
+    store.setResult(
+      id,
+      { kind: "league", phaseId: league.id, matchdayIdx: 0, matchIdx: 0 },
+      { home: 9, away: 0 }
+    )
+    store.clearResult(id, { kind: "league", phaseId: league.id, matchdayIdx: 0, matchIdx: 1 })
     expect(JSON.stringify(phase(league))).toBe(before)
   })
 
   it("open again once the later phases are reset, and those take the new table", () => {
     const { store, id, t, phase, league, cup } = advanced()
-    store.simAllPhaseBracket(id, cup.id)
+    store.simulateStage(id, { kind: "knockout", phaseId: cup.id })
     expect(t().winnerId).not.toBeNull()
 
     expect(store.reopenPhase(id, league.id)).toBe(true)
@@ -94,8 +102,18 @@ describe("results a later phase was drawn from", () => {
     const last = phase(league).league!.standings.at(-1)!.teamId
     phase(league).league!.matchdays.forEach((md, d) =>
       md.matches.forEach((m, i) => {
-        if (m.homeId === last) store.setPhaseLeagueResult(id, league.id, d, i, 9, 0)
-        if (m.awayId === last) store.setPhaseLeagueResult(id, league.id, d, i, 0, 9)
+        if (m.homeId === last)
+          store.setResult(
+            id,
+            { kind: "league", phaseId: league.id, matchdayIdx: d, matchIdx: i },
+            { home: 9, away: 0 }
+          )
+        if (m.awayId === last)
+          store.setResult(
+            id,
+            { kind: "league", phaseId: league.id, matchdayIdx: d, matchIdx: i },
+            { home: 0, away: 9 }
+          )
       })
     )
     store.advancePhase(id, cup.id)
@@ -159,15 +177,15 @@ describe("a new season", () => {
       [league, cup, consolation],
       [edge, createPhaseEdge(league.id, consolation.id, 5, 8)]
     )
-    store.simAllPhaseLeague(id, league.id)
+    store.simulateStage(id, { kind: "league", phaseId: league.id })
     store.advancePhase(id, cup.id)
-    store.simAllPhaseBracket(id, cup.id)
+    store.simulateStage(id, { kind: "knockout", phaseId: cup.id })
     expect(t().winnerId).not.toBeNull()
     expect(store.isTournamentFinished(id)).toBe(false)
     expect(store.newSeason(id)).toBeUndefined()
 
     store.advancePhase(id, consolation.id)
-    store.simAllPhaseBracket(id, consolation.id)
+    store.simulateStage(id, { kind: "knockout", phaseId: consolation.id })
     expect(store.isTournamentFinished(id)).toBe(true)
     expect(store.newSeason(id)).toBeTruthy()
   })

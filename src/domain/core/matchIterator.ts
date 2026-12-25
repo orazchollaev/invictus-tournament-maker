@@ -28,7 +28,7 @@ import { topoOrder } from "@/domain/phases/graph"
  * Carried on the source rather than on the entry so that every existing
  * consumer keeps working untouched: a caller that ignores it walks a custom
  * tournament exactly as it walks any other, and one that dispatches a result
- * back (see the store's setFixtureResult) has the coordinate it needs.
+ * back (see `fixtureRefOf` in phases/stages.ts) has the coordinate it needs.
  */
 export interface PhaseRef {
   phaseId?: string
