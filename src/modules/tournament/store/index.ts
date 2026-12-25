@@ -6,7 +6,7 @@
 // belong in a slice.
 import { defineStore } from "pinia"
 import { toRaw } from "vue"
-import { applyTransferDeals, planTransferWindow, resolvePower } from "@/engine"
+import { applyTransferDeals, planTransferWindow, resolvePower } from "@/domain"
 import { useTeamsStore } from "@/modules/teams/store"
 import { usePlayersStore } from "@/modules/players/store"
 import { BRACKET_SEED_ACTIONS, QUERIES, SIMULATION_ACTIONS } from "./actionNames"

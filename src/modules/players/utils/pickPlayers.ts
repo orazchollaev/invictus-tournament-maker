@@ -1,4 +1,4 @@
-import { FREE_AGENT, type Player, type PlayerPosition } from "../types"
+import { FREE_AGENT, type Player, type PlayerPosition } from "@/domain/types/player"
 
 /** Where a squad picker looks: only the free-agent pool, or every other squad too. */
 export type PickScope = "free" | "all"

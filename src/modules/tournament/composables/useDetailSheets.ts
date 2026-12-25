@@ -1,7 +1,7 @@
 import { onBeforeUnmount, ref, watch, type ComputedRef } from "vue"
 import { useRoute, useRouter } from "vue-router"
 import { hasOpenOverlay } from "@/composables/useBackStack"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Tournament } from "@/domain/types/tournament"
 import { useTournamentEnd } from "./useTournamentEnd"
 
 /** The sheets of the tournament page that open over it from the header menu. */

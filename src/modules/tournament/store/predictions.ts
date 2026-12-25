@@ -1,6 +1,6 @@
 import type { Ref } from "vue"
-import type { PredictionPicks, Tournament } from "../types"
-import { normalizePicks } from "@/engine"
+import type { PredictionPicks, Tournament } from "@/domain/types/tournament"
+import { normalizePicks } from "@/domain"
 import { makeWithTournament } from "./helpers"
 
 /** Friends kept per tournament, so the comparison list stays a list. */

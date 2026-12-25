@@ -2,7 +2,7 @@
 import { ref, computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppButton } from "@/components/ui"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import DrawList from "./DrawList.vue"
 import type { DrawItem, Qualifier } from "./types"
 

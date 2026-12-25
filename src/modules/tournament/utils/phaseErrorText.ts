@@ -1,4 +1,4 @@
-import type { PhaseGraphError } from "@/engine"
+import type { PhaseGraphError } from "@/domain"
 
 type Translate = (key: string, params: Record<string, number | string>) => string
 

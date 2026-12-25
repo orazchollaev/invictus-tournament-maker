@@ -6,8 +6,8 @@ import {
   isLeagueLike,
   predictionShape,
   topoOrder,
-} from "@/engine"
-import type { Tournament, TournamentPhase } from "@/modules/tournament/types"
+} from "@/domain"
+import type { Tournament, TournamentPhase } from "@/domain/types/tournament"
 import { phaseTab, type MainTab } from "../components/detail/types"
 
 export function useTournamentTabs(tournament: ComputedRef<Tournament | undefined>) {

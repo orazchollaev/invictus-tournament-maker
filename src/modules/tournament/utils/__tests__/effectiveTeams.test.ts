@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest"
-import type { Tournament } from "@/modules/tournament/types"
-import { createTournament, setPowerResolver } from "@/engine"
-import { makeTeams } from "@/engine/__tests__/helpers"
+import type { Tournament } from "@/domain/types/tournament"
+import { createTournament, setPowerResolver } from "@/domain"
+import { makeTeams } from "@/domain/__tests__/helpers"
 import { effectiveTeams } from "../effectiveTeams"
 
 afterEach(() => setPowerResolver(null))

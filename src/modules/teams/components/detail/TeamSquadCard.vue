@@ -14,7 +14,7 @@ import {
   PlayerFormModal,
   SquadPickerModal,
 } from "@/modules/players/components"
-import type { Player } from "@/modules/players/types"
+import type { Player } from "@/domain/types/player"
 
 const props = defineProps<{ teamId: string; teamColor: string }>()
 

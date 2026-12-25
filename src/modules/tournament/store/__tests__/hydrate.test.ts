@@ -6,7 +6,7 @@
 // here is a blank screen on a device the user cannot fix.
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { createPinia, setActivePinia } from "pinia"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Tournament } from "@/domain/types/tournament"
 
 const db = new Map<string, unknown>()
 const fail = { get: null as string | null, keys: false }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { reactive } from "vue"
 import { reuseDisplayRounds } from "@/modules/tournament/components/bracket/bracketUtils"
-import type { Match } from "@/modules/tournament/types"
+import type { Match } from "@/domain/types/tournament"
 
 function match(id: string, homeId: string | null = null, awayId: string | null = null): Match {
   return { id, homeId, awayId, result: null }

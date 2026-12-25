@@ -7,14 +7,14 @@
 import { beforeEach, describe, expect, it } from "vitest"
 import { computed } from "vue"
 import { createPinia, setActivePinia } from "pinia"
-import type { Tournament } from "@/modules/tournament/types"
-import { makeTeams } from "@/engine/__tests__/helpers"
+import type { Tournament } from "@/domain/types/tournament"
+import { makeTeams } from "@/domain/__tests__/helpers"
 import {
   createCustomTournament,
   createPhase,
   phaseStandingIds,
   simulateKnockoutAll,
-} from "@/engine"
+} from "@/domain"
 import { useTeamsStore } from "@/modules/teams/store"
 import { useChampions } from "../useChampions"
 

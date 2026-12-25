@@ -1,6 +1,6 @@
 import { computed, type Ref } from "vue"
-import { forEachMatch, getWinnerId, isBye, type MatchEntry } from "@/engine"
-import type { Match, GroupMatch, Tournament } from "@/modules/tournament/types"
+import { forEachMatch, getWinnerId, isBye, type MatchEntry } from "@/domain"
+import type { Match, GroupMatch, Tournament } from "@/domain/types/tournament"
 import { useRawTournament } from "@/modules/tournament/composables/useRawTournament"
 
 export type Outcome = "W" | "D" | "L"

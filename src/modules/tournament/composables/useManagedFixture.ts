@@ -1,6 +1,6 @@
 import { computed } from "vue"
-import { DEFAULT_FORMATION, DEFAULT_STYLE, type LiveTactics, type Side } from "@/engine"
-import type { MatchResult } from "@/modules/tournament/types"
+import { DEFAULT_FORMATION, DEFAULT_STYLE, type LiveTactics, type Side } from "@/domain"
+import type { MatchResult } from "@/domain/types/tournament"
 import { managedUnavailability } from "@/modules/tournament/utils/managerFixtures"
 import type { MatchContext, MatchFixture } from "./useMatchContext"
 

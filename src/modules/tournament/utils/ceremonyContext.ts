@@ -13,9 +13,9 @@ import {
   type DrawPlan,
   type DrawRules,
   type Pot,
-} from "@/engine"
-import type { Team } from "@/modules/teams/types"
-import type { Round, Tournament, TournamentPhase } from "@/modules/tournament/types"
+} from "@/domain"
+import type { Team } from "@/domain/types/team"
+import type { Round, Tournament, TournamentPhase } from "@/domain/types/tournament"
 
 /** What a ceremony shows, and the pots and pairing it is held to when those are already decided. */
 export interface CeremonySetup {

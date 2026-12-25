@@ -9,7 +9,7 @@ import {
   TeamFormModal,
   TeamsFilterMenu,
 } from "@/modules/teams/components"
-import type { Team } from "../types"
+import type { Team } from "@/domain/types/team"
 import {
   AppButton,
   AppEmptyState,

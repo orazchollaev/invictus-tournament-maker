@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import type { PhaseConfig, PhaseGroupConfig } from "@/modules/tournament/types"
+import type { PhaseConfig, PhaseGroupConfig } from "@/domain/types/tournament"
 import { fitGroupConfig, phaseConfigDraft, savedPhaseConfig } from "../phaseConfigDraft"
 
 const points = { winPoints: 3, drawPoints: 1, lossPoints: 0 }

@@ -13,8 +13,8 @@
 import { ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { ChartColumn } from "@lucide/vue"
-import type { Team } from "@/modules/teams/types"
-import type { MatchResult } from "@/modules/tournament/types"
+import type { Team } from "@/domain/types/team"
+import type { MatchResult } from "@/domain/types/tournament"
 import MatchStatsModal from "./MatchStatsModal.vue"
 
 withDefaults(

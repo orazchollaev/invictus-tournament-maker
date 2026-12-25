@@ -1,5 +1,5 @@
 import { computed, type Ref } from "vue"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Tournament } from "@/domain/types/tournament"
 import { useTeamMatchHistory } from "./useTeamMatchHistory"
 import { summarizeHeadToHead } from "../utils/headToHead"
 

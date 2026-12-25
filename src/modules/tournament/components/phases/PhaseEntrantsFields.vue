@@ -8,7 +8,7 @@
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppButtonGroup, AppCard, AppStepper } from "@/components/ui"
-import type { EntrantPlacement } from "@/modules/tournament/types"
+import type { EntrantPlacement } from "@/domain/types/tournament"
 
 /** Plenty for any real format; the stepper needs a ceiling. */
 const MAX_ENTRANTS = 64

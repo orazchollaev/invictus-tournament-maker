@@ -11,8 +11,8 @@ import { Star } from "@lucide/vue"
 import { AppTable } from "@/components/ui"
 import { usePlayersStore } from "@/modules/players/store"
 import { PlayerRatingChip } from "@/modules/players/components"
-import type { PlayerMatchLine } from "@/modules/tournament/types"
-import type { PlayerPosition } from "@/modules/players/types"
+import type { PlayerMatchLine } from "@/domain/types/tournament"
+import type { PlayerPosition } from "@/domain/types/player"
 
 const props = withDefaults(
   defineProps<{

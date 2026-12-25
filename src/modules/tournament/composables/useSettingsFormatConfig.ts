@@ -9,7 +9,7 @@ import type {
 } from "../components/config"
 import type { TournamentSettingsDraft } from "./useTournamentSettingsDraft"
 import { useVenueSummary } from "./useVenueSummary"
-import type { DrawRules } from "@/engine"
+import type { DrawRules } from "@/domain"
 
 /**
  * The format card's one-line summaries (what each config button shows without

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /** One of a tournament's shareable images, standard or as a 9:16 story: the full poster, the champion card or the awards. */
 import { computed } from "vue"
-import type { Team } from "@/modules/teams/types"
-import type { ShareImageFormat, ShareImageKind, Tournament } from "@/modules/tournament/types"
+import type { Team } from "@/domain/types/team"
+import type { ShareImageFormat, ShareImageKind, Tournament } from "@/domain/types/tournament"
 import PosterStoryFrame from "./PosterStoryFrame.vue"
 import TournamentPoster from "./TournamentPoster.vue"
 import ChampionPoster from "./ChampionPoster.vue"

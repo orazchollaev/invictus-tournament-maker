@@ -9,8 +9,8 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue"
 import { useI18n } from "vue-i18n"
 import { Copy, Lock, Trash2, UserPlus } from "@lucide/vue"
 import { AppButton, AppCard, AppField, AppIcon } from "@/components/ui"
-import type { Team } from "@/modules/teams/types"
-import type { PredictionPicks, Tournament } from "@/modules/tournament/types"
+import type { Team } from "@/domain/types/team"
+import type { PredictionPicks, Tournament } from "@/domain/types/tournament"
 import {
   decodePicks,
   encodePicks,
@@ -18,7 +18,7 @@ import {
   hasPlayedMatch,
   predictionShape,
   scorePredictions,
-} from "@/engine"
+} from "@/domain"
 import { useTournamentStore } from "@/modules/tournament/store"
 import { showAlert } from "@/composables/useDialog"
 import PredictionsPicks from "./PredictionsPicks.vue"

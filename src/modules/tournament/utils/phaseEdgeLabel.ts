@@ -1,6 +1,6 @@
 // modules/tournament/utils/phaseEdgeLabel.ts
-import type { PhaseEdge, TournamentPhase } from "@/modules/tournament/types"
-import { edgeRange, playoffWinnerCount } from "@/engine"
+import type { PhaseEdge, TournamentPhase } from "@/domain/types/tournament"
+import { edgeRange, playoffWinnerCount } from "@/domain"
 
 type Translate = (key: string, params?: Record<string, unknown>) => string
 

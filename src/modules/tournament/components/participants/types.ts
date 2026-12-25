@@ -1,4 +1,4 @@
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 
 export interface TeamStats {
   played: number

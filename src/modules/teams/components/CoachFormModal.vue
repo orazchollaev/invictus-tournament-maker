@@ -10,12 +10,12 @@ import {
   AppSelect,
   AppSlider,
 } from "@/components/ui"
-import { FORMATION_LIST, PLAY_STYLES } from "@/engine"
+import { FORMATION_LIST, PLAY_STYLES } from "@/domain"
 import { useModal } from "@/composables/useModal"
 import { useTeamsStore } from "../store"
 import { drawCoachSpec } from "../utils/generateCoaches"
 import { usePlayersStore } from "@/modules/players/store"
-import type { Formation, PlayStyle, Team } from "../types"
+import type { Formation, PlayStyle, Team } from "@/domain/types/team"
 
 const props = defineProps<{ team: Team }>()
 const emit = defineEmits<{ close: [] }>()

@@ -2,10 +2,10 @@
 // series. Seasons played before v2.2.0 carry no events, so an archive can
 // legitimately be empty here — the tab says so rather than showing zeroes.
 import { computed, type ComputedRef } from "vue"
-import { playedMatches, statsOf } from "@/engine"
+import { playedMatches, statsOf } from "@/domain"
 import { usePlayersStore } from "@/modules/players/store"
-import type { Tournament } from "@/modules/tournament/types"
-import type { PlayerPosition } from "@/modules/players/types"
+import type { Tournament } from "@/domain/types/tournament"
+import type { PlayerPosition } from "@/domain/types/player"
 import { useRawTournament } from "@/modules/tournament/composables/useRawTournament"
 
 export interface AllTimePlayerRow {

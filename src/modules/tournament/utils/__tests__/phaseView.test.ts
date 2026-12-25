@@ -4,9 +4,9 @@
 // fixtures list — reads it through this view, so what it maps is what those
 // panels branch on.
 import { describe, expect, it } from "vitest"
-import type { Tournament, TournamentPhase } from "@/modules/tournament/types"
-import { makeTeams } from "@/engine/__tests__/helpers"
-import { buildPhase, createCustomTournament, createPhase, createPhaseEdge } from "@/engine"
+import type { Tournament, TournamentPhase } from "@/domain/types/tournament"
+import { makeTeams } from "@/domain/__tests__/helpers"
+import { buildPhase, createCustomTournament, createPhase, createPhaseEdge } from "@/domain"
 import { phaseTournamentView } from "../phaseView"
 
 const TEAMS = makeTeams(16)

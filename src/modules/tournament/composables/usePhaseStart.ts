@@ -1,9 +1,9 @@
 import { computed, ref, type ComputedRef } from "vue"
-import { phaseEntrantCount, phaseFieldIds } from "@/engine"
+import { phaseEntrantCount, phaseFieldIds } from "@/domain"
 import { useSettingsStore } from "@/modules/settings/store"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import { useTournamentStore } from "@/modules/tournament/store"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Tournament } from "@/domain/types/tournament"
 import { phaseStartCeremony } from "@/modules/tournament/utils/ceremonyContext"
 import type { OpenCeremony } from "./useCeremony"
 

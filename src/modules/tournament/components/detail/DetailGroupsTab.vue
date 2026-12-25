@@ -2,8 +2,8 @@
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppSubTabBar } from "@/components/ui"
-import type { Team } from "@/modules/teams/types"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Team } from "@/domain/types/team"
+import type { Tournament } from "@/domain/types/tournament"
 import GroupStage from "../group/GroupStage.vue"
 import WildcardRankings from "../group/WildcardRankings.vue"
 

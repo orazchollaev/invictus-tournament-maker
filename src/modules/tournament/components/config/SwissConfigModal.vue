@@ -7,7 +7,7 @@
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppModal, AppButton } from "@/components/ui"
-import { validateSwissConfig } from "@/engine"
+import { validateSwissConfig } from "@/domain"
 import SwissConfigFields from "./SwissConfigFields.vue"
 import type { SwissConfigPayload } from "./types"
 

@@ -7,11 +7,11 @@
 // Format 1 (4.5): `v`, `app` and `at` describe the file, `s` carries the
 // settings and `f` the saved formats. Files without a `v` are format 0; theirs hold the library alone, and
 // the oldest of them spell the section names out.
-import type { Player } from "@/modules/players/types"
-import type { Team } from "@/modules/teams/types"
+import type { Player } from "@/domain/types/player"
+import type { Team } from "@/domain/types/team"
 import { parseSavedFormats, type SavedFormat } from "@/modules/tournament/services/savedFormats"
 import { normalizeTournament } from "@/modules/tournament/services/tournamentSchema"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Tournament } from "@/domain/types/tournament"
 import { gzipCompress, gzipDecompress, isGzip } from "@/lib/gzip"
 
 /**

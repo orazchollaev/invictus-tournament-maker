@@ -4,7 +4,7 @@
 // last simulation comes back, and anything done by hand afterwards drops it.
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { createPinia, setActivePinia } from "pinia"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Tournament } from "@/domain/types/tournament"
 
 const db = new Map<string, unknown>()
 

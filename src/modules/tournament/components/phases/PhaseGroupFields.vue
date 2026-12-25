@@ -5,7 +5,7 @@ import { AppButtonGroup, AppCard, AppStepper } from "@/components/ui"
 import { ScoringFields, TiebreakerField } from "@/modules/tournament/components/config"
 import { useGroupSizeHint } from "@/modules/tournament/composables/useGroupSizeHint"
 import { useLegOptions } from "@/modules/tournament/composables/useLegOptions"
-import type { PhaseGroupConfig } from "@/modules/tournament/types"
+import type { PhaseGroupConfig } from "@/domain/types/tournament"
 import { fitGroupConfig, phaseLimits } from "@/modules/tournament/utils/phaseConfigDraft"
 
 const props = defineProps<{ teamCount: number }>()

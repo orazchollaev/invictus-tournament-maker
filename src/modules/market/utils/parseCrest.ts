@@ -1,4 +1,4 @@
-import type { CrestPart, CrestPlacement, CrestSpec } from "@/engine/crest/types"
+import type { CrestPart, CrestPlacement, CrestSpec } from "@/domain/crest/types"
 
 // A shared crest is untrusted input that ends up inside SVG markup, so it is
 // rebuilt field by field from what passes these checks. Colours go into

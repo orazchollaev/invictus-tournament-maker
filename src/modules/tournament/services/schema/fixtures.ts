@@ -11,11 +11,11 @@ import type {
   League,
   Round,
   LeagueTier,
-} from "@/modules/tournament/types"
+} from "@/domain/types/tournament"
 import { isObject, str, strOrNull, num, stringArray, arr } from "./readers"
-import { packStats } from "@/engine/events/packStats"
-import { isIsoDate } from "@/engine/season/schedule"
-import { groupName } from "@/engine"
+import { packStats } from "@/domain/events/packStats"
+import { isIsoDate } from "@/domain/season/schedule"
+import { groupName } from "@/domain"
 
 /**
  * A result is either absent, explicitly unplayed (null), or a pair of scores.

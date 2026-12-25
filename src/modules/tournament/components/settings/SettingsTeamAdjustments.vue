@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
 import { ListOrdered, Zap } from "@lucide/vue"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import { useI18n } from "vue-i18n"
 import { AppConfigButton, AppModal, AppNumberInput } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"

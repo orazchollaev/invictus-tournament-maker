@@ -7,9 +7,9 @@
 // around them. Calling the slices directly would bypass both.
 import { beforeEach, describe, expect, it } from "vitest"
 import { createPinia, setActivePinia } from "pinia"
-import { makeTeams } from "@/engine/__tests__/helpers"
-import { createPhase, createPhaseEdge, isPhaseComplete } from "@/engine"
-import type { Tournament, TournamentPhase } from "@/modules/tournament/types"
+import { makeTeams } from "@/domain/__tests__/helpers"
+import { createPhase, createPhaseEdge, isPhaseComplete } from "@/domain"
+import type { Tournament, TournamentPhase } from "@/domain/types/tournament"
 import { useTeamsStore } from "@/modules/teams/store"
 import { useTournamentStore } from "../index"
 import {

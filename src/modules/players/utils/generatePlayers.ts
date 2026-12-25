@@ -1,5 +1,5 @@
-import type { Player, PlayerPosition } from "../types"
-import { PLAYER_POSITIONS } from "../types"
+import type { Player, PlayerPosition } from "@/domain/types/player"
+import { PLAYER_POSITIONS } from "@/domain/types/player"
 import { SQUAD_POSITION_TARGETS, SQUAD_TARGET_SIZE } from "../constants"
 
 export interface PositionDeficit {

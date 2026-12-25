@@ -1,8 +1,8 @@
 import type { Ref } from "vue"
-import type { ManagerLineupSlot, ManagerState, Tournament } from "../types"
-import type { Formation, PlayStyle, Team } from "@/modules/teams/types"
-import type { Player } from "@/modules/players/types"
-import { DEFAULT_FORMATION, DEFAULT_STYLE, playedMatches, teamFormation } from "@/engine"
+import type { ManagerLineupSlot, ManagerState, Tournament } from "@/domain/types/tournament"
+import type { Formation, PlayStyle, Team } from "@/domain/types/team"
+import type { Player } from "@/domain/types/player"
+import { DEFAULT_FORMATION, DEFAULT_STYLE, playedMatches, teamFormation } from "@/domain"
 import { bestStartingXI, reconcileLineupSlots } from "../utils/managerLineup"
 import { makeWithTournament } from "./helpers"
 

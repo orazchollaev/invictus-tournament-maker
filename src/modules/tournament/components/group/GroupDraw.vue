@@ -2,9 +2,9 @@
 import { ref, computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppButton } from "@/components/ui"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import { useTeamLookup } from "@/composables/useTeamLookup"
-import { groupLetter } from "@/engine"
+import { groupLetter } from "@/domain"
 import { DrawList, type DrawItem } from "../draw"
 
 const props = defineProps<{

@@ -8,9 +8,9 @@ import {
   promotionPlayoffOf,
   promotionPlayoffRange,
   relegationCountFor,
-} from "@/engine"
-import type { Team } from "@/modules/teams/types"
-import type { Tournament } from "@/modules/tournament/types"
+} from "@/domain"
+import type { Team } from "@/domain/types/team"
+import type { Tournament } from "@/domain/types/tournament"
 import LeagueView from "../league/LeagueView.vue"
 import PhasePanel from "../phases/PhasePanel.vue"
 

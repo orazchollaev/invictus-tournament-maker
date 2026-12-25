@@ -8,9 +8,9 @@ import type {
   PhaseConfig,
   TournamentPhase,
   PhaseEdge,
-} from "@/modules/tournament/types"
+} from "@/domain/types/tournament"
 import { isObject, num, str, stringArray, type Raw, arr } from "./readers"
-import { normalizeTiebreaker, inferPlayoffEdgeSets } from "@/engine"
+import { normalizeTiebreaker, inferPlayoffEdgeSets } from "@/domain"
 import { normalizeGroups, normalizeLeague, normalizeRounds, normalizeMatch } from "./fixtures"
 
 const PHASE_KINDS: PhaseKind[] = ["group", "league", "swiss", "knockout", "playoff"]

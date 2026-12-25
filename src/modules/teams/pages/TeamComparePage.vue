@@ -3,7 +3,7 @@ import { computed } from "vue"
 import { useRoute, useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
 import { ArrowLeftRight, Swords } from "@lucide/vue"
-import { resolvePower } from "@/engine"
+import { resolvePower } from "@/domain"
 import { useTeamsStore } from "../store"
 import { useTournamentStore } from "@/modules/tournament/store"
 import {

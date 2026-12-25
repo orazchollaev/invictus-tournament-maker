@@ -1,4 +1,4 @@
-import type { PlayerPosition } from "./types"
+import type { PlayerPosition } from "@/domain/types/player"
 
 export const DEFAULT_FIRST_NAMES: string[] = [
   "Alex",

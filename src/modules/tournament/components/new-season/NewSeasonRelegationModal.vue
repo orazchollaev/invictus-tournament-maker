@@ -8,11 +8,11 @@
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppButton, AppCard, AppChip, AppModal } from "@/components/ui"
-import type { Tournament } from "@/modules/tournament/types"
-import type { Team } from "@/modules/teams/types"
+import type { Tournament } from "@/domain/types/tournament"
+import type { Team } from "@/domain/types/team"
 import { TeamBadge } from "@/modules/teams/components"
 import { TeamSelect } from "@/modules/players/components"
-import { customRelegatedIds, entryFieldIds, shuffle, suggestReplacements } from "@/engine"
+import { customRelegatedIds, entryFieldIds, shuffle, suggestReplacements } from "@/domain"
 
 const props = defineProps<{
   tournament: Tournament

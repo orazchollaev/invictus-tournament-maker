@@ -1,6 +1,6 @@
 import type { Ref } from "vue"
-import type { FixtureSchedule, Tournament } from "../types"
-import { forEachMatch, isIsoDate, normalizeSchedule } from "@/engine"
+import type { FixtureSchedule, Tournament } from "@/domain/types/tournament"
+import { forEachMatch, isIsoDate, normalizeSchedule } from "@/domain"
 import { makeWithTournament } from "./helpers"
 
 /** The fixture calendar: the schedule dates derive from, and hand-set dates and venues. */

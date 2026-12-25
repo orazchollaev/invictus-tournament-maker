@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Team } from "@/modules/teams/types"
-import { getWinnerId, leg2Offset, type AggregateOffset } from "@/engine"
+import type { Team } from "@/domain/types/team"
+import { getWinnerId, leg2Offset, type AggregateOffset } from "@/domain"
 import { TeamBadge } from "@/modules/teams/components"
 import FixtureLegRow from "./FixtureLegRow.vue"
 import type { FlatMatch } from "./types"

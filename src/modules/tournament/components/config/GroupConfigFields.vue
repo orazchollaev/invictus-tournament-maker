@@ -12,7 +12,7 @@
 import { computed, watch } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppStepper, AppButtonGroup } from "@/components/ui"
-import type { DrawType, LegMode, Tiebreaker } from "@/modules/tournament/types"
+import type { DrawType, LegMode, Tiebreaker } from "@/domain/types/tournament"
 import { useGroupSizeHint } from "@/modules/tournament/composables/useGroupSizeHint"
 import { useLegOptions } from "@/modules/tournament/composables/useLegOptions"
 import LockedCard from "./LockedCard.vue"

@@ -29,7 +29,7 @@ import {
   SimOddsExport,
   SimOddsPoster,
 } from "@/modules/tournament/components/poster"
-import type { ShareImageFormat } from "@/modules/tournament/types"
+import type { ShareImageFormat } from "@/domain/types/tournament"
 
 const route = useRoute()
 const router = useRouter()

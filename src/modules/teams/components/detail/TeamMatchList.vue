@@ -3,7 +3,7 @@ import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppSectionHeader } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import type { MatchRow, RoundPhase } from "@/modules/teams/composables/useTeamMatchHistory"
 
 const props = defineProps<{

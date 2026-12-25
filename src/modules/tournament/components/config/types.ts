@@ -8,7 +8,7 @@ import type {
   LegMode,
   PlayoffSeedMode,
   Tiebreaker,
-} from "@/modules/tournament/types"
+} from "@/domain/types/tournament"
 
 export interface KnockoutConfigPayload {
   drawType: DrawType

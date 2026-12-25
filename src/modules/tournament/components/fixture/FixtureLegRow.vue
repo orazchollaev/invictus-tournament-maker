@@ -7,9 +7,9 @@
  */
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import type { AggregateOffset } from "@/engine"
-import type { Team } from "@/modules/teams/types"
-import type { MatchResult } from "@/modules/tournament/types"
+import type { AggregateOffset } from "@/domain"
+import type { Team } from "@/domain/types/team"
+import type { MatchResult } from "@/domain/types/tournament"
 import { TeamBadge } from "@/modules/teams/components"
 import { MatchScoreModal, MatchStatsButton } from "@/modules/tournament/components/match-stats"
 import type { FlatMatch } from "./types"

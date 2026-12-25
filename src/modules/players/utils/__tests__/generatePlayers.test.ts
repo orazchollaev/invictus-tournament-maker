@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import type { Player } from "@/modules/players/types"
+import type { Player } from "@/domain/types/player"
 import { planGeneration, drawGenerationSpecs } from "../generatePlayers"
 
 function makePlayer(position: Player["position"]): Player {

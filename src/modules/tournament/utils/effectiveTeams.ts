@@ -1,6 +1,6 @@
-import type { Team } from "@/modules/teams/types"
-import type { Tournament } from "../types"
-import { resolvePower } from "@/engine"
+import type { Team } from "@/domain/types/team"
+import type { Tournament } from "@/domain/types/tournament"
+import { resolvePower } from "@/domain"
 import { adjustedTeams } from "../store/helpers"
 
 /**

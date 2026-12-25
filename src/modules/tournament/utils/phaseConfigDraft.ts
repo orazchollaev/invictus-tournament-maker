@@ -1,6 +1,6 @@
 // The settings of one custom phase while they are being edited: every optional
 // field filled in going in, and everything held to the phase's size coming out.
-import { clampSwissOpponentCount, normalizeTiebreaker } from "@/engine"
+import { clampSwissOpponentCount, normalizeTiebreaker } from "@/domain"
 import type {
   KnockoutStage,
   LegMode,
@@ -10,7 +10,7 @@ import type {
   PhaseLeagueConfig,
   PhasePlayoffConfig,
   PhaseSwissConfig,
-} from "@/modules/tournament/types"
+} from "@/domain/types/tournament"
 
 export type KnockoutDraft = Required<Omit<PhaseKnockoutConfig, "roundLegModes">> & {
   roundLegModes: Record<KnockoutStage, LegMode>

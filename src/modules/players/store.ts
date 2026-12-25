@@ -1,8 +1,8 @@
 import { defineStore } from "pinia"
 import { computed, ref } from "vue"
-import { FREE_AGENT, type Player, type PlayerPosition } from "./types"
+import { FREE_AGENT, type Player, type PlayerPosition } from "@/domain/types/player"
 import { DEFAULT_FIRST_NAMES, DEFAULT_LAST_NAMES } from "./constants"
-import { uid } from "@/engine"
+import { uid } from "@/domain"
 import type { FaceConfig } from "@/lib/faces"
 
 export const usePlayersStore = defineStore("players", () => {

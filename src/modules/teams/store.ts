@@ -1,12 +1,12 @@
 import { defineStore } from "pinia"
 import { computed, ref } from "vue"
-import type { Coach, Team } from "./types"
-import type { CrestSpec } from "@/engine/crest/types"
+import type { Coach, Team } from "@/domain/types/team"
+import type { CrestSpec } from "@/domain/crest/types"
 import { useTournamentStore } from "@/modules/tournament/store"
 import { usePlayersStore } from "@/modules/players/store"
 import { showAlert } from "@/composables/useDialog"
 import { i18n } from "@/i18n"
-import { uid } from "@/engine"
+import { uid } from "@/domain"
 
 const COLORS = [
   "#e63946",
@@ -42,7 +42,7 @@ export const useTeamsStore = defineStore("teams", () => {
     crest?: CrestSpec,
     categories?: Record<string, string>
   ) {
-    const entry: import("./types").Team = {
+    const entry: import("@/domain/types/team").Team = {
       id: uid(),
       name,
       color,

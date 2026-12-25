@@ -12,13 +12,13 @@ import {
   previousDrawOrder,
   randomSeed,
   type DrawMode,
-} from "@/engine"
+} from "@/domain"
 import { logEvent } from "@/composables/useAnalytics"
 import { useInterstitialAd } from "@/composables/useInterstitialAd"
 import { useSettingsStore } from "@/modules/settings/store"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import { useTournamentStore } from "@/modules/tournament/store"
-import type { PlayoffSeedMode, Tournament } from "@/modules/tournament/types"
+import type { PlayoffSeedMode, Tournament } from "@/domain/types/tournament"
 import { phaseCeremonyContext } from "@/modules/tournament/utils/ceremonyContext"
 import type { OpenCeremony } from "./useCeremony"
 

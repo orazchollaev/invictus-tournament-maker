@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { effectScope, ref } from "vue"
-import type { Player } from "@/modules/players/types"
-import type { Team } from "@/modules/teams/types"
-import { createLiveMatch, HALF_TIME_MINUTE } from "@/engine"
+import type { Player } from "@/domain/types/player"
+import type { Team } from "@/domain/types/team"
+import { createLiveMatch, HALF_TIME_MINUTE } from "@/domain"
 import { useManagerMatch } from "../useManagerMatch"
 
 const POSITION_CYCLE = [

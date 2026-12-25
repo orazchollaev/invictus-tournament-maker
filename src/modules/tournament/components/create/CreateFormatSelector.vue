@@ -9,8 +9,8 @@ import {
   GitFork,
   type LucideIcon,
 } from "@lucide/vue"
-import type { TournamentFormat } from "@/modules/tournament/types"
-import { DOUBLE_ELIM_MIN_TEAMS, SWISS_MIN_TEAMS } from "@/engine"
+import type { TournamentFormat } from "@/domain/types/tournament"
+import { DOUBLE_ELIM_MIN_TEAMS, SWISS_MIN_TEAMS } from "@/domain"
 import { AppCard, AppIcon } from "@/components/ui"
 
 const props = defineProps<{ selectedCount: number }>()

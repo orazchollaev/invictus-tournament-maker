@@ -22,17 +22,18 @@ import type {
   Tournament,
   LeagueTier,
   TournamentPredictions,
-} from "../types"
+  TransferDeal,
+} from "@/domain/types/tournament"
 import { isObject, str, arr, strOrNull, num, stringArray, numberRecord } from "./schema/readers"
-import type { Formation, PlayStyle } from "@/modules/teams/types"
+import type { Formation, PlayStyle } from "@/domain/types/team"
 import {
   FORMATION_LIST,
   DEFAULT_FORMATION,
   PLAY_STYLES,
   DEFAULT_STYLE,
   normalizeTiebreaker,
-} from "@/engine"
-import { type PlayerPosition, PLAYER_POSITIONS } from "@/modules/players/types"
+} from "@/domain"
+import { type PlayerPosition, PLAYER_POSITIONS } from "@/domain/types/player"
 import { reconcileLineupSlots } from "../utils/managerLineup"
 import {
   normalizeRounds,
@@ -42,10 +43,9 @@ import {
   normalizeMatch,
 } from "./schema/fixtures"
 import { normalizePhaseGraph } from "./schema/phases"
-import { normalizeSchedule } from "@/engine/season/schedule"
-import { normalizeLinks } from "@/engine/season/competitionLinks"
-import { normalizePicks } from "@/engine/season/predictions"
-import type { TransferDeal } from "@/engine/season/transfers"
+import { normalizeSchedule } from "@/domain/season/schedule"
+import { normalizeLinks } from "@/domain/season/competitionLinks"
+import { normalizePicks } from "@/domain/season/predictions"
 
 const FORMATS: TournamentFormat[] = ["bracket", "group+bracket", "league", "swiss", "custom"]
 

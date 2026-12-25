@@ -1,5 +1,5 @@
 import { computed, type ComputedRef } from "vue"
-import type { Match, Tournament } from "@/modules/tournament/types"
+import type { Match, Tournament } from "@/domain/types/tournament"
 import type { ChampEntry, FinalEntry } from "../types"
 import { buildScore } from "../utils/matchFormat"
 import { useTeamRef } from "./useTeamRef"
@@ -10,7 +10,7 @@ import {
   isDoubleElimPhase,
   isLeagueLike,
   phaseStandingIds,
-} from "@/engine"
+} from "@/domain"
 
 /**
  * The tie that decided the title, when one was played.

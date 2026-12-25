@@ -1,9 +1,9 @@
 import { describe, it, expect } from "vitest"
 import { ref } from "vue"
-import type { Team } from "@/modules/teams/types"
-import type { Tournament } from "@/modules/tournament/types"
-import { createTournament } from "@/engine"
-import { makeTeams } from "@/engine/__tests__/helpers"
+import type { Team } from "@/domain/types/team"
+import type { Tournament } from "@/domain/types/tournament"
+import { createTournament } from "@/domain"
+import { makeTeams } from "@/domain/__tests__/helpers"
 import { useBracketActions } from "../bracket"
 import { useThirdPlaceActions } from "../third-place"
 

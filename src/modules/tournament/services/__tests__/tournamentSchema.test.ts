@@ -5,7 +5,7 @@
 // asserts the same two things: the app still starts, and as much of the user's
 // tournament as could be saved was saved.
 import { describe, expect, it } from "vitest"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Tournament } from "@/domain/types/tournament"
 import { normalizeTournament, parseStoredTournament } from "../tournamentSchema"
 
 /** A minimal but complete record, the shape a healthy save has. */

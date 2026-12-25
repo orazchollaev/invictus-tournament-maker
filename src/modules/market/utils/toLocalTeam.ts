@@ -1,5 +1,5 @@
-import type { Team } from "@/modules/teams/types"
-import type { CrestSpec, CrestText } from "@/engine/crest/types"
+import type { Team } from "@/domain/types/team"
+import type { CrestSpec, CrestText } from "@/domain/crest/types"
 import { autoAbbr } from "@/composables/useTeamLookup"
 import type { MarketTeam } from "../types"
 

@@ -9,7 +9,7 @@ import {
   PlayerAvatar,
   PlayersFilterMenu,
 } from "@/modules/players/components"
-import { FREE_AGENT, type Player } from "../types"
+import { FREE_AGENT, type Player } from "@/domain/types/player"
 import { NO_TEAM_OPTION } from "../constants"
 import {
   AppButton,

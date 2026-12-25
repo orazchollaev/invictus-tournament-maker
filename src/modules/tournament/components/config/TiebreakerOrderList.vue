@@ -9,8 +9,8 @@ import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { ArrowDown, ArrowUp, Plus, X } from "@lucide/vue"
 import { AppButton, AppIcon } from "@/components/ui"
-import { TIEBREAKER_CRITERIA } from "@/engine"
-import type { Tiebreaker, TiebreakerCriterion } from "@/modules/tournament/types"
+import { TIEBREAKER_CRITERIA } from "@/domain"
+import type { Tiebreaker, TiebreakerCriterion } from "@/domain/types/tournament"
 
 const order = defineModel<Tiebreaker>({ required: true })
 

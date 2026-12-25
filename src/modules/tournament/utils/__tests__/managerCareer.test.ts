@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import type { Match, Tournament } from "@/modules/tournament/types"
+import type { Match, Tournament } from "@/domain/types/tournament"
 import { careerTotals, managerCareer, managerHighlights, managerSeason } from "../managerCareer"
 
 const ME = "me"

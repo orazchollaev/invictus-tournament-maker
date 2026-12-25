@@ -7,8 +7,8 @@ import type {
   Tiebreaker,
   KnockoutStage,
   TournamentPhase,
-} from "../types"
-import type { Team } from "@/modules/teams/types"
+} from "@/domain/types/tournament"
+import type { Team } from "@/domain/types/team"
 import { dropSimResult } from "../utils/simulationCache"
 import {
   createTournament,
@@ -27,8 +27,8 @@ import {
   settleKnockout,
   recalcStandings,
   recalcLeagueStandings,
-} from "@/engine"
-import type { CreateSwissOptions } from "@/engine"
+} from "@/domain"
+import type { CreateSwissOptions } from "@/domain"
 
 export function deriveDrawType(seeded: boolean, orderedIds?: string[]): DrawType {
   if (orderedIds) return "manual"

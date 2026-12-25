@@ -9,14 +9,14 @@ import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppButton, AppChip, AppEmptyState, AppSearchInput, AppSheet } from "@/components/ui"
 import ManagerFatigueChip from "./ManagerFatigueChip.vue"
-import type { Player, PlayerPosition } from "@/modules/players/types"
+import type { Player, PlayerPosition } from "@/domain/types/player"
 
 const props = defineProps<{
   position: PlayerPosition
   /** Eligible players: unavailable and slotted-elsewhere ones already excluded. */
   squad: Player[]
   currentPlayerId: string | null
-  /** How tired each candidate is, 0-1 (see engine/simulation/fatigue.ts). */
+  /** How tired each candidate is, 0-1 (see domain/simulation/fatigue.ts). */
   fatigueByPlayer?: Map<string, number>
 }>()
 const emit = defineEmits<{ select: [playerId: string]; clear: []; close: [] }>()

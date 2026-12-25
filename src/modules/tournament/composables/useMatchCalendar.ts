@@ -1,7 +1,7 @@
 import { computed } from "vue"
-import { calendarByMatch, forEachMatch, type CalendarEntry } from "@/engine"
+import { calendarByMatch, forEachMatch, type CalendarEntry } from "@/domain"
 import { useTournamentStore } from "@/modules/tournament/store"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Tournament } from "@/domain/types/tournament"
 import { useRawTournament } from "./useRawTournament"
 
 const NO_CALENDAR = new Map<string, CalendarEntry>()

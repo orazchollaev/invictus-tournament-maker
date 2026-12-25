@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import { TeamCrest } from "@/modules/teams/components"
 import type { PosterMatch, PosterRound } from "@/modules/tournament/utils/posterSections"
 

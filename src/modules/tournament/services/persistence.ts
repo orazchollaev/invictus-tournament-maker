@@ -3,7 +3,7 @@ import { get, set, del, keys } from "idb-keyval"
 import { commitRecords, idbStorage } from "@/lib/idbStorage"
 import { recordError } from "@/lib/crashlytics"
 import { gzipCompress, gzipDecompress, isGzip } from "@/lib/gzip"
-import type { Tournament } from "../types"
+import type { Tournament } from "@/domain/types/tournament"
 import { parseStoredTournament } from "./tournamentSchema"
 import { repackedResultCount } from "./schema/fixtures"
 

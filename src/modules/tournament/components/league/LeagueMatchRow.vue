@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from "vue"
 import { TeamBadge } from "@/modules/teams/components"
-import type { Team } from "@/modules/teams/types"
-import type { MatchResult } from "@/modules/tournament/types"
+import type { Team } from "@/domain/types/team"
+import type { MatchResult } from "@/domain/types/tournament"
 import { MatchScoreModal, MatchStatsButton } from "@/modules/tournament/components/match-stats"
 
 defineProps<{

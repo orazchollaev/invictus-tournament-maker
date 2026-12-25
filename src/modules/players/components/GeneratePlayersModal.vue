@@ -17,7 +17,7 @@ import { useModal } from "@/composables/useModal"
 import TeamSelect from "./TeamSelect.vue"
 import { planGeneration, drawGenerationSpecs, type PositionDeficit } from "../utils/generatePlayers"
 import { SQUAD_TARGET_SIZE } from "../constants"
-import type { PlayerPosition } from "../types"
+import type { PlayerPosition } from "@/domain/types/player"
 
 // `teamId` is only known up front when opened from a team-scoped context
 // (the squad card on a team's own page). Opened from the players list —

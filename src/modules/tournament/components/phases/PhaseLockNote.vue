@@ -7,9 +7,9 @@ import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppButton } from "@/components/ui"
 import { showConfirm } from "@/composables/useDialog"
-import { isPhaseLocked, startedDownstream } from "@/engine"
+import { isPhaseLocked, startedDownstream } from "@/domain"
 import { useTournamentStore } from "@/modules/tournament/store"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Tournament } from "@/domain/types/tournament"
 
 const props = defineProps<{ tournament: Tournament; phaseId: string }>()
 

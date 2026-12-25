@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest"
-import type { Player } from "@/modules/players/types"
-import type { ManagerLineupSlot } from "@/modules/tournament/types"
-import { assignLineupSlot, bestStartingXI, clearLineupPlayer, reconcileLineupSlots } from "../managerLineup"
+import type { Player } from "@/domain/types/player"
+import type { ManagerLineupSlot } from "@/domain/types/tournament"
+import {
+  assignLineupSlot,
+  bestStartingXI,
+  clearLineupPlayer,
+  reconcileLineupSlots,
+} from "../managerLineup"
 
 function player(id: string, teamId: string, position: Player["position"], power: number): Player {
   return { id, teamId, name: id, position, power }
@@ -48,7 +53,7 @@ describe("bestStartingXI", () => {
 
   it("leaves a position short rather than reaching into another one", () => {
     // Only one defender registered, formation wants four — the other three
-    // stay empty for engine/events/lineup.ts's own cover-or-anonymous fallback.
+    // stay empty for domain/events/lineup.ts's own cover-or-anonymous fallback.
     const squad = [
       player("gk1", "t1", "GK", 70),
       player("def1", "t1", "DEF", 60),

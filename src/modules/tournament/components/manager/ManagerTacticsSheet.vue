@@ -3,9 +3,9 @@
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppButton, AppButtonGroup, AppField, AppSelect, AppSheet } from "@/components/ui"
-import { FORMATION_LIST, PLAY_STYLES, type LiveTactics } from "@/engine"
+import { FORMATION_LIST, PLAY_STYLES, type LiveTactics } from "@/domain"
 import ManagerMatchup from "./ManagerMatchup.vue"
-import type { Formation, PlayStyle } from "@/modules/teams/types"
+import type { Formation, PlayStyle } from "@/domain/types/team"
 
 const props = defineProps<{ tactics: LiveTactics; opponent: LiveTactics }>()
 const emit = defineEmits<{ apply: [tactics: LiveTactics]; close: [] }>()

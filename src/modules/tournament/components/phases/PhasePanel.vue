@@ -12,10 +12,10 @@
  */
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import type { Team } from "@/modules/teams/types"
-import type { Tournament, TournamentPhase } from "@/modules/tournament/types"
+import type { Team } from "@/domain/types/team"
+import type { Tournament, TournamentPhase } from "@/domain/types/tournament"
 import { AppSubTabBar } from "@/components/ui"
-import { phaseDestinations, playoffWinnerCount } from "@/engine"
+import { phaseDestinations, playoffWinnerCount } from "@/domain"
 import { phaseTournamentView } from "@/modules/tournament/utils/phaseView"
 import PhaseLockNote from "./PhaseLockNote.vue"
 import { BracketPanel } from "@/modules/tournament/components/bracket"

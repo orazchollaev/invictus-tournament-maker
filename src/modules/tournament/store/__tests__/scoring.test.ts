@@ -1,13 +1,13 @@
 import { describe, it, expect } from "vitest"
 import { ref } from "vue"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Tournament } from "@/domain/types/tournament"
 import {
   createLeague,
   createMultiTierLeague,
   promotionPlayoffOf,
   syncPromotionPlayoffs,
-} from "@/engine"
-import { makeTeams, playLeagueByPower } from "@/engine/__tests__/helpers"
+} from "@/domain"
+import { makeTeams, playLeagueByPower } from "@/domain/__tests__/helpers"
 import { useScoringActions } from "../scoring"
 
 /** A finished four-team league where the stronger side won every match. */

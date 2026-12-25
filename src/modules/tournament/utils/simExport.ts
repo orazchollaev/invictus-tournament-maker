@@ -2,8 +2,8 @@
 //
 // The simulation results table as a file: the same numbers the page shows, as
 // JSON for tools and CSV for a spreadsheet.
-import type { Team } from "@/modules/teams/types"
-import type { Tournament } from "../types"
+import type { Team } from "@/domain/types/team"
+import type { Tournament } from "@/domain/types/tournament"
 import { averagePosition, reachOrder, reachStageShort } from "./simStages"
 
 /** Per-team totals accumulated across every simulated run. */

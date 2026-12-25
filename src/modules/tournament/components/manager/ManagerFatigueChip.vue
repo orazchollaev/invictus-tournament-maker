@@ -5,7 +5,7 @@
  * One place so the colour bands and the wording never drift between them.
  * Reads high (100%) when fresh and low (0%) when spent — the opposite
  * direction from the `fatigue` value it is fed, which is how
- * engine/simulation/fatigue.ts itself thinks about it.
+ * domain/simulation/fatigue.ts itself thinks about it.
  */
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"

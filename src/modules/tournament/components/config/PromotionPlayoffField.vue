@@ -6,7 +6,7 @@
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppButtonGroup } from "@/components/ui"
-import { PROMOTION_PLAYOFF_SIZES } from "@/engine"
+import { PROMOTION_PLAYOFF_SIZES } from "@/domain"
 
 const props = defineProps<{
   /** Largest size the smallest division can hold; bigger options are disabled. */

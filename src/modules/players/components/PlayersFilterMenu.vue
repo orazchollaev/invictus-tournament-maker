@@ -9,7 +9,7 @@ import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { useListViewOptions } from "@/composables/useListViewOptions"
 import type { PlayersSortKey, TournamentListView } from "@/modules/settings/store"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import { AppSortFilterMenu } from "@/components/ui"
 import TeamSelect from "./TeamSelect.vue"
 

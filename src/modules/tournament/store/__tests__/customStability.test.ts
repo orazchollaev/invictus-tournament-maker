@@ -12,11 +12,11 @@ import {
   phaseIntakeSizes,
   playedMatches,
   validatePhaseGraph,
-} from "@/engine"
-import { makeTeams } from "@/engine/__tests__/helpers"
-import { makeRng } from "@/engine/core/utils"
+} from "@/domain"
+import { makeTeams } from "@/domain/__tests__/helpers"
+import { makeRng } from "@/domain/core/utils"
 import { useTeamsStore } from "@/modules/teams/store"
-import type { PhaseEdge, PhaseKind, Tournament, TournamentPhase } from "@/modules/tournament/types"
+import type { PhaseEdge, PhaseKind, Tournament, TournamentPhase } from "@/domain/types/tournament"
 import { useTournamentStore } from ".."
 
 beforeEach(() => setActivePinia(createPinia()))

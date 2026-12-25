@@ -4,7 +4,7 @@ import { useSettingsStore } from "@/modules/settings/store"
 import { useHaptic } from "@/composables/useHaptic"
 import { logEvent } from "@/composables/useAnalytics"
 import { useInterstitialAd } from "@/composables/useInterstitialAd"
-import { randomSeed } from "@/engine"
+import { randomSeed } from "@/domain"
 
 import type { CreateTournamentDraft } from "./useCreateTournamentDraft"
 

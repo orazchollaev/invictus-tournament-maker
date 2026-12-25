@@ -29,14 +29,14 @@ import {
   type Side,
   type WatchedMatch,
   type AggregateOffset,
-} from "@/engine"
+} from "@/domain"
 import { useManagerMatch, type LiveSpeed } from "@/modules/tournament/composables/useManagerMatch"
 import { useSettingsStore } from "@/modules/settings/store"
 import { usePlayersStore } from "@/modules/players/store"
 import { useHaptic } from "@/composables/useHaptic"
-import type { Team } from "@/modules/teams/types"
-import type { Player } from "@/modules/players/types"
-import type { ManagerLineupSlot } from "@/modules/tournament/types"
+import type { Team } from "@/domain/types/team"
+import type { Player } from "@/domain/types/player"
+import type { ManagerLineupSlot } from "@/domain/types/tournament"
 
 const props = defineProps<{
   homeTeam: Team
@@ -57,7 +57,7 @@ const props = defineProps<{
    * reached this component: the match always fell back to a random draw.
    */
   startingXi?: ManagerLineupSlot[]
-  /** How tired each side's players are coming in (see engine/simulation/fatigue.ts). */
+  /** How tired each side's players are coming in (see domain/simulation/fatigue.ts). */
   homeFatigue?: Map<string, number>
   awayFatigue?: Map<string, number>
   requiresWinner?: boolean

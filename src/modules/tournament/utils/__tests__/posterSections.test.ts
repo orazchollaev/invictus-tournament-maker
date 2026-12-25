@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import type { GroupStanding, Match, Tournament, TournamentPhase } from "@/modules/tournament/types"
+import type { GroupStanding, Match, Tournament, TournamentPhase } from "@/domain/types/tournament"
 import { buildPosterSections, POSTER_MAX_MATCHES, type PosterLabels } from "../posterSections"
 
 const LABELS: PosterLabels = {

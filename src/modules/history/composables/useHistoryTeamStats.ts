@@ -1,7 +1,7 @@
 import { computed, type ComputedRef } from "vue"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Tournament } from "@/domain/types/tournament"
 import type { TeamStatEntry } from "../types"
-import { playedMatches } from "@/engine"
+import { playedMatches } from "@/domain"
 import { useTeamRef } from "./useTeamRef"
 import { useRawTournament } from "@/modules/tournament/composables/useRawTournament"
 

@@ -2,7 +2,7 @@
 import { ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppModal } from "@/components/ui"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import PlayoffManualDraw from "./PlayoffManualDraw.vue"
 import type { Qualifier } from "./types"
 

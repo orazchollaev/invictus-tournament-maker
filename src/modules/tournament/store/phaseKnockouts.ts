@@ -1,7 +1,7 @@
 // modules/tournament/store/phaseKnockouts.ts
 //
 // Results and simulation in a custom tournament's knockout and play-off phases.
-import type { MatchResult } from "../types"
+import type { MatchResult } from "@/domain/types/tournament"
 import {
   clearKnockoutLeg2,
   clearKnockoutResult,
@@ -18,7 +18,7 @@ import {
   simulateMatch,
   simulateThirdPlaceTie,
   tournamentAdjustments,
-} from "@/engine"
+} from "@/domain"
 import type { WithPhase } from "./phaseContext"
 
 export function usePhaseKnockoutActions(withPhase: WithPhase) {

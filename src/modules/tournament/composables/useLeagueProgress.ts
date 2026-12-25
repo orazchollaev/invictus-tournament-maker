@@ -1,7 +1,7 @@
 import { useEngineLabels } from "@/composables/useEngineLabels"
 import { computed } from "vue"
-import type { League, GroupMatch, GroupStanding } from "../types"
-import type { Team } from "@/modules/teams/types"
+import type { League, GroupMatch, GroupStanding } from "@/domain/types/tournament"
+import type { Team } from "@/domain/types/team"
 
 export type ProgressMode = "position" | "points"
 

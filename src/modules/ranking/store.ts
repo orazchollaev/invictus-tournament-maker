@@ -1,7 +1,7 @@
 // modules/ranking/store.ts
 //
 // The Elo table, derived and never stored: it is replayed from every
-// tournament's match history whenever that history changes (engine/season/elo.ts),
+// tournament's match history whenever that history changes (domain/season/elo.ts),
 // so a corrected or cleared result can never leave a stale delta behind.
 //
 // "Changes" is read off the tournament store's per-tournament revision, which
@@ -9,7 +9,7 @@
 // their proxies — the replay itself then reads the raw objects.
 import { defineStore } from "pinia"
 import { computed, toRaw } from "vue"
-import { computeEloRatings, eloPowerShift, type EloRow } from "@/engine"
+import { computeEloRatings, eloPowerShift, type EloRow } from "@/domain"
 import { useTournamentStore } from "@/modules/tournament/store"
 import { useTeamsStore } from "@/modules/teams/store"
 

@@ -5,7 +5,7 @@
  * themselves; TeamBadge is the crest-plus-name pair.
  */
 import { ref, watch } from "vue"
-import type { Team, TeamLike } from "../types"
+import type { Team, TeamLike } from "@/domain/types/team"
 import { isDrawnCrest } from "../utils/imageUtils"
 import FlagCircle from "./FlagCircle.vue"
 

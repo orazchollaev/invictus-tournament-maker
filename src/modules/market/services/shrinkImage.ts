@@ -1,4 +1,4 @@
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import { isDrawnCrest } from "@/modules/teams/utils/imageUtils"
 import { IMAGE_SHRINK, MARKET_LIMITS } from "../constants"
 

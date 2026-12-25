@@ -25,9 +25,9 @@ import {
   Copy,
   UserPlus,
 } from "@lucide/vue"
-import { phaseEntrantCount } from "@/engine"
-import type { PhaseGraphError } from "@/engine"
-import type { PhaseKind, TournamentPhase } from "@/modules/tournament/types"
+import { phaseEntrantCount } from "@/domain"
+import type { PhaseGraphError } from "@/domain"
+import type { PhaseKind, TournamentPhase } from "@/domain/types/tournament"
 
 const props = defineProps<{
   data: {

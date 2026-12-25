@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
-import { randomCrest, renderCrestDataUrl } from "@/engine/crest"
-import type { Team } from "@/modules/teams/types"
+import { randomCrest, renderCrestDataUrl } from "@/domain/crest"
+import type { Team } from "@/domain/types/team"
 import { parseCrest } from "../parseCrest"
 import { toMarketTeam } from "../buildDataset"
 import { toLocalTeam } from "../toLocalTeam"

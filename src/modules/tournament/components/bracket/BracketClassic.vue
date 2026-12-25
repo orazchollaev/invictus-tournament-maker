@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import type { Tournament } from "@/modules/tournament/types"
-import type { Team } from "@/modules/teams/types"
+import type { Tournament } from "@/domain/types/tournament"
+import type { Team } from "@/domain/types/team"
 import BracketMatchCard from "./BracketMatchCard.vue"
 import { type DisplayMatch, type ConnInfo, buildConnInfo, reuseDisplayRounds } from "./bracketUtils"
 import { useSettingsStore } from "@/modules/settings/store"

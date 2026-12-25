@@ -6,9 +6,9 @@ import { AppButton, AppChip, AppIcon, AppModal } from "@/components/ui"
 import NewSeasonChoice from "./NewSeasonChoice.vue"
 import NewSeasonTeamList from "./NewSeasonTeamList.vue"
 import LinkedEntrantsNote from "./LinkedEntrantsNote.vue"
-import type { Tournament } from "@/modules/tournament/types"
-import type { Team } from "@/modules/teams/types"
-import { nextSeasonField } from "@/engine"
+import type { Tournament } from "@/domain/types/tournament"
+import type { Team } from "@/domain/types/team"
+import { nextSeasonField } from "@/domain"
 import { useTournamentStore } from "@/modules/tournament/store"
 
 const props = defineProps<{

@@ -12,7 +12,7 @@ import { useTournamentStore } from "@/modules/tournament/store"
 import { useManagerStatusChips } from "@/modules/tournament/composables/useManagerStatusChips"
 import { useRawTournament } from "@/modules/tournament/composables/useRawTournament"
 import { careerTotals, managerCareer } from "@/modules/tournament/utils/managerCareer"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Tournament } from "@/domain/types/tournament"
 
 const props = defineProps<{ tournament: Tournament }>()
 

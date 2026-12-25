@@ -14,13 +14,13 @@
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppButton, AppSheet } from "@/components/ui"
-import { phaseEntrantCount, PHASE_MIN_TEAMS } from "@/engine"
+import { phaseEntrantCount, PHASE_MIN_TEAMS } from "@/domain"
 import type {
   EntrantPlacement,
   PhaseConfig,
   PhaseEntrants,
   TournamentPhase,
-} from "@/modules/tournament/types"
+} from "@/domain/types/tournament"
 import { phaseConfigDraft, savedPhaseConfig } from "@/modules/tournament/utils/phaseConfigDraft"
 import PhaseEntrantsFields from "./PhaseEntrantsFields.vue"
 import PhaseGroupFields from "./PhaseGroupFields.vue"

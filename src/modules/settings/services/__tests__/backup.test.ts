@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
-import { createTournament, createPhase } from "@/engine"
-import { makeTeams } from "@/engine/__tests__/helpers"
+import { createTournament, createPhase } from "@/domain"
+import { makeTeams } from "@/domain/__tests__/helpers"
 import type { SavedFormat } from "@/modules/tournament/services/savedFormats"
 import {
   BACKUP_FORMAT,

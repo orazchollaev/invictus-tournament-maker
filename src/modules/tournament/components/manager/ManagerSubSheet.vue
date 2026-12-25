@@ -9,8 +9,8 @@ import { useI18n } from "vue-i18n"
 import { ArrowLeft } from "@lucide/vue"
 import { AppButton, AppChip, AppEmptyState, AppSheet } from "@/components/ui"
 import ManagerFatigueChip from "./ManagerFatigueChip.vue"
-import type { LineupSlot } from "@/engine"
-import type { Player } from "@/modules/players/types"
+import type { LineupSlot } from "@/domain"
+import type { Player } from "@/domain/types/player"
 import { usePlayersStore } from "@/modules/players/store"
 
 const props = defineProps<{
@@ -22,7 +22,7 @@ const props = defineProps<{
   /**
    * How tired each squad member is right now, 0-1 — live for whoever is on
    * the pitch, the fixed pre-match figure for anyone still on the bench (see
-   * engine/simulation/liveMatch.ts's `liveFatigueByPlayer`).
+   * domain/simulation/liveMatch.ts's `liveFatigueByPlayer`).
    */
   fatigueByPlayer?: Map<string, number>
 }>()

@@ -1,4 +1,4 @@
-import { PLAYER_POSITIONS } from "@/modules/players/types"
+import { PLAYER_POSITIONS } from "@/domain/types/player"
 import { DATASET_CATEGORIES, DATASET_TYPES, MARKET_LIMITS } from "../constants"
 import type { MarketDataset, MarketPlayer, MarketTeam } from "../types"
 import { parseCrest } from "./parseCrest"

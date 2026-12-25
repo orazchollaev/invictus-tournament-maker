@@ -1,8 +1,8 @@
 import { ref, toRaw } from "vue"
-import type { Tournament } from "../types"
-import type { Team } from "@/modules/teams/types"
-import type { MonteCarloResult } from "@/engine/simulation/monteCarlo"
-import { getSimConfig, getTiebreaker } from "@/engine"
+import type { Tournament } from "@/domain/types/tournament"
+import type { Team } from "@/domain/types/team"
+import type { MonteCarloResult } from "@/domain/simulation/monteCarlo"
+import { getSimConfig, getTiebreaker } from "@/domain"
 import { effectiveTeams } from "../utils/effectiveTeams"
 
 export function useMonteCarlo() {
@@ -23,7 +23,7 @@ export function useMonteCarlo() {
 
     worker?.terminate()
     worker = new Worker(
-      new URL("../../../engine/simulation/monteCarlo.worker.ts", import.meta.url),
+      new URL("../../../domain/simulation/monteCarlo.worker.ts", import.meta.url),
       {
         type: "module",
       }

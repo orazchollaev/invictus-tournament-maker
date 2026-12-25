@@ -8,8 +8,8 @@
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { PlayerAvatar } from "@/modules/players/components"
-import type { Player, PlayerPosition } from "@/modules/players/types"
-import type { ManagerLineupSlot } from "@/modules/tournament/types"
+import type { Player, PlayerPosition } from "@/domain/types/player"
+import type { ManagerLineupSlot } from "@/domain/types/tournament"
 import { fatigueLevel, staminaPercent } from "@/modules/tournament/utils/managerFatigue"
 
 const props = defineProps<{
@@ -19,7 +19,7 @@ const props = defineProps<{
   teamColor: string
   /** Slots whose occupant is hurt or serving a ban — flagged, not hidden. */
   unavailableSlotIndexes?: Set<number>
-  /** How tired each slot's occupant is, 0-1 (see engine/simulation/fatigue.ts). */
+  /** How tired each slot's occupant is, 0-1 (see domain/simulation/fatigue.ts). */
   fatigueSlotValues?: Map<number, number>
 }>()
 

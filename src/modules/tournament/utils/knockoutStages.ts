@@ -1,5 +1,5 @@
-import { stageForDistance } from "@/engine"
-import type { KnockoutStage } from "../types"
+import { stageForDistance } from "@/domain"
+import type { KnockoutStage } from "@/domain/types/tournament"
 
 /** Named knockout stages (excluding the final) present in a bracket with
  *  `totalRounds` rounds, ordered from the earliest/biggest round (r64) down

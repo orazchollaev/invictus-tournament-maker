@@ -11,8 +11,8 @@ import { Goal, Handshake, Shield, Star } from "@lucide/vue"
 import { AppCard, AppEmptyState, AppTable, AppSubTabBar } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"
 import { PlayerRatingChip } from "@/modules/players/components"
-import type { Team } from "@/modules/teams/types"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Team } from "@/domain/types/team"
+import type { Tournament } from "@/domain/types/tournament"
 import {
   useTournamentPlayerStats,
   MIN_APPS_FOR_RATING,

@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest"
 import { ref } from "vue"
-import type { Team } from "@/modules/teams/types"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Team } from "@/domain/types/team"
+import type { Tournament } from "@/domain/types/tournament"
 import { makeWithTournament, assertNoSliceCollisions, adjustedTeams } from "../helpers"
 
 function tournament(id: string): Tournament {

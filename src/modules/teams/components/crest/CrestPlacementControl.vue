@@ -2,7 +2,7 @@
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppButtonGroup } from "@/components/ui"
-import type { CrestPlacement, CrestPos, CrestSize } from "@/engine/crest"
+import type { CrestPlacement, CrestPos, CrestSize } from "@/domain/crest"
 
 const props = defineProps<{
   positions: CrestPos[]

@@ -8,7 +8,7 @@
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppButton, AppButtonGroup, AppModal, AppStepper, AppToggleRow } from "@/components/ui"
-import { DOUBLE_ELIM_MIN_TEAMS } from "@/engine"
+import { DOUBLE_ELIM_MIN_TEAMS } from "@/domain"
 import {
   knockoutStagesForRoundCount,
   totalRoundsForSize,

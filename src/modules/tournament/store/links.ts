@@ -1,6 +1,6 @@
 import type { Ref } from "vue"
-import type { CompetitionLink, Tournament } from "../types"
-import { normalizeLinks } from "@/engine"
+import type { CompetitionLink, Tournament } from "@/domain/types/tournament"
+import { normalizeLinks } from "@/domain"
 import { makeWithTournament } from "./helpers"
 
 /** Linked competitions: which places of other competitions feed this one's next season. */

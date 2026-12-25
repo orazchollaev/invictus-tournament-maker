@@ -1,4 +1,4 @@
-import type { Match } from "@/modules/tournament/types"
+import type { Match } from "@/domain/types/tournament"
 
 /**
  * Renders a final's scoreline winner-first, e.g. "3–1" or "1–1 (p: 4–2)".

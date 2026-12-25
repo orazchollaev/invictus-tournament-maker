@@ -13,10 +13,10 @@ import {
   simulateMatch,
   teamFormation,
   type KnockoutDecision,
-} from "@/engine"
-import type { Player } from "@/modules/players/types"
-import type { Team } from "@/modules/teams/types"
-import type { MatchResult, MatchStats } from "@/modules/tournament/types"
+} from "@/domain"
+import type { Player } from "@/domain/types/player"
+import type { Team } from "@/domain/types/team"
+import type { MatchResult, MatchStats } from "@/domain/types/tournament"
 
 export interface FriendlyOptions {
   /** Draws go to extra time, then penalties. */

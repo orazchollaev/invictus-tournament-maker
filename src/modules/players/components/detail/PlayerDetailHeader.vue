@@ -8,8 +8,8 @@ import { useI18n } from "vue-i18n"
 import { AppButton, AppIcon, AppPageHeader } from "@/components/ui"
 import { PlayerAvatar } from "@/modules/players/components"
 import { TeamBadge } from "@/modules/teams/components"
-import type { Player } from "@/modules/players/types"
-import type { Team } from "@/modules/teams/types"
+import type { Player } from "@/domain/types/player"
+import type { Team } from "@/domain/types/team"
 
 defineProps<{
   player: Player

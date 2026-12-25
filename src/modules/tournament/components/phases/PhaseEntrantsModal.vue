@@ -10,10 +10,10 @@
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppButton, AppCard, AppSheet } from "@/components/ui"
-import type { Team } from "@/modules/teams/types"
-import type { Tournament, TournamentPhase } from "@/modules/tournament/types"
+import type { Team } from "@/domain/types/team"
+import type { Tournament, TournamentPhase } from "@/domain/types/tournament"
 import { TeamSelect } from "@/modules/players/components"
-import { phaseEntrantCount, resolvePower, shuffle } from "@/engine"
+import { phaseEntrantCount, resolvePower, shuffle } from "@/domain"
 
 const props = defineProps<{
   tournament: Tournament

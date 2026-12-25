@@ -2,7 +2,7 @@
 import { Minus, Plus } from "@lucide/vue"
 import { AppButton, AppCard, AppChip, AppIcon } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 
 withDefaults(
   defineProps<{

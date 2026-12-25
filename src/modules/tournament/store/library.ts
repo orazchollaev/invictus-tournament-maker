@@ -4,7 +4,7 @@
 // records that were added or removed, and knowing which ones hold changes that
 // are not saved yet.
 import { nextTick, reactive, ref, watch } from "vue"
-import type { Tournament } from "../types"
+import type { Tournament } from "@/domain/types/tournament"
 import {
   deleteTournamentRecord,
   loadPersistedMeta,

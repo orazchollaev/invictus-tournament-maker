@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { clonePhaseGraph, FORMAT_TEMPLATES, validatePhaseGraph } from "@/engine"
+import { clonePhaseGraph, FORMAT_TEMPLATES, validatePhaseGraph } from "@/domain"
 import { parseSavedFormats } from "../savedFormats"
 
 const names = { groups: "Groups", league: "League", playoff: "Play-off", knockout: "Knockout" }

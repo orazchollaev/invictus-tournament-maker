@@ -1,6 +1,6 @@
 import { computed, toValue } from "vue"
 import type { MaybeRefOrGetter } from "vue"
-import type { Team, TeamLike } from "@/modules/teams/types"
+import type { Team, TeamLike } from "@/domain/types/team"
 
 export function autoAbbr(name: string): string {
   const words = name.trim().split(/\s+/)

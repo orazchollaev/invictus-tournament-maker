@@ -13,7 +13,7 @@ import {
   Workflow,
 } from "@lucide/vue"
 import { AppConfigButton } from "@/components/ui"
-import type { PortableFormat } from "@/engine"
+import type { PortableFormat } from "@/domain"
 import {
   DrawRulesModal,
   GroupConfigModal,

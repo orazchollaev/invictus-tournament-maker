@@ -2,7 +2,7 @@
 //
 // Formats the user saved from the phase editor, kept under one key of their own.
 import { get, set } from "idb-keyval"
-import type { PortableFormat } from "@/engine"
+import type { PortableFormat } from "@/domain"
 import { normalizePhaseGraph } from "./schema/phases"
 
 export const SAVED_FORMATS_KEY = "saved-formats"

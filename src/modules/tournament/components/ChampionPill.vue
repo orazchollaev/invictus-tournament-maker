@@ -6,7 +6,7 @@
 import { Trophy } from "@lucide/vue"
 import { AppIcon } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 
 defineProps<{ team: Team }>()
 </script>

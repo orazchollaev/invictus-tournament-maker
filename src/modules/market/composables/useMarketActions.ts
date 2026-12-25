@@ -1,5 +1,5 @@
 import { useI18n } from "vue-i18n"
-import { uid } from "@/engine"
+import { uid } from "@/domain"
 import { showAlert, showConfirm } from "@/composables/useDialog"
 import { logError, logEvent } from "@/composables/useAnalytics"
 import { useTeamsStore } from "@/modules/teams/store"
@@ -67,7 +67,7 @@ export function useMarketActions() {
       // Added on top of what is loaded, exactly like the bundled sample sets.
       // The crest engine is loaded only when a team actually has a crest to draw.
       const renderCrest = chosen.some((x) => x.crest)
-        ? (await import("@/engine/crest")).renderCrestDataUrl
+        ? (await import("@/domain/crest")).renderCrestDataUrl
         : undefined
       const local = chosen.map((x) => toLocalTeam(x, renderCrest))
       const roster = (dataset.players ?? []).filter((p) => teamIds.has(p.teamId))

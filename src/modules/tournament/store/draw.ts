@@ -1,6 +1,12 @@
 import type { Ref } from "vue"
-import type { Tournament, PlayoffSeedMode, LegMode, KnockoutStage, SwissConfig } from "../types"
-import type { Team } from "@/modules/teams/types"
+import type {
+  Tournament,
+  PlayoffSeedMode,
+  LegMode,
+  KnockoutStage,
+  SwissConfig,
+} from "@/domain/types/tournament"
+import type { Team } from "@/domain/types/team"
 import {
   createTournament,
   createLeague,
@@ -17,7 +23,7 @@ import {
   hasPlayedMatch,
   type DrawRules,
   type DrawRulesOutcome,
-} from "@/engine"
+} from "@/domain"
 import { enforceDrawRules } from "./helpers"
 
 export function useDrawActions(tournaments: Ref<Tournament[]>, getTeams: () => Team[]) {

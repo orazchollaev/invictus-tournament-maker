@@ -4,8 +4,8 @@
 // same number reads differently depending on how far the tie went: 93 is
 // "90+3" in a match that ended at ninety, and simply the 93rd minute in one
 // that went to extra time. (The generator never produces both in the same
-// match, precisely so this stays decidable — see engine/events/generate.ts.)
-import { FULL_TIME_MINUTES, REGULATION_MINUTES } from "@/engine"
+// match, precisely so this stays decidable — see domain/events/generate.ts.)
+import { FULL_TIME_MINUTES, REGULATION_MINUTES } from "@/domain"
 
 export function formatMinute(minute: number, hasExtraTime = false): string {
   const end = hasExtraTime ? FULL_TIME_MINUTES : REGULATION_MINUTES

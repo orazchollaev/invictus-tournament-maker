@@ -1,6 +1,6 @@
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
-import type { TemplatePhaseNames } from "@/engine"
+import type { TemplatePhaseNames } from "@/domain"
 
 /** Phase labels for a template, in the user's language: a phase keeps the name it is built with. */
 export function useTemplatePhaseNames() {

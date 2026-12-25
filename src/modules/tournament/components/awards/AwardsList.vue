@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** The award rows: icon, award, winner (a team, or a player and his team) and the figure. */
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import { AppIcon } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"
 import type { AwardRow } from "@/modules/tournament/composables/useTournamentAwards"

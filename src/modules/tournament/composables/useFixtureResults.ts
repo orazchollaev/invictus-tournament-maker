@@ -1,7 +1,7 @@
 import type { Ref } from "vue"
 import type { FlatMatch } from "@/modules/tournament/components/fixture/types"
 import { useTournamentStore } from "@/modules/tournament/store"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Tournament } from "@/domain/types/tournament"
 import { isManagedMatch } from "@/modules/tournament/utils/managerFixtures"
 import { useBracketActions } from "./useBracketActions"
 import { stageMatchday, type LeagueStage } from "./useFixtureRows"

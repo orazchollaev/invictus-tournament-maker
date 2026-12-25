@@ -1,13 +1,13 @@
 // modules/tournament/store/bracket.ts
 //
-// A thin adapter: find the tournament, hand its bracket to engine/knockoutOps,
+// A thin adapter: find the tournament, hand its bracket to domain/formats/knockoutOps,
 // write back the winner. The rules themselves (downstream invalidation,
 // aggregate over two legs, the third-place tie) live in the engine so the
 // custom format's per-phase brackets run the exact same code — see
-// engine/formats/knockoutOps.ts.
+// domain/formats/knockoutOps.ts.
 import type { Ref } from "vue"
-import type { Tournament } from "../types"
-import type { Team } from "@/modules/teams/types"
+import type { Tournament } from "@/domain/types/tournament"
+import type { Team } from "@/domain/types/team"
 import {
   clearKnockoutLeg2,
   clearKnockoutResult,
@@ -20,7 +20,7 @@ import {
   simulateKnockoutRound,
   simulateKnockoutTie,
   tournamentAdjustments,
-} from "@/engine"
+} from "@/domain"
 import { adjustedTeams } from "./helpers"
 
 export function useBracketActions(

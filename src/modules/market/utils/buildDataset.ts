@@ -1,4 +1,4 @@
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import { MARKET_LIMITS } from "../constants"
 import type { MarketDataset, MarketTeam } from "../types"
 import { parseCrest } from "./parseCrest"

@@ -1,4 +1,4 @@
-import type { Team, TeamLike } from "@/modules/teams/types"
+import type { Team, TeamLike } from "@/domain/types/team"
 
 export interface DrawItem {
   id: string

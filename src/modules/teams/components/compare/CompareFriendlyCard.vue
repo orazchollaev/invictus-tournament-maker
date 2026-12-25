@@ -12,7 +12,7 @@ import { AppButton, AppCard, AppIcon, AppToggle } from "@/components/ui"
 import { usePlayersStore } from "@/modules/players/store"
 import { TeamBadge } from "@/modules/teams/components"
 import { LiveMatchModal, MatchStatsModal } from "@/modules/tournament/components/match-stats"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import { useFriendlies } from "@/modules/teams/composables/useFriendlies"
 import { playFriendly, type FriendlyMatch } from "@/modules/teams/utils/friendly"
 

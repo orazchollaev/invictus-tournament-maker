@@ -1,7 +1,7 @@
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { showConfirm } from "@/composables/useDialog"
-import type { PortableFormat } from "@/engine"
+import type { PortableFormat } from "@/domain"
 import type { CreateTournamentDraft } from "./useCreateTournamentDraft"
 import type { PhaseGraphDraft } from "./useCustomPhaseGraph"
 

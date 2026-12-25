@@ -21,7 +21,7 @@ import {
 import { useModal } from "@/composables/useModal"
 import { useTeamsStore } from "@/modules/teams/store"
 import { usePlayersStore } from "../store"
-import { PLAYER_POSITIONS, type PlayerPosition } from "../types"
+import { PLAYER_POSITIONS, type PlayerPosition } from "@/domain/types/player"
 import { pickablePlayers, type PickScope } from "../utils/pickPlayers"
 import PlayerAvatar from "./PlayerAvatar.vue"
 

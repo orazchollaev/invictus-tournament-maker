@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Team } from "@/modules/teams/types"
-import type { GroupStanding } from "@/modules/tournament/types"
+import type { Team } from "@/domain/types/team"
+import type { GroupStanding } from "@/domain/types/tournament"
 import { TeamCrest } from "@/modules/teams/components"
 import { formatGoalDiff } from "../shared/standingsColumns"
 

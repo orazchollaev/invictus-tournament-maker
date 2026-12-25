@@ -3,7 +3,7 @@
 // The sister of useLiveMatch, and deliberately not the same thing.
 // `useLiveMatch` replays a narrative that was rolled before the window
 // opened, so it owns no randomness and decides nothing. This one drives
-// `engine/simulation/liveMatch.ts` forward a minute at a time: the match is being
+// `domain/simulation/liveMatch.ts` forward a minute at a time: the match is being
 // played while it is being watched, so pausing to change the shape or bring
 // somebody on genuinely changes what happens next.
 //
@@ -30,10 +30,16 @@ import {
   type LiveMatchState,
   type LiveTactics,
   type Side,
-} from "@/engine"
-import type { LineupSlot } from "@/engine"
-import type { Player } from "@/modules/players/types"
-import type { MatchEvent, MatchStats, MatchResult, ShootoutKick, TeamMatchStats } from "../types"
+} from "@/domain"
+import type { LineupSlot } from "@/domain"
+import type { Player } from "@/domain/types/player"
+import type {
+  MatchEvent,
+  MatchStats,
+  MatchResult,
+  ShootoutKick,
+  TeamMatchStats,
+} from "@/domain/types/tournament"
 
 export type LiveSpeed = 1 | 2 | 4 | 10
 
@@ -80,7 +86,7 @@ export function useManagerMatch(state: LiveMatchState, managed: Side, speed: Ref
   /**
    * How tired the managed side's own players are *right now* — the pre-match
    * figure plus whatever this match itself has added, per minute actually
-   * played (see engine/simulation/liveMatch.ts's `liveFatigueByPlayer`). Refreshed every
+   * played (see domain/simulation/liveMatch.ts's `liveFatigueByPlayer`). Refreshed every
    * `sync()`, unlike the pre-match figure the drawer read directly off
    * `state` before this existed, which never moved once kick-off had fixed it.
    */

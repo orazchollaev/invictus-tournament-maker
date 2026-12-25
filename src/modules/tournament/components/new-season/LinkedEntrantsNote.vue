@@ -9,9 +9,9 @@ import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { TriangleAlert } from "@lucide/vue"
 import { AppIcon } from "@/components/ui"
-import type { Tournament } from "@/modules/tournament/types"
-import type { Team } from "@/modules/teams/types"
-import { linkIntakes } from "@/engine"
+import type { Tournament } from "@/domain/types/tournament"
+import type { Team } from "@/domain/types/team"
+import { linkIntakes } from "@/domain"
 import { useTournamentStore } from "@/modules/tournament/store"
 
 const props = defineProps<{ tournament: Tournament; teams: Team[] }>()

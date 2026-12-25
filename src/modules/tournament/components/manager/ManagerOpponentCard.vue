@@ -3,10 +3,10 @@
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppCard, AppChip } from "@/components/ui"
-import type { LiveTactics, MatchEntry } from "@/engine"
-import type { Team } from "@/modules/teams/types"
+import type { LiveTactics, MatchEntry } from "@/domain"
+import type { Team } from "@/domain/types/team"
 import { usePlayersStore } from "@/modules/players/store"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Tournament } from "@/domain/types/tournament"
 import { opponentReport } from "@/modules/tournament/utils/managerOpponent"
 import ManagerMatchup from "./ManagerMatchup.vue"
 

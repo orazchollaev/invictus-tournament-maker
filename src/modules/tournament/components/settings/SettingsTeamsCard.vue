@@ -10,8 +10,8 @@ import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { Hand, Lock, RefreshCw, Shuffle, TrendingUp } from "@lucide/vue"
 import { AppButton, AppCard, AppIcon, AppMenu, type AppMenuItem } from "@/components/ui"
-import type { Team } from "@/modules/teams/types"
-import type { DrawType, Tournament } from "@/modules/tournament/types"
+import type { Team } from "@/domain/types/team"
+import type { DrawType, Tournament } from "@/domain/types/tournament"
 import { TeamSelectorButton, TeamSelectorFullscreenModal } from "../shared"
 
 const props = defineProps<{

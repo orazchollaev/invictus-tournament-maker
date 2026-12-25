@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, ref, watch } from "vue"
 import { useI18n } from "vue-i18n"
 import { Check } from "@lucide/vue"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import { TeamBadge } from "@/modules/teams/components"
 import { AppButton, AppButtonGroup, AppChip, AppSearchInput, AppSelect } from "@/components/ui"
 

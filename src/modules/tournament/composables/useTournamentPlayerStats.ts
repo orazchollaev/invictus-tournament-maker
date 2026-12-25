@@ -5,11 +5,11 @@
 // record, so a player moved to another squad after the fact still counts
 // for the team he actually played for.
 import { computed, type ComputedRef } from "vue"
-import { playedMatches, statsOf } from "@/engine"
+import { playedMatches, statsOf } from "@/domain"
 import { usePlayersStore } from "@/modules/players/store"
-import type { Tournament } from "../types"
+import type { Tournament } from "@/domain/types/tournament"
 import { useRawTournament } from "./useRawTournament"
-import type { PlayerPosition } from "@/modules/players/types"
+import type { PlayerPosition } from "@/domain/types/player"
 
 export interface PlayerStatRow {
   playerId: string

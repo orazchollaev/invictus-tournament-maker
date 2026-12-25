@@ -1,4 +1,4 @@
-import type { PlayerPosition } from "../types"
+import type { PlayerPosition } from "@/domain/types/player"
 
 /**
  * A bundled set of players with no team. Loading one adds them as free

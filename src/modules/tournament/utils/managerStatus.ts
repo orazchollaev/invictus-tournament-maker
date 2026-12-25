@@ -7,7 +7,13 @@
 // The stage is read off a single anchor fixture: the next one still to play,
 // or, once there is none, the last one played. Names are returned raw — group
 // and round names are engine labels the caller translates.
-import type { GroupStanding, Match, Round, Tournament, TournamentPhase } from "../types"
+import type {
+  GroupStanding,
+  Match,
+  Round,
+  Tournament,
+  TournamentPhase,
+} from "@/domain/types/tournament"
 import {
   allMatches,
   getLeaguePlayoffData,
@@ -20,7 +26,7 @@ import {
   outgoingEdges,
   resolvePhaseQualifiers,
   type MatchEntry,
-} from "@/engine"
+} from "@/domain"
 import { nextManagedFixture } from "./managerFixtures"
 
 export type ManagerStatus =

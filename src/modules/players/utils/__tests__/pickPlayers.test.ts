@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { pickablePlayers, type PickFilter } from "../pickPlayers"
-import { FREE_AGENT, type Player } from "@/modules/players/types"
+import { FREE_AGENT, type Player } from "@/domain/types/player"
 
 const player = (id: string, teamId: string, power: number, position: Player["position"] = "MID") =>
   ({ id, teamId, name: `Player ${id}`, position, power }) as Player

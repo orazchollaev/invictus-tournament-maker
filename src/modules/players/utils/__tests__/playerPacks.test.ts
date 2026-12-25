@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { PLAYER_PACKS } from "../playerPacks"
-import { PLAYER_POSITIONS } from "@/modules/players/types"
+import { PLAYER_POSITIONS } from "@/domain/types/player"
 
 describe("PLAYER_PACKS", () => {
   it("ships five packs in order", () => {

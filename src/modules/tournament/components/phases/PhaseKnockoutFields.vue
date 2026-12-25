@@ -3,7 +3,7 @@ import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppButtonGroup, AppCard, AppToggle } from "@/components/ui"
 import { useLegOptions } from "@/modules/tournament/composables/useLegOptions"
-import type { KnockoutStage } from "@/modules/tournament/types"
+import type { KnockoutStage } from "@/domain/types/tournament"
 import {
   knockoutStagesForRoundCount,
   totalRoundsForSize,

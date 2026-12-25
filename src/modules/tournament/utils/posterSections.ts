@@ -3,8 +3,8 @@
 // What the shareable tournament poster shows, worked out from the tournament
 // alone: every table and every knockout round, in the order the competition
 // was played. The poster component only lays these out.
-import { getWinnerId, topoOrder } from "@/engine"
-import type { GroupStanding, Match, Round, Tournament } from "../types"
+import { getWinnerId, topoOrder } from "@/domain"
+import type { GroupStanding, Match, Round, Tournament } from "@/domain/types/tournament"
 import { phaseTournamentView } from "./phaseView"
 
 /** Section titles the caller translates; round and group names stay raw engine labels. */

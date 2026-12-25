@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import type { Tournament } from "@/modules/tournament/types"
-import type { Team } from "@/modules/teams/types"
+import type { Tournament } from "@/domain/types/tournament"
+import type { Team } from "@/domain/types/team"
 import BracketDoubleSide from "./BracketDoubleSide.vue"
 import BracketClassic from "./BracketClassic.vue"
 import BracketDoubleElim from "./BracketDoubleElim.vue"

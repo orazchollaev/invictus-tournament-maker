@@ -8,11 +8,11 @@ import {
   computeStatsForJobs,
   markLegacyMatchStats,
   pendingStatsJobs,
-} from "@/engine"
-import { generateStatsInWorker } from "@/engine/events/statsWorkerClient"
-import type { Player } from "@/modules/players/types"
-import type { Team } from "@/modules/teams/types"
-import type { Tournament } from "../types"
+} from "@/domain"
+import { generateStatsInWorker } from "@/domain/events/statsWorkerClient"
+import type { Player } from "@/domain/types/player"
+import type { Team } from "@/domain/types/team"
+import type { Tournament } from "@/domain/types/tournament"
 import type { Mutate } from "./transaction"
 
 /**

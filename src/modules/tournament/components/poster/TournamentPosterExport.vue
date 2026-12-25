@@ -4,9 +4,9 @@
  * the awards, in the look the user picked, captured by PosterCapture.
  */
 import { computed } from "vue"
-import type { Team } from "@/modules/teams/types"
-import type { Tournament } from "@/modules/tournament/types"
-import type { ShareImageFormat, ShareImageKind } from "@/modules/tournament/types"
+import type { Team } from "@/domain/types/team"
+import type { Tournament } from "@/domain/types/tournament"
+import type { ShareImageFormat, ShareImageKind } from "@/domain/types/tournament"
 import { useProStore } from "@/modules/pro/store"
 import PosterCapture from "./PosterCapture.vue"
 import PosterSkin from "./PosterSkin.vue"

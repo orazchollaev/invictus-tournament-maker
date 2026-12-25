@@ -1,6 +1,6 @@
 import { computed, type Ref } from "vue"
 import { useI18n } from "vue-i18n"
-import type { DrawRules } from "@/engine"
+import type { DrawRules } from "@/domain"
 
 /** The draw-rules config button's one-line summary, shared by the create and settings pages. */
 export function useDrawRulesSummary(rules: Ref<DrawRules | null>, hasGroups: Ref<boolean>) {

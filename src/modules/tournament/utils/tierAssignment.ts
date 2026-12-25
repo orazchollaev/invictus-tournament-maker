@@ -1,7 +1,7 @@
 // modules/tournament/utils/tierAssignment.ts
 //
 // Splitting a field into divisions before a multi-tier league exists.
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 
 /** Team id → division index, 0 at the top. */
 export type TierAssignments = Record<string, number>

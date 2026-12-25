@@ -10,8 +10,8 @@
 // the matching engine host and hands off — the same helpers the fixed formats
 // use, on a phase's arrays instead of the tournament's.
 import type { Ref } from "vue"
-import type { Tournament } from "../types"
-import type { Team } from "@/modules/teams/types"
+import type { Tournament } from "@/domain/types/tournament"
+import type { Team } from "@/domain/types/team"
 import {
   customWinnerId,
   isPhaseComplete,
@@ -21,7 +21,7 @@ import {
   seedPhaseFrom,
   setPhaseEntrants as setPhaseEntrantsInEngine,
   topoOrder,
-} from "@/engine"
+} from "@/domain"
 import { adjustedTeams, enforceDrawRules } from "./helpers"
 import { usePhaseContext } from "./phaseContext"
 import { usePhaseKnockoutActions } from "./phaseKnockouts"

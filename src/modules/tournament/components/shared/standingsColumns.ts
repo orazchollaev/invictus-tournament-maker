@@ -1,4 +1,4 @@
-import type { GroupStanding } from "@/modules/tournament/types"
+import type { GroupStanding } from "@/domain/types/tournament"
 
 /**
  * The group card and the league table are two renderings of the same standings

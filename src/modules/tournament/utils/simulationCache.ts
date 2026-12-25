@@ -11,9 +11,9 @@
 // play one more match and every number in it is about a position that no
 // longer exists. So each entry carries a fingerprint of the state it was
 // computed from and is dropped the moment that stops matching.
-import type { MonteCarloResult } from "@/engine/simulation/monteCarlo"
-import type { Tournament } from "../types"
-import { playedMatches } from "@/engine"
+import type { MonteCarloResult } from "@/domain/simulation/monteCarlo"
+import type { Tournament } from "@/domain/types/tournament"
+import { playedMatches } from "@/domain"
 
 /** Runs kept at once. A result is a few hundred KB, and nobody compares more
  *  than a couple of tournaments in one sitting. */

@@ -3,7 +3,7 @@
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppChip } from "@/components/ui"
-import { tacticalMatchup, type LiveTactics, type MatchupVerdict } from "@/engine"
+import { tacticalMatchup, type LiveTactics, type MatchupVerdict } from "@/domain"
 
 const props = defineProps<{ mine: LiveTactics; theirs: LiveTactics }>()
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue"
-import type { Team } from "@/modules/teams/types"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Team } from "@/domain/types/team"
+import type { Tournament } from "@/domain/types/tournament"
 import { TeamBadge } from "@/modules/teams/components"
 import { AppCard, AppTable } from "@/components/ui"
 import { useTeamLookup } from "@/composables/useTeamLookup"

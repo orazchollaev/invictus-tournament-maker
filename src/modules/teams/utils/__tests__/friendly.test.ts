@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import { playFriendly } from "../friendly"
 
 const home: Team = { id: "a", name: "A", color: "#111111", power: 80 }

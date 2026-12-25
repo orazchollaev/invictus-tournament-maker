@@ -1,4 +1,4 @@
-import type { CrestSpec } from "@/engine/crest/types"
+import type { CrestSpec } from "@/domain/crest/types"
 
 /** A team as shared through the market: display data, strength and at most a tiny crest. */
 export interface MarketTeam {

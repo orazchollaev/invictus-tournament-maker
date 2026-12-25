@@ -1,5 +1,5 @@
-import type { Team } from "@/modules/teams/types"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Team } from "@/domain/types/team"
+import type { Tournament } from "@/domain/types/tournament"
 import {
   finalPhase,
   doubleElimDecidingMatch,
@@ -9,7 +9,7 @@ import {
   isCustomFormat,
   isLeagueLike,
   phaseStandingIds,
-} from "@/engine"
+} from "@/domain"
 import { EMPTY_STATS, NO_FINISH, type ParticipantRow, type TeamStats } from "./types"
 
 /** Rows sort after every ranked team when the tournament gives them no placing. */

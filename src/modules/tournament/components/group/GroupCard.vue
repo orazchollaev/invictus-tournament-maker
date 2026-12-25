@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Team } from "@/modules/teams/types"
-import type { Group } from "@/modules/tournament/types"
+import type { Team } from "@/domain/types/team"
+import type { Group } from "@/domain/types/tournament"
 import { useTeamLookup } from "@/composables/useTeamLookup"
 import { TeamBadge } from "@/modules/teams/components"
 import { AppCard, AppTable } from "@/components/ui"

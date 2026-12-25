@@ -1,6 +1,6 @@
 import type { Ref } from "vue"
-import type { LegMode, MatchResult, Tournament } from "../types"
-import type { Team } from "@/modules/teams/types"
+import type { LegMode, MatchResult, Tournament } from "@/domain/types/tournament"
+import type { Team } from "@/domain/types/team"
 import {
   uid,
   updateThirdPlaceSlotsIn,
@@ -9,7 +9,7 @@ import {
   simulateThirdPlaceTie,
   applyThirdPlaceLegMode,
   tournamentAdjustments,
-} from "@/engine"
+} from "@/domain"
 import { adjustedTeams } from "./helpers"
 
 export function useThirdPlaceActions(tournaments: Ref<Tournament[]>, getTeams: () => Team[]) {

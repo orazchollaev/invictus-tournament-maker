@@ -7,7 +7,7 @@ import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppSelect } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import { NO_TEAM_OPTION } from "../constants"
 
 const props = withDefaults(

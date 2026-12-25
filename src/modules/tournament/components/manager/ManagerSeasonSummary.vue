@@ -7,7 +7,7 @@ import { useTeamsStore } from "@/modules/teams/store"
 import { usePlayersStore } from "@/modules/players/store"
 import { useRawTournament } from "@/modules/tournament/composables/useRawTournament"
 import { managerHighlights, managerSeason } from "@/modules/tournament/utils/managerCareer"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Tournament } from "@/domain/types/tournament"
 
 const props = defineProps<{ tournament: Tournament }>()
 

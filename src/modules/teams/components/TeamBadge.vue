@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue"
-import type { Team, TeamLike } from "../types"
+import type { Team, TeamLike } from "@/domain/types/team"
 import TeamNameAuto from "./TeamNameAuto.vue"
 import FlagCircle from "./FlagCircle.vue"
 import { useManagedTeamId } from "@/composables/useManagedTeam"

@@ -1,14 +1,14 @@
 // modules/tournament/store/phaseContext.ts
 import type { Ref } from "vue"
-import type { Tournament, TournamentPhase } from "../types"
-import type { Team } from "@/modules/teams/types"
+import type { Tournament, TournamentPhase } from "@/domain/types/tournament"
+import type { Team } from "@/domain/types/team"
 import {
   customWinnerId,
   isCustomFormat,
   isPhaseLocked,
   recalcPhase,
   refreshPhaseStatuses,
-} from "@/engine"
+} from "@/domain"
 import { adjustedTeams } from "./helpers"
 
 /** How every phase action reaches its phase; see `withPhase`. */

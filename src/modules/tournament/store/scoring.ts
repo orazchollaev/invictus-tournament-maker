@@ -1,5 +1,5 @@
 import type { Ref } from "vue"
-import type { Tournament, Tiebreaker } from "../types"
+import type { Tournament, Tiebreaker } from "@/domain/types/tournament"
 import {
   recalcStandings,
   recalcLeagueStandings,
@@ -14,8 +14,8 @@ import {
   setAwayGoalsRule,
   propagateHost,
   knockoutWinnerId,
-} from "@/engine"
-import type { Team } from "@/modules/teams/types"
+} from "@/domain"
+import type { Team } from "@/domain/types/team"
 import { adjustedTeams, makeWithTournament } from "./helpers"
 
 /**

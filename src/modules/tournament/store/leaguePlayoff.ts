@@ -1,12 +1,17 @@
 import type { Ref } from "vue"
-import type { Tournament, LeaguePlayoffSeedMode, LegMode, KnockoutStage } from "../types"
-import type { Team } from "@/modules/teams/types"
+import type {
+  Tournament,
+  LeaguePlayoffSeedMode,
+  LegMode,
+  KnockoutStage,
+} from "@/domain/types/tournament"
+import type { Team } from "@/domain/types/team"
 import {
   getLeaguePlayoffData,
   setLeaguePlayoffData,
   canStartLeaguePlayoff,
   seedLeaguePlayoffBracket,
-} from "@/engine"
+} from "@/domain"
 import { enforceDrawRules } from "./helpers"
 
 export function useLeaguePlayoffActions(tournaments: Ref<Tournament[]>, getTeams: () => Team[]) {

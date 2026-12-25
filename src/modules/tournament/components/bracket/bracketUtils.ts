@@ -1,6 +1,6 @@
-import type { Match } from "@/modules/tournament/types"
-import type { Team } from "@/modules/teams/types"
-import { getWinnerId } from "@/engine"
+import type { Match } from "@/domain/types/tournament"
+import type { Team } from "@/domain/types/team"
+import { getWinnerId } from "@/domain"
 
 /** First-round match count above which a bracket drops its entrance animation. */
 export const LARGE_BRACKET = 16

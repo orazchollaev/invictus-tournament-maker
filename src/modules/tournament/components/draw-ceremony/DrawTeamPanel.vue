@@ -5,7 +5,7 @@ import {
   TeamSelectorButton,
   TeamSelectorFullscreenModal,
 } from "@/modules/tournament/components/shared"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 
 defineProps<{ availableTeams: Team[]; selected: string[] }>()
 defineEmits<{ "update:selected": [ids: string[]] }>()

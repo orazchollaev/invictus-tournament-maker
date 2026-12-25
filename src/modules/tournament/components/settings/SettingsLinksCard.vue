@@ -9,9 +9,9 @@ import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { Plus, Trash2 } from "@lucide/vue"
 import { AppButton, AppCard, AppField, AppIcon, AppNumberInput, AppSelect } from "@/components/ui"
-import type { Team } from "@/modules/teams/types"
-import type { CompetitionLink, Tournament } from "@/modules/tournament/types"
-import { MAX_LINK_PLACES, latestFinishedSeason, linkedEntrants, uid } from "@/engine"
+import type { Team } from "@/domain/types/team"
+import type { CompetitionLink, Tournament } from "@/domain/types/tournament"
+import { MAX_LINK_PLACES, latestFinishedSeason, linkedEntrants, uid } from "@/domain"
 import { useTournamentStore } from "@/modules/tournament/store"
 
 const props = defineProps<{ tournament: Tournament; teams: Team[] }>()

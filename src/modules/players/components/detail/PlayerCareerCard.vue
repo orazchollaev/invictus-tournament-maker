@@ -9,7 +9,7 @@ import { useI18n } from "vue-i18n"
 import { AppCard } from "@/components/ui"
 import { PlayerRatingChip } from "@/modules/players/components"
 import type { CareerTotals } from "@/modules/players/composables/usePlayerCareer"
-import type { PlayerPosition } from "@/modules/players/types"
+import type { PlayerPosition } from "@/domain/types/player"
 
 const props = withDefaults(
   defineProps<{

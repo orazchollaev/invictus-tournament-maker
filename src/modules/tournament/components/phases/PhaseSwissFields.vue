@@ -2,10 +2,10 @@
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppButtonGroup, AppCard, AppStepper, AppToggle } from "@/components/ui"
-import { legModeToCount } from "@/engine"
+import { legModeToCount } from "@/domain"
 import { ScoringFields, TiebreakerField } from "@/modules/tournament/components/config"
 import { useLegOptions } from "@/modules/tournament/composables/useLegOptions"
-import type { PhaseSwissConfig } from "@/modules/tournament/types"
+import type { PhaseSwissConfig } from "@/domain/types/tournament"
 import { phaseLimits } from "@/modules/tournament/utils/phaseConfigDraft"
 
 const props = defineProps<{ teamCount: number }>()

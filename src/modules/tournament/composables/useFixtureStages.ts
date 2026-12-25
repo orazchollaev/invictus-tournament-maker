@@ -1,13 +1,13 @@
 import { computed, ref, watch } from "vue"
 import { useI18n } from "vue-i18n"
-import type { Round, Tournament } from "@/modules/tournament/types"
+import type { Round, Tournament } from "@/domain/types/tournament"
 import { useEngineLabels } from "@/composables/useEngineLabels"
 import {
   isBracketOnly,
   isGroupFormat,
   getLeaguePlayoffData,
   buildEmptyBracketRounds,
-} from "@/engine"
+} from "@/domain"
 
 /**
  * One entry in the unified Fixtures panel's stage picker — a knockout round,

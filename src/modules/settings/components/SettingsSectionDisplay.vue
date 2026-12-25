@@ -4,7 +4,7 @@ import { useSettingsStore } from "../store"
 import type { BracketStyle } from "../store"
 import { useI18n } from "vue-i18n"
 import { AppCard, AppField, AppButtonGroup, AppToggle } from "@/components/ui"
-import type { MatchEventType } from "@/modules/tournament/types"
+import type { MatchEventType } from "@/domain/types/tournament"
 
 const { t } = useI18n()
 const settings = useSettingsStore()

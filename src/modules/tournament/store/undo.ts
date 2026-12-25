@@ -11,7 +11,7 @@
 // worker go through `mutate` directly, not through an action, and leave it
 // alone. Memory only: an undo does not survive a restart.
 import { reactive, toRaw, type Ref } from "vue"
-import type { Tournament } from "../types"
+import type { Tournament } from "@/domain/types/tournament"
 import { SIMULATION_ACTIONS } from "./actionNames"
 import { clonePlain } from "./draft"
 

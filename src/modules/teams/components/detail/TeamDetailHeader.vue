@@ -8,7 +8,7 @@ import { Handshake, Swords } from "@lucide/vue"
 import { useI18n } from "vue-i18n"
 import { AppMenu, AppPageHeader, AppStarRating, type AppMenuItem } from "@/components/ui"
 import { TeamCrest } from "@/modules/teams/components"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 
 const props = defineProps<{ team: Team }>()
 const emit = defineEmits<{ back: []; compare: []; friendly: [] }>()

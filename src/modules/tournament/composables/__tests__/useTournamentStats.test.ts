@@ -9,15 +9,15 @@
 // keep it that way.
 import { beforeEach, describe, expect, it } from "vitest"
 import { createPinia, setActivePinia } from "pinia"
-import type { Tournament } from "@/modules/tournament/types"
-import { makeTeams } from "@/engine/__tests__/helpers"
+import type { Tournament } from "@/domain/types/tournament"
+import { makeTeams } from "@/domain/__tests__/helpers"
 import {
   buildPhase,
   createCustomTournament,
   createPhase,
   createPhaseEdge,
   createTournament,
-} from "@/engine"
+} from "@/domain"
 import { useTournamentStats } from "../useTournamentStats"
 
 const TEAMS = makeTeams(8)

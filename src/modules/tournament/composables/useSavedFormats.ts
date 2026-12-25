@@ -3,7 +3,7 @@ import { ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { showAlert } from "@/composables/useDialog"
 import { logError } from "@/composables/useAnalytics"
-import { clonePhaseGraph, uid, type PortableFormat } from "@/engine"
+import { clonePhaseGraph, uid, type PortableFormat } from "@/domain"
 import { loadSavedFormats, storeSavedFormats, type SavedFormat } from "../services/savedFormats"
 
 const formats = ref<SavedFormat[]>([])

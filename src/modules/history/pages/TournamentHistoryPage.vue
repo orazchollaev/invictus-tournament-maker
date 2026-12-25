@@ -2,7 +2,7 @@
 import { computed, ref } from "vue"
 import { useRoute, useRouter } from "vue-router"
 import { useTournamentStore } from "@/modules/tournament/store"
-import { isLeagueLike } from "@/engine"
+import { isLeagueLike } from "@/domain"
 import { Trophy, Medal, BarChart3, Table2, Users, Goal, Award } from "@lucide/vue"
 import { useI18n } from "vue-i18n"
 import {

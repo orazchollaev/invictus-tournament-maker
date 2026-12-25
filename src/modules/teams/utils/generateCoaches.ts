@@ -3,8 +3,8 @@
 // The coach equivalent of players/utils/generatePlayers.ts, and deliberately
 // the same shape: pure, rng injectable, returns specs rather than touching a
 // store. The caller decides what to do with them.
-import type { Coach, Formation, PlayStyle, Team } from "../types"
-import { FORMATION_LIST, PLAY_STYLES } from "@/engine"
+import type { Coach, Formation, PlayStyle, Team } from "@/domain/types/team"
+import { FORMATION_LIST, PLAY_STYLES } from "@/domain"
 
 /** How far a generated coach's rating drifts from the club he is taking over. */
 export const COACH_POWER_SPREAD = 12

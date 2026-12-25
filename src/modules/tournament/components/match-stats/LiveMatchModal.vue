@@ -16,9 +16,9 @@ import { formatMinute } from "./matchTime"
 import { useLiveMatch, type LiveSpeed } from "@/modules/tournament/composables/useLiveMatch"
 import { useSettingsStore } from "@/modules/settings/store"
 import { useHaptic } from "@/composables/useHaptic"
-import { REGULATION_MINUTES } from "@/engine"
-import type { Team } from "@/modules/teams/types"
-import type { MatchEvent, ShootoutKick } from "@/modules/tournament/types"
+import { REGULATION_MINUTES } from "@/domain"
+import type { Team } from "@/domain/types/team"
+import type { MatchEvent, ShootoutKick } from "@/domain/types/tournament"
 
 const props = defineProps<{
   homeTeam: Team | null | undefined

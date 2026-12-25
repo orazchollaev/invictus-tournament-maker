@@ -6,8 +6,8 @@
 import { computed, defineAsyncComponent, ref } from "vue"
 import { AppCard } from "@/components/ui"
 import { useRevealOnScroll } from "@/composables/useRevealOnScroll"
-import type { Team } from "@/modules/teams/types"
-import type { ShareImageFormat, Tournament } from "@/modules/tournament/types"
+import type { Team } from "@/domain/types/team"
+import type { ShareImageFormat, Tournament } from "@/domain/types/tournament"
 import AwardsSeasonRow from "./AwardsSeasonRow.vue"
 
 const props = defineProps<{ seasons: Tournament[]; teams: Team[] }>()

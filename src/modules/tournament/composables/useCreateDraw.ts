@@ -1,5 +1,5 @@
 import { ref, shallowRef } from "vue"
-import { playoffPhaseDraw, randomSeed, type DrawMode } from "@/engine"
+import { playoffPhaseDraw, randomSeed, type DrawMode } from "@/domain"
 import { useSettingsStore } from "@/modules/settings/store"
 import {
   phaseCeremonyContext,

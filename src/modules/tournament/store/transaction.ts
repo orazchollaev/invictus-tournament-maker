@@ -3,7 +3,7 @@
 // Running an action against a plain copy of the tournament it changes, and
 // writing the difference back in one pass. See ./draft.ts for why.
 import { toRaw, type Ref } from "vue"
-import type { Tournament } from "../types"
+import type { Tournament } from "@/domain/types/tournament"
 import { clonePlain, patchInto } from "./draft"
 
 export type Mutate = <T>(id: unknown, fn: () => T) => T

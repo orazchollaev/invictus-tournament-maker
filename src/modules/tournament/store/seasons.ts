@@ -2,8 +2,8 @@
 //
 // Starting the next season of a competition from the last one.
 import type { Ref } from "vue"
-import type { Tournament, PlayoffSeedMode } from "../types"
-import type { Team } from "@/modules/teams/types"
+import type { Tournament, PlayoffSeedMode } from "@/domain/types/tournament"
+import type { Team } from "@/domain/types/team"
 import { applyAwayGoals, applyRedrawRounds } from "./scoring"
 import { enforceDrawRules } from "./helpers"
 import { deriveDrawType } from "./crud"
@@ -26,7 +26,7 @@ import {
   addDays,
   linkedEntrants,
   nextSeasonField,
-} from "@/engine"
+} from "@/domain"
 
 /**
  * What a new season keeps from the last one beyond its format.

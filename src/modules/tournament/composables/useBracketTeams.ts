@@ -1,5 +1,5 @@
 import { computed, inject, provide, type ComputedRef, type InjectionKey } from "vue"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 
 type TeamIndex = ComputedRef<Map<string, Team>>
 

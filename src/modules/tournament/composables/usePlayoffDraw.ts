@@ -6,13 +6,13 @@ import {
   computeLeaguePlayoffPlan,
   getLeaguePlayoffData,
   getLeaguePlayoffQualifierIds,
-} from "@/engine"
+} from "@/domain"
 import { useEngineLabels } from "@/composables/useEngineLabels"
 import { useSettingsStore } from "@/modules/settings/store"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import type { Qualifier } from "@/modules/tournament/components/draw"
 import { useTournamentStore } from "@/modules/tournament/store"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Tournament } from "@/domain/types/tournament"
 import {
   groupQualifiers,
   leagueQualifiers,

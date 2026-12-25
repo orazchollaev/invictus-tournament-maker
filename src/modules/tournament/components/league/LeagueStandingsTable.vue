@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue"
-import type { GroupStanding } from "@/modules/tournament/types"
-import type { Team } from "@/modules/teams/types"
+import type { GroupStanding } from "@/domain/types/tournament"
+import type { Team } from "@/domain/types/team"
 import { TeamBadge } from "@/modules/teams/components"
 import { AppTable } from "@/components/ui"
 import { useI18n } from "vue-i18n"

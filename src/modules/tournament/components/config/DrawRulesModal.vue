@@ -20,8 +20,8 @@ import {
   AppStepper,
   AppToggleRow,
 } from "@/components/ui"
-import { groupRulesFeasible, type DrawRules } from "@/engine"
-import type { Team } from "@/modules/teams/types"
+import { groupRulesFeasible, type DrawRules } from "@/domain"
+import type { Team } from "@/domain/types/team"
 import { useTeamsStore } from "@/modules/teams/store"
 
 const props = defineProps<{

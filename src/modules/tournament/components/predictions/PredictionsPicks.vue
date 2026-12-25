@@ -9,9 +9,9 @@ import { useI18n } from "vue-i18n"
 import { Trophy } from "@lucide/vue"
 import { AppIcon } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"
-import type { Team } from "@/modules/teams/types"
-import type { PredictionPicks } from "@/modules/tournament/types"
-import { reachCount, type PredictionShape } from "@/engine"
+import type { Team } from "@/domain/types/team"
+import type { PredictionPicks } from "@/domain/types/tournament"
+import { reachCount, type PredictionShape } from "@/domain"
 import { useEngineLabels } from "@/composables/useEngineLabels"
 
 const props = defineProps<{

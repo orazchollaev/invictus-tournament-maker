@@ -10,7 +10,7 @@
 // resolved, and the user got a blank screen with their data still on disk.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { gunzipSync } from "node:zlib"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Tournament } from "@/domain/types/tournament"
 
 /** An in-memory stand-in for IndexedDB, with failures we can switch on. */
 const db = new Map<string, unknown>()

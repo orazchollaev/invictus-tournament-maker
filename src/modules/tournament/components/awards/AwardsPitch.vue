@@ -5,8 +5,8 @@
  * draws it at the share image's fixed pixel sizes.
  */
 import { computed } from "vue"
-import type { PlayerPosition } from "@/modules/players/types"
-import type { Team } from "@/modules/teams/types"
+import type { PlayerPosition } from "@/domain/types/player"
+import type { Team } from "@/domain/types/team"
 import type { PitchSlot } from "@/modules/tournament/composables/useTournamentAwards"
 
 const props = defineProps<{ slots: PitchSlot[]; teams: Team[]; large?: boolean }>()

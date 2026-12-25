@@ -1,5 +1,5 @@
 import { computed, type ComputedRef } from "vue"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Tournament } from "@/domain/types/tournament"
 import type { AllTimeRow, LeagueSeasonEntry } from "../types"
 import { useTeamRef } from "./useTeamRef"
 

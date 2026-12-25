@@ -5,7 +5,7 @@
  */
 import { useI18n } from "vue-i18n"
 import { AppCard } from "@/components/ui"
-import type { Tiebreaker } from "@/modules/tournament/types"
+import type { Tiebreaker } from "@/domain/types/tournament"
 import TiebreakerOrderList from "./TiebreakerOrderList.vue"
 
 const tiebreaker = defineModel<Tiebreaker>({ required: true })

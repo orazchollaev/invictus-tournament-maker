@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
-import type { Team } from "@/modules/teams/types"
-import { FORMATION_LIST, PLAY_STYLES } from "@/engine"
+import type { Team } from "@/domain/types/team"
+import { FORMATION_LIST, PLAY_STYLES } from "@/domain"
 import {
   COACH_POWER_SPREAD,
   drawCoachSpec,

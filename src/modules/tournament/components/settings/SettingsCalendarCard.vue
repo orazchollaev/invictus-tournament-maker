@@ -7,9 +7,9 @@
 import { computed, ref, watch } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppButton, AppCard, AppField, AppNumberInput } from "@/components/ui"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Tournament } from "@/domain/types/tournament"
 import { useTournamentStore } from "@/modules/tournament/store"
-import { DEFAULT_MATCHDAY_GAP } from "@/engine"
+import { DEFAULT_MATCHDAY_GAP } from "@/domain"
 
 const props = defineProps<{ tournament: Tournament }>()
 

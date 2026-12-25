@@ -4,7 +4,7 @@ import { TeamBadge } from "@/modules/teams/components"
 import { useI18n } from "vue-i18n"
 import { ArrowDown, ArrowUp } from "@lucide/vue"
 import { AppIcon } from "@/components/ui"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 
 const props = defineProps<{
   /** Division by division, top first. */

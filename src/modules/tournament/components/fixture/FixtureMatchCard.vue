@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import { TeamBadge } from "@/modules/teams/components"
 import { MatchScoreModal, MatchStatsButton } from "@/modules/tournament/components/match-stats"
 import type { FlatMatch } from "./types"

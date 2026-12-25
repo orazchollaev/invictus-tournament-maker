@@ -7,7 +7,7 @@
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppSheet, AppButton, AppCard, AppStepper } from "@/components/ui"
-import type { PhaseEdge, PhaseEdgeCarries } from "@/modules/tournament/types"
+import type { PhaseEdge, PhaseEdgeCarries } from "@/domain/types/tournament"
 
 const props = defineProps<{
   edge: PhaseEdge

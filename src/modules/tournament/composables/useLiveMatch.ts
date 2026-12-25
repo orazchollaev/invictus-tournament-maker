@@ -11,8 +11,8 @@ import {
   HALF_TIME_MINUTE,
   EXTRA_TIME_HALF_MINUTE,
   REGULATION_MINUTES,
-} from "@/engine"
-import type { MatchEvent, ShootoutKick } from "../types"
+} from "@/domain"
+import type { MatchEvent, ShootoutKick } from "@/domain/types/tournament"
 
 export type LiveSpeed = 1 | 2 | 4 | 10
 

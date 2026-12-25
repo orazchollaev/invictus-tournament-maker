@@ -10,7 +10,7 @@
  * to re-measure when it is currently shortened.
  */
 import { ref, computed, watch, nextTick } from "vue"
-import type { Team, TeamLike } from "../types"
+import type { Team, TeamLike } from "@/domain/types/team"
 import { teamAbbr } from "@/composables/useTeamLookup"
 import { useSharedResizeObserver } from "@/composables/useSharedResizeObserver"
 import { useSettingsStore } from "@/modules/settings/store"

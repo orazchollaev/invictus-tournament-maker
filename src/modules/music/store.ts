@@ -1,6 +1,6 @@
 import { defineStore } from "pinia"
 import { ref } from "vue"
-import { uid } from "@/engine"
+import { uid } from "@/domain"
 import type { MusicTrack } from "./types"
 import { BUILT_IN_TRACK, BUILT_IN_TRACK_ID, DEFAULT_VOLUME } from "./constants"
 import { deleteTrackBlob, saveTrackBlob } from "./services/trackStorage"

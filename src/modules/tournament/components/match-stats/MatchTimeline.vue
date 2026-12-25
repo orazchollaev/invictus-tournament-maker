@@ -11,7 +11,7 @@ import { useI18n } from "vue-i18n"
 import { AppIcon } from "@/components/ui"
 import { usePlayersStore } from "@/modules/players/store"
 import { useSettingsStore } from "@/modules/settings/store"
-import type { MatchEvent } from "@/modules/tournament/types"
+import type { MatchEvent } from "@/domain/types/tournament"
 import { EVENT_META } from "./eventMeta"
 import { formatMinute } from "./matchTime"
 

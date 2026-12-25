@@ -1,6 +1,6 @@
 import type { Ref } from "vue"
-import type { Tournament } from "../types"
-import type { Team } from "@/modules/teams/types"
+import type { Tournament } from "@/domain/types/tournament"
+import type { Team } from "@/domain/types/team"
 import {
   setGroupMatchResult,
   clearGroupMatchResult,
@@ -11,7 +11,7 @@ import {
   simulateWeek,
   allGroupsDone,
   seedBracketFromGroups,
-} from "@/engine"
+} from "@/domain"
 import { adjustedTeams, enforceDrawRules } from "./helpers"
 
 export function useGroupActions(tournaments: Ref<Tournament[]>, getTeams: () => Team[]) {

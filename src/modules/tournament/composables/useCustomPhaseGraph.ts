@@ -12,7 +12,7 @@ import type {
   PhaseEntrants,
   PhaseKind,
   TournamentPhase,
-} from "@/modules/tournament/types"
+} from "@/domain/types/tournament"
 import {
   createPhase,
   createPhaseEdge,
@@ -21,7 +21,7 @@ import {
   phaseOutputCount,
   randomSeed,
   validatePhaseGraph,
-} from "@/engine"
+} from "@/domain"
 
 /** Laid out left to right, so a new phase lands beside the last one. */
 const COLUMN_WIDTH = 240

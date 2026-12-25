@@ -16,7 +16,7 @@ import {
   simulateLeagueMatch,
   simulateLeagueMatchday,
   simulateWeek,
-} from "@/engine"
+} from "@/domain"
 import type { WithPhase } from "./phaseContext"
 
 export function usePhaseTableActions(withPhase: WithPhase) {

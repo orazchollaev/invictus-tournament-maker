@@ -2,7 +2,7 @@
 import { Trophy } from "@lucide/vue"
 import { useI18n } from "vue-i18n"
 import { AppIcon, AppSectionHeader } from "@/components/ui"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Tournament } from "@/domain/types/tournament"
 
 defineProps<{ wins: Tournament[] }>()
 

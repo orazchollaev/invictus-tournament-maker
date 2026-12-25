@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue"
 import { useI18n } from "vue-i18n"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import { Check } from "@lucide/vue"
 import { AppButton, AppModal } from "@/components/ui"
 import TeamSelector from "./TeamSelector.vue"

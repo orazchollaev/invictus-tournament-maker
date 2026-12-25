@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n"
 import { AppNumberInput } from "@/components/ui"
-import { MAX_GOALS } from "@/constants"
+import { MAX_GOALS } from "@/domain/core/limits"
 import { TeamBadge } from "@/modules/teams/components"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 
 /** The two score steppers, and the shootout's two under them when a level tie needs one. */
 defineProps<{

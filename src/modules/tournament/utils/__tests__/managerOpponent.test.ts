@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
-import { allMatches, createLeague } from "@/engine"
-import { makeTeams } from "@/engine/__tests__/helpers"
-import type { Player } from "@/modules/players/types"
+import { allMatches, createLeague } from "@/domain"
+import { makeTeams } from "@/domain/__tests__/helpers"
+import type { Player } from "@/domain/types/player"
 import { nextManagedFixture } from "../managerFixtures"
 import { opponentReport } from "../managerOpponent"
 

@@ -3,8 +3,8 @@
 import { useI18n } from "vue-i18n"
 import { AppCard } from "@/components/ui"
 import { TeamBadge } from "@/modules/teams/components"
-import type { Team } from "@/modules/teams/types"
-import type { SimFinal } from "@/engine/simulation/monteCarloTally"
+import type { Team } from "@/domain/types/team"
+import type { SimFinal } from "@/domain/simulation/monteCarloTally"
 
 const props = defineProps<{
   finals: SimFinal[]

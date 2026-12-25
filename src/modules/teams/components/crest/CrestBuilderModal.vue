@@ -12,7 +12,7 @@ import {
   AppSubTabBar,
   AppToggle,
 } from "@/components/ui"
-import type { CrestPart, CrestPlacement, CrestSpec, CrestText } from "@/engine/crest"
+import type { CrestPart, CrestPlacement, CrestSpec, CrestText } from "@/domain/crest"
 import { useCrestEngine } from "@/modules/teams/composables/useCrestEngine"
 import CrestOptionGrid from "./CrestOptionGrid.vue"
 import CrestPlacementControl from "./CrestPlacementControl.vue"

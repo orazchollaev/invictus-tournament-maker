@@ -1,5 +1,5 @@
 // Player pickers for the match event editor.
-import type { Player } from "@/modules/players/types"
+import type { Player } from "@/domain/types/player"
 
 /** AppSelect cannot hold an empty value, so "nobody / unknown" is a sentinel. */
 export const UNKNOWN_PLAYER = "__unknown"

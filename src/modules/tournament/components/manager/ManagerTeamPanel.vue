@@ -42,9 +42,9 @@ import {
   computeMoraleAdjustments,
   isMoraleFactorEnabled,
   leg2Offset,
-} from "@/engine"
-import type { Formation, PlayStyle } from "@/modules/teams/types"
-import type { MatchEntry } from "@/engine"
+} from "@/domain"
+import type { Formation, PlayStyle } from "@/domain/types/team"
+import type { MatchEntry } from "@/domain"
 
 const props = defineProps<{ tournamentId: string }>()
 

@@ -16,10 +16,10 @@ import {
   type AggregateOffset,
   type KnockoutDecision,
   type WatchedMatch,
-} from "@/engine"
+} from "@/domain"
 import { usePlayersStore } from "@/modules/players/store"
-import type { Team } from "@/modules/teams/types"
-import type { MatchStats } from "@/modules/tournament/types"
+import type { Team } from "@/domain/types/team"
+import type { MatchStats } from "@/domain/types/tournament"
 import { useTournamentStore } from "@/modules/tournament/store"
 
 /** The fixture a score window is open on, as its props describe it. */
@@ -59,7 +59,7 @@ export function useMatchContext(fixture: MatchFixture) {
    * id rather than threaded down as a prop — the score window is opened from
    * four different card components, each several layers under whichever page
    * already resolved the tournament, and match ids are effectively unique
-   * (see engine/core/utils.ts:uid), so a search is far cheaper than plumbing
+   * (see domain/core/utils.ts:uid), so a search is far cheaper than plumbing
    * an id through every one of those layers for this alone.
    */
   const tournament = computed(() => {
@@ -71,7 +71,7 @@ export function useMatchContext(fixture: MatchFixture) {
 
   /**
    * Players this fixture's two sides cannot field — hurt in an earlier match
-   * and not yet due back (see engine/simulation/injuries.ts). Rolling or
+   * and not yet due back (see domain/simulation/injuries.ts). Rolling or
    * watching a match goes through the same filter the post-save sweep in
    * ensure.ts applies, so an injured player is exactly as unavailable whether
    * the score was typed in, tapped to simulate, or watched live.
@@ -96,7 +96,7 @@ export function useMatchContext(fixture: MatchFixture) {
 
   /**
    * How tired each side's players are coming into this fixture (see
-   * engine/simulation/fatigue.ts) — read once per match from the tournament's
+   * domain/simulation/fatigue.ts) — read once per match from the tournament's
    * own history. Empty when neither the fatigue nor the injury-fatigue
    * setting is on, so every reader can pass it straight through.
    */
@@ -131,7 +131,7 @@ export function useMatchContext(fixture: MatchFixture) {
    * A knockout tie goes through the whole rule — ninety minutes, extra time,
    * then kicks — which is more than the four numbers the score window can
    * emit on Save. The score at ninety rides along in the stash instead, where
-   * the sweep after the commit picks it up; see engine/events/pending.ts.
+   * the sweep after the commit picks it up; see domain/events/pending.ts.
    */
   function rollTie(): KnockoutDecision {
     const fakeMatch = {

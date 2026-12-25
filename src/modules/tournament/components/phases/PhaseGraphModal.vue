@@ -30,8 +30,8 @@ import type {
   PhaseEdgeCarries,
   PhaseEntrants,
   PhaseKind,
-} from "@/modules/tournament/types"
-import { edgeIntake, entryPhases, phaseOutputCount, playoffWinnerCount } from "@/engine"
+} from "@/domain/types/tournament"
+import { edgeIntake, entryPhases, phaseOutputCount, playoffWinnerCount } from "@/domain"
 import { phaseErrorText } from "@/modules/tournament/utils/phaseErrorText"
 import { phaseEdgeLabel } from "@/modules/tournament/utils/phaseEdgeLabel"
 import {

@@ -15,7 +15,7 @@
 // outstanding — that guard is covered by the manager tests.
 import { beforeEach, describe, expect, it } from "vitest"
 import { createPinia, setActivePinia } from "pinia"
-import { makeTeams } from "@/engine/__tests__/helpers"
+import { makeTeams } from "@/domain/__tests__/helpers"
 import { useTeamsStore } from "@/modules/teams/store"
 import { useTournamentStore } from "../index"
 import { hasPendingManagedFixture } from "@/modules/tournament/utils/managerFixtures"

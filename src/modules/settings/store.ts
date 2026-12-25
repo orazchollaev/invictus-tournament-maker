@@ -1,6 +1,6 @@
 import { defineStore } from "pinia"
 import { ref, watch } from "vue"
-import type { LegMode, MatchEventType, PlayoffSeedMode } from "@/modules/tournament/types"
+import type { LegMode, MatchEventType, PlayoffSeedMode } from "@/domain/types/tournament"
 import {
   DEFAULT_TIEBREAKER,
   normalizeTiebreaker,
@@ -8,8 +8,8 @@ import {
   setTableConfig,
   setPowerResolver,
   dynamicPower as withRating,
-} from "@/engine"
-import type { Tiebreaker } from "@/modules/tournament/types"
+} from "@/domain"
+import type { Tiebreaker } from "@/domain/types/tournament"
 import { detectLocale, i18n, isRtl, loadLocale } from "@/i18n"
 import type { Locale } from "@/i18n"
 import { usePlayersStore } from "@/modules/players/store"
@@ -66,7 +66,7 @@ export const useSettingsStore = defineStore("settings", () => {
   const moraleFactorEnabled = ref(false)
   const injuryFatigueImpact = ref(true)
   const usePlayerPower = ref(true)
-  /** Simulations read each team's Elo rating on top of its static power (engine/season/elo.ts). */
+  /** Simulations read each team's Elo rating on top of its static power (domain/season/elo.ts). */
   const dynamicPower = ref(false)
   const bracketStyle = ref<BracketStyle>("auto")
   const bracketQuality = ref<BracketQuality>("high")

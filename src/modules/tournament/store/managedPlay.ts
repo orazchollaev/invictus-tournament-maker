@@ -3,8 +3,8 @@
 // Playing on around the side the user manages: its own matches are never
 // simulated for it, and everyone else's catch up once it has played.
 import type { Ref } from "vue"
-import { getLeaguePlayoffData, isCustomFormat, isLeagueLike, type MatchEntry } from "@/engine"
-import type { Tournament } from "../types"
+import { getLeaguePlayoffData, isCustomFormat, isLeagueLike, type MatchEntry } from "@/domain"
+import type { Tournament } from "@/domain/types/tournament"
 import { hasPendingManagedFixture } from "../utils/managerFixtures"
 import type { useBracketActions } from "./bracket"
 import type { useCrudActions } from "./crud"

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { ref, computed, defineAsyncComponent } from "vue"
 import { useI18n } from "vue-i18n"
-import type { Tournament, League } from "@/modules/tournament/types"
-import type { Team } from "@/modules/teams/types"
+import type { Tournament, League } from "@/domain/types/tournament"
+import type { Team } from "@/domain/types/team"
 import { useTournamentStats } from "@/modules/tournament/composables/useTournamentStats"
-import { isCustomFormat, isLeagueLike } from "@/engine"
+import { isCustomFormat, isLeagueLike } from "@/domain"
 import { TeamBadge } from "@/modules/teams/components"
 import { AppCard, AppTable, AppButtonGroup, AppSelect } from "@/components/ui"
 import { useEngineLabels } from "@/composables/useEngineLabels"

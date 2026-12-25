@@ -8,9 +8,9 @@ import {
   isFatigueFactorEnabled,
   isInjuryFatigueImpactEnabled,
   playedMatches,
-} from "@/engine"
+} from "@/domain"
 import { useHaptic } from "@/composables/useHaptic"
-import type { PlayerPosition } from "@/modules/players/types"
+import type { PlayerPosition } from "@/domain/types/player"
 import { usePlayersStore } from "@/modules/players/store"
 import { useTournamentStore } from "@/modules/tournament/store"
 import { managedUnavailability } from "../utils/managerFixtures"
@@ -76,7 +76,7 @@ export function useManagerLineup(getId: () => string) {
 
   /**
    * Whether there is any fatigue to show at all — either setting that reads it
-   * (see engine/simulation/fatigue.ts) turns the underlying numbers on; a manager who only
+   * (see domain/simulation/fatigue.ts) turns the underlying numbers on; a manager who only
    * cares about the injury-risk side of fatigue still gets to see who's tired,
    * exactly as the live match drawer and sub sheet already do (see
    * MatchScoreModal's `fatigueByTeam`).

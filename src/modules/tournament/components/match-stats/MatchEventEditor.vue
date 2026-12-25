@@ -23,12 +23,12 @@ import {
   type WatchedMatch,
   isAggregateLevel,
   type AggregateOffset,
-} from "@/engine"
-import { MAX_GOALS } from "@/constants"
+} from "@/domain"
+import { MAX_GOALS } from "@/domain/core/limits"
 import { usePlayersStore } from "@/modules/players/store"
 import { TeamBadge } from "@/modules/teams/components"
-import type { Team } from "@/modules/teams/types"
-import type { MatchStats } from "@/modules/tournament/types"
+import type { Team } from "@/domain/types/team"
+import type { MatchStats } from "@/domain/types/tournament"
 import MatchEventEditorEvents from "./MatchEventEditorEvents.vue"
 import MatchEventEditorShootout from "./MatchEventEditorShootout.vue"
 import MatchEventEditorSubs from "./MatchEventEditorSubs.vue"

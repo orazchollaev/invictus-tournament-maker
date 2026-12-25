@@ -1,5 +1,5 @@
 import { ref, computed, onUnmounted } from "vue"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import {
   buildPots,
   computeDrawPlan,
@@ -10,7 +10,7 @@ import {
   type CeremonyContext,
   type DrawStep,
   type DrawPlan,
-} from "@/engine"
+} from "@/domain"
 
 export type CeremonyPhase = "pots" | "drawing" | "done"
 export type CeremonySpeed = "normal" | "fast"

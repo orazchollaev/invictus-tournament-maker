@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue"
 import { ChevronRight, Users } from "@lucide/vue"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import { FlagCircle } from "@/modules/teams/components"
 
 /**

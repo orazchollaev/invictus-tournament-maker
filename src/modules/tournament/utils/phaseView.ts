@@ -1,6 +1,6 @@
 // modules/tournament/utils/phaseView.ts
-import type { Tournament, TournamentPhase } from "@/modules/tournament/types"
-import { isDoubleElimPhase, isPhaseLocked } from "@/engine"
+import type { Tournament, TournamentPhase } from "@/domain/types/tournament"
+import { isDoubleElimPhase, isPhaseLocked } from "@/domain"
 
 /**
  * A tournament-shaped view of one phase.

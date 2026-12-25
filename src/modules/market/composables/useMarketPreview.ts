@@ -1,5 +1,5 @@
 import { computed, onMounted, ref } from "vue"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import * as api from "../services/marketApi"
 import { toLocalTeam } from "../utils/toLocalTeam"
 import type { MarketDataset, MarketListing } from "../types"
@@ -33,7 +33,7 @@ export function useMarketPreview(listing: MarketListing) {
       }
       // The crest engine is loaded only when a team actually has a crest to draw.
       const renderCrest = data.teams.some((x) => x.crest)
-        ? (await import("@/engine/crest")).renderCrestDataUrl
+        ? (await import("@/domain/crest")).renderCrestDataUrl
         : undefined
       const counts = new Map<string, number>()
       for (const p of data.players ?? []) counts.set(p.teamId, (counts.get(p.teamId) ?? 0) + 1)

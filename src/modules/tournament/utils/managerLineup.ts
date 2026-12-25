@@ -4,12 +4,12 @@
 // ids: slot 3 is always "the second centre-back", whatever formation is on.
 // Keeping the shape explicit is what lets a formation change reshuffle the
 // picks by position instead of guessing which flat ids still make sense —
-// and what lets engine/events/lineup.ts seat them directly, with no
+// and what lets domain/events/lineup.ts seat them directly, with no
 // position-bucket truncation to silently drop one.
-import type { Player, PlayerPosition } from "@/modules/players/types"
-import type { Formation } from "@/modules/teams/types"
-import type { ManagerLineupSlot } from "../types"
-import { FORMATIONS } from "@/engine"
+import type { Player, PlayerPosition } from "@/domain/types/player"
+import type { Formation } from "@/domain/types/team"
+import type { ManagerLineupSlot } from "@/domain/types/tournament"
+import { FORMATIONS } from "@/domain"
 
 const POSITION_ORDER: PlayerPosition[] = ["GK", "DEF", "MID", "FWD"]
 
@@ -63,7 +63,8 @@ export function bestStartingXI(squad: Player[], formation: Formation): ManagerLi
   const slots: ManagerLineupSlot[] = []
   for (const position of POSITION_ORDER) {
     const pool = squad.filter((p) => p.position === position).sort((a, b) => b.power - a.power)
-    for (let i = 0; i < shape[position]; i++) slots.push({ position, playerId: pool[i]?.id ?? null })
+    for (let i = 0; i < shape[position]; i++)
+      slots.push({ position, playerId: pool[i]?.id ?? null })
   }
   return slots
 }

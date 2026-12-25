@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Tournament } from "@/domain/types/tournament"
 import { groupQualifiers, leagueQualifiers } from "../playoffQualifiers"
 
 const row = (teamId: string, pts: number, gd = 0, gf = 0) => ({ teamId, pts, gd, gf })

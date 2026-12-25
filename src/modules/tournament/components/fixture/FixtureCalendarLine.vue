@@ -4,7 +4,7 @@ import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { MapPin } from "@lucide/vue"
 import { AppIcon } from "@/components/ui"
-import type { CalendarEntry } from "@/engine"
+import type { CalendarEntry } from "@/domain"
 import { formatCalendarDate } from "@/modules/tournament/utils/calendarDate"
 
 const props = defineProps<{ entry?: CalendarEntry }>()

@@ -30,7 +30,7 @@ import {
   SettingsTeamAdjustments,
   SettingsTeamsCard,
 } from "../components/settings"
-import type { DrawType } from "../types"
+import type { DrawType } from "@/domain/types/tournament"
 import { useTournamentSettingsDraft } from "../composables/useTournamentSettingsDraft"
 import { useUnsavedChangesGuard } from "@/composables/useUnsavedChangesGuard"
 import { showConfirm } from "@/composables/useDialog"

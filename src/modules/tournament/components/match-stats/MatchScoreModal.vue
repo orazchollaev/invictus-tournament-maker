@@ -12,8 +12,8 @@ import LiveMatchModal from "./LiveMatchModal.vue"
 // Imported directly rather than through the manager barrel: ManagerTeamPanel
 // opens this very modal, so pulling the barrel in here would close a cycle.
 import ManagerMatchDrawer from "../manager/ManagerMatchDrawer.vue"
-import type { Team } from "@/modules/teams/types"
-import type { MatchResult, MatchStats } from "@/modules/tournament/types"
+import type { Team } from "@/domain/types/team"
+import type { MatchResult, MatchStats } from "@/domain/types/tournament"
 import {
   blankStats,
   extraTimeGoalsOf,
@@ -24,7 +24,7 @@ import {
   type WatchedMatch,
   isAggregateLevel,
   type AggregateOffset,
-} from "@/engine"
+} from "@/domain"
 import { useHaptic } from "@/composables/useHaptic"
 import { useManagedFixture } from "@/modules/tournament/composables/useManagedFixture"
 import { useMatchContext, watchedFrom } from "@/modules/tournament/composables/useMatchContext"

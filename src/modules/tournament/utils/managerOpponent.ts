@@ -9,10 +9,10 @@ import {
   unavailablePlayersByMatch,
   type LiveTactics,
   type MatchEntry,
-} from "@/engine"
-import type { Player } from "@/modules/players/types"
-import type { Team } from "@/modules/teams/types"
-import type { Tournament } from "../types"
+} from "@/domain"
+import type { Player } from "@/domain/types/player"
+import type { Team } from "@/domain/types/team"
+import type { Tournament } from "@/domain/types/tournament"
 import { legOf } from "./managerFixtures"
 
 /** Recent matches shown, oldest first. */

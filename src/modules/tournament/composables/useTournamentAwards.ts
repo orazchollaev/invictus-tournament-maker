@@ -1,14 +1,14 @@
-// The end-of-season awards (engine/season/awards.ts), turned into rows the awards
+// The end-of-season awards (domain/season/awards.ts), turned into rows the awards
 // sheet, the awards image and the history tab can draw: an icon, the award's
 // name, who won it and the figure behind it.
 import { computed, type Component } from "vue"
 import { useI18n } from "vue-i18n"
 import { Flame, Goal, Hand, HeartHandshake, Shield, Star, Trophy, Zap } from "@lucide/vue"
-import { computeAwards, type PlayerAward, type TournamentAwards } from "@/engine"
+import { computeAwards, type PlayerAward, type TournamentAwards } from "@/domain"
 import { usePlayersStore } from "@/modules/players/store"
-import type { PlayerPosition } from "@/modules/players/types"
-import type { Team } from "@/modules/teams/types"
-import type { Tournament } from "../types"
+import type { PlayerPosition } from "@/domain/types/player"
+import type { Team } from "@/domain/types/team"
+import type { Tournament } from "@/domain/types/tournament"
 import { useRawTournament } from "./useRawTournament"
 
 export interface AwardRow {

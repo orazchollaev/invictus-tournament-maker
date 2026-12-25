@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue"
-import type { League, Tournament } from "@/modules/tournament/types"
-import type { Team } from "@/modules/teams/types"
+import type { League, Tournament } from "@/domain/types/tournament"
+import type { Team } from "@/domain/types/team"
 import LeagueStandingsTable, { type StandingsBand } from "./LeagueStandingsTable.vue"
 
 const props = defineProps<{

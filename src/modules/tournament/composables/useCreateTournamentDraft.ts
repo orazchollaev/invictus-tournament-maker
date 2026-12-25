@@ -8,7 +8,7 @@ import {
   validatePhaseGraph,
   validateSwissConfig,
   type DrawRules,
-} from "@/engine"
+} from "@/domain"
 import type {
   KnockoutStage,
   LegMode,
@@ -16,7 +16,7 @@ import type {
   Tiebreaker,
   LeaguePlayoffSeedMode,
   TournamentFormat,
-} from "@/modules/tournament/types"
+} from "@/domain/types/tournament"
 import type {
   GroupConfigPayload,
   KnockoutConfigPayload,
@@ -102,9 +102,9 @@ export function useCreateTournamentDraft() {
   // tournaments want; a number pins this one to its own.
   const homeAdvantage = ref<number | null>(null)
   const neutralFinal = ref(false)
-  /** A transfer window before every new season; see engine/season/transfers.ts. */
+  /** A transfer window before every new season; see domain/season/transfers.ts. */
   const autoTransfers = ref(false)
-  /** Category caps for the group draw and the first knockout round (engine/draw/drawRules.ts). */
+  /** Category caps for the group draw and the first knockout round (domain/draw/drawRules.ts). */
   const drawRules = ref<DrawRules | null>(null)
 
   const teamPointAdjustments = ref<Record<string, number>>({})

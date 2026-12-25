@@ -3,10 +3,10 @@ import { useI18n } from "vue-i18n"
 import { showAlert } from "@/composables/useDialog"
 import { useEngineLabels } from "@/composables/useEngineLabels"
 import { useSettingsStore } from "@/modules/settings/store"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import { useTournamentStore } from "@/modules/tournament/store"
 import { drawRulesNotice } from "@/modules/tournament/store/helpers"
-import type { Round, Tournament } from "@/modules/tournament/types"
+import type { Round, Tournament } from "@/domain/types/tournament"
 import { redrawCeremony } from "@/modules/tournament/utils/ceremonyContext"
 import type { Ceremony, OpenCeremony } from "./useCeremony"
 
@@ -43,7 +43,7 @@ export function useRedrawReveal(
   const { engineLabel } = useEngineLabels()
 
   // An automatic draw that could not meet the draw rules went ahead without
-  // them (engine/draw/drawRules.ts); say so once, on the tournament it happened to.
+  // them (domain/draw/drawRules.ts); say so once, on the tournament it happened to.
   watch(
     [drawRulesNotice, () => tournament.value?.id],
     ([id, current]) => {

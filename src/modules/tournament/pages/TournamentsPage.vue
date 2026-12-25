@@ -4,7 +4,7 @@ import { useRouter } from "vue-router"
 import { useTeamsStore } from "@/modules/teams/store"
 import { useTournamentStore } from "@/modules/tournament/store"
 import { useSettingsStore } from "@/modules/settings/store"
-import type { Tournament } from "../types"
+import type { Tournament } from "@/domain/types/tournament"
 import { TeamCrest } from "@/modules/teams/components"
 import { ChampionPill, TournamentsFilterMenu } from "@/modules/tournament/components"
 import {

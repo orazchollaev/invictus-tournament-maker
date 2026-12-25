@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /** Mount it to make the Monte Carlo odds image, standard square or a 9:16 story. */
-import type { Team } from "@/modules/teams/types"
-import type { ShareImageFormat, Tournament } from "@/modules/tournament/types"
+import type { Team } from "@/domain/types/team"
+import type { ShareImageFormat, Tournament } from "@/domain/types/tournament"
 import { useProStore } from "@/modules/pro/store"
 import PosterCapture from "./PosterCapture.vue"
 import PosterSkin from "./PosterSkin.vue"

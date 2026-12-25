@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import { buildDataset, toMarketTeam } from "../buildDataset"
 import { validateDataset } from "../validateDataset"
 

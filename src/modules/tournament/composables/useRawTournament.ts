@@ -1,6 +1,6 @@
 import { toRaw } from "vue"
 import { useTournamentStore } from "@/modules/tournament/store"
-import type { Tournament } from "../types"
+import type { Tournament } from "@/domain/types/tournament"
 
 /**
  * For a computed that walks a whole tournament: hands back the plain object

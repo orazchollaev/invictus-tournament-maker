@@ -8,11 +8,11 @@ import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { ArrowRight } from "@lucide/vue"
 import { AppIcon, AppSheet } from "@/components/ui"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import { TeamCrest } from "@/modules/teams/components"
 import { PlayerAvatar } from "@/modules/players/components"
 import { usePlayersStore } from "@/modules/players/store"
-import type { TransferDeal } from "@/engine"
+import type { TransferDeal } from "@/domain"
 
 const props = defineProps<{
   deals: TransferDeal[]

@@ -6,7 +6,7 @@ import {
   isSwiss,
   sameTiebreaker,
   type DrawRules,
-} from "@/engine"
+} from "@/domain"
 import { showAlert } from "@/composables/useDialog"
 import { i18n } from "@/i18n"
 import { drawRulesNotice } from "../store/helpers"
@@ -18,7 +18,7 @@ import type {
   PlayoffSeedMode,
   Tiebreaker,
   Tournament,
-} from "../types"
+} from "@/domain/types/tournament"
 
 const KNOCKOUT_STAGES: KnockoutStage[] = ["r64", "r32", "r16", "quarterfinal", "semifinal"]
 

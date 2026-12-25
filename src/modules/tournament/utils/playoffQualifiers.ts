@@ -1,6 +1,6 @@
 // Who reached the knockout, in finishing order, for drawing it by hand.
-import { getLeaguePlayoffData } from "@/engine"
-import type { Tournament } from "@/modules/tournament/types"
+import { getLeaguePlayoffData } from "@/domain"
+import type { Tournament } from "@/domain/types/tournament"
 
 /** A place in the knockout: the team, and where in the earlier stage it finished. */
 export interface QualifiedPlace {

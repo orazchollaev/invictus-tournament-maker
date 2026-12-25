@@ -3,7 +3,7 @@
 import { useI18n } from "vue-i18n"
 import { AppButtonGroup } from "@/components/ui"
 import { useLegOptions } from "@/modules/tournament/composables/useLegOptions"
-import type { KnockoutStage, LegMode } from "@/modules/tournament/types"
+import type { KnockoutStage, LegMode } from "@/domain/types/tournament"
 import LockedCard from "./LockedCard.vue"
 
 defineProps<{ stages: KnockoutStage[]; showThirdPlace?: boolean; locked?: boolean }>()

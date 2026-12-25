@@ -3,9 +3,9 @@
 // simply contribute nothing — the totals describe what the app has actually
 // simulated, never an estimate.
 import { computed, type ComputedRef } from "vue"
-import { playedMatches, statsOf } from "@/engine"
+import { playedMatches, statsOf } from "@/domain"
 import { useTournamentStore } from "@/modules/tournament/store"
-import type { Tournament } from "@/modules/tournament/types"
+import type { Tournament } from "@/domain/types/tournament"
 import { useRawTournament } from "@/modules/tournament/composables/useRawTournament"
 
 export interface CareerTotals {

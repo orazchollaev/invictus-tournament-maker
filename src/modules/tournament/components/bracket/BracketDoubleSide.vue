@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
-import type { Tournament } from "@/modules/tournament/types"
-import type { Team } from "@/modules/teams/types"
+import type { Tournament } from "@/domain/types/tournament"
+import type { Team } from "@/domain/types/team"
 import { TeamBadge } from "@/modules/teams/components"
 import BracketMatchCard from "./BracketMatchCard.vue"
 import BracketConnectors from "./BracketConnectors.vue"
-import { getWinnerId } from "@/engine"
+import { getWinnerId } from "@/domain"
 import {
   type DisplayMatch,
   type ConnInfo,

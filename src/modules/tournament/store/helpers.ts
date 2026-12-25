@@ -1,7 +1,7 @@
 import { ref, type Ref } from "vue"
-import type { Tournament } from "../types"
-import type { Team } from "@/modules/teams/types"
-import { applyDrawRules, type DrawRulesOutcome } from "@/engine"
+import type { Tournament } from "@/domain/types/tournament"
+import type { Team } from "@/domain/types/team"
+import { applyDrawRules, type DrawRulesOutcome } from "@/domain"
 
 /**
  * `find the tournament, bail if it's gone` — the opening two lines of

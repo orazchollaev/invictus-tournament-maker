@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref, watch } from "vue"
-import type { Team } from "@/modules/teams/types"
+import type { Team } from "@/domain/types/team"
 import type { DetailSheet } from "@/modules/tournament/composables/useDetailSheets"
-import type { ShareImageFormat, ShareImageKind, Tournament } from "@/modules/tournament/types"
+import type { ShareImageFormat, ShareImageKind, Tournament } from "@/domain/types/tournament"
 
 const props = defineProps<{ tournament: Tournament; teams: Team[] }>()
 const emit = defineEmits<{ managerPicked: [] }>()

@@ -4,8 +4,8 @@
 // `manager`, so a career is read off the finished and running seasons rather
 // than stored anywhere: nothing to keep in step, and seasons played before
 // this existed count too.
-import { playedMatches, statsOf } from "@/engine"
-import type { Tournament } from "../types"
+import { playedMatches, statsOf } from "@/domain"
+import type { Tournament } from "@/domain/types/tournament"
 import { managerStatus, type ManagerStatus } from "./managerStatus"
 
 export interface ManagerRecord {

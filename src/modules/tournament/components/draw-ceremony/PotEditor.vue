@@ -2,8 +2,8 @@
 import { useI18n } from "vue-i18n"
 import { useEngineLabels } from "@/composables/useEngineLabels"
 import { VueDraggable } from "vue-draggable-plus"
-import type { Team } from "@/modules/teams/types"
-import type { Pot } from "@/engine"
+import type { Team } from "@/domain/types/team"
+import type { Pot } from "@/domain"
 import { useTeamLookup } from "@/composables/useTeamLookup"
 import { TeamBadge } from "@/modules/teams/components"
 

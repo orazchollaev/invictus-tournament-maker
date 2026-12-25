@@ -1,8 +1,8 @@
 import { computed } from "vue"
 import { useEngineLabels } from "@/composables/useEngineLabels"
-import { getLeaguePlayoffData } from "@/engine"
+import { getLeaguePlayoffData } from "@/domain"
 import type { FlatMatch } from "@/modules/tournament/components/fixture/types"
-import type { GroupMatch, LeagueMatchday, Tournament } from "@/modules/tournament/types"
+import type { GroupMatch, LeagueMatchday, Tournament } from "@/domain/types/tournament"
 import { useFixtureStages, type FixtureStage } from "./useFixtureStages"
 
 export interface FixtureRow {
