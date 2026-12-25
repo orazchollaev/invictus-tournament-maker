@@ -10,29 +10,49 @@ reasoning behind it.
 
 ## Top level
 
+Seven folders, one on top of the other. A file may import from its own folder and from the
+ones below it, never from above:
+
 ```
 src/
-  assets/style/   Global CSS: design tokens, base/elements/layout/utilities. Nothing else.
-  components/
-    layout/       App shell: header, bottom nav, logo, error boundary.
+  main.ts         Startup.
+  app/            App.vue, the route table, the layout (header, bottom nav, onboarding,
+                  error boundary) and what only startup uses.
+  pages/          One folder per screen, with everything only that screen uses.
+  features/       Parts that more than one screen uses, one folder per subject.
+  data/           What is kept: Pinia stores, saving and loading, remote APIs.
+  shared/         Knows nothing about this app's screens or stores.
     ui/           Design-system primitives. The ONLY place reka-ui may be imported.
-  composables/    App-wide composables (haptics, dialogs, status bar, push, swipe).
-  constants/      App-wide constants, split by subject.
-  admin/          The admin console (announcements), a second page of the build at /admin/.
+    composables/  App-wide composables (haptics, dialogs, ads, back button).
+    constants/  i18n/  lib/
   domain/         Pure football logic and its types. No Vue, no stores, no DOM.
+
+  admin/          The admin console (announcements), a second page of the build at /admin/.
+  assets/style/   Global CSS: design tokens, base/elements/layout/utilities. Nothing else.
   examples/       Bundled sample data (JSON).
-  i18n/           vue-i18n setup and locale files.
-  lib/            App-wide infrastructure adapters (IndexedDB storage, …).
-  modules/        Feature modules. See below.
-  router/         Route table.
 ```
 
-`domain/` is the heart of the app and the only part with meaningful test coverage today.
-It stays free of Vue and framework concerns so it can be tested as plain functions.
+The tests are in `tests/`, next to `src/`. See Testing.
+
+`domain/` is the heart of the app and the part with the most tests. It stays free of Vue and
+framework concerns so it can be tested as plain functions.
+
+### Where does this go?
+
+Ask in this order and stop at the first yes:
+
+1. Is it a football rule, with no Vue and no IO? `domain/`
+2. Does it keep, save, load or fetch something? `data/<subject>/`
+3. Does only one screen use it? `pages/<screen>/`
+4. Do several screens use it? `features/<subject>/`
+5. Would it make sense in a completely different app? `shared/`
+
+Start in the page. When a second screen needs the same thing, move it to a feature then, not
+before.
 
 ### Inside the domain
 
-One folder per subject, each with its own `__tests__/`:
+One folder per subject:
 
 ```
 src/domain/
@@ -43,9 +63,11 @@ src/domain/
   formats/      One tournament format per file: bracket, double elimination, groups,
                 league, Swiss, league play-off, redrawn rounds.
   draw/         Pots, draw rules, the ceremony's plan, last season's draw.
-  phases/       The custom format's phase graph: validation, building, advancing.
+  phases/       Stages and the custom format's phase graph: playing a fixture in any
+                container, validation, building, advancing.
   simulation/   Playing matches: the goal model, extra time and shootouts, live
                 matches, form, fatigue, injuries, Monte Carlo.
+  manager/      The managed team: its fixtures, lineup, fatigue, status and career.
   season/       Around the matches: calendar, promotion, links, transfers, awards, Elo.
   events/       Match reports: goals, cards, substitutions, ratings.
   crest/        The generated club crests.
@@ -57,40 +79,69 @@ Inside the domain, a file imports the file it needs (`@/domain/core/power`), nev
 
 ---
 
-## Module anatomy
+## Inside a page, feature or data folder
 
-Every module under `src/modules/` uses the same skeleton. Not every folder is required,
-but when a module needs one, it uses **this** name:
+A `.vue` file and a `.ts` file never share a folder. Every feature and page is split by kind:
 
 ```
-src/modules/<name>/
-  components/     Only .vue files. Subfolders group by feature, each with an index.ts barrel.
-  composables/    Only use*.ts files. Anything that is not a composable does not live here.
-  pages/          Route targets. One page per route.
-  services/       IO and side effects: persistence, export, external APIs.
-  store.ts        Pinia store — OR store/ for a store split into slices. Never both.
-  utils/          Pure helpers. No Vue reactivity, no IO.
-  constants.ts    Module-scoped constants.
-  types.ts        Module-scoped types. Team, player and tournament types are the domain's.
+src/features/fixtures/
+  components/     .vue files, and a .css that two or more of them share
+  composables/    use*.ts, may be reactive
+  utils/          every other .ts: pure helpers, constants.ts, types.ts
 ```
 
-Current modules: `announcements`, `core`, `history`, `market`, `music`, `players`,
-`ranking`, `settings`, `teams`, `tournament`.
+A page's folder holds its `XPage.vue` at the top and the same three folders next to it. A
+folder that would be empty is left out. `data/` has no `.vue` files, so its folders are flat.
 
-### Why these boundaries
+A file outside `composables/` must not be reactive: it will be read as a plain function.
 
-- **`composables/` holds only `use*.ts`.** A file in there without the `use` prefix is a
-  signal it is really a util or a service, and it will be read as reactive when it is not.
-- **`utils/` is pure.** If it touches IndexedDB, the filesystem, or the network, it is a
-  service.
-- **`store.ts` XOR `store/`.** A store that has grown slices moves wholesale into
-  `store/index.ts` + slice files. Having both a `store.ts` and a `store/` directory as
-  siblings makes it ambiguous which one an import resolves to.
+When one part of a page grows its own set of components, give that part a subfolder
+(`pages/tournament/components/new-season/`, `pages/teams/components/crest/`). Name it after
+what it does.
 
-### Store slices
+### Pages
 
-`modules/tournament/store/` is the reference pattern for a large store: `index.ts` is the
-composition root that wires everything and holds no rules of its own. Two kinds of file
+| Folder                                     | Screen                                   |
+| ------------------------------------------ | ---------------------------------------- |
+| `tournaments`, `create-tournament`         | The list, and the form that makes one    |
+| `tournament`, `tournament-settings`        | One tournament, and its settings         |
+| `simulation`                               | Results of a Monte Carlo run             |
+| `teams`, `team`, `team-compare`, `ranking` | The list, one team, two teams, Elo       |
+| `players`, `player`                        | The list, one player                     |
+| `history`, `tournament-history`            | All competitions, and the seasons of one |
+| `market`, `settings`, `guide`, `not-found` |                                          |
+
+A page never imports another page. A page component picks what to show and passes it on.
+State machines live in composables, one per subject (`useNewSeason`, `usePlayoffDraw`,
+`usePhaseStart` behind the tournament page), and every one of them opens the same draw
+ceremony through `useCeremony`. A form edited by several components shares its draft with
+`provide`/`inject` (`provideCreateDraft`) rather than through dozens of props.
+
+### Features
+
+| Folder                                                         | Subject                                                             |
+| -------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `match`                                                        | One match: entering it, playing it live or as a manager, its report |
+| `bracket`, `standings`, `fixtures`                             | The three ways to look at a stage                                   |
+| `draw`                                                         | Manual draws and the draw ceremony                                  |
+| `format`, `phases`                                             | Format settings, and the custom format's phase editor               |
+| `manager`                                                      | The managed team: lineup, tactics, career                           |
+| `stats`, `awards`, `poster`                                    | Statistics, awards, and the images that get shared                  |
+| `teams`, `players`                                             | Badges, crests, pickers and the forms several screens open          |
+| `market`, `music`, `pro`, `support`, `announcements`, `winter` |                                                                     |
+
+A feature may use another one, but only one way: if `manager` imports `match`, `match` never
+imports `manager`. When that gets in the way, the file in question usually belongs in the
+other folder. There is no `common` feature: what several features need has an owner, or it is
+`shared/`, `data/` or `domain/`.
+
+### Data
+
+One folder per subject. `store.ts` is its Pinia store. Saving, remote calls, constants and
+types lie next to it. Team, player and tournament types are the domain's (`@/domain/types`).
+
+`data/tournament/store/` is the pattern for a store that has outgrown one file: `index.ts` is
+the composition root that wires everything and holds no rules of its own. Two kinds of file
 sit next to it:
 
 - **Slices** — one set of rules each, taking the tournament id first: `crud.ts`,
@@ -109,14 +160,6 @@ or third place, plus `phaseId` in a custom format or `tierIdx` in a pyramid). Ev
 and simulation goes through `domain/phases/stages.ts`, which finds the container and
 settles what follows from it. Never add a second action for "the same thing in a phase".
 
-### Pages
-
-A page picks what to show and passes it on. State machines live in composables, one per
-subject (`useNewSeason`, `usePlayoffDraw`, `usePhaseStart` behind the tournament page), and
-every one of them opens the same draw ceremony through `useCeremony`. A form edited by
-several components shares its draft with `provide`/`inject` (`provideCreateDraft`) rather
-than through dozens of props.
-
 ---
 
 ## Imports
@@ -126,11 +169,11 @@ than through dozens of props.
 
 ```ts
 // good
-import type { Team } from "@/modules/teams/types"
-import { AppButton } from "@/components/ui"
+import type { Team } from "@/domain/types/team"
+import { AppButton } from "@/shared/ui"
 
 // bad — deep relative imports break when a file moves
-import type { Team } from "../../modules/teams/types"
+import type { Team } from "../../domain/types/team"
 ```
 
 Single-level relative imports (`./Sibling.vue`, `../types`) are fine and preferred for
@@ -141,47 +184,38 @@ more (`../../`) means you have left your neighbourhood: use `@/`.
 
 ### Direction
 
-Imports point one way, down:
+```
+app, admin  →  pages  →  features  →  data  →  shared  →  domain
+```
 
-- `domain/` imports nothing from the rest of `src/`, and no Vue, Pinia or UI library.
-- Shared code (`components/ui`, `composables`, `constants`, `i18n`, `lib`) never imports a
-  module.
-- No two files import each other at runtime, directly or through others.
+An import may skip levels but never goes back up. Pages do not import each other, features do
+not form a cycle, and no two files import each other at runtime.
 
 dependency-cruiser checks this in `pnpm lint:deps`, which `pnpm lint` runs. The rules are in
-`.dependency-cruiser.mjs`. Violations older than the rules are listed in
-`.dependency-cruiser-known-violations.json` so that only new ones fail. The list may only
-get shorter: after fixing one, run `pnpm lint:deps:shrink`.
+`.dependency-cruiser.mjs`. One older violation is left, the teams and tournament stores
+reading each other, and it is listed in `.dependency-cruiser-known-violations.json`. The list
+may only get shorter: after fixing one, run `pnpm lint:deps:shrink`.
 
-### Barrels
+### No barrels
 
-Every `components/` subfolder exports its components through an `index.ts`, one line
-per component:
-
-```ts
-export { default as CreateFormatSelector } from "./CreateFormatSelector.vue"
-```
-
-Code in another folder imports from the folder, not the file. Siblings import each
-other directly — a barrel between two files in the same directory buys nothing and
-invites a cycle:
+Import the file you need:
 
 ```ts
-import { CreateFormatConfig, CreateFormatSelector } from "@/modules/tournament/components/create"
-import MatchStatsModal from "./MatchStatsModal.vue" // from inside that same folder
+import MatchScoreModal from "@/features/match/components/MatchScoreModal.vue"
 ```
 
-`src/components/ui/index.ts` is the design-system barrel — 97% of UI imports go through
-it, and that is the intended path.
+A folder has no `index.ts` that re-exports its files: it has to be kept up by hand, it hides
+which file is meant, and it loads the whole folder for one component. The exceptions are
+`shared/ui`, `shared/constants` and `domain`, whose `index.ts` is their public surface.
 
 ---
 
 ## UI components
 
-### reka-ui is confined to `src/components/ui/`
+### reka-ui is confined to `src/shared/ui/`
 
-Feature modules must not import `reka-ui` directly. They compose the wrappers in
-`components/ui` instead — `AppModal`, `AppSelect`, `AppTabs`, `AppToggle`,
+Nothing else imports `reka-ui` directly. They compose the wrappers in
+`shared/ui` instead — `AppModal`, `AppSelect`, `AppTabs`, `AppToggle`,
 `AppSortFilterMenu`, and so on.
 
 The reason is drift: when three different modules each build their own Dialog on raw
@@ -217,9 +251,8 @@ That way the exceptions are countable, and `pnpm lint` shows how many there are.
 
 ### Naming
 
-Everything in `src/components/ui/` is prefixed `App`. Feature components are named after
-their folder (`CreateFormatSelector` in `components/create/`, `BracketMatchCard` in
-`components/bracket/`).
+Everything in `src/shared/ui/` is prefixed `App`. Other components are named after
+their subject (`BracketMatchCard` in `features/bracket/components/`), so a search for the name finds it.
 
 Templates use PascalCase for components (`vue/component-name-in-template-casing`).
 
@@ -254,7 +287,16 @@ Do not add a fourth place.
 
 ## Testing
 
-Tests live in `__tests__/` next to the code they cover, run by Vitest.
+All tests are in `tests/` at the root of the project, run by Vitest. Its folders follow `src/`,
+without the `components/`, `composables/` and `utils/` level:
+
+```
+src/domain/formats/league.ts                       tests/domain/formats/league.test.ts
+src/features/match/composables/useManagerMatch.ts  tests/features/match/useManagerMatch.test.ts
+```
+
+A test imports the code through `@/` and a shared fixture through `@tests/`
+(`@tests/domain/helpers`). Never put a test inside `src/`.
 
 The domain's tests are the model: plain function tests, no mounting, no mocks beyond
 fixtures. Store slices and non-trivial composables should follow it. UI components are

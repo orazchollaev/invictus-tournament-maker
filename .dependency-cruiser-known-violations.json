@@ -1,9 +1,9 @@
 [
   {
     "type": "cycle",
-    "from": "src/modules/teams/store.ts",
-    "to": "src/modules/tournament/store/index.ts",
-    "unresolvedTo": "@/modules/tournament/store",
+    "from": "src/data/teams/store.ts",
+    "to": "src/data/tournament/store/index.ts",
+    "unresolvedTo": "@/data/tournament/store",
     "dependencyTypes": [
       "aliased",
       "aliased-tsconfig",
@@ -17,7 +17,7 @@
     },
     "cycle": [
       {
-        "name": "src/modules/tournament/store/index.ts",
+        "name": "src/data/tournament/store/index.ts",
         "dependencyTypes": [
           "aliased",
           "aliased-tsconfig",
@@ -27,7 +27,7 @@
         ]
       },
       {
-        "name": "src/modules/teams/store.ts",
+        "name": "src/data/teams/store.ts",
         "dependencyTypes": [
           "aliased",
           "aliased-tsconfig",
@@ -37,74 +37,5 @@
         ]
       }
     ]
-  },
-  {
-    "type": "dependency",
-    "from": "src/composables/useOtherApp.ts",
-    "to": "src/modules/announcements/composables/useAnnouncements.ts",
-    "unresolvedTo": "@/modules/announcements/composables/useAnnouncements",
-    "dependencyTypes": [
-      "aliased",
-      "aliased-tsconfig",
-      "aliased-tsconfig-paths",
-      "local",
-      "import"
-    ],
-    "rule": {
-      "severity": "error",
-      "name": "shared-knows-no-feature"
-    }
-  },
-  {
-    "type": "dependency",
-    "from": "src/composables/useStatusBar.ts",
-    "to": "src/modules/settings/store.ts",
-    "unresolvedTo": "@/modules/settings/store",
-    "dependencyTypes": [
-      "aliased",
-      "aliased-tsconfig",
-      "aliased-tsconfig-paths",
-      "local",
-      "type-only",
-      "import"
-    ],
-    "rule": {
-      "severity": "error",
-      "name": "shared-knows-no-feature"
-    }
-  },
-  {
-    "type": "dependency",
-    "from": "src/composables/useWinter.ts",
-    "to": "src/modules/announcements/composables/useAnnouncements.ts",
-    "unresolvedTo": "@/modules/announcements/composables/useAnnouncements",
-    "dependencyTypes": [
-      "aliased",
-      "aliased-tsconfig",
-      "aliased-tsconfig-paths",
-      "local",
-      "import"
-    ],
-    "rule": {
-      "severity": "error",
-      "name": "shared-knows-no-feature"
-    }
-  },
-  {
-    "type": "dependency",
-    "from": "src/composables/useWinter.ts",
-    "to": "src/modules/settings/store.ts",
-    "unresolvedTo": "@/modules/settings/store",
-    "dependencyTypes": [
-      "aliased",
-      "aliased-tsconfig",
-      "aliased-tsconfig-paths",
-      "local",
-      "import"
-    ],
-    "rule": {
-      "severity": "error",
-      "name": "shared-knows-no-feature"
-    }
   }
 ]

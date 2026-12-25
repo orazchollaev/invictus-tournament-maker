@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { StoredAnnouncement } from "../services/adminApi"
-import { statusOf, type AnnouncementStatus } from "../utils/form"
+import type { StoredAnnouncement } from "@/admin/services/adminApi"
+import { statusOf, type AnnouncementStatus } from "@/admin/utils/form"
 
 defineProps<{
   rows: StoredAnnouncement[]

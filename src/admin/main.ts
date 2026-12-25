@@ -1,6 +1,6 @@
 import { createApp } from "vue"
 import "@/assets/style/index.css"
-import App from "./App.vue"
+import App from "@/admin/components/App.vue"
 
 // The app's tokens, themed the way the device is.
 const dark = window.matchMedia("(prefers-color-scheme: dark)")

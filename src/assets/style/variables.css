@@ -16,7 +16,7 @@
   --accent-subtle: color-mix(in srgb, var(--accent) 10%, transparent);
   --accent-2: #e08b1f;
   --on-accent: #ffffff;
-  /* Text on a colour the user picked, whichever reads on it (modules/pro). */
+  /* Text on a colour the user picked, whichever reads on it (features/pro). */
   --ink-dark: #12141a;
   --ink-light: #ffffff;
   /* Winter season: snowfall (pale blue so it shows on white) and the nav's lights. */

@@ -2,8 +2,8 @@ import type {
   Announcement,
   AnnouncementFrequency,
   AnnouncementPlatform,
-} from "@/modules/announcements/types"
-import { parseAnnouncement, type ParseResult } from "@/modules/announcements/utils/validate"
+} from "@/data/announcements/types"
+import { parseAnnouncement, type ParseResult } from "@/data/announcements/validate"
 
 export interface ContentRow {
   locale: string

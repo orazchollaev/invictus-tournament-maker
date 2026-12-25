@@ -1,0 +1,143 @@
+<script setup lang="ts">
+import type { Team } from "@/domain/types/team"
+import { getWinnerId, leg2Offset, type AggregateOffset } from "@/domain"
+import TeamBadge from "@/features/teams/components/TeamBadge.vue"
+import FixtureLegRow from "./FixtureLegRow.vue"
+import type { FlatMatch } from "../utils/types"
+
+const props = defineProps<{ match: FlatMatch; teams: Team[]; locked?: boolean }>()
+const emit = defineEmits<{
+  "set-result": [
+    match: FlatMatch,
+    leg: 1 | 2,
+    home: number,
+    away: number,
+    penHome?: number,
+    penAway?: number,
+  ]
+  "clear-result": [match: FlatMatch, leg: 1 | 2]
+}>()
+
+function getTeam(id: string | null): Team | null {
+  if (!id) return null
+  return props.teams.find((t) => t.id === id) ?? null
+}
+
+function aggLabel(match: FlatMatch): string | null {
+  if (!match.result || !match.leg2Result) return null
+  const h = match.result.home + match.leg2Result.away
+  const hPen = (match.result?.penAway || 0) + (match.leg2Result?.penAway || 0)
+  const a = match.result.away + match.leg2Result.home
+  const aPen = (match.result?.penHome || 0) + (match.leg2Result?.penHome || 0)
+
+  if (hPen || aPen) return `${h + hPen} – ${a + aPen}p`
+  return `${h} – ${a}`
+}
+
+function aggWinnerId(match: FlatMatch): string | null {
+  if (!match.result || !match.leg2Result) return null
+  return getWinnerId(match)
+}
+
+/** Leg 2's row frame is home=awayId/away=homeId, so leg 1's score offsets swapped. */
+function leg2AggregateOffset(match: FlatMatch): AggregateOffset | null {
+  return leg2Offset(match)
+}
+</script>
+
+<template>
+  <div class="tie-card">
+    <div class="tie-legs">
+      <FixtureLegRow
+        :match="match"
+        :leg="1"
+        :home-id="match.homeId"
+        :away-id="match.awayId"
+        :result="match.result"
+        :teams="teams"
+        :locked="locked"
+        @set-result="(leg, h, a, ph, pa) => emit('set-result', match, leg, h, a, ph, pa)"
+        @clear-result="(leg) => emit('clear-result', match, leg)"
+      />
+      <!-- Leg 2 is played at the other venue, so the sides swap. -->
+      <FixtureLegRow
+        :match="match"
+        :leg="2"
+        :home-id="match.awayId"
+        :away-id="match.homeId"
+        :result="match.leg2Result"
+        :teams="teams"
+        :disabled="!match.result"
+        :locked="locked"
+        :aggregate-offset="leg2AggregateOffset(match)"
+        @set-result="(leg, h, a, ph, pa) => emit('set-result', match, leg, h, a, ph, pa)"
+        @clear-result="(leg) => emit('clear-result', match, leg)"
+      />
+    </div>
+
+    <!-- Total score, below both legs — badges only, so it reads as "whose
+         score this is" without repeating the names again. -->
+    <div class="tie-agg">
+      <TeamBadge :team="getTeam(match.homeId)" :size="16" class="tie-agg-badge home" reverse />
+      <span v-if="aggLabel(match)" class="agg" :class="{ 'agg--decided': aggWinnerId(match) }">
+        {{ aggLabel(match) }}
+      </span>
+      <span v-else class="agg agg--tbd">–</span>
+      <TeamBadge :team="getTeam(match.awayId)" :size="16" class="tie-agg-badge" />
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.tie-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+  animation: fade-up var(--dur) var(--ease) both;
+}
+
+.tie-legs {
+  display: flex;
+  flex-direction: column;
+}
+.tie-legs > :first-child {
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* Total score, below both legs. */
+.tie-agg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2);
+  border-top: 1px solid var(--border-light);
+  background: var(--bg);
+}
+
+.agg {
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  white-space: nowrap;
+  line-height: 1.1;
+}
+.agg--decided {
+  color: var(--accent);
+}
+.agg--tbd {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.tie-agg-badge.home:deep(.name) {
+  text-align: end;
+}
+.tie-agg-badge {
+  flex: 0 0 130px;
+  width: 130px;
+}
+</style>

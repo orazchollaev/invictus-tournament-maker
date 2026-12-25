@@ -1,6 +1,6 @@
 /* ── Pro themes ──────────────────────────────────────────────────
    Each re-points the neutrals and the accent over the light or dark base it
-   stands on (PRO_THEMES in modules/pro/constants.ts). After design.css: same
+   stands on (PRO_THEMES in data/pro/constants.ts). After design.css: same
    specificity as its [data-theme="dark"], so source order decides. Selected by
    attribute rather than on <html> only, so a picker can show a theme's colours
    by putting the attribute on its own swatch. */

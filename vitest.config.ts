@@ -8,11 +8,12 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
+      "@tests": fileURLToPath(new URL("./tests", import.meta.url)),
     },
   },
   test: {
     environment: "node",
-    include: ["src/**/__tests__/*.test.ts"],
+    include: ["tests/**/*.test.ts"],
     // The statistical suites play hundreds of matches per case and sit near the 5s
     // default once the pool is running several files at once, which made them fail
     // by timeout rather than by assertion.

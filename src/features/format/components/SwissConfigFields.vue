@@ -1,0 +1,167 @@
+<script setup lang="ts">
+// The Swiss shape controls, shared by the create and settings modals so the
+// two can never drift apart. Validation lives in the engine; this only renders
+// it. `locked` follows the settings-page convention: once results exist the
+// fixture cannot be redrawn, so those cards collapse to a lock banner.
+import { computed } from "vue"
+import { useI18n } from "vue-i18n"
+import { AppCard, AppStepper, AppButtonGroup, AppToggle } from "@/shared/ui"
+import type { DrawType, LegMode, Tiebreaker } from "@/domain/types/tournament"
+import { legModeToCount, validateSwissConfig } from "@/domain"
+import { useLegOptions } from "../composables/useLegOptions"
+import LockedCard from "./LockedCard.vue"
+import ScoringFields from "./ScoringFields.vue"
+import TiebreakerField from "./TiebreakerField.vue"
+
+const props = withDefaults(defineProps<{ teamCount: number; locked?: boolean }>(), {
+  locked: false,
+})
+
+const opponentCount = defineModel<number>("opponentCount", { required: true })
+const potCount = defineModel<number>("potCount", { required: true })
+const legMode = defineModel<LegMode>("legMode", { required: true })
+const balanceHomeAway = defineModel<boolean>("balanceHomeAway", { required: true })
+const drawType = defineModel<DrawType>("drawType", { required: true })
+const tiebreaker = defineModel<Tiebreaker>("tiebreaker", { required: true })
+const winPoints = defineModel<number>("winPoints", { required: true })
+const drawPoints = defineModel<number>("drawPoints", { required: true })
+const lossPoints = defineModel<number>("lossPoints", { required: true })
+
+const { t } = useI18n()
+const { multiLegOptions } = useLegOptions()
+
+const isSeededDraw = computed(() => drawType.value === "seeded")
+// A random draw is one big pot, so the pot count simply does not apply.
+const effectivePotCount = computed(() => (isSeededDraw.value ? potCount.value : 1))
+
+const maxPotCount = computed(() => Math.max(1, Math.min(8, Math.floor(props.teamCount / 2))))
+const maxOpponents = computed(() => Math.max(1, props.teamCount - 1))
+
+const errors = computed(() =>
+  validateSwissConfig(props.teamCount, opponentCount.value, effectivePotCount.value)
+)
+
+const legs = computed(() => legModeToCount(legMode.value))
+const matchdayCount = computed(() => opponentCount.value * legs.value)
+const matchCount = computed(() => (props.teamCount * opponentCount.value * legs.value) / 2)
+
+defineExpose({ errors })
+</script>
+
+<template>
+  <LockedCard
+    :title="t('tournament.create.swissConfig.phase')"
+    :locked="locked"
+    :locked-message="t('tournament.create.swissConfig.lockedBanner')"
+  >
+    <AppStepper
+      v-model="opponentCount"
+      :label="t('tournament.create.swissConfig.opponents')"
+      :min="1"
+      :max="maxOpponents"
+      :hint="t('tournament.create.swissConfig.opponentsHint')"
+    />
+
+    <div class="form-rows">
+      <div class="form-row">
+        <span class="form-label form-label--md">
+          {{ t("tournament.create.swissConfig.legs") }}
+        </span>
+        <AppButtonGroup v-model="legMode" :options="multiLegOptions" />
+      </div>
+
+      <div class="form-option">
+        <span class="form-option-label">
+          {{ t("tournament.create.swissConfig.homeAwayBalance") }}
+        </span>
+        <AppToggle
+          v-model="balanceHomeAway"
+          :aria-label="t('tournament.create.swissConfig.homeAwayBalance')"
+        />
+      </div>
+    </div>
+  </LockedCard>
+
+  <LockedCard
+    :title="t('tournament.create.swissConfig.draw')"
+    :locked="locked"
+    :locked-message="t('tournament.create.swissConfig.lockedBanner')"
+  >
+    <div class="form-row">
+      <span class="form-label form-label--md">
+        {{ t("tournament.create.swissConfig.drawType") }}
+      </span>
+      <AppButtonGroup
+        v-model="drawType"
+        :options="[
+          { value: 'seeded', label: t('tournament.create.swissConfig.drawSeeded') },
+          { value: 'random', label: t('tournament.create.swissConfig.drawRandom') },
+        ]"
+      />
+    </div>
+
+    <AppStepper
+      v-if="isSeededDraw"
+      v-model="potCount"
+      style="margin-top: var(--sp-3)"
+      :label="t('tournament.create.swissConfig.pots')"
+      :min="1"
+      :max="maxPotCount"
+      :hint="
+        potCount > 1
+          ? t('tournament.create.swissConfig.potsHint', {
+              size: Math.floor(teamCount / potCount),
+              perPot: Math.floor(opponentCount / potCount),
+            })
+          : t('tournament.create.swissConfig.potsNone')
+      "
+    />
+  </LockedCard>
+
+  <TiebreakerField v-model="tiebreaker" />
+
+  <ScoringFields
+    v-model:win-points="winPoints"
+    v-model:draw-points="drawPoints"
+    v-model:loss-points="lossPoints"
+    :locked="locked"
+  />
+
+  <AppCard v-if="!locked" variant="outlined" padding="md">
+    <div v-if="errors.length" class="swiss-errors">
+      <p v-for="key in errors" :key="key" class="swiss-error">
+        {{ t(`tournament.create.swissConfig.errors.${key}`, { teams: teamCount }) }}
+      </p>
+    </div>
+
+    <p v-else class="swiss-summary">
+      {{
+        t("tournament.create.swissConfig.summary", {
+          matchdays: matchdayCount,
+          matches: matchCount,
+        })
+      }}
+    </p>
+  </AppCard>
+</template>
+
+<style scoped>
+.swiss-summary {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.swiss-errors {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.swiss-error {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--danger);
+}
+</style>

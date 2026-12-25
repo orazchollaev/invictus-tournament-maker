@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from "vue"
-import type { AnnouncementPlatform } from "@/modules/announcements/types"
-import { TEXT_LIMITS } from "@/modules/announcements/utils/validate"
-import { APP_LOCALES } from "../constants"
-import { exists, saveAnnouncement } from "../services/adminApi"
-import { toAnnouncement, type AnnouncementForm } from "../utils/form"
+import type { AnnouncementPlatform } from "@/data/announcements/types"
+import { TEXT_LIMITS } from "@/data/announcements/validate"
+import { APP_LOCALES } from "@/admin/utils/constants"
+import { exists, saveAnnouncement } from "@/admin/services/adminApi"
+import { toAnnouncement, type AnnouncementForm } from "@/admin/utils/form"
 import AnnouncementPreview from "./AnnouncementPreview.vue"
 
 const props = defineProps<{

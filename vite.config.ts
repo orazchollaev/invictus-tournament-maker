@@ -8,7 +8,7 @@ import { datasetSummary } from "./scripts/vite-dataset-summary.ts"
  *
  * A terminal opened by VS Code starts in `c:\…`, while Node resolves files as
  * `C:\…`. Vite takes its root from the working directory, so the two spellings
- * met inside the root-absolute flag glob (src/modules/teams/utils/flags.ts) and
+ * met inside the root-absolute flag glob (src/features/teams/utils/flags.ts) and
  * produced an import path that walked up out of the drive — the dev server then
  * failed with "Failed to resolve import …circle-flags/flags/ac.svg?raw".
  * Pinning the root to one spelling keeps every module id consistent.

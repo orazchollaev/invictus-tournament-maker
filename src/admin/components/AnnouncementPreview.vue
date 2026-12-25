@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue"
-import type { AnnouncementForm } from "../utils/form"
+import type { AnnouncementForm } from "@/admin/utils/form"
 
 const props = defineProps<{ form: AnnouncementForm }>()
 

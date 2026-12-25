@@ -92,13 +92,13 @@ export default tseslint.config(
 
   // reka-ui belongs to the design system, not to feature code. Three modules each
   // building their own Dialog on raw DialogRoot is how close animations, focus traps
-  // and backdrop z-indexes drift apart. Wrap once in components/ui, fix once.
+  // and backdrop z-indexes drift apart. Wrap once in shared/ui, fix once.
   //
   // This uses the typescript-eslint rule rather than the core one so it can carry its
   // own message; both are errors now that the last bypass is wrapped.
   {
     files: ["src/**/*.{ts,vue}"],
-    ignores: ["src/components/ui/**"],
+    ignores: ["src/shared/ui/**"],
     rules: {
       "@typescript-eslint/no-restricted-imports": [
         "error",
@@ -107,7 +107,7 @@ export default tseslint.config(
             {
               name: "reka-ui",
               message:
-                'Compose the wrappers in "@/components/ui" instead. If none fits, extend the wrapper rather than rebuilding the primitive here.',
+                'Compose the wrappers in "@/shared/ui" instead. If none fits, extend the wrapper rather than rebuilding the primitive here.',
             },
           ],
         },

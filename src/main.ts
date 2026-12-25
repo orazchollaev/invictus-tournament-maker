@@ -2,21 +2,21 @@ import { createApp, toRaw } from "vue"
 import { createPinia } from "pinia"
 import { createPersistedStatePlugin } from "pinia-plugin-persistedstate-2"
 
-import router from "./router"
-import App from "./App.vue"
-import i18n, { isRtl, loadLocale } from "./i18n"
-import type { Locale } from "./i18n"
-import { initPush } from "./composables/usePush"
-import { initAnalytics, logScreenView, logError } from "./composables/useAnalytics"
-import { initAppOpenAd } from "./composables/useAppOpenAd"
-import { initAdClock } from "./lib/admob"
-import { idbStorage } from "./lib/idbStorage"
-import { breadcrumb, setCrashKey } from "./lib/crashlytics"
-import { useTournamentStore } from "./modules/tournament/store"
-import { useTeamsStore } from "./modules/teams/store"
-import { usePlayersStore } from "./modules/players/store"
-import { useSettingsStore } from "./modules/settings/store"
-import { useProStore } from "./modules/pro/store"
+import router from "@/app/router"
+import App from "@/app/App.vue"
+import i18n, { isRtl, loadLocale } from "@/shared/i18n"
+import type { Locale } from "@/shared/i18n"
+import { initPush } from "@/app/composables/usePush"
+import { initAnalytics, logScreenView, logError } from "@/shared/composables/useAnalytics"
+import { initAppOpenAd } from "@/app/composables/useAppOpenAd"
+import { initAdClock } from "@/shared/lib/admob"
+import { idbStorage } from "@/shared/lib/idbStorage"
+import { breadcrumb, setCrashKey } from "@/shared/lib/crashlytics"
+import { useTournamentStore } from "@/data/tournament/store"
+import { useTeamsStore } from "@/data/teams/store"
+import { usePlayersStore } from "@/data/players/store"
+import { useSettingsStore } from "@/data/settings/store"
+import { useProStore } from "@/data/pro/store"
 
 import "./assets/style/index.css"
 
@@ -109,7 +109,7 @@ async function bootstrap() {
   //
   // The tournament store opts out of the plugin above entirely and persists
   // everything (`tournaments`, `active`, `statsMigrated`) by hand — see
-  // modules/tournament/store/index.ts and services/persistence.ts. Pinia's
+  // data/tournament/store/index.ts and data/tournament/persistence.ts. Pinia's
   // own `$subscribe`, which the plugin relies on, deep-watches the whole
   // store state regardless of `includePaths`, which made every match save
   // pay for a full traversal of every loaded tournament.
@@ -154,7 +154,7 @@ async function bootstrap() {
   void initPush()
   void initAnalytics()
   // Only the ad clock, Remote Config and the foreground listener start here.
-  // AdMob itself, and every ad, is loaded when it is due — see lib/admob.ts for
+  // AdMob itself, and every ad, is loaded when it is due — see shared/lib/admob.ts for
   // why nothing is held at launch.
   initAdClock()
   initAppOpenAd()

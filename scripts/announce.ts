@@ -16,14 +16,14 @@ import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { basename, resolve } from "node:path"
 import { cert, initializeApp } from "firebase-admin/app"
 import { FieldValue, getFirestore, Timestamp, type Firestore } from "firebase-admin/firestore"
-import type { Announcement } from "../src/modules/announcements/types.ts"
-import { ID_PATTERN, parseAnnouncement } from "../src/modules/announcements/utils/validate.ts"
+import type { Announcement } from "../src/data/announcements/types.ts"
+import { ID_PATTERN, parseAnnouncement } from "../src/data/announcements/validate.ts"
 
 const COLLECTION = "announcements"
 const DEFAULT_KEY = ".secrets/firebase-admin.json"
 const ROOT = resolve(import.meta.dirname, "..")
 
-const LOCALES = readdirSync(resolve(ROOT, "src/i18n/locales"))
+const LOCALES = readdirSync(resolve(ROOT, "src/shared/i18n/locales"))
   .filter((f) => f.endsWith(".ts"))
   .map((f) => f.slice(0, -3))
   .sort()

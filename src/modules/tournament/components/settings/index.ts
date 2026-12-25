@@ -1,6 +1,0 @@
-export { default as SettingsDangerZone } from "./SettingsDangerZone.vue"
-export { default as SettingsFormatCard } from "./SettingsFormatCard.vue"
-export { default as SettingsTeamAdjustments } from "./SettingsTeamAdjustments.vue"
-export { default as SettingsTeamsCard } from "./SettingsTeamsCard.vue"
-export { default as SettingsCalendarCard } from "./SettingsCalendarCard.vue"
-export { default as SettingsLinksCard } from "./SettingsLinksCard.vue"

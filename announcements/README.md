@@ -49,7 +49,7 @@ Start from [`_example.json`](_example.json).
 | `action`        | none      | `{ "type": "route", "target": "/market" }` or `{ "type": "url", "target": "https://…" }`. Needs `cta` in every language. |
 | `imageUrl`      | none      | https image, shown 2:1 above the text.                                                                                   |
 
-Locale codes are the file names in `src/i18n/locales` (`en`, `tr`, `pt-BR`, `in` = Hindi, …).
+Locale codes are the file names in `src/shared/i18n/locales` (`en`, `tr`, `pt-BR`, `in` = Hindi, …).
 A user on `pt-BR` with only `pt` written gets `pt`, and the other way round.
 
 The body is plain text; line breaks are kept, nothing else is interpreted.

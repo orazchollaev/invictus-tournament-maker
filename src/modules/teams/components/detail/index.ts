@@ -1,7 +1,0 @@
-export { default as TeamCoachCard } from "./TeamCoachCard.vue"
-export { default as TeamDetailHeader } from "./TeamDetailHeader.vue"
-export { default as TeamFormRow } from "./TeamFormRow.vue"
-export { default as TeamMatchList } from "./TeamMatchList.vue"
-export { default as TeamSquadCard } from "./TeamSquadCard.vue"
-export { default as TeamStatsGrid } from "./TeamStatsGrid.vue"
-export { default as TeamTrophyList } from "./TeamTrophyList.vue"

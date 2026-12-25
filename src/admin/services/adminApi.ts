@@ -29,11 +29,11 @@ import {
   Timestamp,
   updateDoc,
 } from "firebase/firestore/lite"
-import { FIREBASE_WEB_CONFIG } from "@/constants/firebase"
-import { ANNOUNCEMENTS_COLLECTION } from "@/modules/announcements/constants"
-import type { Announcement } from "@/modules/announcements/types"
-import { parseAnnouncement } from "@/modules/announcements/utils/validate"
-import { ADMIN_EMAIL } from "../constants"
+import { FIREBASE_WEB_CONFIG } from "@/shared/constants/firebase"
+import { ANNOUNCEMENTS_COLLECTION } from "@/data/announcements/constants"
+import type { Announcement } from "@/data/announcements/types"
+import { parseAnnouncement } from "@/data/announcements/validate"
+import { ADMIN_EMAIL } from "@/admin/utils/constants"
 
 const app = initializeApp(FIREBASE_WEB_CONFIG)
 const auth = getAuth(app)
