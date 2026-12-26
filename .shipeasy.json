@@ -17,6 +17,7 @@
     "sections": [
       { "type": "feat", "title": "🚀 New Features" },
       { "type": "fix", "title": "🐛 Bug Fixes" },
+      { "type": "perf", "title": "⚡ Performance" },
       { "type": "refactor", "title": "♻️ Refactoring" },
       { "type": "chore", "title": "🔧 Maintenance" },
       { "type": "docs", "title": "📚 Documentation" },
