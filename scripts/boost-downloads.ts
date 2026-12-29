@@ -6,13 +6,13 @@
  *   --min <n> --max <n>          change the range (default 2..10)
  *
  * Only `datasets/{id}.downloads` moves. The weekly tally (`weekly`, `winners`)
- * is left alone so the weekly badge keeps reflecting real downloads. Creator
- * totals are refreshed afterwards with `pnpm market:backfill --write` (this
- * script does that itself when run with --write).
+ * is left alone so the weekly badge keeps reflecting real downloads. With
+ * --write, creator totals are then rebuilt by running backfill-creators.ts.
  *
  * Credentials: --key <path>, GOOGLE_APPLICATION_CREDENTIALS, or
  * .secrets/firebase-admin.json.
  */
+import { execFileSync } from "node:child_process"
 import { existsSync, readFileSync } from "node:fs"
 import { resolve } from "node:path"
 import { cert, initializeApp } from "firebase-admin/app"
@@ -67,4 +67,9 @@ for (let i = 0; i < plan.length; i += 400) {
   for (const p of plan.slice(i, i + 400)) batch.update(p.ref, { downloads: FieldValue.increment(p.add) })
   await batch.commit()
 }
-console.log(`\n✔ Updated ${plan.length} datasets. Now run: pnpm market:backfill --write`)
+console.log(`\n✔ Updated ${plan.length} datasets. Refreshing creator totals…\n`)
+execFileSync(
+  process.execPath,
+  [resolve(import.meta.dirname, "backfill-creators.ts"), "--write", "--key", keyPath],
+  { stdio: "inherit" }
+)
