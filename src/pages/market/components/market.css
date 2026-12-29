@@ -1,0 +1,20 @@
+/* The overlapping crests a dataset leads with, bundled or from the community. */
+.dataset-crests {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 64px;
+}
+.dataset-crest {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: 0 0 0 2px var(--surface);
+  overflow: hidden;
+}
+.dataset-crest + .dataset-crest {
+  margin-inline-start: -10px;
+}

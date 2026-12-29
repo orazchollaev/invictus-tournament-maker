@@ -45,7 +45,7 @@ service cloud.firestore {
         ])
         && request.resource.data.keys().hasOnly([
           'label', 'description', 'type', 'category', 'teamCount', 'playerCount',
-          'authorUid', 'authorName', 'downloads', 'createdAt'
+          'authorUid', 'authorName', 'downloads', 'createdAt', 'preview'
         ])
         && request.resource.data.authorUid == request.auth.uid
         && text(request.resource.data.label, 40)
@@ -54,6 +54,8 @@ service cloud.firestore {
         && request.resource.data.type in ['country', 'club']
         && (!('category' in request.resource.data)
             || request.resource.data.category in ['league', 'classic', 'ranking'])
+        // The first teams' crests as JSON; optional, older apps do not send it.
+        && (!('preview' in request.resource.data) || text(request.resource.data.preview, 26000))
         && request.resource.data.teamCount is int
         && request.resource.data.teamCount >= 1
         && request.resource.data.teamCount <= 128

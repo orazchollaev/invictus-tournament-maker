@@ -10,6 +10,7 @@ import type {
   WeeklyTally,
 } from "./types"
 import { decodeDataset, encodeDataset } from "./codec"
+import { decodePreview, encodePreview } from "./preview"
 import { weekOf } from "./week"
 import { ensureFirebase } from "@/shared/lib/firebase"
 import { USE_DEV_MOCK } from "./authService"
@@ -43,6 +44,7 @@ interface ListingData {
   category?: MarketListing["category"]
   teamCount: number
   playerCount: number
+  preview?: string
   authorUid: string
   authorName: string
   downloads: number
@@ -61,6 +63,7 @@ function toListing(id: string, data: ListingData): MarketListing {
     category: data.category,
     teamCount: data.teamCount,
     playerCount: data.playerCount ?? 0,
+    preview: decodePreview(data.preview),
     authorUid: data.authorUid,
     authorName: data.authorName,
     downloads: data.downloads ?? 0,
@@ -293,8 +296,8 @@ export async function publishDataset(dataset: MarketDataset, author: MarketUser)
   }
   if (dataset.category) listing.category = dataset.category
 
-  const publish = [
-    { type: "set" as const, reference: `${DATASETS}/${id}`, data: listing },
+  const publish = (data: Record<string, unknown>) => [
+    { type: "set" as const, reference: `${DATASETS}/${id}`, data },
     {
       type: "set" as const,
       reference: `${PAYLOADS}/${id}`,
@@ -304,7 +307,7 @@ export async function publishDataset(dataset: MarketDataset, author: MarketUser)
   try {
     await FirebaseFirestore.writeBatch({
       operations: [
-        ...publish,
+        ...publish({ ...listing, preview: encodePreview(dataset.teams) }),
         {
           type: "set",
           reference: `${CREATORS}/${author.uid}`,
@@ -321,10 +324,10 @@ export async function publishDataset(dataset: MarketDataset, author: MarketUser)
       ],
     })
   } catch {
-    // The creator count is a nicety; publishing must not depend on it (e.g.
-    // while firestore.rules without the creators block is still live).
-    // scripts/backfill-creators.ts puts the count right.
-    await FirebaseFirestore.writeBatch({ operations: publish })
+    // The creator count and the preview are niceties; publishing must not
+    // depend on them (e.g. while an older firestore.rules is still live).
+    // scripts/backfill-creators.ts and backfill-previews.ts put them right.
+    await FirebaseFirestore.writeBatch({ operations: publish(listing) })
   }
   return id
 }

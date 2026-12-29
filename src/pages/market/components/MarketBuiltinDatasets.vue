@@ -208,6 +208,7 @@ function metaOf(ds: SampleDataset) {
   </div>
 </template>
 
+<style scoped src="./market.css"></style>
 <style scoped>
 /* ── Search + category filter ── */
 .dataset-toolbar {
@@ -294,26 +295,6 @@ function metaOf(ds: SampleDataset) {
   box-shadow: inset var(--focus-ring);
 }
 
-/* ── Crest preview ── */
-.dataset-crests {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  width: 64px;
-}
-.dataset-crest {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  box-shadow: 0 0 0 2px var(--surface);
-  overflow: hidden;
-}
-.dataset-crest + .dataset-crest {
-  margin-inline-start: -10px;
-}
 .dataset-crest-dot {
   width: 22px;
   height: 22px;

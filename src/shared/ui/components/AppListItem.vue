@@ -101,7 +101,7 @@ function onKey(e: KeyboardEvent) {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 32px;
+  min-width: 32px;
   height: 32px;
   color: var(--text-muted);
 }
@@ -171,7 +171,7 @@ function onKey(e: KeyboardEvent) {
 .li--grid .li-lead {
   grid-area: lead;
   justify-content: flex-start;
-  width: auto;
+  min-width: 0;
   height: 28px;
 }
 .li--grid .li-text {

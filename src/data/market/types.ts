@@ -45,6 +45,8 @@ export interface MarketListing {
   category?: MarketDataset["category"]
   teamCount: number
   playerCount: number
+  /** The first few teams, for their crests; empty on listings published before it existed. */
+  preview: MarketTeam[]
   authorUid: string
   authorName: string
   downloads: number

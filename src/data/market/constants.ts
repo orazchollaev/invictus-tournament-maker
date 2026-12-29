@@ -7,6 +7,8 @@ export const MARKET_LIMITS = {
   maxName: 40,
   /** Length of one team picture data-URL; a 64px WebP at q0.4 is about 1–3k. */
   maxImageChars: 8_000,
+  /** Length of a listing's `preview`: three teams, each with a picture at most. */
+  maxPreviewChars: 26_000,
   /** Length of the gzip + base64 payload string; Firestore documents cap at 1 MiB. */
   maxPayloadChars: 900_000,
 } as const

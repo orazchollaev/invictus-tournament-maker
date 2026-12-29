@@ -17,7 +17,7 @@ const text = (v: unknown, max: number): string | null =>
 const int = (v: unknown, min: number, max: number): number | null =>
   typeof v === "number" && Number.isInteger(v) && v >= min && v <= max ? v : null
 
-function parseTeam(raw: unknown): MarketTeam | null {
+export function parseTeam(raw: unknown): MarketTeam | null {
   if (!isObject(raw)) return null
   const id = text(raw.id, 64)
   const name = text(raw.name, MARKET_LIMITS.maxName)

@@ -11,27 +11,12 @@ import type {
   MarketUser,
   WeeklyTally,
 } from "./types"
+import { decodePreview, encodePreview } from "./preview"
 import { weekOf } from "./week"
 
 export const DEV_USER: MarketUser = { uid: "dev-user", name: "Dev User" }
 
 const AUTHORS = ["Alex", "Mehmet", "Sofia", "Kenji", "Dev User"]
-
-let listings: MarketListing[] = Array.from({ length: 45 }, (_, i) => ({
-  id: `dev-${i}`,
-  label: i % 3 ? `Sample League ${i + 1}` : `World Cup ${1990 + i}`,
-  description:
-    i % 4 === 0
-      ? "A long description that should wrap onto a second line so the card clamp can be checked on a narrow phone screen."
-      : "Short description.",
-  type: i % 3 ? "club" : "country",
-  teamCount: 8 + i,
-  playerCount: 0,
-  authorUid: AUTHORS[i % AUTHORS.length] === "Dev User" ? DEV_USER.uid : `u${i % AUTHORS.length}`,
-  authorName: AUTHORS[i % AUTHORS.length],
-  downloads: (45 - i) * 7,
-  createdAt: Date.now() - i * 86_400_000,
-}))
 
 // A 1x1 pixel stand-in for a shrunk team picture.
 const PIXEL =
@@ -51,6 +36,24 @@ const sample = (label: string): MarketDataset => ({
     { id: "p2", teamId: "d1", name: "Dev Keeper", position: "GK", power: 70 },
   ],
 })
+
+let listings: MarketListing[] = Array.from({ length: 45 }, (_, i) => ({
+  id: `dev-${i}`,
+  label: i % 3 ? `Sample League ${i + 1}` : `World Cup ${1990 + i}`,
+  description:
+    i % 4 === 0
+      ? "A long description that should wrap onto a second line so the card clamp can be checked on a narrow phone screen."
+      : "Short description.",
+  type: i % 3 ? "club" : "country",
+  teamCount: 8 + i,
+  playerCount: 0,
+  // Every fifth one is from before previews existed.
+  preview: i % 5 ? sample("").teams : [],
+  authorUid: AUTHORS[i % AUTHORS.length] === "Dev User" ? DEV_USER.uid : `u${i % AUTHORS.length}`,
+  authorName: AUTHORS[i % AUTHORS.length],
+  downloads: (45 - i) * 7,
+  createdAt: Date.now() - i * 86_400_000,
+}))
 
 const wait = () => new Promise((r) => setTimeout(r, 250))
 
@@ -87,6 +90,7 @@ export async function publishDataset(dataset: MarketDataset, author: MarketUser)
       category: dataset.category,
       teamCount: dataset.teams.length,
       playerCount: dataset.players?.length ?? 0,
+      preview: decodePreview(encodePreview(dataset.teams)),
       authorUid: author.uid,
       authorName: author.name,
       downloads: 0,
