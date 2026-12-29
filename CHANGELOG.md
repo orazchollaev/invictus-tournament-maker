@@ -1,5 +1,36 @@
 # Changelog
 
+## [4.6.0](https://github.com/orazchollaev/invictus-tournament-maker/compare/v4.5.1...v4.6.0) (2026-12-29)
+
+### 🚀 New Features
+
+- **market:** show team crests on community datasets ([86cc4ec](https://github.com/orazchollaev/invictus-tournament-maker/commit/86cc4ecb7b3f2fc277f0ec2b51df576a008210a3))
+- **manager:** add tactic matchups, opponent card, half-time stop and injury picks ([eb7802b](https://github.com/orazchollaev/invictus-tournament-maker/commit/eb7802ba686515a9fa955f44fb7bed9d244f5f26))
+- **custom:** add undo, phase copy and unfinished save to the editor ([8a74718](https://github.com/orazchollaev/invictus-tournament-maker/commit/8a74718f280bc15cd4141d506fe8cfbdc7869a11))
+- **onboarding:** replace slide cards with a single animated cup bracket ([5421d1b](https://github.com/orazchollaev/invictus-tournament-maker/commit/5421d1b8b49670bed3c11bba810e7b04137db5a1))
+
+### 🐛 Bug Fixes
+
+- **scripts:** refresh creator totals after market boost ([231174c](https://github.com/orazchollaev/invictus-tournament-maker/commit/231174c718349c3a0228c7c81b1c3218f9ab750e))
+- **settings:** redraw a swiss fixture when only its draw type changes ([7e47a2d](https://github.com/orazchollaev/invictus-tournament-maker/commit/7e47a2d8cfede166d7f228569b27a212d72f2bf4))
+- **teams:** check current tournaments before deleting a team ([1345307](https://github.com/orazchollaev/invictus-tournament-maker/commit/13453079e20b1bc40758566b927fdb10da68df9c))
+- **custom:** lock drawn phases and fix swiss and double elimination bugs ([6106c66](https://github.com/orazchollaev/invictus-tournament-maker/commit/6106c66bae9c0aafbf9d33b3251b1bdeb5a2730f))
+
+### ♻️ Refactoring
+
+- split the tournament forms and the score window by job ([1da2d03](https://github.com/orazchollaev/invictus-tournament-maker/commit/1da2d0322103df989533eaabcc104733f9e4b638))
+- **settings:** keep every setting and its default in one place ([01c91dc](https://github.com/orazchollaev/invictus-tournament-maker/commit/01c91dcb0784bfd35595fcad39e36161454b70d9))
+- **tournament:** split the store and saving, end the teams and tournament cycle ([009a317](https://github.com/orazchollaev/invictus-tournament-maker/commit/009a317987c18f31f6d4d491bc2c13bc32555f8a))
+- split src into app, pages, features, data and shared, move tests to the root ([7cd8b9c](https://github.com/orazchollaev/invictus-tournament-maker/commit/7cd8b9c30b619f6652feb69c5cad282695778f95))
+- **tournament:** play every format through one set of actions ([c677d7e](https://github.com/orazchollaev/invictus-tournament-maker/commit/c677d7ecc2b56fe15e8e3deb55653259a83266a0))
+- **domain:** move the engine and shared types into src/domain ([5788f67](https://github.com/orazchollaev/invictus-tournament-maker/commit/5788f677d1fe73e892f960380d23edbd3503956a))
+
+### 🔧 Maintenance
+
+- list performance changes in the changelog ([d00b486](https://github.com/orazchollaev/invictus-tournament-maker/commit/d00b486db60b787b46558c8a6f44485be23c657c))
+- switch from release-it to shipeasy ([c28f6f7](https://github.com/orazchollaev/invictus-tournament-maker/commit/c28f6f74c25551019133de861d796e07ecca2412))
+
+
 ## [4.5.1](https://github.com/orazchollaev/invictus-tournament-maker/compare/v4.5.0...v4.5.1) (2026-12-24)
 
 ### 🚀 New Features
