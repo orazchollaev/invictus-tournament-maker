@@ -59,10 +59,12 @@ const ROOT_PATHS = ["/tournaments", "/teams", "/history", "/settings"]
 
 const DETAIL_PAGE_PATTERNS = [
   /^\/tournaments\/[^/]+$/,
+  /^\/tournaments\/series\/[^/]+$/,
   /^\/tournaments\/[^/]+\/settings$/,
   /^\/teams\/[^/]+$/,
   /^\/players\/[^/]+$/,
   /^\/history\/[^/]+$/,
+  /^\/settings\/[^/]+$/,
 ]
 const hideBottomNav = computed(() =>
   DETAIL_PAGE_PATTERNS.some((pattern) => pattern.test(router.currentRoute.value.path))

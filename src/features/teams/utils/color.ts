@@ -37,6 +37,3 @@ export function teamInk(hex: string | null | undefined): string {
  * dark one. Matches the ring TeamBadge already puts on its dot.
  */
 export const COLOR_RING = "inset 0 0 0 1px rgba(0, 0, 0, 0.18)"
-
-/** Fallback for an unassigned slot — a TBD row still needs a bar to line up with. */
-export const NO_TEAM_COLOR = "transparent"

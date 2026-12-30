@@ -112,6 +112,7 @@ watch(
 }
 
 .dialog-msg {
+  white-space: pre-line;
   font-size: 13px;
   color: var(--text);
   line-height: 1.4;

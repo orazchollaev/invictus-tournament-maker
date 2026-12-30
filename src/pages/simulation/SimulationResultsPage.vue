@@ -20,6 +20,7 @@ import SimRoundReachTable from "@/pages/simulation/components/SimRoundReachTable
 
 import { useTournamentStore } from "@/data/tournament/store"
 import { useTeamsStore } from "@/data/teams/store"
+import { tournamentColorVars } from "@/shared/constants/tournamentColors"
 import { getCachedSimResult } from "@/data/tournament/simulationCache"
 import { useSimResultExport } from "@/pages/simulation/composables/useSimResultExport"
 import ShareImageSheet from "@/features/poster/components/ShareImageSheet.vue"
@@ -166,6 +167,7 @@ const { saveJSON: handleSaveJSON, saveCSV: handleSaveCSV } = useSimResultExport(
       <AppPageHeader
         :title="t('tournament.simulationResults.title')"
         :subtitle="`${tournament.name} · ${t('tournament.simulationResults.season', { n: tournament.season })}`"
+        :colors="tournamentColorVars(tournament)"
         @back="goBack"
       />
 

@@ -617,6 +617,9 @@ export interface Tournament {
   links?: CompetitionLink[]
   linkedTeamIds?: string[]
 
+  /** Its colour, #rrggbb or #rrggbb/#rrggbb with a second one picked too, shared by every season. Unset takes one from the name (shared/constants/tournamentColors.ts). */
+  color?: string
+
   createdAt: number
 }
 

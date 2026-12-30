@@ -142,6 +142,8 @@ export function useSettingsSave(draft: SettingsToSave) {
     if (!draft.original.value) return
     const id = draft.tournamentId.value
     if (changed("name")) store.renameTournament(id, valueOf("name"))
+    // After the name: a colour that came from the old name is kept, not re-derived.
+    if (changed("color")) store.setTournamentColor(id, fields.color.value)
     // Asked before saveDraw writes it: `changed` follows the tournament.
     const drawTypeChanged = changed("drawType")
     saveTeams(id)
@@ -159,5 +161,9 @@ export function useSettingsSave(draft: SettingsToSave) {
     saveAdjustments("teamPowerAdjustments", (teamId, value) =>
       store.setTeamPowerAdjustment(id, teamId, value)
     )
+    // Pressing Save here is enough: the tournament page does not ask for it again.
+    void store.saveNow(id).then((ok) => {
+      if (!ok) void showAlert(i18n.global.t("tournament.saveFailed"))
+    })
   }
 }

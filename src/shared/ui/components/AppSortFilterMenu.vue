@@ -80,7 +80,6 @@ function onDirSelect(dir: unknown) {
       <AppButton
         type="button"
         icon-only
-        size="md"
         :variant="filterActive ? 'tonal' : 'outlined'"
         :title="t('common.filter')"
         class="filter-trigger"

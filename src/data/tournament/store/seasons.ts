@@ -46,6 +46,7 @@ function carryOver(previous: Tournament, next: Tournament, linked: string[] = []
   const manager = previous.manager
   if (manager && next.teamIds.includes(manager.teamId)) next.manager = { ...manager }
   if (previous.autoTransfers) next.autoTransfers = true
+  if (previous.color) next.color = previous.color
   if (previous.awayGoals) applyAwayGoals(next, true)
   if (previous.redrawRounds) applyRedrawRounds(next, true, [])
   if (previous.drawRules)

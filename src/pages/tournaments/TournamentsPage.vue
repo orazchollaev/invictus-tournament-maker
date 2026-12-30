@@ -5,31 +5,18 @@ import { useTeamsStore } from "@/data/teams/store"
 import { useTournamentStore } from "@/data/tournament/store"
 import { useSettingsStore } from "@/data/settings/store"
 import type { Tournament } from "@/domain/types/tournament"
-import TeamCrest from "@/features/teams/components/TeamCrest.vue"
-import ChampionPill from "@/features/teams/components/ChampionPill.vue"
+import { groupSeasons } from "@/domain"
+import TournamentCard from "@/pages/tournaments/components/TournamentCard.vue"
 import TournamentsFilterMenu from "@/pages/tournaments/components/TournamentsFilterMenu.vue"
 import {
   AppButton,
-  AppChip,
   AppEmptyState,
   AppIcon,
-  AppListItem,
   AppPagination,
   AppSearchInput,
   type AppMenuItem,
 } from "@/shared/ui"
-import {
-  LayoutGrid,
-  ListOrdered,
-  Network,
-  Plus,
-  Settings,
-  Shuffle,
-  Store,
-  Trash2,
-  Trophy,
-  Workflow,
-} from "@lucide/vue"
+import { Plus, Settings, Store, Trash2, Trophy } from "@lucide/vue"
 import { showConfirm } from "@/shared/composables/useDialog"
 import { useI18n } from "vue-i18n"
 // By file: the market barrel pulls in every bundled sample dataset.
@@ -47,26 +34,22 @@ const settings = useSettingsStore()
 const isGrid = computed(() => settings.tournamentListView === "grid")
 const hasEnoughTeams = computed(() => teamsStore.teams.length >= MIN_TEAMS)
 
-function winnerTeam(tour: Tournament) {
-  return teamsStore.teams.find((tm) => tm.id === tour.winnerId)
-}
-
 const query = ref("")
 
+/** One entry per tournament: its seasons, newest first. The newest one stands for it. */
 const filtered = computed(() => {
   const q = query.value.trim().toLowerCase()
-  const list = q
-    ? store.tournaments.filter((tn) => tn.name.toLowerCase().includes(q))
-    : [...store.tournaments]
+  const list = groupSeasons(
+    q ? store.tournaments.filter((tn) => tn.name.toLowerCase().includes(q)) : store.tournaments
+  )
+  const direction = settings.tournamentsSortAsc ? 1 : -1
 
   if (settings.tournamentsSortKey === "name") {
-    list.sort((a, b) =>
-      settings.tournamentsSortAsc ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name)
-    )
+    list.sort(([a], [b]) => direction * a.name.localeCompare(b.name))
   } else if (settings.tournamentsSortKey === "season") {
-    list.sort((a, b) => (settings.tournamentsSortAsc ? a.season - b.season : b.season - a.season))
+    list.sort(([a], [b]) => direction * (a.season - b.season))
   } else {
-    list.sort((a, b) => b.createdAt - a.createdAt)
+    list.sort(([a], [b]) => b.createdAt - a.createdAt)
   }
 
   return list
@@ -86,21 +69,8 @@ const pagedTournaments = computed(() => {
   return filtered.value.slice(start, start + PAGE_SIZE)
 })
 
-function formatLabel(format: string) {
-  if (format === "group+bracket") return t("tournaments.format.groupsKo")
-  if (format === "league") return t("tournaments.format.league")
-  if (format === "swiss") return t("tournaments.format.swiss")
-  if (format === "custom") return t("tournaments.format.custom")
-  return t("tournaments.format.bracket")
-}
-
-/** What a tournament without a champion yet shows in place of the winner's crest. */
-function formatIcon(tour: Tournament) {
-  if (tour.format === "group+bracket") return LayoutGrid
-  if (tour.format === "league") return ListOrdered
-  if (tour.format === "swiss") return Shuffle
-  if (tour.format === "custom") return Workflow
-  return Network
+function seasonCount(n: number) {
+  return `${n} ${t("common.season", n === 1 ? 1 : 2)}`
 }
 
 type MenuKey = "settings" | "delete"
@@ -110,19 +80,20 @@ const menuItems = computed<AppMenuItem<MenuKey>[]>(() => [
   { key: "delete", label: t("common.delete"), icon: Trash2, danger: true },
 ])
 
-function onMenu(tour: Tournament, key: MenuKey) {
-  if (key === "settings") router.push(`/tournaments/${tour.id}/settings`)
-  else void deleteTournament(tour.id)
-}
-
-async function deleteTournament(id: string) {
+async function onMenu(seasons: Tournament[], key: MenuKey) {
+  const [{ id, name }] = seasons
+  if (key === "settings") {
+    void router.push(`/tournaments/${id}/settings`)
+    return
+  }
+  // Every season goes with it, so the question says how many.
   if (
-    await showConfirm(t("tournaments.deleteConfirm"), {
-      confirmLabel: t("tournaments.deleteLabel"),
-      dangerous: true,
-    })
+    await showConfirm(
+      `${name} · ${seasonCount(seasons.length)}\n${t("tournaments.deleteConfirm")}`,
+      { confirmLabel: t("tournaments.deleteLabel"), dangerous: true }
+    )
   )
-    store.remove(id)
+    seasons.forEach((tour) => store.remove(tour.id))
 }
 </script>
 
@@ -158,33 +129,18 @@ async function deleteTournament(id: string) {
     <div v-if="store.tournaments.length" class="t-list">
       <p v-if="!filtered.length" class="empty-text">{{ t("tournaments.noMatch", { query }) }}</p>
       <TransitionGroup name="list" tag="div" :class="isGrid ? 't-grid' : 't-list-inner'">
-        <AppListItem
-          v-for="(tour, i) in pagedTournaments"
-          :key="tour.id"
-          :layout="isGrid ? 'grid' : 'list'"
-          :title="tour.name"
-          :lead-icon="winnerTeam(tour) ? undefined : formatIcon(tour)"
+        <TournamentCard
+          v-for="(seasons, i) in pagedTournaments"
+          :key="seasons[0].name"
+          :tour="seasons[0]"
+          :title="seasons[0].name"
+          :lead="seasonCount(seasons.length)"
+          :compact="isGrid"
           :menu="menuItems"
-          :menu-label="t('tournament.header.more')"
           :style="{ '--i': i }"
-          @open="router.push(`/tournaments/${tour.id}`)"
-          @select="onMenu(tour, $event)"
-        >
-          <template v-if="winnerTeam(tour)" #lead>
-            <TeamCrest :team="winnerTeam(tour)!" :size="28" />
-          </template>
-          <template #subtitle>
-            {{ t("tournament.header.season", { n: tour.season }) }} ·
-            {{ formatLabel(tour.format) }} · {{ t("common.teams", { n: tour.teamIds.length }) }}
-          </template>
-          <template #trail>
-            <ChampionPill
-              v-if="store.isTournamentFinished(tour.id) && winnerTeam(tour)"
-              :team="winnerTeam(tour)!"
-            />
-            <AppChip v-else square>{{ t("tournaments.live") }}</AppChip>
-          </template>
-        </AppListItem>
+          @open="router.push('/tournaments/series/' + encodeURIComponent(seasons[0].name))"
+          @select="onMenu(seasons, $event)"
+        />
       </TransitionGroup>
       <AppPagination v-model="page" :total-items="filtered.length" :page-size="PAGE_SIZE" />
     </div>

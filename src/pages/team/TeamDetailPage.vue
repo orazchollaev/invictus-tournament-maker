@@ -11,7 +11,6 @@ import {
   AppCard,
   AppEmptyState,
   AppIcon,
-  AppSectionHeader,
   AppSwipeView,
   AppTab,
   AppTabs,
@@ -25,7 +24,12 @@ import TeamSquadCard from "@/pages/team/components/TeamSquadCard.vue"
 import TeamStatsGrid from "@/pages/team/components/TeamStatsGrid.vue"
 import TeamTrophyList from "@/pages/team/components/TeamTrophyList.vue"
 import { useTeamMatchHistory } from "@/features/teams/composables/useTeamMatchHistory"
-import { useTeamDetailTabs, type TeamTab } from "@/pages/team/composables/useTeamDetailTabs"
+import {
+  useTeamDetailTabs,
+  type SquadDialog,
+  type TeamTab,
+} from "@/pages/team/composables/useTeamDetailTabs"
+import { useCollapseOnScroll } from "@/shared/composables/useCollapseOnScroll"
 import { useFillViewportHeight } from "@/shared/composables/useFillViewportHeight"
 
 const route = useRoute()
@@ -63,11 +67,14 @@ const filteredMatches = computed(() => {
 })
 
 const { activeTab, changeTab, visibleTabs } = useTeamDetailTabs()
+const squadDialog = ref<SquadDialog | null>(null)
 
 const tabValue = computed({
   get: () => activeTab.value,
   set: (v) => changeTab(v as TeamTab),
 })
+
+const collapsed = useCollapseOnScroll(tabSurface, () => activeTab.value)
 </script>
 
 <template>
@@ -86,22 +93,27 @@ const tabValue = computed({
     <div v-else class="stack" :style="{ '--rail-color': team.color, gap: 0 }">
       <TeamDetailHeader
         :team="team"
+        :collapsed="collapsed"
+        :squad="activeTab === 'squad'"
+        @add-players="squadDialog = $event"
         @back="router.back()"
         @compare="router.push({ path: '/teams/compare', query: { a: team.id } })"
         @friendly="router.push({ path: '/teams/compare', query: { a: team.id, friendly: '1' } })"
-      />
-
-      <AppTabs v-model="tabValue">
-        <AppTab value="overview">
-          {{ t("teams.detail.tabs.overview") }}
-        </AppTab>
-        <AppTab value="squad">
-          {{ t("players.squadTitle") }}
-        </AppTab>
-        <AppTab value="matches">
-          {{ t("teams.detail.tabs.matches") }}
-        </AppTab>
-      </AppTabs>
+      >
+        <template #tabs>
+          <AppTabs v-model="tabValue">
+            <AppTab value="overview">
+              {{ t("teams.detail.tabs.overview") }}
+            </AppTab>
+            <AppTab value="squad">
+              {{ t("players.squadTitle") }}
+            </AppTab>
+            <AppTab value="matches">
+              {{ t("teams.detail.tabs.matches") }}
+            </AppTab>
+          </AppTabs>
+        </template>
+      </TeamDetailHeader>
 
       <div ref="tabSurface" class="tab-surface" :style="{ height: tabSurfaceHeight }">
         <AppSwipeView v-model="activeTab" :tabs="visibleTabs">
@@ -111,35 +123,41 @@ const tabValue = computed({
 
               <TeamFormRow v-if="matches.length" :form="recentForm" :get-team-name="getTeamName" />
 
-              <div v-if="seasonStats.length >= 1" class="section">
-                <AppSectionHeader :title="t('teams.detail.seasonHistory')">
-                  <template #actions>
-                    <span class="count">
-                      {{ seasonStats.length }}
-                      {{ seasonStats.length === 1 ? t("common.season", 1) : t("common.season", 2) }}
-                    </span>
-                  </template>
-                </AppSectionHeader>
-                <div class="section-body">
-                  <SeasonChart :stats="seasonStats" />
-                </div>
-              </div>
+              <AppCard
+                v-if="seasonStats.length"
+                padding="md"
+                :title="t('teams.detail.seasonHistory')"
+              >
+                <template #actions>
+                  <span class="count">
+                    {{ seasonStats.length }}
+                    {{ seasonStats.length === 1 ? t("common.season", 1) : t("common.season", 2) }}
+                  </span>
+                </template>
+                <SeasonChart :stats="seasonStats" />
+              </AppCard>
 
               <TeamTrophyList v-if="tournamentWins.length" :wins="tournamentWins" />
             </div>
 
-            <div v-else-if="tab === 'squad'" class="tab-panel tab-panel--flush">
+            <div v-else-if="tab === 'squad'" class="tab-panel">
+              <TeamSquadCard
+                v-model:dialog="squadDialog"
+                :team-id="team.id"
+                :team-color="team.color"
+              />
               <TeamCoachCard :team-id="team.id" />
-              <TeamSquadCard :team-id="team.id" :team-color="team.color" />
             </div>
 
-            <div v-else class="tab-panel tab-panel--flush">
-              <TeamMatchList
-                v-model:selected="selectedTournamentKey"
-                :matches="filteredMatches"
-                :teams="teamsStore.teams"
-                :tournament-options="tournamentOptions"
-              />
+            <div v-else class="tab-panel">
+              <AppCard>
+                <TeamMatchList
+                  v-model:selected="selectedTournamentKey"
+                  :matches="filteredMatches"
+                  :teams="teamsStore.teams"
+                  :tournament-options="tournamentOptions"
+                />
+              </AppCard>
             </div>
           </template>
         </AppSwipeView>
@@ -150,9 +168,6 @@ const tabValue = computed({
 
 <style scoped>
 .tab-surface {
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
   overflow: hidden;
 }
 
@@ -162,19 +177,16 @@ const tabValue = computed({
   gap: var(--sp-3);
   min-width: 0;
   height: 100%;
-  padding: var(--sp-3);
+  padding-block: var(--sp-3);
   /* Both axes are named on purpose: a lone overflow-y turns overflow-x into
      auto, and a horizontal scroller here would eat the swipe. */
   overflow-x: hidden;
   overflow-y: auto;
 }
 
-.tab-panel--flush {
-  padding: 0;
-}
-
-.section-body {
-  padding: var(--sp-3) var(--sp-4);
+/* A column of cards that scrolls: none of them gives way to fit. */
+.tab-panel > * {
+  flex-shrink: 0;
 }
 
 .count {
@@ -188,8 +200,6 @@ const tabValue = computed({
 @media (max-width: 600px) {
   .tab-surface {
     margin-inline: calc(var(--sp-2) * -1);
-    border-inline: none;
-    border-radius: 0;
   }
 
   .tab-panel {

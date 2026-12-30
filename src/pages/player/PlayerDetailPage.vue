@@ -2,8 +2,9 @@
 import { computed, ref } from "vue"
 import { useRoute, useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
-import { ArrowLeft } from "@lucide/vue"
-import { AppButton, AppCard, AppEmptyState, AppIcon } from "@/shared/ui"
+import { ArrowLeft, UserRound } from "@lucide/vue"
+import { AppButton, AppCard, AppEmptyState, AppIcon, AppListItem } from "@/shared/ui"
+import TeamCrest from "@/features/teams/components/TeamCrest.vue"
 import { usePlayersStore } from "@/data/players/store"
 import { useTeamsStore } from "@/data/teams/store"
 import { usePlayerCareer } from "@/pages/player/composables/usePlayerCareer"
@@ -51,6 +52,27 @@ const editing = ref(false)
       />
 
       <div class="stack">
+        <AppCard>
+          <div class="t-list-group">
+            <AppListItem
+              v-if="team"
+              :title="team.name"
+              :subtitle="t('common.team')"
+              @open="router.push(`/teams/${team.id}`)"
+            >
+              <template #lead><TeamCrest :team="team" :size="36" /></template>
+            </AppListItem>
+            <!-- Nowhere to go without a team: the row opens the form that gives one. -->
+            <AppListItem
+              v-else
+              :title="t('players.freeAgent')"
+              :subtitle="t('common.team')"
+              :lead-icon="UserRound"
+              @open="editing = true"
+            ></AppListItem>
+          </div>
+        </AppCard>
+
         <!-- Always rendered, zeros and all. Hiding it behind "has he played?"
            made the page look broken for anyone whose seasons predate match
            reports — the structure itself is the answer to "what is tracked". -->
@@ -63,9 +85,3 @@ const editing = ref(false)
     <PlayerFormModal v-if="editing && player" :player="player" @close="editing = false" />
   </div>
 </template>
-
-<style scoped>
-/* Every card header on this page picks up the player's team colour. */
-.stack :deep(.card-header) {
-}
-</style>

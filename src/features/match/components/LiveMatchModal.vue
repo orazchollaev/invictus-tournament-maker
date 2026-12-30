@@ -9,7 +9,7 @@ import { computed, nextTick, onMounted, ref, watch } from "vue"
 import { useI18n } from "vue-i18n"
 import { Pause, Play, SkipForward } from "@lucide/vue"
 import { AppButton, AppButtonGroup, AppModal } from "@/shared/ui"
-import TeamBadge from "@/features/teams/components/TeamBadge.vue"
+import TeamCrest from "@/features/teams/components/TeamCrest.vue"
 import MatchTimeline from "./MatchTimeline.vue"
 import MatchShootout from "./MatchShootout.vue"
 import { formatMinute } from "../utils/matchTime"
@@ -155,25 +155,31 @@ onMounted(live.start)
 
     <div class="lm-body">
       <div class="lm-scoreboard">
-        <TeamBadge :team="homeTeam" :size="26" class="lm-team lm-team--home" />
+        <div class="lm-team">
+          <TeamCrest v-if="homeTeam" :team="homeTeam" :size="32" />
+          <span class="lm-name">{{ homeTeam?.name ?? "TBD" }}</span>
+        </div>
         <div class="lm-score">
           <span class="lm-goals">{{ live.score.value.home }}</span>
-          <span class="lm-dash">–</span>
+          <span>–</span>
           <span class="lm-goals">{{ live.score.value.away }}</span>
         </div>
-        <TeamBadge :team="awayTeam" :size="26" class="lm-team" />
-      </div>
+        <div class="lm-team">
+          <TeamCrest v-if="awayTeam" :team="awayTeam" :size="32" />
+          <span class="lm-name">{{ awayTeam?.name ?? "TBD" }}</span>
+        </div>
 
-      <div class="lm-clock-row">
-        <span class="lm-clock" :class="{ 'lm-clock--live': !live.finished.value }">
-          {{ clockLabel }}
-        </span>
-        <span v-if="live.inExtraTime.value && !live.finished.value" class="lm-tag">
-          {{ t("liveMatch.extraTimeShort") }}
-        </span>
-        <span v-if="showShootout" class="lm-tag lm-tag--pens">
-          {{ live.penScore.value.home }}–{{ live.penScore.value.away }}
-        </span>
+        <div class="lm-clock-row">
+          <span class="lm-clock" :class="{ 'lm-clock--live': !live.finished.value }">
+            {{ clockLabel }}
+          </span>
+          <span v-if="live.inExtraTime.value && !live.finished.value" class="lm-tag">
+            {{ t("liveMatch.extraTimeShort") }}
+          </span>
+          <span v-if="showShootout" class="lm-tag">
+            {{ live.penScore.value.home }}–{{ live.penScore.value.away }}
+          </span>
+        </div>
       </div>
 
       <div ref="rail" class="lm-rail">
@@ -261,32 +267,38 @@ onMounted(live.start)
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: var(--sp-2);
-  padding: var(--sp-3) var(--sp-3) var(--sp-1);
+  padding: var(--sp-4) var(--sp-3) var(--sp-3);
+  border-radius: var(--radius-lg);
+  /* A friendly is played outside any tournament, so on the plain surface. */
+  background: var(--t-color, var(--fill-1));
+  color: var(--t-ink, var(--text));
 }
 .lm-team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
   min-width: 0;
-  overflow: hidden;
 }
-.lm-team--home {
-  flex-direction: row-reverse;
-  text-align: end;
-  justify-content: flex-start;
+.lm-name {
+  max-width: 100%;
+  font-size: var(--fs-base);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .lm-score {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--sp-2);
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 .lm-goals {
-  font-size: var(--fs-2xl);
-  font-weight: 700;
+  font-size: 56px;
+  font-weight: 800;
   line-height: 1;
-}
-.lm-dash {
-  color: var(--text-muted);
 }
 
 .lm-clock-row {
@@ -294,30 +306,21 @@ onMounted(live.start)
   align-items: center;
   justify-content: center;
   gap: var(--sp-2);
-  padding-bottom: var(--sp-2);
-  border-bottom: 1px solid var(--border-light);
+  grid-column: 1 / -1;
 }
 .lm-clock {
-  font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-md);
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
 }
 .lm-clock--live {
-  color: var(--accent);
   animation: lm-pulse 1.6s ease-in-out infinite;
 }
 .lm-tag {
   padding: 1px var(--sp-2);
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-light);
-  font-family: var(--font-mono);
+  border: 1px solid currentColor;
   font-size: var(--fs-xs);
-  color: var(--text-muted);
-}
-.lm-tag--pens {
-  color: var(--accent-2);
-  border-color: color-mix(in srgb, var(--accent-2) 40%, var(--border-light));
 }
 
 .lm-rail {
@@ -355,10 +358,7 @@ onMounted(live.start)
     font-size: var(--fs-xs);
   }
   .lm-goals {
-    font-size: var(--fs-xl);
-  }
-  .lm-clock {
-    font-size: var(--fs-xs);
+    font-size: 44px;
   }
   .lm-tag {
     font-size: var(--fs-xs);

@@ -461,3 +461,15 @@ describe("venue", () => {
     )
   })
 })
+
+describe("colour", () => {
+  it("keeps a hex colour and drops anything else", () => {
+    expect(normalizeTournament({ ...healthy(), color: "#1f4e9e" })?.color).toBe("#1f4e9e")
+    expect(normalizeTournament({ ...healthy(), color: "#1f4e9e/#ffffff" })?.color).toBe(
+      "#1f4e9e/#ffffff"
+    )
+    for (const color of ["red;}", "#1f4e9e/red", 7, null]) {
+      expect(normalizeTournament({ ...healthy(), color })?.color).toBeUndefined()
+    }
+  })
+})

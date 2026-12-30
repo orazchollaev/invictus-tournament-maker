@@ -17,9 +17,11 @@ import type {
   Tiebreaker,
   Tournament,
 } from "@/domain/types/tournament"
+import { storedColor, tournamentColor } from "@/shared/constants/tournamentColors"
 
 export interface SettingsValues {
   name: string
+  color: string
   teamIds: string[]
   drawType: DrawType
   playoffSeedMode: PlayoffSeedMode
@@ -63,6 +65,7 @@ export function readSettings(t: Tournament | undefined): SettingsValues {
   const knockoutLegMode = t?.knockoutLegMode ?? "single"
   return {
     name: t?.name ?? "",
+    color: t ? storedColor(tournamentColor(t)) : "",
     teamIds: [...(t?.teamIds ?? [])],
     drawType: t?.drawType ?? "random",
     playoffSeedMode: t?.playoffSeedMode ?? "cross",

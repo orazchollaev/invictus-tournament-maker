@@ -131,7 +131,8 @@ useBackHandler(
   align-items: center;
   width: 100%;
   gap: var(--sp-2);
-  padding: var(--sp-2) var(--sp-3);
+  min-height: var(--control);
+  padding: var(--sp-1) var(--sp-3);
   border: 1px solid transparent;
   border-radius: var(--radius);
   background: var(--fill-1);
@@ -152,7 +153,8 @@ useBackHandler(
 }
 
 .asel-trigger--sm {
-  padding: var(--sp-1-5) var(--sp-2);
+  min-height: var(--control-sm);
+  padding: 0 var(--sp-2);
   font-size: var(--fs-sm);
 }
 

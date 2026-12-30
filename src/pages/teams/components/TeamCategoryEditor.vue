@@ -79,7 +79,6 @@ function removeRow(row: CategoryRow) {
             />
             <AppButton
               variant="tonal"
-              size="md"
               icon-only
               :disabled="!draft.trim()"
               :title="t('teams.categories.confirmKey')"
@@ -96,7 +95,6 @@ function removeRow(row: CategoryRow) {
             />
             <AppButton
               variant="outlined"
-              size="md"
               icon-only
               :title="t('teams.categories.newKey')"
               @click="startAdding(row)"
@@ -107,7 +105,6 @@ function removeRow(row: CategoryRow) {
         </div>
         <AppButton
           variant="text"
-          size="md"
           icon-only
           :title="t('teams.categories.removeRow')"
           @click="removeRow(row)"

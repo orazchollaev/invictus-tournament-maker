@@ -2,7 +2,7 @@
 import { useI18n } from "vue-i18n"
 import { ref, watch } from "vue"
 
-const props = defineProps<{ modelValue: string }>()
+const props = defineProps<{ modelValue: string; presets?: string[] }>()
 
 const emit = defineEmits<{ "update:modelValue": [string] }>()
 
@@ -10,7 +10,8 @@ const { t } = useI18n()
 
 const nativeInput = ref<HTMLInputElement | null>(null)
 
-const PRESETS = [
+/** The ready-made colours; an empty list leaves only the free pick. */
+const DEFAULT_PRESETS = [
   "#e63946",
   "#f4722b",
   "#f4a623",
@@ -78,9 +79,9 @@ function onNativePick(e: Event) {
 
 <template>
   <div class="cp">
-    <div class="presets">
+    <div v-if="presets?.length !== 0" class="presets">
       <button
-        v-for="c in PRESETS"
+        v-for="c in presets ?? DEFAULT_PRESETS"
         :key="c"
         class="swatch"
         :class="{ selected: modelValue === c }"
@@ -186,6 +187,8 @@ function onNativePick(e: Event) {
   pointer-events: none;
 }
 .hex-input {
+  /* An input keeps about 20 characters of width otherwise, and spills out of a narrow column. */
+  min-width: 0;
   flex: 1;
   font-family: var(--font-mono);
   font-size: 13px;

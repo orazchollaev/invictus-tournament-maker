@@ -208,6 +208,7 @@ export {
   type TransferPlayer,
   type TransferTeam,
 } from "./season/transfers"
+export { groupSeasons } from "./season/groupSeasons"
 export {
   getWinnerId,
   getLoserId,
@@ -276,7 +277,7 @@ export {
 } from "./formats/tournament"
 export type { CreateTournamentOptions } from "./formats/tournament"
 export { blankStanding } from "./core/standings"
-export { isFinished, resetTournamentResults } from "./phases/progress"
+export { isFinished, matchProgress, resetTournamentResults } from "./phases/progress"
 export { crossPlayoffOrder, seedBracketFromGroups } from "./formats/seedBracket"
 export {
   buildLeagueMatchdays,

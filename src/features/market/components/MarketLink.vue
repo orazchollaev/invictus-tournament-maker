@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
- * The way into the market from the list pages: one quiet icon in the page
- * header, where it covers nothing.
+ * The way into the market from the list pages: one icon in the page header,
+ * the same as the ⋯ beside it.
  *
  * Shown on every platform — the market's built-in tab works offline and
  * needs no account, so there is always something behind it.
@@ -18,8 +18,6 @@ const router = useRouter()
 <template>
   <AppButton
     icon-only
-    variant="text"
-    size="md"
     :title="t('market.title')"
     :aria-label="t('market.title')"
     @click="router.push('/market')"

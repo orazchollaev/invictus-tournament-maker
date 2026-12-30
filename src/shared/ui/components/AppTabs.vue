@@ -17,8 +17,6 @@ withDefaults(
   defineProps<{
     modelValue: string
     size?: "sm" | "md"
-    /** Pin below the app header while the panel scrolls. */
-    sticky?: boolean
     /** Reading direction, for locales that run right to left. */
     dir?: "ltr" | "rtl"
   }>(),
@@ -34,7 +32,7 @@ defineEmits<{ "update:modelValue": [value: string] }>()
     :dir="dir"
     @update:model-value="$emit('update:modelValue', String($event))"
   >
-    <TabsList class="tabs" :class="[`tabs--${size}`, { 'tabs--sticky': sticky }]">
+    <TabsList class="tabs" :class="`tabs--${size}`">
       <slot />
     </TabsList>
     <slot name="panel" />
@@ -53,12 +51,6 @@ defineEmits<{ "update:modelValue": [value: string] }>()
   background: var(--fill-1);
 }
 
-.tabs--sticky {
-  position: sticky;
-  top: var(--sticky-top);
-  z-index: var(--z-sticky);
-}
-
 @media (max-width: 600px) {
   .tabs {
     overflow-x: auto;
@@ -68,9 +60,6 @@ defineEmits<{ "update:modelValue": [value: string] }>()
   }
   .tabs::-webkit-scrollbar {
     display: none;
-  }
-  .tabs--sticky {
-    top: var(--safe-top);
   }
 }
 </style>

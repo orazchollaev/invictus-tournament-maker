@@ -4,6 +4,7 @@
 // day. The draw stays: only results, and what was drawn from them, go.
 import type { Team } from "@/domain/types/team"
 import type { League, Match, Tournament } from "@/domain/types/tournament"
+import { forEachMatch } from "@/domain/core/matchIterator"
 import { recalcStandings } from "@/domain/formats/groups"
 import { isCustomFormat, isLeagueLike } from "@/domain/formats/kinds"
 import { settleKnockout } from "@/domain/formats/knockoutOps"
@@ -37,6 +38,26 @@ export function isFinished(t: Tournament): boolean {
     t.rounds.every((round) => round.matches.every(isTiePlayed)) &&
     (!t.thirdPlaceMatch || isTiePlayed(t.thirdPlaceMatch))
   )
+}
+
+// ─── How far along ───────────────────────────────────────────────
+
+/**
+ * Matches played, out of all those drawn so far: a round waiting for its teams
+ * counts, a round-one bye does not, and a two-legged tie is two matches.
+ */
+export function matchProgress(t: Tournament): { played: number; total: number } {
+  let played = 0
+  let total = 0
+  forEachMatch(t, ({ homeId, awayId, result, source, match }) => {
+    const isWalkover = source.kind === "knockout" && source.roundIdx === 0 && !homeId !== !awayId
+    if (isWalkover) return
+    total++
+    if (result) played++
+    // A second leg still to play is no entry of its own yet.
+    if ("leg2Result" in match && match.leg2Result === null) total++
+  })
+  return { played, total }
 }
 
 // ─── Back to the start ───────────────────────────────────────────

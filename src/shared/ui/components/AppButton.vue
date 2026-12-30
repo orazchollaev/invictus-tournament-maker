@@ -55,6 +55,7 @@ function onPointerDown() {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-height: var(--size);
   gap: var(--sp-1);
   font-family: var(--font-ui);
   font-weight: 600;
@@ -73,38 +74,28 @@ function onPointerDown() {
     transform var(--dur-fast) var(--ease);
 }
 
-/* ── Sizes ───────────────────────────────────────────────────── */
+/* ── Sizes: a height each, the same for a text and an icon ───── */
 .btn--xs {
+  --size: var(--control-sm);
   font-size: var(--fs-xs);
-  padding: var(--sp-1) var(--sp-2);
+  padding: 0 var(--sp-2);
 }
 .btn--sm {
+  --size: var(--control);
   font-size: var(--fs-sm);
-  padding: var(--sp-2) var(--sp-3);
+  padding: 0 var(--sp-3);
 }
 .btn--md {
+  --size: var(--control-lg);
   font-size: var(--fs-base);
-  padding: var(--sp-2) var(--sp-4);
+  padding: 0 var(--sp-4);
 }
 
 .btn--icon {
+  flex-shrink: 0;
+  width: var(--size);
   padding: 0;
   gap: 0;
-}
-.btn--icon.btn--xs {
-  width: 24px;
-  height: 24px;
-}
-.btn--icon.btn--sm {
-  width: 28px;
-  height: 28px;
-}
-/* 30px painted + the 1px border on each side = a 32px outer box, which
-   is exactly what an AppButtonGroup comes out at. The two stand side by side in
-   every search row, so they have to agree. */
-.btn--icon.btn--md {
-  width: 30px;
-  height: 30px;
 }
 
 .btn--pill {

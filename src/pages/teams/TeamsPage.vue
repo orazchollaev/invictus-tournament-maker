@@ -12,13 +12,16 @@ import TeamsFilterMenu from "@/pages/teams/components/TeamsFilterMenu.vue"
 import type { Team } from "@/domain/types/team"
 import {
   AppButton,
+  AppCard,
+  AppChips,
   AppEmptyState,
   AppIcon,
   AppListItem,
   AppMenu,
   AppPagination,
+  AppPowerBadge,
   AppSearchInput,
-  AppStarRating,
+  AppTile,
   type AppMenuItem,
 } from "@/shared/ui"
 import {
@@ -33,6 +36,7 @@ import {
   Users,
 } from "@lucide/vue"
 import { useI18n } from "vue-i18n"
+import { teamColorVars } from "@/shared/constants/tournamentColors"
 // By file: the market barrel pulls in every bundled sample dataset.
 import MarketLink from "@/features/market/components/MarketLink.vue"
 
@@ -63,28 +67,16 @@ function onMenu(team: Team, key: MenuKey) {
   else if (!deleteTeam(team.id)) showAlert(t("teams.deleteInUse"))
 }
 
-type PageMenuKey = "ranking" | "compare" | "coaches"
+const pageMenuItems = computed<AppMenuItem[]>(() => [
+  { key: "coaches", label: t("coach.generate.buttonLabel"), icon: ClipboardList },
+])
 
-const pageMenuItems = computed(() => {
-  const items: AppMenuItem<PageMenuKey>[] = []
-  if (store.teams.length > 1) {
-    items.push(
-      { key: "ranking", label: t("ranking.title"), icon: TrendingUp },
-      { key: "compare", label: t("teams.compare.entry"), icon: Swords }
-    )
-  }
-  items.push({ key: "coaches", label: t("coach.generate.buttonLabel"), icon: ClipboardList })
-  return items
-})
-
-function onPageMenu(key: PageMenuKey) {
-  if (key === "ranking") router.push("/teams/ranking")
-  else if (key === "compare") router.push("/teams/compare")
-  else showCoachesModal.value = true
-}
+const shortcuts = computed(() => [
+  { to: "/teams/ranking", label: t("ranking.title"), icon: TrendingUp, color: "#2a7547" },
+  { to: "/teams/compare", label: t("teams.compare.button"), icon: Swords, color: "#14213d" },
+])
 
 /** Power (1-99) as a five-star rating, in half stars. Cosmetic only. */
-const stars = (team: Team) => Math.round((team.power / 99) * 10) / 2
 
 const isGrid = computed(() => settings.teamsListView === "grid")
 
@@ -103,6 +95,26 @@ watch(
     }
   }
 )
+
+/** The chips: the values of the category being filtered by, or of the first one. */
+const chipKey = computed(() =>
+  categoryKey.value === "all" ? store.categoryKeys[0] : categoryKey.value
+)
+const chips = computed(() =>
+  chipKey.value
+    ? [
+        { value: "all", label: t("teams.filter.all") },
+        ...store.categoryValues(chipKey.value).map((v) => ({ value: v, label: v })),
+      ]
+    : []
+)
+const chip = computed({
+  get: () => (categoryKey.value === "all" ? "all" : categoryValue.value),
+  set: (value) => {
+    categoryKey.value = value === "all" ? "all" : chipKey.value
+    categoryValue.value = value
+  },
+})
 
 const filtered = computed(() => {
   const q = query.value.trim().toLowerCase()
@@ -155,7 +167,7 @@ const pagedTeams = computed(() => {
           v-if="store.teams.length"
           :items="pageMenuItems"
           :label="t('tournament.header.more')"
-          @select="onPageMenu"
+          @select="showCoachesModal = true"
         />
         <AppButton variant="filled" @click="showAddModal = true">
           <AppIcon :icon="Plus" size="xs" />
@@ -175,32 +187,53 @@ const pagedTeams = computed(() => {
       />
     </div>
 
+    <div v-if="store.teams.length > 1" class="shortcuts">
+      <AppTile
+        v-for="s in shortcuts"
+        :key="s.to"
+        :colors="teamColorVars({ color: s.color })"
+        @click="router.push(s.to)"
+      >
+        <AppIcon :icon="s.icon" size="xl" />
+        <strong>{{ s.label }}</strong>
+      </AppTile>
+    </div>
+
+    <AppChips
+      v-if="chips.length"
+      v-model="chip"
+      :options="chips"
+      :label="chipKey"
+      class="category-chips"
+    />
+
     <div v-if="store.teams.length" class="t-list">
       <p v-if="!filtered.length" class="empty-text">{{ t("teams.noMatch", { query }) }}</p>
-      <TransitionGroup name="list" tag="div" :class="isGrid ? 't-grid' : 't-list-inner'">
-        <AppListItem
-          v-for="(team, i) in pagedTeams"
-          :key="team.id"
-          :layout="isGrid ? 'grid' : 'list'"
-          :title="team.name"
-          :menu="menuItems"
-          :menu-label="t('tournament.header.more')"
-          :style="{ '--i': i }"
-          @open="router.push(`/teams/${team.id}`)"
-          @select="onMenu(team, $event)"
-        >
-          <template #lead>
-            <TeamCrest :team="team" :size="28" />
-          </template>
-          <template #subtitle>
-            <AppStarRating :value="stars(team)" :size="11" />
-            <span v-if="team.abbr" class="team-abbr">{{ team.abbr }}</span>
-          </template>
-          <template #trail>
-            <span class="team-power">{{ team.power }}</span>
-          </template>
-        </AppListItem>
-      </TransitionGroup>
+      <component :is="isGrid ? 'div' : AppCard" v-else>
+        <TransitionGroup name="list" tag="div" :class="isGrid ? 't-grid' : 't-list-group'">
+          <AppListItem
+            v-for="(team, i) in pagedTeams"
+            :key="team.id"
+            :layout="isGrid ? 'grid' : 'list'"
+            :title="team.name"
+            :menu="menuItems"
+            :menu-label="t('tournament.header.more')"
+            :style="{ '--i': i }"
+            @open="router.push(`/teams/${team.id}`)"
+            @select="onMenu(team, $event)"
+          >
+            <template #lead>
+              <TeamCrest :team="team" :size="isGrid ? 28 : 36" />
+            </template>
+            <template v-if="team.abbr" #subtitle>
+              <span class="team-abbr">{{ team.abbr }}</span>
+            </template>
+            <template #trail>
+              <AppPowerBadge :value="team.power" :color="team.color" />
+            </template>
+          </AppListItem>
+        </TransitionGroup>
+      </component>
       <AppPagination v-model="page" :total-items="filtered.length" :page-size="PAGE_SIZE" />
     </div>
 
@@ -272,14 +305,18 @@ const pagedTeams = computed(() => {
   letter-spacing: 0.04em;
 }
 
-/* Power, the number the simulation runs on. */
-.team-power {
-  min-width: 2ch;
-  font-family: var(--font-mono);
-  font-size: var(--fs-base);
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+.shortcuts strong {
+  font-size: var(--fs-md);
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--text);
-  text-align: end;
+  line-height: 1.25;
+}
+.category-chips {
+  margin-bottom: var(--sp-3);
 }
 </style>

@@ -218,7 +218,6 @@ export default {
     viewGrid: "Tampilan kisi",
     empty: "Belum ada turnamen. Klik {action} untuk memulai.",
     noMatch: 'Tidak ada turnamen untuk "{query}".',
-    live: "Langsung",
     format: {
       groupsKo: "Grup+Gugur",
       swiss: "Swiss",
@@ -332,13 +331,13 @@ export default {
     },
     compare: {
       title: "Bandingkan tim",
-      entry: "Bandingkan & laga persahabatan",
       button: "Bandingkan",
       pickTeam: "Pilih tim",
       noTeams: "Tim tidak ditemukan",
       swap: "Tukar tim",
       pickBoth: "Pilih dua tim untuk dibandingkan.",
       needTwoTeams: "Buat minimal dua tim untuk dibandingkan.",
+      headToHead: "Rekor pertemuan",
       neverMet: "Kedua tim ini belum pernah bertemu.",
       goals: "Gol {a}–{b}",
       overall: "Keseluruhan",
@@ -390,6 +389,7 @@ export default {
     noMatch: "Tidak ada pemain yang cocok dengan filter.",
     deleteAll: "Hapus semua pemain",
     deleteAllConfirm: "Hapus semua pemain?",
+    openPage: "Halaman pemain",
     freeAgent: "Pemain bebas",
     pick: {
       title: "Tambah dari daftar pemain",
@@ -482,6 +482,10 @@ export default {
     },
     title: "Riwayat",
     empty: "Belum ada turnamen.",
+    lastChampion: "Juara terakhir",
+    previousChampions: "Juara sebelumnya",
+    undecided: "Belum ada juara",
+    search: "Cari turnamen atau juara…",
     noCompletedSeasons: "Belum ada musim yang selesai.",
     tabs: {
       players: "Pemain",
@@ -633,113 +637,99 @@ export default {
         dark: "Gelap",
       },
       primaryColor: {
-        label: "Warna Utama",
+        label: "Warna utama",
       },
     },
-    tableRules: {
-      title: "Aturan Klasemen Bawaan",
-      tiebreaker: {
-        label: "Penentu Seri (Tiebreaker)",
-      },
-    },
-    matchDefaults: {
-      title: "Nilai Awal Pertandingan",
+    newTournament: {
       intro:
-        "Pengaturan leg bawaan yang diterapkan saat membuat turnamen baru. Anda masih dapat mengubahnya untuk setiap turnamen.",
+        "Nilai yang telah diisi sebelumnya pada dialog Buat Turnamen. Anda bisa mengubahnya di sana kapan saja.",
+      knockoutDraw: {
+        label: "Undian sistem gugur",
+        desc: "Acak: secara kebetulan\nUnggulan: tim terbaik dipisahkan\nManual: Anda menempatkan tim",
+      },
+      groupDraw: {
+        label: "Undian fase grup",
+      },
+      playoffSeeding: {
+        label: "Penempatan unggulan playoff",
+        desc: "Silang: A1 vs B2, B1 vs A2\nTidak ada pertandingan ulang: menghindari lawan grup yang sama di Ronde 1\nAcak: sepenuhnya acak",
+        cross: "Silang",
+        noRematch: "Tidak ada pertandingan ulang",
+      },
+      scoring: {
+        title: "Penilaian bawaan",
+        winPoints: "Menang",
+        drawPoints: "Seri",
+        lossPoints: "Kalah",
+      },
+      tiebreaker: {
+        label: "Penentu seri (Tiebreaker)",
+      },
       groupStage: {
-        label: "Fase Grup",
+        label: "Fase grup",
       },
       knockoutRounds: {
-        label: "Babak Sistem Gugur",
+        label: "Babak sistem gugur",
       },
       final: {
         label: "Final",
       },
     },
-    newTournament: {
-      title: "Nilai Awal Turnamen Baru",
-      intro:
-        "Nilai yang telah diisi sebelumnya pada dialog Buat Turnamen. Anda bisa mengubahnya di sana kapan saja.",
-      knockoutDraw: {
-        label: "Undian Sistem Gugur",
-      },
-      groupDraw: {
-        label: "Undian Fase Grup",
-      },
-      playoffSeeding: {
-        label: "Penempatan Unggulan Playoff",
-      },
-      drawLegend: {
-        draw: "{random} — secara kebetulan · {seeded} — tim terbaik dipisahkan · {manual} — Anda menempatkan tim",
-        playoff:
-          "{cross} — A1 vs B2, B1 vs A2 · {noRematch} — menghindari lawan grup yang sama di Ronde 1 · {random} — sepenuhnya acak",
-        cross: "Silang",
-        noRematch: "Tidak ada pertandingan ulang",
-        drawOptions: "Opsi undian:",
-        playoffSeeding: "Unggulan playoff:",
-      },
-      scoring: {
-        title: "Penilaian Bawaan",
-        winPoints: "Menang",
-        drawPoints: "Seri",
-        lossPoints: "Kalah",
-      },
-    },
-    graphics: {
-      title: "Grafis",
-      bracketQuality: {
-        label: "Kualitas Braket",
-        high: "Tinggi",
-        low: "Rendah",
-      },
-    },
-    effects: {
-      title: "Efek Kemenangan",
-    },
     display: {
-      title: "Tampilan",
       teamAbbr: {
-        label: "Singkatan Tim",
+        label: "Singkatan tim",
+        desc: "Menampilkan singkatan saat nama lengkap tidak muat.",
       },
       bracketStyle: {
-        label: "Gaya Braket",
-        desc: "{doubleSided} — tim di kedua sisi braket · {classic} — braket tunggal kiri-ke-kanan · {auto} — Dua Sisi untuk 17+ tim gugur, Klasik untuk yang lain",
-        doubleSided: "Dua Sisi",
+        label: "Gaya braket",
+        desc: "Dua Sisi: tim di kedua sisi braket\nKlasik: braket tunggal kiri-ke-kanan\nOtomatis: Dua Sisi untuk 17+ tim gugur, Klasik untuk yang lain",
+        doubleSided: "Dua sisi",
         classic: "Klasik",
         auto: "Otomatis",
       },
       confetti: {
-        label: "Konfeti Juara",
+        label: "Konfeti juara",
       },
       sound: {
-        label: "Suara Kemenangan",
+        label: "Suara kemenangan",
       },
       bracketHover: {
-        label: "Sorotan Jalur Braket",
+        label: "Sorotan jalur braket",
+        desc: "Jalur tim yang dipilih di braket lebih menonjol.",
       },
       bracketConnectorColors: {
-        label: "Warna Garis Braket",
+        label: "Warna garis braket",
+        desc: "Garis mengikuti warna turnamen.",
       },
       gradualReveal: {
-        label: "Pengungkapan Hasil Bertahap",
+        label: "Pengungkapan hasil bertahap",
+        desc: "Saat menyimulasikan satu pekan, skor muncul satu per satu.",
       },
       autoAdvanceFixtureStage: {
-        label: "Lanjut Otomatis ke Jadwal Berikutnya",
+        label: "Lanjut otomatis ke jadwal berikutnya",
+        desc: "Jadwal maju sendiri setelah satu pekan dimainkan.",
       },
       liveEvents: {
-        label: "Kejadian Pertandingan Langsung",
+        label: "Kejadian pertandingan langsung",
+      },
+      bracketQuality: {
+        label: "Kualitas braket",
+        high: "Tinggi",
+        low: "Rendah",
+        desc: "Pilih Rendah jika ponsel melambat.",
       },
     },
     simulation: {
       redCardImpact: {
-        label: "Dampak Kartu Merah",
+        label: "Dampak kartu merah",
+        desc: "Jika mati, kartu tetap tampil tetapi tidak memengaruhi skor.",
       },
       injuries: {
         label: "Cedera",
       },
       title: "Simulasi",
       homeAdvantage: {
-        label: "Keuntungan Kandang",
+        label: "Keuntungan kandang",
         neutral: "Netral",
         slight: "Sedikit",
         moderate: "Sedang",
@@ -747,7 +737,7 @@ export default {
         dominant: "Dominan",
       },
       surpriseFactor: {
-        label: "Faktor Kejutan",
+        label: "Faktor kejutan",
         predictable: "Dapat diprediksi",
         pureLuck: "Keberuntungan murni",
         mostlySkill: "Didominasi keahlian",
@@ -755,19 +745,22 @@ export default {
         balanced: "Seimbang",
       },
       formFactor: {
-        label: "Faktor Performa",
+        label: "Faktor performa",
       },
       fatigueFactor: {
-        label: "Kelelahan Pemain",
+        label: "Kelelahan pemain",
+        desc: "Skuad yang lelah melemah dan lebih sering dirotasi.",
       },
       moraleFactor: {
-        label: "Moral Tim",
+        label: "Moral tim",
+        desc: "Rentetan menang dan kalah tim memengaruhi kekuatannya.",
       },
       injuryFatigueImpact: {
-        label: "Kelelahan Menambah Risiko Cedera",
+        label: "Kelelahan menambah risiko cedera",
       },
       usePlayerPower: {
-        label: "Gunakan Kekuatan Pemain",
+        label: "Gunakan kekuatan pemain",
+        desc: "Rata-rata skuad ikut dihitung dalam kekuatan tim.",
       },
     },
     sampleData: {
@@ -795,15 +788,15 @@ export default {
         'Muat "{name}"? {n} pemain akan ditambahkan sebagai pemain bebas. Pilih mereka ke skuad dari kartu Skuad sebuah tim. Iklan singkat akan diputar setelah dimuat.',
     },
     dataManagement: {
-      title: "Manajemen Data",
       backup: {
         label: "Cadangan",
+        desc: "Tim, pemain, turnamen, dan pengaturan dalam satu file.",
       },
       clearAll: {
-        label: "Hapus Semua Data",
+        label: "Hapus semua data",
         confirmMsg: "Apakah Anda yakin ingin menghapus semua data? Ini tidak dapat diurungkan.",
         confirmLabel: "Hapus Semua",
-        btn: "Hapus Semua",
+        desc: "Menghapus tim, pemain, dan turnamen Anda.",
       },
       invalidFile: "File cadangan tidak valid.",
       partialImport: "Diimpor, tetapi {count} turnamen tidak dapat dibaca dan dilewati.",
@@ -818,18 +811,9 @@ export default {
       importSettingsNote: "Pengaturan aplikasi juga ikut diganti.",
     },
     resetSettings: {
-      title: "Atur Ulang Pengaturan",
-      label: "Kembalikan ke Bawaan",
+      label: "Kembalikan ke bawaan",
       btn: "Atur Ulang",
-    },
-    nav: {
-      appearance: "Bahasa & Tampilan",
-      bracket: "Braket & Efek",
-      tournament: "Aturan Turnamen",
-      simulation: "Simulasi",
-      music: "Musik",
-      market: "Market",
-      data: "Data",
+      desc: "Semua pengaturan kembali seperti awal. Tim dan turnamen Anda tetap ada.",
     },
     tutorials: "Tutorial",
     about: "Tentang",
@@ -839,7 +823,8 @@ export default {
       prompt: "Musim dingin tiba! Biarkan salju dan lampunya menyala?",
       keep: "Biarkan",
       turnOff: "Matikan",
-      promptNote: "Kamu bisa mengubahnya kapan saja di Pengaturan → Braket & Efek.",
+      promptNote: "Kamu bisa mengubahnya kapan saja di Pengaturan → Tampilan.",
+      desc: "Salju dan lampu. Hanya tampil di bulan musim dingin.",
     },
     otherApp: {
       title: "Aplikasi kami yang lain",
@@ -895,6 +880,37 @@ export default {
       tabPay: "Binance",
       tabAddress: "Alamat",
       tabWallet: "Dompet",
+    },
+    search: {
+      placeholder: "Cari pengaturan",
+      clear: "Hapus pencarian",
+    },
+    categories: {
+      match: "Menonton pertandingan",
+      sound: "Suara & musik",
+      data: "Akun & data",
+    },
+    contents: {
+      appearance: "Tema, warna, braket",
+      match: "Kecepatan, kejadian, perayaan",
+      simulation: "Kejutan, cedera, kekuatan",
+      tournament: "Undian, poin, penentu seri",
+      sound: "Musik, suara kemenangan",
+      data: "Cadangan, market, reset",
+    },
+    groups: {
+      app: "Aplikasi",
+      bracket: "Braket",
+      liveMatch: "Pertandingan langsung",
+      results: "Hasil",
+      celebration: "Undian & perayaan",
+      matchResult: "Hasil pertandingan",
+      strength: "Kekuatan tim",
+      cards: "Kartu & cedera",
+      legs: "Jumlah pertandingan",
+      ranking: "Poin & peringkat",
+      effects: "Efek",
+      market: "Market",
     },
   },
   tournament: {
@@ -1151,10 +1167,12 @@ export default {
     },
     create: {
       name: "Nama Turnamen",
-      namePlaceholder: "misal Kejuaraan Musim Semi 2025",
       randomName: "Nama acak",
       teams: "Tim Peserta",
       format: "Format Turnamen",
+      pickTeams: "Pilih tim untuk membuka format",
+      needsTeams: "Perlu minimal {n} tim",
+      needsName: "Beri nama turnamen",
       formats: {
         bracket: "Braket Sistem Gugur",
         bracketDesc: "Kalah sekali dan Anda tersingkir",
@@ -1949,6 +1967,7 @@ export default {
     dynamicPower: "Kekuatan dinamis (Elo)",
     dynamicPowerHint:
       "Simulasi memakai rating terkini tiap tim: kekuatan berubah 1 poin untuk setiap 10 poin rating di atas atau di bawah titik awalnya.",
+    rating: "Rating Elo",
     lastChange: "Perubahan dari pertandingan terakhir",
     noMatches: "Belum ada pertandingan.",
     season: "Musim {n}",

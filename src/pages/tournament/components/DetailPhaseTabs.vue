@@ -47,7 +47,6 @@ function onUpdate(value: string) {
 <template>
   <AppTabs
     :model-value="activeTab"
-    sticky
     size="sm"
     :dir="isRtl(locale as Locale) ? 'rtl' : 'ltr'"
     @update:model-value="onUpdate"

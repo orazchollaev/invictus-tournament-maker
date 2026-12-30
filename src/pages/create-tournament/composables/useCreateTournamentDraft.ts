@@ -1,6 +1,12 @@
 import { ref, computed, inject, provide, watch, type InjectionKey } from "vue"
 import { useTeamsStore } from "@/data/teams/store"
 import { useSettingsStore } from "@/data/settings/store"
+import { useTournamentStore } from "@/data/tournament/store"
+import {
+  storedColor,
+  TOURNAMENT_COLORS,
+  tournamentColor,
+} from "@/shared/constants/tournamentColors"
 import { entryPhases, validatePhaseGraph, validateSwissConfig } from "@/domain"
 import { refsOf } from "@/shared/composables/refsOf"
 import { useVenueSummary } from "@/features/format/composables/useVenueSummary"
@@ -26,10 +32,12 @@ import { useCreateSummaries } from "./useCreateSummaries"
 export function useCreateTournamentDraft() {
   const teamsStore = useTeamsStore()
   const settingsStore = useSettingsStore()
+  const tournamentStore = useTournamentStore()
 
   const fields = refsOf(initialCreateValues(settingsStore))
   const {
     name,
+    pickedColor,
     selected,
     format,
     drawType,
@@ -48,6 +56,19 @@ export function useCreateTournamentDraft() {
     neutralFinal,
     drawRules,
   } = fields
+
+  const startColor = storedColor(
+    TOURNAMENT_COLORS[Math.floor(Math.random() * TOURNAMENT_COLORS.length)]
+  )
+  /** A name already in use starts that competition's next season, so its colour stays. */
+  const color = computed({
+    get: () => {
+      if (pickedColor.value) return pickedColor.value
+      const series = tournamentStore.tournaments.find((t) => t.name === name.value.trim())
+      return series ? storedColor(tournamentColor(series)) : startColor
+    },
+    set: (value) => (pickedColor.value = value),
+  })
 
   const allTeams = computed(() => teamsStore.teams)
   const selectedTeams = computed(() => {
@@ -196,6 +217,7 @@ export function useCreateTournamentDraft() {
     ...fields,
     ...useCreateSummaries(fields, phaseGraph),
     ...useCreateConfigHandlers(fields),
+    color,
     phaseGraph,
     phaseGraphErrors,
     graphEdited,

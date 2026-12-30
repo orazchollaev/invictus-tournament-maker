@@ -37,7 +37,7 @@
     speed: "Speed",
     speedNormal: "Normal",
     speedFast: "Fast",
-    settingsLabel: "Draw Ceremony",
+    settingsLabel: "Show the draw",
     errors: {
       unassigned: "All teams must be assigned to a pot.",
       duplicate: "A team appears in more than one pot.",
@@ -216,7 +216,6 @@
     viewGrid: "Grid view",
     empty: "No tournaments yet. Click {action} to get started.",
     noMatch: 'No tournaments match "{query}".',
-    live: "Live",
     format: {
       groupsKo: "Groups+KO",
       swiss: "Swiss",
@@ -330,13 +329,13 @@
     },
     compare: {
       title: "Compare teams",
-      entry: "Compare & friendly",
       button: "Compare",
       pickTeam: "Pick a team",
       noTeams: "No teams found",
       swap: "Swap teams",
       pickBoth: "Pick two teams to compare them.",
       needTwoTeams: "Create at least two teams to compare them.",
+      headToHead: "Head to head",
       neverMet: "These teams have never met.",
       goals: "Goals {a}–{b}",
       overall: "Overall",
@@ -388,6 +387,7 @@
     noMatch: "No players match the filters.",
     deleteAll: "Delete all players",
     deleteAllConfirm: "Delete all players?",
+    openPage: "Player page",
     freeAgent: "Free agent",
     pick: {
       title: "Add from player list",
@@ -480,6 +480,10 @@
     },
     title: "History",
     empty: "No tournaments yet.",
+    lastChampion: "Last champion",
+    previousChampions: "Previous champions",
+    undecided: "No champion yet",
+    search: "Search tournaments or champions…",
     noCompletedSeasons: "No completed seasons yet.",
     tabs: {
       players: "Players",
@@ -622,112 +626,99 @@
         dark: "Dark",
       },
       primaryColor: {
-        label: "Primary Color",
+        label: "Primary color",
       },
     },
-    tableRules: {
-      title: "Default Table Rules",
-      tiebreaker: {
-        label: "Tiebreaker",
-      },
-    },
-    matchDefaults: {
-      title: "Match Defaults",
+    newTournament: {
       intro:
-        "Default leg settings applied when creating a new tournament. You can still override these per tournament.",
+        "Values filled in when you create a tournament. Your existing tournaments do not change.",
+      knockoutDraw: {
+        label: "Knockout draw",
+        desc: "Seeded: the best teams are kept apart. Manual: you place them.",
+      },
+      groupDraw: {
+        label: "Group stage draw",
+      },
+      playoffSeeding: {
+        label: "Group to knockout pairing",
+        desc: "Cross: A1 - B2. No rematch: no opponent from the same group in the first round.",
+        cross: "Cross",
+        noRematch: "No rematch",
+      },
+      scoring: {
+        title: "Scoring",
+        winPoints: "Win",
+        drawPoints: "Draw",
+        lossPoints: "Loss",
+      },
+      tiebreaker: {
+        label: "Tiebreaker order",
+      },
       groupStage: {
-        label: "Group Stage",
+        label: "Group stage",
       },
       knockoutRounds: {
-        label: "Knockout Rounds",
+        label: "Knockout rounds",
       },
       final: {
         label: "Final",
       },
     },
-    newTournament: {
-      title: "New Tournament Defaults",
-      intro: "Pre-filled values shown in the Create Tournament dialog. Change them there any time.",
-      knockoutDraw: {
-        label: "Knockout Draw",
-      },
-      groupDraw: {
-        label: "Group Stage Draw",
-      },
-      playoffSeeding: {
-        label: "Playoff Seeding",
-      },
-      drawLegend: {
-        draw: "{random} — by chance · {seeded} — best teams separated · {manual} — you place teams",
-        playoff:
-          "{cross} — A1 vs B2, B1 vs A2 · {noRematch} — avoids same-group opponents in Round 1 · {random} — fully random",
-        cross: "Cross",
-        noRematch: "No rematch",
-        drawOptions: "Draw options:",
-        playoffSeeding: "Playoff seeding:",
-      },
-      scoring: {
-        title: "Default Scoring",
-        winPoints: "Win",
-        drawPoints: "Draw",
-        lossPoints: "Loss",
-      },
-    },
-    graphics: {
-      title: "Graphics",
-      bracketQuality: {
-        label: "Bracket Quality",
-        high: "High",
-        low: "Low",
-      },
-    },
-    effects: {
-      title: "Win Effects",
-    },
     display: {
-      title: "Display",
       teamAbbr: {
-        label: "Team Abbreviations",
+        label: "Team abbreviations",
+        desc: "Shows the short name when the full one does not fit.",
       },
       bracketStyle: {
-        label: "Bracket Style",
-        desc: "{doubleSided} — teams on both sides of the bracket · {classic} — single left-to-right bracket · {auto} — Double-Sided for 17+ knockout teams, Classic otherwise",
+        label: "Bracket style",
+        desc: "Auto: double-sided for 17 or more teams, classic below that.",
         doubleSided: "Double-Sided",
         classic: "Classic",
         auto: "Auto",
       },
       confetti: {
-        label: "Champion Confetti",
+        label: "Champion confetti",
       },
       sound: {
-        label: "Winning Sound",
+        label: "Winning sound",
       },
       bracketHover: {
-        label: "Bracket Path Highlight",
+        label: "Highlight a team's path",
+        desc: "The selected team's way through the bracket stands out.",
       },
       bracketConnectorColors: {
-        label: "Bracket Connector Colors",
+        label: "Colored connector lines",
+        desc: "Lines take the tournament's color.",
       },
       gradualReveal: {
-        label: "Gradual Result Reveal",
+        label: "Show results one by one",
+        desc: "When you simulate a whole round, scores come in one by one.",
       },
       autoAdvanceFixtureStage: {
-        label: "Auto-Advance Fixtures",
+        label: "Move to the next round",
+        desc: "The fixture list moves on by itself once a round is played.",
       },
       liveEvents: {
-        label: "Live Match Events",
+        label: "Events shown",
+      },
+      bracketQuality: {
+        label: "Bracket quality",
+        high: "High",
+        low: "Low",
+        desc: "Pick Low if your phone slows down.",
       },
     },
     simulation: {
       redCardImpact: {
-        label: "Red Card Impact",
+        label: "Red card impact",
+        desc: "When off, the card is shown but does not affect the score.",
       },
       injuries: {
         label: "Injuries",
       },
       title: "Simulation",
       homeAdvantage: {
-        label: "Home Advantage",
+        label: "Home advantage",
         neutral: "Neutral",
         slight: "Slight",
         moderate: "Moderate",
@@ -735,7 +726,7 @@
         dominant: "Dominant",
       },
       surpriseFactor: {
-        label: "Surprise Factor",
+        label: "Surprise factor",
         predictable: "Predictable",
         pureLuck: "Pure luck",
         mostlySkill: "Mostly skill",
@@ -743,19 +734,22 @@
         balanced: "Balanced",
       },
       formFactor: {
-        label: "Form Factor",
+        label: "Form factor",
       },
       fatigueFactor: {
-        label: "Player Fatigue",
+        label: "Player fatigue",
+        desc: "A tired squad gets weaker and rotates more.",
       },
       moraleFactor: {
-        label: "Team Morale",
+        label: "Team morale",
+        desc: "A team's run of wins and losses affects its strength.",
       },
       injuryFatigueImpact: {
-        label: "Fatigue Raises Injury Risk",
+        label: "Fatigue raises injury risk",
       },
       usePlayerPower: {
-        label: "Use Player Power",
+        label: "Use player power",
+        desc: "The squad's average also counts toward team strength.",
       },
     },
     sampleData: {
@@ -782,15 +776,15 @@
         'Load "{name}"? {n} players will be added as free agents. Pick them into squads from a team\'s Squad card. A short ad will play after it loads.',
     },
     dataManagement: {
-      title: "Data Management",
       backup: {
         label: "Backup",
+        desc: "Teams, players, tournaments and settings in one file.",
       },
       clearAll: {
-        label: "Clear All Data",
+        label: "Delete all data",
         confirmMsg: "Are you sure you want to clear all data? This cannot be undone.",
         confirmLabel: "Clear All",
-        btn: "Clear All",
+        desc: "Deletes your teams, players and tournaments.",
       },
       invalidFile: "Invalid backup file.",
       partialImport: "Imported, but {count} tournament(s) could not be read and were skipped.",
@@ -805,18 +799,9 @@
       importSettingsNote: "Your app settings are replaced too.",
     },
     resetSettings: {
-      title: "Reset Settings",
-      label: "Reset to Defaults",
+      label: "Reset settings to default",
       btn: "Reset",
-    },
-    nav: {
-      appearance: "Language & Appearance",
-      bracket: "Bracket & Effects",
-      tournament: "Tournament Rules",
-      simulation: "Simulation",
-      music: "Music",
-      market: "Market",
-      data: "Data",
+      desc: "All settings go back to how they started. Your teams and tournaments stay.",
     },
     tutorials: "Tutorials",
     about: "About",
@@ -826,7 +811,8 @@
       prompt: "Winter is here! Keep the snow and lights on?",
       keep: "Keep on",
       turnOff: "Turn off",
-      promptNote: "You can change this anytime in Settings → Bracket & Effects.",
+      promptNote: "You can change this anytime in Settings → Appearance.",
+      desc: "Snow and lights. Only shown in the winter months.",
     },
     otherApp: {
       title: "Our other app",
@@ -882,6 +868,37 @@
       tabPay: "Binance",
       tabAddress: "Address",
       tabWallet: "Wallet",
+    },
+    search: {
+      placeholder: "Search settings",
+      clear: "Clear search",
+    },
+    categories: {
+      match: "Watching matches",
+      sound: "Sound & music",
+      data: "Account & data",
+    },
+    contents: {
+      appearance: "Theme, color, bracket",
+      match: "Speed, events, celebration",
+      simulation: "Surprises, injuries, power",
+      tournament: "Draw, points, tiebreaker",
+      sound: "Music, winning sound",
+      data: "Backup, market, reset",
+    },
+    groups: {
+      app: "App",
+      bracket: "Bracket",
+      liveMatch: "Live match",
+      results: "Results",
+      celebration: "Draw & celebration",
+      matchResult: "Match result",
+      strength: "Team strength",
+      cards: "Cards & injuries",
+      legs: "Matches per tie",
+      ranking: "Points & ranking",
+      effects: "Effects",
+      market: "Market",
     },
   },
   tournament: {
@@ -1136,10 +1153,12 @@
     },
     create: {
       name: "Tournament Name",
-      namePlaceholder: "e.g. Spring Championship 2025",
       randomName: "Random name",
       teams: "Participating Teams",
       format: "Tournament Format",
+      pickTeams: "Pick teams to unlock the formats",
+      needsTeams: "Needs at least {n} teams",
+      needsName: "Give the tournament a name",
       formats: {
         bracket: "Knockout Bracket",
         bracketDesc: "Lose once and you're out",
@@ -1604,7 +1623,7 @@
     penalties: "Penalties",
     speedOption: "{value}x",
     useResult: "Use result",
-    settingsLabel: "Live Match Speed",
+    settingsLabel: "Live match speed",
   },
   matchStats: {
     aetFull: "After extra time · {home}–{away} at 90'",
@@ -1930,6 +1949,7 @@
     dynamicPower: "Dynamic power (Elo)",
     dynamicPowerHint:
       "Simulations use each team's current rating: power moves 1 point for every 10 rating points above or below where it started.",
+    rating: "Elo rating",
     lastChange: "Change from the last match",
     noMatches: "No matches played yet.",
     season: "Season {n}",

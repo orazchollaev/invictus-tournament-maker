@@ -61,13 +61,7 @@ async function onFileChange(event: Event) {
         />
       </div>
 
-      <input
-        ref="fileInput"
-        type="file"
-        :accept="ACCEPTED_AUDIO"
-        class="visually-hidden"
-        @change="onFileChange"
-      />
+      <input ref="fileInput" type="file" :accept="ACCEPTED_AUDIO" hidden @change="onFileChange" />
     </div>
 
     <template #footer>

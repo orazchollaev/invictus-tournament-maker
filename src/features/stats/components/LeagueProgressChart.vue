@@ -124,6 +124,7 @@ function buildChartData(
 function buildChartOptions(): ChartOptions<"line"> {
   const isPosition = mode.value === "position"
   const maxPos = teamCount.value
+  const text = cssVar("--text", "#111")
   const textMuted = cssVar("--text-muted", "#888")
   const gridColor = cssVar("--border-light", "rgba(128,128,128,0.15)")
   const isMobile = typeof window !== "undefined" && window.innerWidth <= 640
@@ -144,7 +145,19 @@ function buildChartOptions(): ChartOptions<"line"> {
           boxHeight: 8,
           padding: isMobile ? 6 : 8,
           font: { size: 10 },
-          color: textMuted,
+          // Hidden teams are greyed: 30 struck-through names are hard to read.
+          generateLabels: (c: Chart) =>
+            Chart.defaults.plugins.legend.labels.generateLabels(c).map((item) =>
+              item.hidden
+                ? {
+                    ...item,
+                    hidden: false,
+                    fontColor: textMuted,
+                    fillStyle: gridColor,
+                    strokeStyle: gridColor,
+                  }
+                : { ...item, fontColor: text }
+            ),
         },
       },
       tooltip: {

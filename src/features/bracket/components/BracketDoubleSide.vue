@@ -12,7 +12,7 @@ import {
   buildConnInfo,
   connectorSegments,
   reuseDisplayRounds,
-  teamColor,
+  strandColor,
 } from "../utils/bracketUtils"
 import { useSettingsStore } from "@/data/settings/store"
 import { LARGE_BRACKET } from "../utils/bracketUtils"
@@ -209,7 +209,7 @@ function finalLineColor(side: "home" | "away"): string {
         : "var(--border)"
   const finalMatch = displayRounds.value[finalRi.value]?.[0]
   const teamId = side === "home" ? finalMatch?.homeId : finalMatch?.awayId
-  return teamColor(teamId, teamById.value) ?? (teamId ? "var(--accent)" : "var(--border)")
+  return strandColor(teamId, teamById.value) ?? (teamId ? "var(--accent)" : "var(--border)")
 }
 
 function finalLineOpacity(side: "home" | "away"): number {
@@ -219,7 +219,7 @@ function finalLineOpacity(side: "home" | "away"): number {
   if (settings.bracketHighlightOnHover && hoveredTeamId.value) {
     return hoveredTeamId.value === teamId ? 0.9 : 0.1
   }
-  return teamColor(teamId, teamById.value) ? 0.85 : 0.55
+  return strandColor(teamId, teamById.value) ? 0.85 : 0.55
 }
 
 /** Left holds the first half of every round, right the second; the final sits between them. */

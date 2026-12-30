@@ -6,7 +6,7 @@
  * is something to save, and leaving with unsaved changes asks first.
  */
 import { ref, computed } from "vue"
-import { useRoute, useRouter } from "vue-router"
+import { onBeforeRouteLeave, useRoute, useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
 import { Save, Trophy } from "@lucide/vue"
 import { useTeamsStore } from "@/data/teams/store"
@@ -28,10 +28,12 @@ import SettingsDangerZone from "@/pages/tournament-settings/components/SettingsD
 import SettingsFormatCard from "@/pages/tournament-settings/components/SettingsFormatCard.vue"
 import SettingsTeamAdjustments from "@/features/format/components/SettingsTeamAdjustments.vue"
 import SettingsTeamsCard from "@/pages/tournament-settings/components/SettingsTeamsCard.vue"
+import TournamentColorPicker from "@/features/format/components/TournamentColorPicker.vue"
 import type { DrawType } from "@/domain/types/tournament"
 import { useTournamentSettingsDraft } from "@/pages/tournament-settings/composables/useTournamentSettingsDraft"
+import { tournamentColorVars } from "@/shared/constants/tournamentColors"
 import { useUnsavedChangesGuard } from "@/shared/composables/useUnsavedChangesGuard"
-import { showConfirm } from "@/shared/composables/useDialog"
+import { showAlert, showConfirm } from "@/shared/composables/useDialog"
 
 const { t } = useI18n()
 const route = useRoute()
@@ -87,6 +89,15 @@ function save() {
   router.push(`/tournaments/${tournamentId.value}`)
 }
 
+// The calendar, the links, a redraw and a reset act at once, without the Save
+// bar, so they are written on the way out. Results that were already waiting for
+// the tournament page's own Save are left for it.
+const hadUnsaved = store.hasUnsaved(tournamentId.value)
+onBeforeRouteLeave(async () => {
+  if (hadUnsaved || !store.hasUnsaved(tournamentId.value)) return
+  if (!(await store.saveNow(tournamentId.value))) void showAlert(t("tournament.saveFailed"))
+})
+
 const leaveModal = ref<InstanceType<typeof AppModal> | null>(null)
 let leaveChoice: "leave" | "save-leave" | "stay" = "stay"
 
@@ -125,6 +136,7 @@ function onLeaveClosed() {
       <AppPageHeader
         :title="t('tournament.settingsPage.title')"
         :subtitle="`${tournament.name} · ${t('tournament.header.season', { n: tournament.season })}`"
+        :colors="tournamentColorVars({ name: tournament.name, color: draft.color.value })"
         @back="router.push(`/tournaments/${tournamentId}`)"
       />
 
@@ -163,6 +175,12 @@ function onLeaveClosed() {
               :aria-label="t('tournament.settingsPage.tournamentName.title')"
             />
           </AppField>
+
+          <TournamentColorPicker
+            v-model="draft.color.value"
+            :name="tournament.name"
+            class="color-field"
+          />
 
           <p class="meta">
             {{ t("tournament.header.teams", { n: tournament.teamIds.length }) }} ·
@@ -264,6 +282,10 @@ function onLeaveClosed() {
   color: var(--text);
   font-size: var(--fs-base);
   font-weight: 600;
+}
+
+.color-field {
+  margin-top: var(--sp-3);
 }
 
 .meta {

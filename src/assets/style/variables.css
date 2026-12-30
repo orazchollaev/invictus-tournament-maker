@@ -96,6 +96,13 @@
      boxes would overlap and steal each other's taps. */
   --tap-min: 44px;
 
+  /* ── Control height ──────────────────────────────────────────────
+     One height per size for everything that can share a row: buttons with a
+     text or an icon, segmented controls, steppers, search, selects. */
+  --control-sm: 28px;
+  --control: 36px;
+  --control-lg: 44px;
+
   /* ── Shape ───────────────────────────────────────────────────── */
   --radius-pill: 999px;
 
@@ -123,12 +130,10 @@
   --header-height: 52px;
   --sticky-top: calc(var(--header-height) + var(--safe-top));
 
-  /* Floating mobile bottom nav. --mobile-nav-offset is the height any
-     bottom-anchored element must clear to sit above it: the bar, the gap
-     under it, and the system navigation bar. */
-  --mobile-nav-height: 58px;
-  --mobile-nav-gap: var(--sp-2);
-  --mobile-nav-offset: calc(var(--mobile-nav-height) + var(--mobile-nav-gap) + var(--safe-bottom));
+  /* Mobile bottom nav. --mobile-nav-offset is the height any bottom-anchored
+     element must clear to sit above it: the bar and the system navigation bar. */
+  --mobile-nav-height: 60px;
+  --mobile-nav-offset: calc(var(--mobile-nav-height) + var(--safe-bottom));
 
   /* ── Stacking order ──────────────────────────────────────────── */
   --z-sticky: 9;

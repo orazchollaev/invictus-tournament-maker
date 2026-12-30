@@ -13,6 +13,8 @@ import type { Settings } from "@/data/settings/types"
 
 export interface CreateValues {
   name: string
+  /** Null until one is picked; the form then shows a starting colour. */
+  pickedColor: string | null
   /** Ids of the teams picked so far. */
   selected: string[]
   format: TournamentFormat
@@ -76,6 +78,7 @@ export interface CreateValues {
 export function initialCreateValues(settings: Settings): CreateValues {
   return {
     name: "",
+    pickedColor: null,
     selected: [],
     format: "bracket",
     drawType: settings.newSeasonDrawType,

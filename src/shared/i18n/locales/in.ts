@@ -215,7 +215,6 @@ export default {
     viewGrid: "ग्रिड दृश्य",
     empty: "अभी कोई टूर्नामेंट नहीं है। शुरू करने के लिए {action} पर क्लिक करें।",
     noMatch: '"{query}" से कोई टूर्नामेंट मेल नहीं खाता।',
-    live: "लाइव",
     format: {
       groupsKo: "ग्रुप+KO",
       swiss: "स्विस",
@@ -329,13 +328,13 @@ export default {
     },
     compare: {
       title: "टीमों की तुलना",
-      entry: "तुलना और फ्रेंडली मैच",
       button: "तुलना करें",
       pickTeam: "टीम चुनें",
       noTeams: "कोई टीम नहीं मिली",
       swap: "टीमें बदलें",
       pickBoth: "तुलना के लिए दो टीमें चुनें।",
       needTwoTeams: "तुलना के लिए कम से कम दो टीमें बनाएँ।",
+      headToHead: "आमने-सामने",
       neverMet: "ये टीमें पहले कभी आमने-सामने नहीं आईं।",
       goals: "गोल {a}–{b}",
       overall: "कुल मिलाकर",
@@ -387,6 +386,7 @@ export default {
     noMatch: "फ़िल्टर से कोई खिलाड़ी मेल नहीं खाता।",
     deleteAll: "सभी खिलाड़ियों को हटाएँ",
     deleteAllConfirm: "क्या सभी खिलाड़ियों को हटाना है?",
+    openPage: "खिलाड़ी पेज",
     freeAgent: "फ्री एजेंट",
     pick: {
       title: "खिलाड़ी सूची से जोड़ें",
@@ -479,6 +479,10 @@ export default {
     },
     title: "इतिहास",
     empty: "अभी तक कोई टूर्नामेंट नहीं।",
+    lastChampion: "पिछला चैंपियन",
+    previousChampions: "पहले के चैंपियन",
+    undecided: "अभी कोई चैंपियन नहीं",
+    search: "टूर्नामेंट या चैंपियन खोजें…",
     noCompletedSeasons: "अभी कोई पूरा हुआ सीज़न नहीं है।",
     tabs: {
       players: "खिलाड़ी",
@@ -632,16 +636,30 @@ export default {
         label: "प्राथमिक रंग",
       },
     },
-    tableRules: {
-      title: "डिफ़ॉल्ट तालिका नियम",
+    newTournament: {
+      intro: "Create Tournament डायलॉग में दिखने वाले पहले से भरे मान। इन्हें वहाँ कभी भी बदला जा सकता है।",
+      knockoutDraw: {
+        label: "नॉकआउट ड्रॉ",
+        desc: "रैंडम: संयोग से\nसीडेड: बेहतर टीमों को अलग रखा जाए\nमैनुअल: आप टीमों को रखें",
+      },
+      groupDraw: {
+        label: "ग्रुप चरण ड्रॉ",
+      },
+      playoffSeeding: {
+        label: "प्लेऑफ सीडिंग",
+        desc: "क्रॉस: A1 बनाम B2, B1 बनाम A2\nदोबारा मुकाबला नहीं: राउंड 1 में एक ही ग्रुप की टीमों से बचता है\nरैंडम: पूरी तरह रैंडम",
+        cross: "क्रॉस",
+        noRematch: "दोबारा मुकाबला नहीं",
+      },
+      scoring: {
+        title: "डिफ़ॉल्ट स्कोरिंग",
+        winPoints: "जीत",
+        drawPoints: "ड्रॉ",
+        lossPoints: "हार",
+      },
       tiebreaker: {
         label: "टाईब्रेकर",
       },
-    },
-    matchDefaults: {
-      title: "मैच डिफ़ॉल्ट",
-      intro:
-        "नया टूर्नामेंट बनाते समय लागू होने वाली डिफ़ॉल्ट लेग सेटिंग्स। इन्हें हर टूर्नामेंट के लिए बदला जा सकता है।",
       groupStage: {
         label: "ग्रुप चरण",
       },
@@ -652,53 +670,14 @@ export default {
         label: "फ़ाइनल",
       },
     },
-    newTournament: {
-      title: "नए टूर्नामेंट के डिफ़ॉल्ट",
-      intro: "Create Tournament डायलॉग में दिखने वाले पहले से भरे मान। इन्हें वहाँ कभी भी बदला जा सकता है।",
-      knockoutDraw: {
-        label: "नॉकआउट ड्रॉ",
-      },
-      groupDraw: {
-        label: "ग्रुप चरण ड्रॉ",
-      },
-      playoffSeeding: {
-        label: "प्लेऑफ सीडिंग",
-      },
-      drawLegend: {
-        draw: "{random} — संयोग से · {seeded} — बेहतर टीमों को अलग रखा जाए · {manual} — आप टीमों को रखें",
-        playoff:
-          "{cross} — A1 बनाम B2, B1 बनाम A2 · {noRematch} — राउंड 1 में एक ही ग्रुप की टीमों से बचता है · {random} — पूरी तरह रैंडम",
-        cross: "क्रॉस",
-        noRematch: "दोबारा मुकाबला नहीं",
-        drawOptions: "ड्रॉ विकल्प:",
-        playoffSeeding: "प्लेऑफ सीडिंग:",
-      },
-      scoring: {
-        title: "डिफ़ॉल्ट स्कोरिंग",
-        winPoints: "जीत",
-        drawPoints: "ड्रॉ",
-        lossPoints: "हार",
-      },
-    },
-    graphics: {
-      title: "ग्राफ़िक्स",
-      bracketQuality: {
-        label: "ब्रैकेट गुणवत्ता",
-        high: "उच्च",
-        low: "कम",
-      },
-    },
-    effects: {
-      title: "जीत के प्रभाव",
-    },
     display: {
-      title: "डिस्प्ले",
       teamAbbr: {
         label: "टीम संक्षिप्त नाम",
+        desc: "पूरा नाम न समाए तो छोटा नाम दिखाता है।",
       },
       bracketStyle: {
         label: "ब्रैकेट शैली",
-        desc: "{doubleSided} — ब्रैकेट के दोनों ओर टीमें · {classic} — एकल बाएँ-से-दाएँ ब्रैकेट · {auto} — 17+ नॉकआउट टीमों के लिए Double-Sided, अन्यथा Classic",
+        desc: "दो तरफ़ा: ब्रैकेट के दोनों ओर टीमें\nक्लासिक: एकल बाएँ-से-दाएँ ब्रैकेट\nऑटो: 17+ नॉकआउट टीमों के लिए Double-Sided, अन्यथा Classic",
         doubleSided: "दो तरफ़ा",
         classic: "क्लासिक",
         auto: "ऑटो",
@@ -711,23 +690,34 @@ export default {
       },
       bracketHover: {
         label: "ब्रैकेट पथ हाइलाइट",
+        desc: "चुनी गई टीम का रास्ता ब्रैकेट में उभरकर दिखता है।",
       },
       bracketConnectorColors: {
         label: "ब्रैकेट कनेक्टर रंग",
+        desc: "रेखाएँ टूर्नामेंट के रंग में होती हैं।",
       },
       gradualReveal: {
         label: "क्रमिक परिणाम प्रदर्शन",
+        desc: "पूरा राउंड सिमुलेट करने पर स्कोर एक-एक करके आते हैं।",
       },
       autoAdvanceFixtureStage: {
         label: "फिक्स्चर में स्वतः आगे बढ़ें",
+        desc: "राउंड खेला जाते ही फ़िक्स्चर अपने आप आगे बढ़ता है।",
       },
       liveEvents: {
         label: "लाइव मैच इवेंट",
+      },
+      bracketQuality: {
+        label: "ब्रैकेट गुणवत्ता",
+        high: "उच्च",
+        low: "कम",
+        desc: "फ़ोन धीमा हो तो कम चुनें।",
       },
     },
     simulation: {
       redCardImpact: {
         label: "लाल कार्ड का असर",
+        desc: "बंद होने पर कार्ड दिखता है, पर स्कोर पर असर नहीं डालता।",
       },
       injuries: {
         label: "चोटें",
@@ -754,15 +744,18 @@ export default {
       },
       fatigueFactor: {
         label: "खिलाड़ियों की थकान",
+        desc: "थका हुआ स्क्वाड कमज़ोर होता है और ज़्यादा बदलता है।",
       },
       moraleFactor: {
         label: "टीम का मनोबल",
+        desc: "टीम की जीत और हार का सिलसिला उसकी ताकत पर असर डालता है।",
       },
       injuryFatigueImpact: {
         label: "थकान से चोट का खतरा बढ़ता है",
       },
       usePlayerPower: {
         label: "प्लेयर पावर इस्तेमाल करें",
+        desc: "टीम की ताकत में स्क्वाड का औसत भी गिना जाता है।",
       },
     },
     sampleData: {
@@ -789,15 +782,15 @@ export default {
         '"{name}" लोड करें? {n} खिलाड़ी फ्री एजेंट के रूप में जोड़े जाएंगे। उन्हें किसी टीम के स्क्वाड कार्ड से स्क्वाड में चुनें। लोड होने के बाद एक छोटा विज्ञापन चलेगा।',
     },
     dataManagement: {
-      title: "डेटा प्रबंधन",
       backup: {
         label: "बैकअप",
+        desc: "टीमें, खिलाड़ी, टूर्नामेंट और सेटिंग्स एक ही फ़ाइल में।",
       },
       clearAll: {
         label: "सभी डेटा साफ़ करें",
         confirmMsg: "क्या आप वाकई सभी डेटा साफ़ करना चाहते हैं? इसे पूर्ववत नहीं किया जा सकता।",
         confirmLabel: "सब साफ़ करें",
-        btn: "सब साफ़ करें",
+        desc: "आपकी टीमें, खिलाड़ी और टूर्नामेंट हटाता है।",
       },
       invalidFile: "अमान्य बैकअप फ़ाइल।",
       partialImport: "इम्पोर्ट हो गया, लेकिन {count} टूर्नामेंट पढ़े नहीं जा सके और छोड़ दिए गए।",
@@ -811,18 +804,9 @@ export default {
       importSettingsNote: "ऐप की सेटिंग्स भी बदल जाएँगी।",
     },
     resetSettings: {
-      title: "सेटिंग्स रीसेट करें",
       label: "डिफ़ॉल्ट पर रीसेट करें",
       btn: "रीसेट",
-    },
-    nav: {
-      appearance: "भाषा और दिखावट",
-      bracket: "ब्रैकेट और प्रभाव",
-      tournament: "टूर्नामेंट नियम",
-      simulation: "सिमुलेशन",
-      music: "संगीत",
-      market: "मार्केट",
-      data: "डेटा",
+      desc: "सभी सेटिंग्स शुरुआती रूप में लौट जाएँगी। आपकी टीमें और टूर्नामेंट बने रहेंगे।",
     },
     tutorials: "ट्यूटोरियल",
     about: "के बारे में",
@@ -832,7 +816,8 @@ export default {
       prompt: "सर्दी आ गई! बर्फ़ और लाइटें चालू रखें?",
       keep: "चालू रखें",
       turnOff: "बंद करें",
-      promptNote: "आप इसे कभी भी सेटिंग्स → ब्रैकेट और प्रभाव में बदल सकते हैं।",
+      promptNote: "आप इसे कभी भी सेटिंग्स → दिखावट में बदल सकते हैं।",
+      desc: "बर्फ और रोशनी। केवल सर्दियों के महीनों में दिखते हैं।",
     },
     otherApp: {
       title: "हमारा दूसरा ऐप",
@@ -886,6 +871,37 @@ export default {
       tabPay: "Binance",
       tabAddress: "पता",
       tabWallet: "वॉलेट",
+    },
+    search: {
+      placeholder: "सेटिंग्स खोजें",
+      clear: "खोज साफ़ करें",
+    },
+    categories: {
+      match: "मैच देखना",
+      sound: "ध्वनि और संगीत",
+      data: "खाता और डेटा",
+    },
+    contents: {
+      appearance: "थीम, रंग, ब्रैकेट",
+      match: "गति, घटनाएँ, जश्न",
+      simulation: "उलटफेर, चोट, ताकत",
+      tournament: "ड्रॉ, अंक, टाईब्रेकर",
+      sound: "संगीत, जीत की ध्वनि",
+      data: "बैकअप, मार्केट, रीसेट",
+    },
+    groups: {
+      app: "ऐप",
+      bracket: "ब्रैकेट",
+      liveMatch: "लाइव मैच",
+      results: "परिणाम",
+      celebration: "ड्रॉ और जश्न",
+      matchResult: "मैच का परिणाम",
+      strength: "टीम की ताकत",
+      cards: "कार्ड और चोट",
+      legs: "मैचों की संख्या",
+      ranking: "अंक और रैंकिंग",
+      effects: "प्रभाव",
+      market: "मार्केट",
     },
   },
   tournament: {
@@ -1135,10 +1151,12 @@ export default {
     },
     create: {
       name: "टूर्नामेंट का नाम",
-      namePlaceholder: "जैसे Spring Championship 2025",
       randomName: "रैंडम नाम",
       teams: "भाग लेने वाली टीमें",
       format: "टूर्नामेंट फ़ॉर्मैट",
+      pickTeams: "फ़ॉर्मेट खोलने के लिए टीमें चुनें",
+      needsTeams: "कम से कम {n} टीमें चाहिए",
+      needsName: "टूर्नामेंट को नाम दें",
       formats: {
         bracket: "नॉकआउट ब्रैकेट",
         bracketDesc: "एक बार हारते ही बाहर",
@@ -1925,6 +1943,7 @@ export default {
     dynamicPower: "डायनेमिक पावर (Elo)",
     dynamicPowerHint:
       "सिमुलेशन हर टीम की मौजूदा रेटिंग इस्तेमाल करते हैं: शुरुआत से हर 10 रेटिंग अंक ऊपर या नीचे होने पर पावर 1 अंक बदलती है।",
+    rating: "Elo रेटिंग",
     lastChange: "पिछले मैच से बदलाव",
     noMatches: "अभी तक कोई मैच नहीं खेला गया।",
     season: "सीज़न {n}",

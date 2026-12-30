@@ -215,7 +215,6 @@ export default {
     viewGrid: "격자 보기",
     empty: "아직 토너먼트가 없습니다. {action}을(를) 눌러 시작하세요.",
     noMatch: '"{query}"와(과) 일치하는 토너먼트가 없습니다.',
-    live: "진행 중",
     format: {
       groupsKo: "조별리그+토너먼트",
       swiss: "스위스",
@@ -329,13 +328,13 @@ export default {
     },
     compare: {
       title: "팀 비교",
-      entry: "비교 및 친선 경기",
       button: "비교",
       pickTeam: "팀 선택",
       noTeams: "팀을 찾을 수 없습니다",
       swap: "팀 바꾸기",
       pickBoth: "비교할 두 팀을 선택하세요.",
       needTwoTeams: "비교하려면 팀을 두 개 이상 만드세요.",
+      headToHead: "상대 전적",
       neverMet: "이 두 팀은 아직 만난 적이 없습니다.",
       goals: "득점 {a}–{b}",
       overall: "전체",
@@ -387,6 +386,7 @@ export default {
     noMatch: "필터와 일치하는 선수가 없습니다.",
     deleteAll: "모든 선수 삭제",
     deleteAllConfirm: "모든 선수를 삭제하시겠습니까?",
+    openPage: "선수 페이지",
     freeAgent: "자유 계약",
     pick: {
       title: "선수 목록에서 추가",
@@ -479,6 +479,10 @@ export default {
     },
     title: "기록",
     empty: "아직 토너먼트가 없습니다.",
+    lastChampion: "최근 우승팀",
+    previousChampions: "이전 우승팀",
+    undecided: "아직 우승팀 없음",
+    search: "토너먼트 또는 우승팀 검색…",
     noCompletedSeasons: "완료된 시즌이 아직 없습니다.",
     tabs: {
       players: "선수",
@@ -633,16 +637,31 @@ export default {
         label: "기본 색상",
       },
     },
-    tableRules: {
-      title: "기본 순위표 규칙",
+    newTournament: {
+      intro:
+        "새 토너먼트 만들기 대화상자에 미리 채워지는 값입니다. 언제든지 그곳에서 변경할 수 있습니다.",
+      knockoutDraw: {
+        label: "토너먼트 추첨",
+        desc: "무작위: 무작위\n시드 배정: 강팀 분리\n수동: 직접 배치",
+      },
+      groupDraw: {
+        label: "조별리그 추첨",
+      },
+      playoffSeeding: {
+        label: "플레이오프 시드 배정",
+        desc: "크로스: A1 vs B2, B1 vs A2\n재대결 방지: 1라운드에서 같은 조 상대 회피\n무작위: 완전 무작위",
+        cross: "크로스",
+        noRematch: "재대결 방지",
+      },
+      scoring: {
+        title: "기본 승점",
+        winPoints: "승",
+        drawPoints: "무",
+        lossPoints: "패",
+      },
       tiebreaker: {
         label: "동률 기준",
       },
-    },
-    matchDefaults: {
-      title: "경기 기본값",
-      intro:
-        "새 토너먼트를 만들 때 적용되는 기본 경기 설정입니다. 토너먼트별로 재정의할 수 있습니다.",
       groupStage: {
         label: "조별리그",
       },
@@ -653,54 +672,14 @@ export default {
         label: "결승",
       },
     },
-    newTournament: {
-      title: "새 토너먼트 기본값",
-      intro:
-        "새 토너먼트 만들기 대화상자에 미리 채워지는 값입니다. 언제든지 그곳에서 변경할 수 있습니다.",
-      knockoutDraw: {
-        label: "토너먼트 추첨",
-      },
-      groupDraw: {
-        label: "조별리그 추첨",
-      },
-      playoffSeeding: {
-        label: "플레이오프 시드 배정",
-      },
-      drawLegend: {
-        draw: "{random} — 무작위 · {seeded} — 강팀 분리 · {manual} — 직접 배치",
-        playoff:
-          "{cross} — A1 vs B2, B1 vs A2 · {noRematch} — 1라운드에서 같은 조 상대 회피 · {random} — 완전 무작위",
-        cross: "크로스",
-        noRematch: "재대결 방지",
-        drawOptions: "추첨 옵션:",
-        playoffSeeding: "플레이오프 시드 배정:",
-      },
-      scoring: {
-        title: "기본 승점",
-        winPoints: "승",
-        drawPoints: "무",
-        lossPoints: "패",
-      },
-    },
-    graphics: {
-      title: "그래픽",
-      bracketQuality: {
-        label: "대진표 품질",
-        high: "높음",
-        low: "낮음",
-      },
-    },
-    effects: {
-      title: "우승 효과",
-    },
     display: {
-      title: "표시",
       teamAbbr: {
         label: "팀 약어",
+        desc: "전체 이름이 들어가지 않으면 약칭을 보여줍니다.",
       },
       bracketStyle: {
         label: "대진표 스타일",
-        desc: "{doubleSided} — 대진표 양쪽에 팀 배치 · {classic} — 왼쪽에서 오른쪽 단일 대진표 · {auto} — 토너먼트 팀 17개 이상이면 양쪽 배치, 그 외에는 클래식",
+        desc: "양쪽 배치: 대진표 양쪽에 팀 배치\n클래식: 왼쪽에서 오른쪽 단일 대진표\n자동: 토너먼트 팀 17개 이상이면 양쪽 배치, 그 외에는 클래식",
         doubleSided: "양쪽 배치",
         classic: "클래식",
         auto: "자동",
@@ -713,23 +692,34 @@ export default {
       },
       bracketHover: {
         label: "대진표 경로 강조",
+        desc: "선택한 팀의 경로가 대진표에서 두드러집니다.",
       },
       bracketConnectorColors: {
         label: "대진표 연결선 색상",
+        desc: "선이 토너먼트 색상으로 표시됩니다.",
       },
       gradualReveal: {
         label: "결과 순차 공개",
+        desc: "라운드 전체를 시뮬레이션하면 점수가 하나씩 나옵니다.",
       },
       autoAdvanceFixtureStage: {
         label: "경기 일정 자동 진행",
+        desc: "라운드가 끝나면 일정이 자동으로 넘어갑니다.",
       },
       liveEvents: {
         label: "라이브 경기 이벤트",
+      },
+      bracketQuality: {
+        label: "대진표 품질",
+        high: "높음",
+        low: "낮음",
+        desc: "휴대폰이 느려지면 '낮음'을 선택하세요.",
       },
     },
     simulation: {
       redCardImpact: {
         label: "레드카드 영향",
+        desc: "끄면 카드는 표시되지만 점수에 영향을 주지 않습니다.",
       },
       injuries: {
         label: "부상",
@@ -756,15 +746,18 @@ export default {
       },
       fatigueFactor: {
         label: "선수 피로도",
+        desc: "지친 선수단은 약해지고 로테이션이 늘어납니다.",
       },
       moraleFactor: {
         label: "팀 사기",
+        desc: "팀의 연승과 연패가 전력에 영향을 줍니다.",
       },
       injuryFatigueImpact: {
         label: "피로가 부상 위험 증가",
       },
       usePlayerPower: {
         label: "선수 전력 사용",
+        desc: "선수단 평균도 팀 전력에 반영됩니다.",
       },
     },
     sampleData: {
@@ -791,15 +784,15 @@ export default {
         '"{name}"을(를) 불러올까요? 선수 {n}명이 자유 계약 선수로 추가됩니다. 팀의 스쿼드 카드에서 스쿼드로 선택하세요. 불러온 후 짧은 광고가 재생됩니다.',
     },
     dataManagement: {
-      title: "데이터 관리",
       backup: {
         label: "백업",
+        desc: "팀, 선수, 토너먼트, 설정을 파일 하나에 담습니다.",
       },
       clearAll: {
         label: "모든 데이터 지우기",
         confirmMsg: "모든 데이터를 지우시겠습니까? 이 작업은 되돌릴 수 없습니다.",
         confirmLabel: "모두 지우기",
-        btn: "모두 지우기",
+        desc: "팀, 선수, 토너먼트를 삭제합니다.",
       },
       invalidFile: "잘못된 백업 파일입니다.",
       partialImport: "가져왔지만 토너먼트 {count}개를 읽을 수 없어 건너뛰었습니다.",
@@ -812,18 +805,9 @@ export default {
       importSettingsNote: "앱 설정도 함께 바뀝니다.",
     },
     resetSettings: {
-      title: "설정 초기화",
       label: "기본값으로 초기화",
       btn: "초기화",
-    },
-    nav: {
-      appearance: "언어 및 외관",
-      bracket: "대진표 및 효과",
-      tournament: "토너먼트 규칙",
-      simulation: "시뮬레이션",
-      music: "음악",
-      market: "마켓",
-      data: "데이터",
+      desc: "모든 설정이 처음 상태로 돌아갑니다. 팀과 토너먼트는 그대로 남습니다.",
     },
     tutorials: "튜토리얼",
     about: "정보",
@@ -833,7 +817,8 @@ export default {
       prompt: "겨울이 왔어요! 눈과 조명을 계속 켜 둘까요?",
       keep: "켜 두기",
       turnOff: "끄기",
-      promptNote: "언제든지 설정 → 대진표 및 효과에서 바꿀 수 있어요.",
+      promptNote: "언제든지 설정 → 외관에서 바꿀 수 있어요.",
+      desc: "눈과 조명. 겨울에만 보입니다.",
     },
     otherApp: {
       title: "다른 앱",
@@ -889,6 +874,37 @@ export default {
       tabPay: "Binance",
       tabAddress: "주소",
       tabWallet: "지갑",
+    },
+    search: {
+      placeholder: "설정 검색",
+      clear: "검색 지우기",
+    },
+    categories: {
+      match: "경기 보기",
+      sound: "소리 및 음악",
+      data: "계정 및 데이터",
+    },
+    contents: {
+      appearance: "테마, 색상, 대진표",
+      match: "속도, 이벤트, 축하",
+      simulation: "이변, 부상, 전력",
+      tournament: "추첨, 승점, 동률 규칙",
+      sound: "음악, 우승 효과음",
+      data: "백업, 마켓, 초기화",
+    },
+    groups: {
+      app: "앱",
+      bracket: "대진표",
+      liveMatch: "라이브 경기",
+      results: "결과",
+      celebration: "추첨 및 축하",
+      matchResult: "경기 결과",
+      strength: "팀 전력",
+      cards: "카드 및 부상",
+      legs: "경기 수",
+      ranking: "승점 및 순위",
+      effects: "효과",
+      market: "마켓",
     },
   },
   tournament: {
@@ -1141,10 +1157,12 @@ export default {
     },
     create: {
       name: "토너먼트 이름",
-      namePlaceholder: "예: 2025 스프링 챔피언십",
       randomName: "무작위 이름",
       teams: "참가팀",
       format: "토너먼트 포맷",
+      pickTeams: "팀을 선택하면 방식을 고를 수 있습니다",
+      needsTeams: "최소 {n}팀 필요",
+      needsName: "토너먼트 이름을 입력하세요",
       formats: {
         bracket: "토너먼트 대진표",
         bracketDesc: "한 번 지면 탈락",
@@ -1930,6 +1948,7 @@ export default {
     dynamicPower: "다이내믹 파워 (Elo)",
     dynamicPowerHint:
       "시뮬레이션이 각 팀의 현재 레이팅을 사용합니다. 시작 지점보다 레이팅이 10점 오르거나 내릴 때마다 파워가 1씩 바뀝니다.",
+    rating: "Elo 레이팅",
     lastChange: "최근 경기 변동",
     noMatches: "아직 치른 경기가 없습니다.",
     season: "시즌 {n}",

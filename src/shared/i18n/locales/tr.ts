@@ -36,7 +36,7 @@
     speed: "Hız",
     speedNormal: "Normal",
     speedFast: "Hızlı",
-    settingsLabel: "Kura Çekimi",
+    settingsLabel: "Kura çekimini göster",
     errors: {
       unassigned: "Tüm takımlar bir torbaya yerleştirilmeli.",
       duplicate: "Bir takım birden fazla torbada görünüyor.",
@@ -217,7 +217,6 @@
     viewGrid: "Izgara görünümü",
     empty: "Henüz turnuva yok. Başlamak için {action} tıklayın.",
     noMatch: '"{query}" ile eşleşen turnuva yok.',
-    live: "Devam Ediyor",
     format: {
       groupsKo: "Gruplar+KO",
       swiss: "İsviçre",
@@ -331,13 +330,13 @@
     },
     compare: {
       title: "Takımları karşılaştır",
-      entry: "Karşılaştır & dostluk maçı",
       button: "Karşılaştır",
       pickTeam: "Takım seç",
       noTeams: "Takım bulunamadı",
       swap: "Takımları değiştir",
       pickBoth: "Karşılaştırmak için iki takım seçin.",
       needTwoTeams: "Karşılaştırmak için en az iki takım oluşturun.",
+      headToHead: "Aralarındaki maçlar",
       neverMet: "Bu takımlar daha önce karşılaşmadı.",
       goals: "Goller {a}–{b}",
       overall: "Genel",
@@ -389,6 +388,7 @@
     noMatch: "Filtrelere uyan oyuncu yok.",
     deleteAll: "Tüm oyuncuları sil",
     deleteAllConfirm: "Tüm oyuncular silinsin mi?",
+    openPage: "Oyuncu sayfası",
     freeAgent: "Takımsız",
     pick: {
       title: "Oyuncu listesinden ekle",
@@ -482,6 +482,10 @@
     },
     title: "Geçmiş",
     empty: "Henüz turnuva yok.",
+    lastChampion: "Son şampiyon",
+    previousChampions: "Önceki şampiyonlar",
+    undecided: "Şampiyonu belli olmayanlar",
+    search: "Turnuva veya şampiyon ara…",
     noCompletedSeasons: "Henüz tamamlanan sezon yok.",
     tabs: {
       players: "Oyuncular",
@@ -624,113 +628,98 @@
         dark: "Koyu",
       },
       primaryColor: {
-        label: "Ana Renk",
+        label: "Ana renk",
       },
     },
-    tableRules: {
-      title: "Varsayılan Tablo Kuralları",
+    newTournament: {
+      intro: "Yeni turnuva açarken hazır gelen değerler. Mevcut turnuvaların değişmez.",
+      knockoutDraw: {
+        label: "Eleme kurası",
+        desc: "Sıralı: en iyi takımlar ayrı düşer. Manuel: sen yerleştirirsin.",
+      },
+      groupDraw: {
+        label: "Grup kurası",
+      },
+      playoffSeeding: {
+        label: "Gruplardan eleme eşleşmesi",
+        desc: "Çapraz: A1 - B2. Tekrar yok: ilk turda aynı gruptan rakip gelmez.",
+        cross: "Çapraz",
+        noRematch: "Tekrar yok",
+      },
+      scoring: {
+        title: "Puanlama",
+        winPoints: "Galibiyet",
+        drawPoints: "Beraberlik",
+        lossPoints: "Mağlubiyet",
+      },
       tiebreaker: {
-        label: "Eşitlik Bozucu",
+        label: "Eşitlik bozma sırası",
       },
-    },
-    matchDefaults: {
-      title: "Maç Varsayılanları",
-      intro:
-        "Yeni turnuva oluştururken uygulanan varsayılan ayak ayarları. Turnuva başına her zaman değiştirebilirsiniz.",
       groupStage: {
-        label: "Grup Aşaması",
+        label: "Grup aşaması",
       },
       knockoutRounds: {
-        label: "Eleme Turları",
+        label: "Eleme turları",
       },
       final: {
         label: "Final",
       },
     },
-    newTournament: {
-      title: "Yeni Turnuva Varsayılanları",
-      intro:
-        "Turnuva Oluştur penceresinde önceden doldurulmuş değerler. İstediğiniz zaman oradan değiştirebilirsiniz.",
-      knockoutDraw: {
-        label: "Eleme Kurası",
-      },
-      groupDraw: {
-        label: "Grup Aşaması Kurası",
-      },
-      playoffSeeding: {
-        label: "Playoff Yerleşimi",
-      },
-      drawLegend: {
-        draw: "{random} — şans eseri · {seeded} — en iyi takımlar ayrı · {manual} — siz yerleştirin",
-        playoff:
-          "{cross} — A1 - B2, B1 - A2 · {noRematch} — ilk turda aynı gruptaki rakip yok · {random} — tamamen rastgele",
-        cross: "Çapraz",
-        noRematch: "Tekrar yok",
-        drawOptions: "Kura seçenekleri:",
-        playoffSeeding: "Playoff yerleşimi:",
-      },
-      scoring: {
-        title: "Varsayılan Puanlama",
-        winPoints: "Galibiyet",
-        drawPoints: "Beraberlik",
-        lossPoints: "Mağlubiyet",
-      },
-    },
-    graphics: {
-      title: "Grafik",
-      bracketQuality: {
-        label: "Bracket Kalitesi",
-        high: "Yüksek",
-        low: "Düşük",
-      },
-    },
-    effects: {
-      title: "Kazanma Efektleri",
-    },
     display: {
-      title: "Görüntü",
       teamAbbr: {
-        label: "Takım Kısaltmaları",
+        label: "Takım kısaltmaları",
+        desc: "Uzun isim sığmayınca kısaltmasını gösterir.",
       },
       bracketStyle: {
-        label: "Bracket Stili",
-        desc: "{doubleSided} — takımlar brackette her iki tarafta · {classic} — soldan sağa tek bracket · {auto} — 17+ eleme takımı için Çift Taraflı, aksi halde Klasik",
-        doubleSided: "Çift Taraflı",
+        label: "Bracket stili",
+        desc: "Otomatik: 17 ve üstü takımda çift taraflı, altında klasik.",
+        doubleSided: "Çift taraflı",
         classic: "Klasik",
         auto: "Otomatik",
       },
       confetti: {
-        label: "Şampiyon Konfetisi",
+        label: "Şampiyon konfetisi",
       },
       sound: {
-        label: "Kazanan Sesi",
+        label: "Kazanan sesi",
       },
       bracketHover: {
-        label: "Bracket Yol Vurgusu",
+        label: "Takımın yolunu vurgula",
+        desc: "Seçtiğin takımın bracket'teki yolu belirginleşir.",
       },
       bracketConnectorColors: {
-        label: "Bracket Bağlantı Renkleri",
+        label: "Renkli bağlantı çizgileri",
+        desc: "Çizgiler turnuvanın renginde olur.",
       },
       gradualReveal: {
-        label: "Kademeli Sonuç Açılımı",
+        label: "Sonuçları tek tek göster",
+        desc: "Toplu simülasyonda skorlar sırayla gelir.",
       },
       autoAdvanceFixtureStage: {
-        label: "Fikstürde Otomatik İlerleme",
+        label: "Sıradaki haftaya geç",
+        desc: "Hafta oynanınca fikstür kendiliğinden ilerler.",
       },
       liveEvents: {
-        label: "Canlı Maç Olayları",
+        label: "Gösterilen olaylar",
+      },
+      bracketQuality: {
+        label: "Bracket kalitesi",
+        high: "Yüksek",
+        low: "Düşük",
+        desc: "Telefon yavaşlıyorsa Düşük seç.",
       },
     },
     simulation: {
       redCardImpact: {
-        label: "Kırmızı Kart Etkisi",
+        label: "Kırmızı kart etkisi",
+        desc: "Kapalıyken kart görünür ama skoru etkilemez.",
       },
       injuries: {
         label: "Sakatlıklar",
       },
       title: "Simülasyon",
       homeAdvantage: {
-        label: "Ev Sahibi Avantajı",
+        label: "Ev sahibi avantajı",
         neutral: "Tarafsız",
         slight: "Hafif",
         moderate: "Orta",
@@ -738,7 +727,7 @@
         dominant: "Baskın",
       },
       surpriseFactor: {
-        label: "Sürpriz Faktörü",
+        label: "Sürpriz faktörü",
         predictable: "Öngörülebilir",
         pureLuck: "Saf şans",
         mostlySkill: "Ağırlıklı beceri",
@@ -746,19 +735,22 @@
         balanced: "Dengeli",
       },
       formFactor: {
-        label: "Form Faktörü",
+        label: "Form faktörü",
       },
       fatigueFactor: {
-        label: "Oyuncu Yorgunluğu",
+        label: "Oyuncu yorgunluğu",
+        desc: "Yorgun kadro zayıflar ve daha çok değişir.",
       },
       moraleFactor: {
-        label: "Takım Morali",
+        label: "Takım morali",
+        desc: "Takımın kendi galibiyet ve mağlubiyet serisi gücünü etkiler.",
       },
       injuryFatigueImpact: {
-        label: "Yorgunluk Sakatlanma Riskini Artırır",
+        label: "Yorgunluk sakatlanma riskini artırır",
       },
       usePlayerPower: {
-        label: "Oyuncu Gücünü Kullan",
+        label: "Oyuncu gücünü kullan",
+        desc: "Takım gücüne kadronun ortalaması da katılır.",
       },
     },
     sampleData: {
@@ -785,15 +777,15 @@
         '"{name}" yüklensin mi? {n} oyuncu takımsız olarak eklenecek. Onları bir takımın Kadro kartından kadroya seçebilirsin. Yüklendikten sonra kısa bir reklam oynatılacak.',
     },
     dataManagement: {
-      title: "Veri Yönetimi",
       backup: {
         label: "Yedekleme",
+        desc: "Takımlar, oyuncular, turnuvalar ve ayarlar tek dosyada.",
       },
       clearAll: {
-        label: "Tüm Verileri Temizle",
+        label: "Tüm verileri sil",
         confirmMsg: "Tüm verileri silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
         confirmLabel: "Temizle",
-        btn: "Temizle",
+        desc: "Takımlar, oyuncular ve turnuvalar silinir.",
       },
       invalidFile: "Geçersiz yedek dosyası.",
       partialImport: "İçe aktarıldı, ancak {count} turnuva okunamadı ve atlandı.",
@@ -808,20 +800,11 @@
       importSettingsNote: "Uygulama ayarların da değişir.",
     },
     resetSettings: {
-      title: "Ayarları Sıfırla",
-      label: "Varsayılana Sıfırla",
+      label: "Ayarları varsayılana döndür",
       btn: "Sıfırla",
+      desc: "Bütün ayarlar ilk haline döner. Takımların ve turnuvaların kalır.",
     },
-    nav: {
-      appearance: "Dil ve Görünüm",
-      bracket: "Bracket ve Efektler",
-      tournament: "Turnuva Kuralları",
-      simulation: "Simülasyon",
-      music: "Müzik",
-      market: "Market",
-      data: "Veriler",
-    },
-    tutorials: "Eğitim Videoları",
+    tutorials: "Eğitim videoları",
     about: "Hakkında",
     aboutBy: "geliştirici",
     winter: {
@@ -829,7 +812,8 @@
       prompt: "Kış geldi! Kar ve ışıklar açık kalsın mı?",
       keep: "Açık kalsın",
       turnOff: "Kapat",
-      promptNote: "İstediğiniz zaman Ayarlar → Bracket ve Efektler bölümünden değiştirebilirsiniz.",
+      promptNote: "İstediğiniz zaman Ayarlar → Görünüm bölümünden değiştirebilirsiniz.",
+      desc: "Kar ve ışıklar. Sadece kış aylarında görünür.",
     },
     otherApp: {
       title: "Diğer uygulamamız",
@@ -886,6 +870,37 @@
       tabPay: "Binance",
       tabAddress: "Adres",
       tabWallet: "Cüzdan",
+    },
+    search: {
+      placeholder: "Ayar ara",
+      clear: "Aramayı temizle",
+    },
+    categories: {
+      match: "Maç izleme",
+      sound: "Ses ve müzik",
+      data: "Hesap ve veriler",
+    },
+    contents: {
+      appearance: "Tema, renk, bracket",
+      match: "Hız, olaylar, kutlama",
+      simulation: "Sürpriz, sakatlık, güç",
+      tournament: "Kura, puan, averaj",
+      sound: "Müzik, kazanan sesi",
+      data: "Yedek, market, sıfırlama",
+    },
+    groups: {
+      app: "Uygulama",
+      bracket: "Bracket",
+      liveMatch: "Canlı maç",
+      results: "Sonuçlar",
+      celebration: "Kura ve kutlama",
+      matchResult: "Maç sonucu",
+      strength: "Takım gücü",
+      cards: "Kart ve sakatlık",
+      legs: "Maç sayısı",
+      ranking: "Puan ve sıralama",
+      effects: "Efektler",
+      market: "Market",
     },
   },
   tournament: {
@@ -1139,10 +1154,12 @@
     },
     create: {
       name: "Turnuva Adı",
-      namePlaceholder: "örn. Bahar Şampiyonası 2025",
       randomName: "Rastgele isim",
       teams: "Katılımcı Takımlar",
       format: "Turnuva Formatı",
+      pickTeams: "Takım seçince formatlar açılır",
+      needsTeams: "En az {n} takım gerekir",
+      needsName: "Turnuvaya bir ad ver",
       formats: {
         bracket: "Eleme Bracketi",
         bracketDesc: "Bir kez kaybet ve elenirsin",
@@ -1608,7 +1625,7 @@
     penalties: "Penaltılar",
     speedOption: "{value}x",
     useResult: "Sonucu al",
-    settingsLabel: "Canlı Maç Hızı",
+    settingsLabel: "Canlı maç hızı",
   },
   matchStats: {
     aetFull: "Uzatmalar sonunda · 90'da {home}–{away}",
@@ -1933,6 +1950,7 @@
     dynamicPower: "Dinamik güç (Elo)",
     dynamicPowerHint:
       "Simülasyonlar her takımın güncel puanını kullanır: başlangıca göre her 10 puanlık fark gücü 1 puan değiştirir.",
+    rating: "Elo puanı",
     lastChange: "Son maçtaki değişim",
     noMatches: "Henüz maç oynanmadı.",
     season: "Sezon {n}",

@@ -20,7 +20,8 @@ import ParticipantsTable from "@/pages/tournament/components/participants/Partic
 import PhasePanel from "@/pages/tournament/components/PhasePanel.vue"
 import TournamentStats from "@/features/stats/components/TournamentStats.vue"
 import { AppSwipeView } from "@/shared/ui"
-import { advancablePhases } from "@/domain"
+import { advancablePhases, matchProgress } from "@/domain"
+import { useRawTournament } from "@/data/tournament/useRawTournament"
 import { hasPendingManagedFixture } from "@/domain/manager/managerFixtures"
 import { useCeremony } from "@/features/draw/composables/useCeremony"
 import { useDetailSheets } from "@/pages/tournament/composables/useDetailSheets"
@@ -28,8 +29,11 @@ import { useNewSeason } from "@/pages/tournament/composables/useNewSeason"
 import { usePhaseStart } from "@/pages/tournament/composables/usePhaseStart"
 import { usePlayoffDraw } from "@/pages/tournament/composables/usePlayoffDraw"
 import { useRedrawReveal } from "@/pages/tournament/composables/useRedrawReveal"
+import { tournamentColorVars } from "@/shared/constants/tournamentColors"
+import { useTournamentColors } from "@/pages/tournament/composables/useTournamentColors"
 import { useTournamentDetail } from "@/pages/tournament/composables/useTournamentDetail"
 import { useTournamentTabs } from "@/pages/tournament/composables/useTournamentTabs"
+import { useCollapseOnScroll } from "@/shared/composables/useCollapseOnScroll"
 import { useFillViewportHeight } from "@/shared/composables/useFillViewportHeight"
 import { provideManagedTeam } from "@/features/teams/composables/useManagedTeam"
 import { showAlert } from "@/shared/composables/useDialog"
@@ -72,6 +76,14 @@ const {
 
 // Every badge and card under this page picks the managed side out on its own.
 provideManagedTeam(() => tournament.value?.manager?.teamId)
+
+useTournamentColors(() => tournament.value)
+
+const rawOf = useRawTournament()
+const progress = computed(() => {
+  const t = rawOf(tournament.value)
+  return t ? matchProgress(t) : { played: 0, total: 0 }
+})
 
 const saving = ref(false)
 const unsaved = computed(() => !!tournament.value && store.hasUnsaved(tournament.value.id))
@@ -134,6 +146,8 @@ const {
   changeTab,
   visibleTabs,
 } = useTournamentTabs(tournament)
+
+const collapsed = useCollapseOnScroll(tabSurface, () => activeTab.value)
 
 /** Heavy on a big tournament (stats walks every report), so never mounted just for being next door. */
 const DEFERRED_TABS: MainTab[] = ["stats"]
@@ -216,7 +230,10 @@ const showStartPlayoffButton = computed(
     <template v-else>
       <DetailHeader
         :name="tournament.name"
+        :colors="tournamentColorVars(tournament)"
+        :collapsed="collapsed"
         :season="tournament.season"
+        :progress="progress"
         :is-finished="isFinished"
         :show-advance="showAdvanceButton"
         :advance-label="advanceLabel"
@@ -236,7 +253,7 @@ const showStartPlayoffButton = computed(
         @open-awards="sheet = 'awards'"
         @open-calendar="sheet = 'calendar'"
         @show-transfers="sheet = 'transfers'"
-        @back="router.push('/tournaments')"
+        @back="router.push('/tournaments/series/' + encodeURIComponent(tournament.name))"
         @open-new-season="openNewSeason"
         @open-manager-picker="sheet = 'managerPicker'"
         @predict="sheet = 'prediction'"
@@ -246,19 +263,21 @@ const showStartPlayoffButton = computed(
         @advance="advance"
         @start-playoff="onStartLeaguePlayoff"
         @switch-season="switchSeason"
-      />
-
-      <DetailPhaseTabs
-        :active-tab="activeTab"
-        :is-league-format="isLeagueFormat"
-        :is-group-format="isGroupFormat"
-        :is-swiss-format="isSwissFormat"
-        :bracket-allowed="bracketAllowed"
-        :manager-team-name="managedTeamName"
-        :phases="isCustom ? orderedPhases.map((p) => ({ id: p.id, name: p.name })) : undefined"
-        :show-predictions="visibleTabs.includes('predictions')"
-        @change-tab="changeTab"
-      />
+      >
+        <template #tabs>
+          <DetailPhaseTabs
+            :active-tab="activeTab"
+            :is-league-format="isLeagueFormat"
+            :is-group-format="isGroupFormat"
+            :is-swiss-format="isSwissFormat"
+            :bracket-allowed="bracketAllowed"
+            :manager-team-name="managedTeamName"
+            :phases="isCustom ? orderedPhases.map((p) => ({ id: p.id, name: p.name })) : undefined"
+            :show-predictions="visibleTabs.includes('predictions')"
+            @change-tab="changeTab"
+          />
+        </template>
+      </DetailHeader>
 
       <div ref="tabSurface" class="tab-surface" :style="{ height: tabSurfaceHeight }">
         <AppSwipeView v-model="activeTab" :tabs="visibleTabs" :deferred="DEFERRED_TABS">

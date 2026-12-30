@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { Trophy } from "@lucide/vue"
+/** Everything the team has played: the headline numbers, how the results split, and the goals. */
+import { computed } from "vue"
 import { useI18n } from "vue-i18n"
-import { AppSectionHeader } from "@/shared/ui"
+import { AppBigStats, AppCard, AppStatList } from "@/shared/ui"
 
-defineProps<{
+const props = defineProps<{
   stats: {
     played: number
     wins: number
@@ -17,110 +18,74 @@ defineProps<{
 }>()
 
 const { t } = useI18n()
+
+const headline = computed(() => [
+  { label: t("teams.detail.played"), value: props.stats.played },
+  { label: t("teams.detail.winRate"), value: `${props.stats.winRate}%` },
+  { label: t("teams.detail.titles"), value: props.titles },
+])
+const results = computed(() => [
+  { key: "win", label: t("teams.detail.wins"), n: props.stats.wins },
+  { key: "draw", label: t("teams.detail.draws"), n: props.stats.draws },
+  { key: "loss", label: t("teams.detail.losses"), n: props.stats.losses },
+])
+const goals = computed(() => [
+  { label: t("teams.detail.goalsFor"), value: props.stats.gf },
+  { label: t("teams.detail.goalsAgainst"), value: props.stats.ga },
+  {
+    label: t("history.stats.goalsPerMatch"),
+    value: (props.stats.gf / (props.stats.played || 1)).toFixed(2),
+  },
+])
 </script>
 
 <template>
-  <div class="section">
-    <AppSectionHeader :title="t('teams.detail.allStats')" />
-    <div class="stats-grid">
-      <div class="stat-cell">
-        <span class="stat-value">{{ stats.played }}</span>
-        <span class="stat-label">{{ t("teams.detail.played") }}</span>
-      </div>
-      <div class="stat-cell">
-        <span class="stat-value stat-value--win">{{ stats.wins }}</span>
-        <span class="stat-label">{{ t("teams.detail.wins") }}</span>
-      </div>
-      <div class="stat-cell">
-        <span class="stat-value stat-value--draw">{{ stats.draws }}</span>
-        <span class="stat-label">{{ t("teams.detail.draws") }}</span>
-      </div>
-      <div class="stat-cell">
-        <span class="stat-value stat-value--loss">{{ stats.losses }}</span>
-        <span class="stat-label">{{ t("teams.detail.losses") }}</span>
-      </div>
-      <div class="stat-cell">
-        <span class="stat-value">{{ stats.winRate }}%</span>
-        <span class="stat-label">{{ t("teams.detail.winRate") }}</span>
-      </div>
-      <div class="stat-cell">
-        <span class="stat-value">{{ stats.gf }}</span>
-        <span class="stat-label">{{ t("teams.detail.goalsFor") }}</span>
-      </div>
-      <div class="stat-cell">
-        <span class="stat-value">{{ stats.ga }}</span>
-        <span class="stat-label">{{ t("teams.detail.goalsAgainst") }}</span>
-      </div>
-      <div class="stat-cell">
-        <span v-if="titles > 0" class="stat-value stat-value--trophy">
-          <Trophy :size="16" />
-          {{ titles }}
-        </span>
-        <span v-else class="stat-value">—</span>
-        <span class="stat-label">{{ t("teams.detail.titles") }}</span>
-      </div>
+  <AppCard :title="t('teams.detail.allStats')">
+    <AppBigStats :items="headline" />
+    <div class="split" aria-hidden="true">
+      <template v-for="r in results" :key="r.key">
+        <i v-if="r.n" :class="r.key" :style="{ flex: r.n }" />
+      </template>
     </div>
-  </div>
+    <ul class="results">
+      <li v-for="r in results" :key="r.key">
+        <strong>{{ r.n }}</strong>
+        {{ r.label }}
+      </li>
+    </ul>
+  </AppCard>
+
+  <AppCard :title="t('playerDetail.goals')">
+    <AppStatList :items="goals" />
+  </AppCard>
 </template>
 
 <style scoped>
-.stats-grid {
+.split {
   display: flex;
-  flex-wrap: wrap;
+  gap: 2px;
+  height: 12px;
+  margin: 0 var(--sp-3);
+  border-radius: var(--radius-pill);
+  background: var(--fill-1);
+  overflow: hidden;
 }
-
-.stat-cell {
+.win {
+  background: var(--success);
+}
+.draw {
+  background: var(--draw);
+}
+.loss {
+  background: var(--danger);
+}
+.results {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: var(--sp-3) var(--sp-5);
-  border-inline-end: 1px solid var(--border-light);
-  min-width: 80px;
-}
-.stat-cell:last-child {
-  border-inline-end: none;
-}
-
-.stat-value {
-  font-family: var(--font);
-  font-size: var(--fs-xl);
-  font-weight: 400;
-  line-height: 1;
-}
-.stat-value--win {
-  color: var(--success);
-}
-.stat-value--draw {
-  color: var(--draw);
-}
-.stat-value--loss {
-  color: var(--danger);
-}
-.stat-value--trophy {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-1);
-  font-size: var(--fs-lg);
-}
-
-.stat-label {
-  margin-top: var(--sp-1);
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
-}
-
-@media (max-width: 600px) {
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .stat-cell {
-    min-width: 0;
-    padding: var(--sp-3) var(--sp-1);
-    border: none;
-  }
-  .stat-label {
-    text-align: center;
-  }
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: var(--sp-2) var(--sp-3) var(--sp-3);
+  list-style: none;
+  font-size: var(--fs-sm);
 }
 </style>

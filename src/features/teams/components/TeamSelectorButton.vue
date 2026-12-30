@@ -8,30 +8,39 @@ import FlagCircle from "./FlagCircle.vue"
  * Compact entry point to team selection: label, count and a crest preview.
  * The list itself lives in TeamSelectorFullscreenModal, opened on click.
  */
-const props = defineProps<{ teams: Team[]; selected: string[]; label?: string }>()
+const props = defineProps<{
+  teams: Team[]
+  selected: string[]
+  label?: string
+  /** Gives the crests a line of their own, with room for more of them. */
+  wide?: boolean
+}>()
 defineEmits<{ click: [] }>()
 
 /** How many crests to show before collapsing the rest into "+N". */
 const PREVIEW_COUNT = 5
+const PREVIEW_COUNT_WIDE = 20
 
 const selectedTeams = computed(() => {
   const byId = new Map(props.teams.map((tm) => [tm.id, tm]))
   return props.selected.map((id) => byId.get(id)).filter((tm): tm is Team => !!tm)
 })
-const preview = computed(() => selectedTeams.value.slice(0, PREVIEW_COUNT))
+const preview = computed(() =>
+  selectedTeams.value.slice(0, props.wide ? PREVIEW_COUNT_WIDE : PREVIEW_COUNT)
+)
 const overflow = computed(() => selectedTeams.value.length - preview.value.length)
 const tooFew = computed(() => selectedTeams.value.length < 2)
 </script>
 
 <template>
-  <button type="button" class="tsb" @click="$emit('click')">
+  <button type="button" class="tsb" :class="{ 'tsb--wide': wide }" @click="$emit('click')">
     <span class="tsb-icon">
       <Users :size="18" />
     </span>
 
     <span class="tsb-text">
       <span class="tsb-label">{{ label ?? $t("tournament.create.teams") }}</span>
-      <span class="tsb-summary" :class="{ 'tsb-summary--warn': tooFew }">
+      <span class="tsb-summary" :class="{ 'tsb-summary--warn': tooFew && selectedTeams.length }">
         <template v-if="!selectedTeams.length">{{ $t("teamSelector.emptySelected") }}</template>
         <template v-else-if="tooFew">{{ $t("teamSelector.minTeams") }}</template>
         <template v-else>{{ $t("common.teams", { n: selectedTeams.length }) }}</template>
@@ -149,6 +158,20 @@ const tooFew = computed(() => selectedTeams.value.length < 2)
   font-weight: 700;
   color: var(--text-muted);
   background: color-mix(in srgb, var(--text) 10%, var(--surface));
+}
+
+.tsb--wide {
+  flex-wrap: wrap;
+}
+.tsb--wide .tsb-stack {
+  order: 1;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  gap: var(--sp-1-5);
+}
+.tsb--wide .tsb-crest,
+.tsb--wide .tsb-more {
+  margin-inline-start: 0;
 }
 
 .tsb-chevron {
