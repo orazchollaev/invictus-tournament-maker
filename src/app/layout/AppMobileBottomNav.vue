@@ -1,23 +1,7 @@
 <script setup lang="ts">
-import type { Component } from "vue"
-import { Trophy, Users, UserRound, History, Settings } from "@lucide/vue"
-import { useI18n } from "vue-i18n"
-import { useNavActive } from "@/app/composables/useNavActive"
+import { useNavItems } from "@/app/composables/useNavItems"
 
-const { t } = useI18n()
-const { isNavActive } = useNavActive()
-
-const items: { to: string; also?: string[]; icon: Component; label: () => string }[] = [
-  { to: "/tournaments", icon: Trophy, label: () => t("nav.tournaments") },
-  { to: "/teams", icon: Users, label: () => t("nav.teams") },
-  { to: "/players", icon: UserRound, label: () => t("nav.players") },
-  { to: "/history", icon: History, label: () => t("nav.history") },
-  { to: "/settings", also: ["/market"], icon: Settings, label: () => t("nav.settings") },
-]
-
-function isActive(item: (typeof items)[number]) {
-  return isNavActive(item.to) || !!item.also?.some(isNavActive)
-}
+const { items, isActive } = useNavItems()
 </script>
 
 <template>
@@ -39,7 +23,7 @@ function isActive(item: (typeof items)[number]) {
 </template>
 
 <style scoped>
-/* Mobile first: the bottom bar is the navigation on every screen size.
+/* The navigation below 800px; wider screens use the tabs in AppHeader.
    An icon-only bar floating above the bottom edge: a solid capsule on the
    surface colour with a hairline edge and a soft cast shadow. The open tab
    sits in a round accent-filled wrapper that pops in from the centre —
@@ -124,6 +108,12 @@ function isActive(item: (typeof items)[number]) {
 
   [data-theme="dark"] .mobile-nav {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+@media (min-width: 800px) {
+  .mobile-nav {
+    display: none;
   }
 }
 

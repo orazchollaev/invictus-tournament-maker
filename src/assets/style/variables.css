@@ -142,6 +142,13 @@
   --z-toast: 9000;
 }
 
+/* No bottom nav here: the header carries the tabs (AppHeader). */
+@media (min-width: 800px) {
+  :root {
+    --mobile-nav-offset: var(--safe-bottom);
+  }
+}
+
 /* Behind @supports, not as a second declaration: inside var() an unsupported unit
    does not fall back to the line above, it voids the property (WebView 107 and
    older). */

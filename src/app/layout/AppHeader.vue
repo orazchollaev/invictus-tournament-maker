@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { BookOpen, Heart } from "@lucide/vue"
 import { useNavActive } from "@/app/composables/useNavActive"
+import { useNavItems } from "@/app/composables/useNavItems"
 import { openSupport } from "@/features/support/composables/useSupport"
 import { useI18n } from "vue-i18n"
 
 const { t } = useI18n()
 const { isNavActive } = useNavActive()
+const { items, isActive } = useNavItems()
 </script>
 
 <template>
@@ -14,6 +16,18 @@ const { isNavActive } = useNavActive()
       <RouterLink to="/" class="brand">
         <span class="brand-name">Invictus</span>
       </RouterLink>
+
+      <nav class="header-nav">
+        <RouterLink
+          v-for="item in items"
+          :key="item.to"
+          :to="item.to"
+          class="header-tab"
+          :class="{ 'router-link-active': isActive(item) }"
+        >
+          {{ item.label() }}
+        </RouterLink>
+      </nav>
 
       <div class="header-end">
         <button
@@ -76,6 +90,51 @@ const { isNavActive } = useNavActive()
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.header-nav {
+  display: none;
+  min-width: 0;
+  gap: 2px;
+}
+
+/* From here the tabs fit beside the brand, and the bottom bar steps aside. */
+@media (min-width: 800px) {
+  .header-nav {
+    display: flex;
+  }
+}
+
+.header-tab {
+  min-width: 0;
+  padding: var(--sp-2) 10px;
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+  font-size: var(--fs-base);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition:
+    background var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.header-tab:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.header-tab:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.header-tab.router-link-active {
+  background: var(--accent-subtle);
+  color: var(--accent);
 }
 
 .header-end {
