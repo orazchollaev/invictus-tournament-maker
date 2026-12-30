@@ -48,6 +48,44 @@ a:hover {
   color: var(--accent-hover);
 }
 
+/* ── Scrollbar ──
+   A slim floating thumb, for a mouse only: on touch a styled scrollbar takes room
+   from the content. The standard properties on html would win over it, so reset
+   them here; Firefox has no such selector and keeps them. */
+@supports selector(::-webkit-scrollbar) {
+  @media (hover: hover) and (pointer: fine) {
+    html {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
+    /* The clear border leaves a 4px thumb inside an 8px target. */
+    ::-webkit-scrollbar-thumb {
+      border: 2px solid transparent;
+      border-radius: var(--radius-pill);
+      background: var(--border) padding-box;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: var(--text-muted);
+    }
+
+    ::-webkit-scrollbar-thumb:active {
+      background-color: var(--accent);
+    }
+  }
+}
+
 /* ── Accessible focus ── */
 :focus-visible {
   outline: none;
