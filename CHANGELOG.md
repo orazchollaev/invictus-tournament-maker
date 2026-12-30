@@ -1,5 +1,14 @@
 # Changelog
 
+## [4.7.0](https://github.com/orazchollaev/invictus-tournament-maker/compare/v4.6.0...v4.7.0) (2026-12-30)
+
+### 🚀 New Features
+
+- **ui:** redesign screens with tournament and team colors ([911d207](https://github.com/orazchollaev/invictus-tournament-maker/commit/911d207cfb89420957f6da769974e5c66a29aebc))
+- **ui:** add a slim custom scrollbar on desktop ([a656364](https://github.com/orazchollaev/invictus-tournament-maker/commit/a656364b3d5eeabc9b657f1b526a5587971a0090))
+- **nav:** move the bottom nav into the header on desktop ([fb01bf3](https://github.com/orazchollaev/invictus-tournament-maker/commit/fb01bf34e932216247868a7956c42da2013d9928))
+- **settings:** show Oraz Chollaev and the bear logo in About ([23ee5b8](https://github.com/orazchollaev/invictus-tournament-maker/commit/23ee5b8ff6b84323259f8386af86a7737f634094))
+
 ## [4.6.0](https://github.com/orazchollaev/invictus-tournament-maker/compare/v4.5.1...v4.6.0) (2026-12-29)
 
 ### 🚀 New Features
