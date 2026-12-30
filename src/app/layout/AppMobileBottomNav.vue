@@ -10,105 +10,77 @@ const { items, isActive } = useNavItems()
       v-for="item in items"
       :key="item.to"
       :to="item.to"
-      :aria-label="item.label()"
-      :title="item.label()"
       class="mobile-nav-item"
       :class="{ 'router-link-active': isActive(item) }"
+      :aria-current="isActive(item) ? 'page' : undefined"
     >
-      <span class="mobile-nav-pill">
-        <component :is="item.icon" :size="24" class="mobile-nav-icon" />
-      </span>
+      <component :is="item.icon" :size="22" :stroke-width="isActive(item) ? 2.4 : 1.8" />
+      <span class="mobile-nav-label">{{ item.label() }}</span>
     </RouterLink>
   </nav>
 </template>
 
 <style scoped>
-/* The navigation below 800px; wider screens use the tabs in AppHeader.
-   An icon-only bar floating above the bottom edge: a solid capsule on the
-   surface colour with a hairline edge and a soft cast shadow. The open tab
-   sits in a round accent-filled wrapper that pops in from the centre —
-   transform and opacity only, no blur, so it stays cheap to paint on
-   Android WebView. */
-@media all {
-  .mobile-nav {
-    display: flex;
-    position: fixed;
-    left: calc(var(--safe-left) + var(--sp-3));
-    right: calc(var(--safe-right) + var(--sp-3));
-    bottom: calc(var(--safe-bottom) + var(--mobile-nav-gap));
-    z-index: var(--z-mobile-nav);
-    height: var(--mobile-nav-height);
-    padding: 0 var(--sp-1);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-pill);
-    background: var(--surface);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  }
+/* The navigation below 800px; wider screens use the tabs in AppHeader. A bar
+   along the bottom edge: an icon over its name, the open one in the accent
+   under a short line on the bar's edge. */
+.mobile-nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: var(--z-mobile-nav);
+  display: flex;
+  padding: 0 calc(var(--safe-right) + var(--sp-1)) var(--safe-bottom)
+    calc(var(--safe-left) + var(--sp-1));
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
 
-  .mobile-nav-item {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-muted);
-    text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
-    transition: color var(--dur-fast) var(--ease);
-  }
+.mobile-nav-item {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  height: calc(var(--mobile-nav-height) - 1px);
+  color: var(--text-muted);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mobile-nav-item:hover {
+  text-decoration: none;
+}
+.mobile-nav-item.router-link-active {
+  color: var(--accent);
+}
+.mobile-nav-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
 
-  .mobile-nav-item:hover {
-    text-decoration: none;
-  }
+.mobile-nav-item::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  width: 44px;
+  height: 4px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.mobile-nav-item.router-link-active::before {
+  transform: none;
+}
 
-  .mobile-nav-pill {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-  }
-
-  .mobile-nav-pill::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: var(--accent);
-    opacity: 0;
-    transform: scale(0.5);
-    transition:
-      transform var(--dur) cubic-bezier(0.2, 0.9, 0.3, 1.3),
-      opacity var(--dur-fast) var(--ease);
-  }
-
-  .mobile-nav-item:active .mobile-nav-pill::before {
-    opacity: 0.25;
-    transform: scale(0.85);
-  }
-
-  .mobile-nav-item.router-link-active {
-    color: var(--on-accent);
-  }
-
-  .mobile-nav-item.router-link-active .mobile-nav-pill::before {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  .mobile-nav-icon {
-    position: relative;
-    flex-shrink: 0;
-    stroke-width: 1.9;
-  }
-
-  .mobile-nav-item.router-link-active .mobile-nav-icon {
-    stroke-width: 2.2;
-  }
-
-  [data-theme="dark"] .mobile-nav {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  }
+.mobile-nav-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
 }
 
 @media (min-width: 800px) {
@@ -118,7 +90,7 @@ const { items, isActive } = useNavItems()
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mobile-nav-pill::before {
+  .mobile-nav-item::before {
     transition: none;
   }
 }

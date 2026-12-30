@@ -77,13 +77,18 @@ select {
   font-family: var(--font-ui);
   font-size: var(--fs-sm);
   border: 1px solid var(--border);
-  padding: var(--sp-2) var(--sp-3);
+  padding: var(--sp-1) var(--sp-3);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
   transition:
     border-color var(--dur-fast) var(--ease),
     box-shadow var(--dur-fast) var(--ease);
+}
+/* Level with the buttons. Only fields that hold text: not checkboxes, files or score cells. */
+input:where(:not([type]), [type="text"], [type="search"], [type="url"], [type="date"]),
+select {
+  min-height: var(--control);
 }
 
 input:focus,

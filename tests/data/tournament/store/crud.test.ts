@@ -278,3 +278,21 @@ describe("newSeason with links", () => {
     expect(next.linkedTeamIds).not.toContain("t1")
   })
 })
+
+describe("setTournamentColor", () => {
+  it("colours every season of the competition, and the ones that follow", () => {
+    const { crud, tournaments, ids } = setup()
+    const first = crud.create("Cup", ids)
+    crud.create("Cup", ids)
+    crud.create("Other", ids)
+    crud.setTournamentColor(first, "#1f4e9e")
+    crud.create("Cup", ids)
+
+    expect(tournaments.value.map((t) => t.color)).toEqual([
+      "#1f4e9e",
+      "#1f4e9e",
+      undefined,
+      "#1f4e9e",
+    ])
+  })
+})

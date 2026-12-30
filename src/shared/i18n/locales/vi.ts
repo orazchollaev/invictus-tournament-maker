@@ -216,7 +216,6 @@ export default {
     viewGrid: "Dạng lưới",
     empty: "Chưa có giải đấu. Nhấn {action} để bắt đầu.",
     noMatch: 'Không có giải đấu phù hợp với "{query}".',
-    live: "Đang diễn ra",
     format: {
       groupsKo: "Bảng+LT",
       swiss: "Swiss",
@@ -330,13 +329,13 @@ export default {
     },
     compare: {
       title: "So sánh đội",
-      entry: "So sánh & giao hữu",
       button: "So sánh",
       pickTeam: "Chọn đội",
       noTeams: "Không tìm thấy đội nào",
       swap: "Đổi chỗ hai đội",
       pickBoth: "Chọn hai đội để so sánh.",
       needTwoTeams: "Tạo ít nhất hai đội để so sánh.",
+      headToHead: "Lịch sử đối đầu",
       neverMet: "Hai đội này chưa từng gặp nhau.",
       goals: "Bàn thắng {a}–{b}",
       overall: "Tổng quan",
@@ -388,6 +387,7 @@ export default {
     noMatch: "Không có cầu thủ phù hợp với bộ lọc.",
     deleteAll: "Xóa tất cả cầu thủ",
     deleteAllConfirm: "Xóa tất cả cầu thủ?",
+    openPage: "Trang cầu thủ",
     freeAgent: "Cầu thủ tự do",
     pick: {
       title: "Thêm từ danh sách cầu thủ",
@@ -481,6 +481,10 @@ export default {
     },
     title: "Lịch sử",
     empty: "Chưa có giải đấu nào.",
+    lastChampion: "Nhà vô địch gần nhất",
+    previousChampions: "Các nhà vô địch trước",
+    undecided: "Chưa có nhà vô địch",
+    search: "Tìm giải đấu hoặc nhà vô địch…",
     noCompletedSeasons: "Chưa có mùa giải nào hoàn tất.",
     tabs: {
       players: "Cầu thủ",
@@ -634,16 +638,31 @@ export default {
         label: "Màu chính",
       },
     },
-    tableRules: {
-      title: "Luật bảng mặc định",
+    newTournament: {
+      intro:
+        "Các giá trị điền sẵn trong hộp thoại Tạo giải đấu. Bạn có thể thay đổi bất cứ lúc nào.",
+      knockoutDraw: {
+        label: "Bốc thăm loại trực tiếp",
+        desc: "Ngẫu nhiên: ngẫu nhiên\nTheo hạt giống: tách các đội mạnh\nThủ công: bạn tự xếp đội",
+      },
+      groupDraw: {
+        label: "Bốc thăm vòng bảng",
+      },
+      playoffSeeding: {
+        label: "Xếp hạt giống play-off",
+        desc: "Chéo: A1 vs B2, B1 vs A2\nKhông tái đấu: tránh gặp đội cùng bảng ở Vòng 1\nNgẫu nhiên: hoàn toàn ngẫu nhiên",
+        cross: "Chéo",
+        noRematch: "Không tái đấu",
+      },
+      scoring: {
+        title: "Điểm mặc định",
+        winPoints: "Thắng",
+        drawPoints: "Hòa",
+        lossPoints: "Thua",
+      },
       tiebreaker: {
         label: "Tiêu chí phụ",
       },
-    },
-    matchDefaults: {
-      title: "Thiết lập trận mặc định",
-      intro:
-        "Thiết lập lượt đấu mặc định khi tạo giải đấu mới. Bạn vẫn có thể thay đổi cho từng giải đấu.",
       groupStage: {
         label: "Vòng bảng",
       },
@@ -654,54 +673,14 @@ export default {
         label: "Chung kết",
       },
     },
-    newTournament: {
-      title: "Thiết lập giải đấu mới mặc định",
-      intro:
-        "Các giá trị điền sẵn trong hộp thoại Tạo giải đấu. Bạn có thể thay đổi bất cứ lúc nào.",
-      knockoutDraw: {
-        label: "Bốc thăm loại trực tiếp",
-      },
-      groupDraw: {
-        label: "Bốc thăm vòng bảng",
-      },
-      playoffSeeding: {
-        label: "Xếp hạt giống play-off",
-      },
-      drawLegend: {
-        draw: "{random} — ngẫu nhiên · {seeded} — tách các đội mạnh · {manual} — bạn tự xếp đội",
-        playoff:
-          "{cross} — A1 vs B2, B1 vs A2 · {noRematch} — tránh gặp đội cùng bảng ở Vòng 1 · {random} — hoàn toàn ngẫu nhiên",
-        cross: "Chéo",
-        noRematch: "Không tái đấu",
-        drawOptions: "Tùy chọn bốc thăm:",
-        playoffSeeding: "Xếp hạt giống play-off:",
-      },
-      scoring: {
-        title: "Điểm mặc định",
-        winPoints: "Thắng",
-        drawPoints: "Hòa",
-        lossPoints: "Thua",
-      },
-    },
-    graphics: {
-      title: "Đồ họa",
-      bracketQuality: {
-        label: "Chất lượng nhánh đấu",
-        high: "Cao",
-        low: "Thấp",
-      },
-    },
-    effects: {
-      title: "Hiệu ứng chiến thắng",
-    },
     display: {
-      title: "Hiển thị",
       teamAbbr: {
         label: "Viết tắt đội",
+        desc: "Hiện tên viết tắt khi tên đầy đủ không vừa.",
       },
       bracketStyle: {
         label: "Kiểu nhánh đấu",
-        desc: "{doubleSided} — đội ở cả hai phía nhánh đấu · {classic} — nhánh từ trái sang phải · {auto} — Hai phía với 17+ đội loại trực tiếp, Cổ điển trong các trường hợp khác",
+        desc: "Hai phía: đội ở cả hai phía nhánh đấu\nCổ điển: nhánh từ trái sang phải\nTự động: Hai phía với 17+ đội loại trực tiếp, Cổ điển trong các trường hợp khác",
         doubleSided: "Hai phía",
         classic: "Cổ điển",
         auto: "Tự động",
@@ -714,23 +693,34 @@ export default {
       },
       bracketHover: {
         label: "Làm nổi bật đường đi trên nhánh",
+        desc: "Đường đi của đội được chọn nổi bật trên nhánh đấu.",
       },
       bracketConnectorColors: {
         label: "Màu đường nối nhánh",
+        desc: "Các đường có màu của giải đấu.",
       },
       gradualReveal: {
         label: "Hiển thị kết quả từng bước",
+        desc: "Khi mô phỏng cả vòng, tỉ số hiện ra lần lượt.",
       },
       autoAdvanceFixtureStage: {
         label: "Tự động chuyển lịch thi đấu",
+        desc: "Lịch thi đấu tự chuyển tiếp khi vòng đã đá xong.",
       },
       liveEvents: {
         label: "Sự kiện trận đấu trực tiếp",
+      },
+      bracketQuality: {
+        label: "Chất lượng nhánh đấu",
+        high: "Cao",
+        low: "Thấp",
+        desc: "Chọn Thấp nếu điện thoại bị chậm.",
       },
     },
     simulation: {
       redCardImpact: {
         label: "Ảnh hưởng của thẻ đỏ",
+        desc: "Khi tắt, thẻ vẫn hiện nhưng không ảnh hưởng tỉ số.",
       },
       injuries: {
         label: "Chấn thương",
@@ -757,15 +747,18 @@ export default {
       },
       fatigueFactor: {
         label: "Thể lực cầu thủ",
+        desc: "Đội hình mệt sẽ yếu đi và xoay vòng nhiều hơn.",
       },
       moraleFactor: {
         label: "Tinh thần đội",
+        desc: "Chuỗi thắng thua của đội ảnh hưởng đến sức mạnh.",
       },
       injuryFatigueImpact: {
         label: "Mệt mỏi tăng nguy cơ chấn thương",
       },
       usePlayerPower: {
         label: "Dùng sức mạnh cầu thủ",
+        desc: "Trung bình đội hình cũng được tính vào sức mạnh đội.",
       },
     },
     sampleData: {
@@ -793,15 +786,15 @@ export default {
         'Tải "{name}"? {n} cầu thủ sẽ được thêm dưới dạng cầu thủ tự do. Chọn họ vào đội hình từ thẻ Đội hình của một đội. Một quảng cáo ngắn sẽ phát sau khi tải.',
     },
     dataManagement: {
-      title: "Quản lý dữ liệu",
       backup: {
         label: "Sao lưu",
+        desc: "Đội, cầu thủ, giải đấu và cài đặt trong một tệp.",
       },
       clearAll: {
         label: "Xóa toàn bộ dữ liệu",
         confirmMsg: "Bạn có chắc muốn xóa toàn bộ dữ liệu không? Thao tác này không thể hoàn tác.",
         confirmLabel: "Xóa tất cả",
-        btn: "Xóa tất cả",
+        desc: "Xóa đội, cầu thủ và giải đấu của bạn.",
       },
       invalidFile: "Tệp sao lưu không hợp lệ.",
       partialImport: "Đã nhập, nhưng {count} giải đấu không đọc được và đã bị bỏ qua.",
@@ -816,18 +809,9 @@ export default {
       importSettingsNote: "Cài đặt ứng dụng cũng sẽ được thay thế.",
     },
     resetSettings: {
-      title: "Đặt lại cài đặt",
       label: "Đặt lại về mặc định",
       btn: "Đặt lại",
-    },
-    nav: {
-      appearance: "Ngôn ngữ & Giao diện",
-      bracket: "Nhánh đấu & Hiệu ứng",
-      tournament: "Luật giải đấu",
-      simulation: "Mô phỏng",
-      music: "Âm nhạc",
-      market: "Market",
-      data: "Dữ liệu",
+      desc: "Mọi cài đặt trở về ban đầu. Đội và giải đấu của bạn vẫn còn.",
     },
     tutorials: "Hướng dẫn",
     about: "Giới thiệu",
@@ -837,7 +821,8 @@ export default {
       prompt: "Mùa đông đến rồi! Giữ tuyết và đèn trang trí?",
       keep: "Giữ",
       turnOff: "Tắt",
-      promptNote: "Bạn có thể đổi bất cứ lúc nào trong Cài đặt → Nhánh đấu & Hiệu ứng.",
+      promptNote: "Bạn có thể đổi bất cứ lúc nào trong Cài đặt → Giao diện.",
+      desc: "Tuyết và đèn. Chỉ hiện trong các tháng mùa đông.",
     },
     otherApp: {
       title: "Ứng dụng khác của chúng tôi",
@@ -892,6 +877,37 @@ export default {
       tabPay: "Binance",
       tabAddress: "Địa chỉ",
       tabWallet: "Ví",
+    },
+    search: {
+      placeholder: "Tìm cài đặt",
+      clear: "Xóa tìm kiếm",
+    },
+    categories: {
+      match: "Xem trận đấu",
+      sound: "Âm thanh & nhạc",
+      data: "Tài khoản & dữ liệu",
+    },
+    contents: {
+      appearance: "Chủ đề, màu, nhánh đấu",
+      match: "Tốc độ, sự kiện, ăn mừng",
+      simulation: "Bất ngờ, chấn thương, sức mạnh",
+      tournament: "Bốc thăm, điểm, phân hạng",
+      sound: "Nhạc, âm thanh chiến thắng",
+      data: "Sao lưu, market, đặt lại",
+    },
+    groups: {
+      app: "Ứng dụng",
+      bracket: "Nhánh đấu",
+      liveMatch: "Trận trực tiếp",
+      results: "Kết quả",
+      celebration: "Bốc thăm & ăn mừng",
+      matchResult: "Kết quả trận",
+      strength: "Sức mạnh đội",
+      cards: "Thẻ & chấn thương",
+      legs: "Số trận",
+      ranking: "Điểm & xếp hạng",
+      effects: "Hiệu ứng",
+      market: "Market",
     },
   },
   tournament: {
@@ -1145,10 +1161,12 @@ export default {
     },
     create: {
       name: "Tên giải đấu",
-      namePlaceholder: "ví dụ: Giải vô địch Mùa xuân 2025",
       randomName: "Tên ngẫu nhiên",
       teams: "Đội tham gia",
       format: "Thể thức giải đấu",
+      pickTeams: "Chọn đội để mở các thể thức",
+      needsTeams: "Cần ít nhất {n} đội",
+      needsName: "Đặt tên cho giải đấu",
       formats: {
         bracket: "Nhánh loại trực tiếp",
         bracketDesc: "Thua một lần là bị loại",
@@ -1940,6 +1958,7 @@ export default {
     dynamicPower: "Sức mạnh động (Elo)",
     dynamicPowerHint:
       "Mô phỏng dùng điểm hiện tại của mỗi đội: sức mạnh thay đổi 1 điểm cho mỗi 10 điểm Elo cao hơn hoặc thấp hơn lúc bắt đầu.",
+    rating: "Điểm Elo",
     lastChange: "Thay đổi sau trận gần nhất",
     noMatches: "Chưa có trận nào.",
     season: "Mùa {n}",

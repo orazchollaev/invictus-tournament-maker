@@ -215,8 +215,8 @@ defineExpose({ close })
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: var(--control);
+  height: var(--control);
   padding: 0;
   border: none;
   background: transparent;

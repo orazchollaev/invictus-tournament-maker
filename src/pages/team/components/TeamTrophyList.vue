@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Trophy } from "@lucide/vue"
 import { useI18n } from "vue-i18n"
-import { AppIcon, AppSectionHeader } from "@/shared/ui"
+import { AppCard, AppIcon } from "@/shared/ui"
 import type { Tournament } from "@/domain/types/tournament"
 
 defineProps<{ wins: Tournament[] }>()
@@ -10,14 +10,13 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <div class="section">
-    <AppSectionHeader :title="t('teams.detail.tournamentTitles')" />
+  <AppCard :title="t('teams.detail.tournamentTitles')">
     <div v-for="tw in wins" :key="tw.id" class="trophy-row">
       <AppIcon :icon="Trophy" size="md" class="trophy-icon" />
       <span class="trophy-name">{{ tw.name }}</span>
       <span class="trophy-season">{{ t("teams.detail.seasonN", { n: tw.season }) }}</span>
     </div>
-  </div>
+  </AppCard>
 </template>
 
 <style scoped>

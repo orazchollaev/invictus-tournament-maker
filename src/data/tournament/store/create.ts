@@ -59,6 +59,9 @@ export function useCreateActions(
   const seasonOf = (name: string) => nextSeasonNumber(tournaments.value, name)
 
   function open(t: Tournament): string {
+    // Reusing a name starts that competition's next season, in the same colour.
+    const color = tournaments.value.find((x) => x.name === t.name)?.color
+    if (color) t.color = color
     tournaments.value.push(t)
     active.value = t.id
     return t.id

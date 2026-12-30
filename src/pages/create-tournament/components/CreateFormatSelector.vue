@@ -33,7 +33,7 @@ const options: FormatOption[] = [
   {
     key: "bracket",
     icon: Trophy,
-    minTeams: 0,
+    minTeams: 2,
     isOn: () => format.value === "bracket" && !doubleElim.value,
     select: () => setFormat("bracket"),
   },
@@ -115,30 +115,31 @@ function setLeague(withPlayoff: boolean) {
         type="button"
         role="radio"
         class="ctp-format-card"
-        :class="{ 'ctp-format-card--on': opt.isOn() }"
+        :class="{ 'ctp-format-card--on': opt.isOn() && selectedCount >= opt.minTeams }"
         :aria-checked="opt.isOn()"
         :disabled="selectedCount < opt.minTeams"
         @click="opt.select()"
       >
-        <span class="ctp-format-icon">
-          <AppIcon :icon="opt.icon" size="lg" />
-        </span>
+        <AppIcon :icon="opt.icon" size="xl" class="ctp-format-icon" />
 
         <span class="ctp-format-title">
           {{ $t(`tournament.create.formats.${opt.key}`) }}
         </span>
 
         <span class="ctp-format-desc">
-          {{ $t(`tournament.create.formats.${opt.key}Desc`) }}
+          {{
+            selectedCount < opt.minTeams
+              ? $t("tournament.create.needsTeams", { n: opt.minTeams })
+              : $t(`tournament.create.formats.${opt.key}Desc`)
+          }}
         </span>
       </button>
     </div>
+  </AppCard>
 
-    <!-- The chosen format's configuration rows sit in the same card, as on
-         the settings page. -->
-    <div v-if="$slots.default" class="ctp-format-config">
-      <slot />
-    </div>
+  <!-- The chosen format's configuration rows. -->
+  <AppCard v-if="$slots.default" padding="md">
+    <slot />
   </AppCard>
 </template>
 

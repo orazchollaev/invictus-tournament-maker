@@ -1,9 +1,9 @@
 <script setup lang="ts">
 /**
  * One line of the side-by-side comparison: each team's value at its own edge,
- * the stat's name between them, and a bar underneath splitting the two. The
- * side that leads is drawn in its colour; the other stays muted, so the eye
- * lands on who is ahead without reading the numbers.
+ * the stat's name between them, and a bar underneath splitting the two in the
+ * colour of the team that leads, whose number is the heavier one too. The other
+ * half stays grey: two red teams would otherwise read as one long bar.
  */
 import { computed } from "vue"
 
@@ -25,29 +25,21 @@ const shareA = computed(() => {
   const total = props.a + props.b
   return total > 0 ? (props.a / total) * 100 : 50
 })
-const leader = computed(() => (props.a === props.b ? null : props.a > props.b ? "a" : "b"))
 </script>
 
 <template>
   <div class="stat-row">
     <div class="line">
-      <span
-        class="value"
-        :class="{ 'value--lead': leader === 'a' }"
-        :style="leader === 'a' ? { color: colorA } : undefined"
-      >
-        {{ a }}{{ suffix }}
-      </span>
+      <span class="value" :class="{ 'value--lead': a >= b }">{{ a }}{{ suffix }}</span>
       <span class="label">{{ label }}</span>
-      <!-- Side B's colour is a translucent grey, too faint to mark a lead with;
-           its lead reads in the full text colour instead. -->
-      <span class="value value--end" :class="{ 'value--lead': leader === 'b' }">
-        {{ b }}{{ suffix }}
-      </span>
+      <span class="value value--end" :class="{ 'value--lead': b >= a }">{{ b }}{{ suffix }}</span>
     </div>
-    <div class="bar">
-      <span class="bar-a" :style="{ width: shareA + '%', background: colorA }" />
-      <span class="bar-b" :style="{ background: colorB }" />
+    <div class="bar" aria-hidden="true">
+      <span
+        class="bar-a"
+        :style="{ width: shareA + '%', background: a >= b ? colorA : undefined }"
+      />
+      <span class="bar-b" :style="{ background: b >= a ? colorB : undefined }" />
     </div>
   </div>
 </template>
@@ -56,12 +48,11 @@ const leader = computed(() => (props.a === props.b ? null : props.a > props.b ? 
 .stat-row {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-1);
-  padding: var(--sp-2) var(--sp-3);
-  border-bottom: 1px solid var(--border-light);
+  gap: var(--sp-1-5);
+  padding: var(--sp-3);
 }
-.stat-row:last-child {
-  border-bottom: none;
+.stat-row + .stat-row {
+  border-top: 1px solid var(--border-light);
 }
 
 .line {
@@ -72,9 +63,8 @@ const leader = computed(() => (props.a === props.b ? null : props.a > props.b ? 
 }
 
 .value {
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: var(--fs-base);
+  font-size: var(--fs-md);
   font-weight: 500;
   color: var(--text-muted);
 }
@@ -88,19 +78,20 @@ const leader = computed(() => (props.a === props.b ? null : props.a > props.b ? 
 
 .label {
   text-align: center;
-  font-size: var(--fs-xs);
+  font-size: var(--fs-sm);
   color: var(--text-muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .bar {
   display: flex;
-  height: 4px;
-  gap: 2px;
-  border-radius: 2px;
-  overflow: hidden;
+  height: 8px;
+  gap: 3px;
+}
+.bar span {
+  border-radius: 4px;
+  background: var(--fill-2);
+  /* Keeps a white or black kit's half visible on the card. */
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 22%, transparent);
 }
 .bar-a {
   transition: width 0.3s ease;

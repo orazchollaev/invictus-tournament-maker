@@ -124,7 +124,6 @@ async function simStage() {
       <AppButton
         icon-only
         variant="text"
-        size="md"
         :disabled="isFirst"
         :aria-label="t('common.back')"
         @click="goPrev"
@@ -135,7 +134,6 @@ async function simStage() {
       <AppButton
         icon-only
         variant="text"
-        size="md"
         :disabled="isLast"
         :aria-label="t('common.next')"
         @click="goNext"

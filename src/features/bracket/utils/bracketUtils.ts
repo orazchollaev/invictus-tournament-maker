@@ -34,12 +34,14 @@ export function reuseDisplayRounds(
   )
 }
 
-export function teamColor(
+/** What a decided strand is drawn in: the winner's colour, pulled towards the text so a white or black kit shows on either theme. */
+export function strandColor(
   teamId: string | null | undefined,
   teamById: Map<string, Team>
 ): string | null {
   if (!teamId) return null
-  return teamById.get(teamId)?.color ?? null
+  const color = teamById.get(teamId)?.color
+  return color ? `color-mix(in srgb, ${color} 75%, var(--text))` : null
 }
 
 export interface ConnInfo {
@@ -76,8 +78,8 @@ export function buildConnInfo(
   const bottomWinner = bottomMatch ? getWinnerId(bottomMatch) : null
   const active = !!(destMatch?.homeId && destMatch?.awayId)
 
-  const topColor = connColorsEnabled && topWinner ? teamColor(topWinner, teamById) : null
-  const bottomColor = connColorsEnabled && bottomWinner ? teamColor(bottomWinner, teamById) : null
+  const topColor = connColorsEnabled && topWinner ? strandColor(topWinner, teamById) : null
+  const bottomColor = connColorsEnabled && bottomWinner ? strandColor(bottomWinner, teamById) : null
 
   let advancingId: string | null = null
   if (topWinner && (destMatch?.homeId === topWinner || destMatch?.awayId === topWinner)) {
@@ -88,7 +90,7 @@ export function buildConnInfo(
   ) {
     advancingId = bottomWinner
   }
-  const forwardColor = connColorsEnabled && advancingId ? teamColor(advancingId, teamById) : null
+  const forwardColor = connColorsEnabled && advancingId ? strandColor(advancingId, teamById) : null
 
   const hoverActive = highlightEnabled && hoveredTeamId != null
 

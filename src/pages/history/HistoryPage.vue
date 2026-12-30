@@ -1,64 +1,47 @@
 <script setup lang="ts">
 import { ref, computed } from "vue"
 import { useRouter } from "vue-router"
-import { useTournamentStore } from "@/data/tournament/store"
-import { useSettingsStore } from "@/data/settings/store"
 import { useI18n } from "vue-i18n"
+import { ChevronRight, Trophy } from "@lucide/vue"
+import { matchProgress } from "@/domain"
+import type { Team } from "@/domain/types/team"
+import { useSettingsStore } from "@/data/settings/store"
+import { useTeamsStore } from "@/data/teams/store"
+import { useTournamentStore } from "@/data/tournament/store"
+import { useRawTournament } from "@/data/tournament/useRawTournament"
 // By file: the market barrel pulls in every bundled sample dataset.
 import MarketLink from "@/features/market/components/MarketLink.vue"
-import { ChevronRight, History } from "@lucide/vue"
-import { AppEmptyState, AppIcon, AppListItem, AppSearchInput } from "@/shared/ui"
+import { useTeamLookup } from "@/features/teams/composables/useTeamLookup"
 import HistoryFilterMenu from "@/pages/history/components/HistoryFilterMenu.vue"
-import ChampionPill from "@/features/teams/components/ChampionPill.vue"
-import TeamCrest from "@/features/teams/components/TeamCrest.vue"
-import { useTeamsStore } from "@/data/teams/store"
+import HistorySeriesCard from "@/pages/history/components/HistorySeriesCard.vue"
+import { buildSeries, type Series } from "@/pages/history/utils/series"
+import { AppCard, AppEmptyState, AppIcon, AppListItem, AppSearchInput } from "@/shared/ui"
+import { tournamentColorVars } from "@/shared/constants/tournamentColors"
+
+/** Earlier winners shown on a card, each team once. */
+const PREVIOUS_SHOWN = 5
 
 const { t } = useI18n()
 const router = useRouter()
 const store = useTournamentStore()
 const teamsStore = useTeamsStore()
 const settings = useSettingsStore()
+const rawOf = useRawTournament()
+const { teamById } = useTeamLookup(() => teamsStore.teams)
 const query = ref("")
 
-interface SeriesEntry {
-  name: string
-  seasons: number
-  latestSeason: number
-  teamCount: number
-  format: string
-  champId: string | null
-}
-
-const series = computed<SeriesEntry[]>(() => {
-  const map = new Map<string, SeriesEntry>()
-  for (const tour of store.tournaments) {
-    const finished = store.isTournamentFinished(tour.id)
-    const existing = map.get(tour.name)
-    if (!existing) {
-      map.set(tour.name, {
-        name: tour.name,
-        seasons: 1,
-        latestSeason: tour.season,
-        teamCount: tour.teamIds.length,
-        format: tour.format,
-        champId: finished ? tour.winnerId : null,
-      })
-    } else {
-      existing.seasons++
-      if (tour.season > existing.latestSeason) {
-        existing.latestSeason = tour.season
-        existing.teamCount = tour.teamIds.length
-        existing.format = tour.format
-      }
-      if (finished) existing.champId = tour.winnerId
-    }
-  }
-  return [...map.values()]
-})
+const series = computed(() =>
+  buildSeries(store.tournaments, (tour) => store.isTournamentFinished(tour.id))
+)
 
 const filtered = computed(() => {
   const q = query.value.trim().toLowerCase()
-  const list = q ? series.value.filter((s) => s.name.toLowerCase().includes(q)) : [...series.value]
+  const list = series.value.filter(
+    (s) =>
+      !q ||
+      s.name.toLowerCase().includes(q) ||
+      s.champions.some((id) => teamById(id)?.name.toLowerCase().includes(q))
+  )
 
   if (settings.historySortKey === "seasons") {
     list.sort((a, b) => (settings.historySortAsc ? a.seasons - b.seasons : b.seasons - a.seasons))
@@ -71,17 +54,28 @@ const filtered = computed(() => {
   return list
 })
 
-/** The series' latest champion, if a season has been finished. */
-function champion(s: SeriesEntry) {
-  return s.champId ? teamsStore.teams.find((tm) => tm.id === s.champId) : undefined
-}
+const cards = computed(() =>
+  filtered.value.flatMap((s) => {
+    const champion = teamById(s.champions[0])
+    if (!champion) return []
+    const previous = [...new Set(s.champions.slice(1))]
+      .map(teamById)
+      .filter((team): team is Team => !!team)
+      .slice(0, PREVIOUS_SHOWN)
+    return [{ series: s, champion, previous }]
+  })
+)
+const undecided = computed(() => filtered.value.filter((s) => !teamById(s.champions[0])))
 
-function formatLabel(format: string) {
-  if (format === "group+bracket") return t("tournaments.format.groupsKo")
-  if (format === "league") return t("tournaments.format.league")
-  if (format === "swiss") return t("tournaments.format.swiss")
-  if (format === "custom") return t("tournaments.format.custom")
-  return t("tournaments.format.bracket")
+function seasonCount(n: number) {
+  return `${n} ${t("common.season", n === 1 ? 1 : 2)}`
+}
+function progress(s: Series) {
+  const { played, total } = matchProgress(rawOf(s.latest))
+  return `${played} / ${total}`
+}
+function open(s: Series) {
+  void router.push("/history/" + encodeURIComponent(s.name))
 }
 </script>
 
@@ -96,7 +90,7 @@ function formatLabel(format: string) {
 
     <template v-else>
       <div class="search-row">
-        <AppSearchInput v-model="query" :placeholder="t('tournaments.searchPlaceholder')" />
+        <AppSearchInput v-model="query" :placeholder="t('history.search')" />
         <HistoryFilterMenu
           v-model:sort-key="settings.historySortKey"
           v-model:sort-asc="settings.historySortAsc"
@@ -105,33 +99,68 @@ function formatLabel(format: string) {
 
       <p v-if="!filtered.length" class="empty-text">{{ t("tournaments.noMatch", { query }) }}</p>
 
-      <div v-if="filtered.length" class="t-list">
-        <AppListItem
-          v-for="s in filtered"
-          :key="s.name"
-          :title="s.name"
-          :lead-icon="champion(s) ? undefined : History"
-          @open="router.push('/history/' + encodeURIComponent(s.name))"
-        >
-          <template v-if="champion(s)" #lead>
-            <TeamCrest :team="champion(s)!" :size="28" />
-          </template>
-          <template #subtitle>
-            {{ s.seasons }} {{ s.seasons === 1 ? t("common.season", 1) : t("common.season", 2) }} ·
-            {{ formatLabel(s.format) }} · {{ t("common.teams", { n: s.teamCount }) }}
-          </template>
-          <template #trail>
-            <ChampionPill v-if="champion(s)" :team="champion(s)!" />
-            <AppIcon :icon="ChevronRight" size="sm" class="series-chevron" />
-          </template>
-        </AppListItem>
+      <div v-if="cards.length" class="cards">
+        <HistorySeriesCard
+          v-for="c in cards"
+          :key="c.series.name"
+          :name="c.series.name"
+          :seasons="seasonCount(c.series.seasons)"
+          :champion="c.champion"
+          :previous="c.previous"
+          :colors="tournamentColorVars(c.series.latest)"
+          @click="open(c.series)"
+        />
       </div>
+
+      <AppCard v-if="undecided.length" :title="t('history.undecided')">
+        <div class="t-list-group">
+          <AppListItem
+            v-for="s in undecided"
+            :key="s.name"
+            :title="s.name"
+            :subtitle="`${seasonCount(s.seasons)} · ${progress(s)}`"
+            @open="open(s)"
+          >
+            <template #lead>
+              <span class="disc" :style="tournamentColorVars(s.latest)">
+                <AppIcon :icon="Trophy" size="md" />
+              </span>
+            </template>
+            <template #trail>
+              <AppIcon :icon="ChevronRight" size="sm" class="chevron" />
+            </template>
+          </AppListItem>
+        </div>
+      </AppCard>
     </template>
   </div>
 </template>
 
 <style scoped>
-.series-chevron {
+.cards {
+  display: grid;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+@media (min-width: 641px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.disc {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--t-color);
+  color: var(--t-accent);
+}
+.chevron {
   color: var(--text-muted);
+}
+:dir(rtl) .chevron {
+  transform: scaleX(-1);
 }
 </style>

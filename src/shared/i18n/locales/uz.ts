@@ -220,7 +220,6 @@ export default {
     viewGrid: "To'r ko'rinishi",
     empty: "Hali turnirlar yo'q. Boshlash uchun {action} tugmasini bosing.",
     noMatch: '"{query}" bo\'yicha turnir topilmadi.',
-    live: "Jonli",
     format: {
       groupsKo: "Guruh+PO",
       swiss: "Shveytsariya",
@@ -334,13 +333,13 @@ export default {
     },
     compare: {
       title: "Jamoalarni solishtirish",
-      entry: "Solishtirish va o'rtoqlik o'yini",
       button: "Solishtirish",
       pickTeam: "Jamoani tanlang",
       noTeams: "Jamoa topilmadi",
       swap: "Jamoalarni almashtirish",
       pickBoth: "Solishtirish uchun ikkita jamoani tanlang.",
       needTwoTeams: "Solishtirish uchun kamida ikkita jamoa yarating.",
+      headToHead: "O'zaro o'yinlar",
       neverMet: "Bu jamoalar hali uchrashmagan.",
       goals: "Gollar {a}–{b}",
       overall: "Umumiy",
@@ -392,6 +391,7 @@ export default {
     noMatch: "Filtrlarga mos o'yinchi yo'q.",
     deleteAll: "Barcha o'yinchilarni o'chirish",
     deleteAllConfirm: "Barcha o'yinchilar o'chirilsinmi?",
+    openPage: "O'yinchi sahifasi",
     freeAgent: "Erkin futbolchi",
     pick: {
       title: "Futbolchilar ro‘yxatidan qo‘shish",
@@ -485,6 +485,10 @@ export default {
     },
     title: "Tarix",
     empty: "Hali turnirlar yo'q.",
+    lastChampion: "So'nggi chempion",
+    previousChampions: "Oldingi chempionlar",
+    undecided: "Hali chempion yo'q",
+    search: "Turnir yoki chempionni qidirish…",
     noCompletedSeasons: "Hali tugagan mavsumlar yo'q.",
     tabs: {
       players: "O'yinchilar",
@@ -638,16 +642,31 @@ export default {
         label: "Asosiy rang",
       },
     },
-    tableRules: {
-      title: "Standart jadval qoidalari",
+    newTournament: {
+      intro:
+        "Turnir yaratish oynasida oldindan to'ldirilgan qiymatlar. Ularni u yerda istalgan vaqtda o'zgartiring.",
+      knockoutDraw: {
+        label: "Pley-off qur'asi",
+        desc: "Tasodifiy: tasodifan\nReyting bo'yicha: kuchli jamoalar ajratiladi\nQo'lda: jamoalarni siz joylashtirasiz",
+      },
+      groupDraw: {
+        label: "Guruh bosqichi qur'asi",
+      },
+      playoffSeeding: {
+        label: "Pley-off saralash",
+        desc: "Kesishgan: A1 vs B2, B1 vs A2\nTakrorsiz: 1-bosqichda bir guruhdagi raqiblar uchrashmaydi\nTasodifiy: to'liq tasodifiy",
+        cross: "Kesishgan",
+        noRematch: "Takrorsiz",
+      },
+      scoring: {
+        title: "Standart ochkolar",
+        winPoints: "G'alaba",
+        drawPoints: "Durang",
+        lossPoints: "Mag'lubiyat",
+      },
       tiebreaker: {
         label: "Teng holatda",
       },
-    },
-    matchDefaults: {
-      title: "O'yin standartlari",
-      intro:
-        "Yangi turnir yaratishda qo'llaniladigan standart o'yin sozlamalari. Ularni har bir turnir uchun alohida o'zgartirish mumkin.",
       groupStage: {
         label: "Guruh bosqichi",
       },
@@ -658,54 +677,14 @@ export default {
         label: "Final",
       },
     },
-    newTournament: {
-      title: "Yangi turnir standartlari",
-      intro:
-        "Turnir yaratish oynasida oldindan to'ldirilgan qiymatlar. Ularni u yerda istalgan vaqtda o'zgartiring.",
-      knockoutDraw: {
-        label: "Pley-off qur'asi",
-      },
-      groupDraw: {
-        label: "Guruh bosqichi qur'asi",
-      },
-      playoffSeeding: {
-        label: "Pley-off saralash",
-      },
-      drawLegend: {
-        draw: "{random} — tasodifan · {seeded} — kuchli jamoalar ajratiladi · {manual} — jamoalarni siz joylashtirasiz",
-        playoff:
-          "{cross} — A1 vs B2, B1 vs A2 · {noRematch} — 1-bosqichda bir guruhdagi raqiblar uchrashmaydi · {random} — to'liq tasodifiy",
-        cross: "Kesishgan",
-        noRematch: "Takrorsiz",
-        drawOptions: "Qur'a variantlari:",
-        playoffSeeding: "Pley-off saralash:",
-      },
-      scoring: {
-        title: "Standart ochkolar",
-        winPoints: "G'alaba",
-        drawPoints: "Durang",
-        lossPoints: "Mag'lubiyat",
-      },
-    },
-    graphics: {
-      title: "Grafika",
-      bracketQuality: {
-        label: "Setka sifati",
-        high: "Yuqori",
-        low: "Past",
-      },
-    },
-    effects: {
-      title: "G'alaba effektlari",
-    },
     display: {
-      title: "Ko'rinish",
       teamAbbr: {
         label: "Jamoa qisqartmalari",
+        desc: "To'liq nom sig'masa, qisqartmasini ko'rsatadi.",
       },
       bracketStyle: {
         label: "Setka uslubi",
-        desc: "{doubleSided} — jamoalar setkaning ikki tomonida · {classic} — chapdan o'ngga bitta setka · {auto} — 17+ pley-off jamoasi uchun ikki tomonlama, aks holda klassik",
+        desc: "Ikki tomonlama: jamoalar setkaning ikki tomonida\nKlassik: chapdan o'ngga bitta setka\nAvto: 17+ pley-off jamoasi uchun ikki tomonlama, aks holda klassik",
         doubleSided: "Ikki tomonlama",
         classic: "Klassik",
         auto: "Avto",
@@ -718,23 +697,34 @@ export default {
       },
       bracketHover: {
         label: "Setkada yo'lni ajratish",
+        desc: "Tanlangan jamoaning setkadagi yo'li ajralib turadi.",
       },
       bracketConnectorColors: {
         label: "Setka chiziqlari ranglari",
+        desc: "Chiziqlar turnir rangida bo'ladi.",
       },
       gradualReveal: {
         label: "Natijalarni asta-sekin ochish",
+        desc: "Butun tur simulyatsiya qilinganda hisoblar birma-bir chiqadi.",
       },
       autoAdvanceFixtureStage: {
         label: "Taqvimda avtomatik o'tish",
+        desc: "Tur o'ynalgach, taqvim o'zi oldinga o'tadi.",
       },
       liveEvents: {
         label: "Jonli o'yin voqealari",
+      },
+      bracketQuality: {
+        label: "Setka sifati",
+        high: "Yuqori",
+        low: "Past",
+        desc: 'Telefon sekinlashsa, "Past"ni tanlang.',
       },
     },
     simulation: {
       redCardImpact: {
         label: "Qizil kartochka ta'siri",
+        desc: "O'chiq bo'lsa, kartochka ko'rinadi, lekin hisobga ta'sir qilmaydi.",
       },
       injuries: {
         label: "Jarohatlar",
@@ -761,15 +751,18 @@ export default {
       },
       fatigueFactor: {
         label: "O'yinchi charchog'i",
+        desc: "Charchagan tarkib zaiflashadi va ko'proq almashadi.",
       },
       moraleFactor: {
         label: "Jamoa ruhiyati",
+        desc: "Jamoaning g'alaba va mag'lubiyatlar seriyasi kuchiga ta'sir qiladi.",
       },
       injuryFatigueImpact: {
         label: "Charchoq jarohat xavfini oshiradi",
       },
       usePlayerPower: {
         label: "O'yinchilar kuchidan foydalanish",
+        desc: "Tarkibning o'rtachasi ham jamoa kuchiga qo'shiladi.",
       },
     },
     sampleData: {
@@ -797,16 +790,16 @@ export default {
         '"{name}" yuklansinmi? {n} futbolchi erkin futbolchi sifatida qo‘shiladi. Ularni jamoaning Tarkib kartasidan tarkibga tanlang. Yuklangandan so‘ng qisqa reklama ko‘rsatiladi.',
     },
     dataManagement: {
-      title: "Ma'lumotlarni boshqarish",
       backup: {
         label: "Zaxira nusxa",
+        desc: "Jamoalar, o'yinchilar, turnirlar va sozlamalar bitta faylda.",
       },
       clearAll: {
         label: "Barcha ma'lumotlarni o'chirish",
         confirmMsg:
           "Haqiqatan ham barcha ma'lumotlarni o'chirmoqchimisiz? Buni qaytarib bo'lmaydi.",
         confirmLabel: "Hammasini o'chirish",
-        btn: "Hammasini o'chirish",
+        desc: "Jamoalar, o'yinchilar va turnirlarni o'chiradi.",
       },
       invalidFile: "Zaxira fayli noto'g'ri.",
       partialImport:
@@ -822,18 +815,9 @@ export default {
       importSettingsNote: "Ilova sozlamalari ham almashtiriladi.",
     },
     resetSettings: {
-      title: "Sozlamalarni tiklash",
       label: "Standartga qaytarish",
       btn: "Tiklash",
-    },
-    nav: {
-      appearance: "Til va ko'rinish",
-      bracket: "Setka va effektlar",
-      tournament: "Turnir qoidalari",
-      simulation: "Simulyatsiya",
-      music: "Musiqa",
-      market: "Bozor",
-      data: "Ma'lumotlar",
+      desc: "Barcha sozlamalar dastlabki holatga qaytadi. Jamoalar va turnirlar qoladi.",
     },
     tutorials: "Qo'llanmalar",
     about: "Ilova haqida",
@@ -844,7 +828,8 @@ export default {
       keep: "Qolsin",
       turnOff: "O'chirish",
       promptNote:
-        "Istalgan vaqtda Sozlamalar → Setka va effektlar bo'limida o'zgartirishingiz mumkin.",
+        "Istalgan vaqtda Sozlamalar → Tashqi ko'rinish bo'limida o'zgartirishingiz mumkin.",
+      desc: "Qor va chiroqlar. Faqat qish oylarida ko'rinadi.",
     },
     otherApp: {
       title: "Boshqa ilovamiz",
@@ -900,6 +885,37 @@ export default {
       tabPay: "Binance",
       tabAddress: "Manzil",
       tabWallet: "Hamyon",
+    },
+    search: {
+      placeholder: "Sozlamalarni qidirish",
+      clear: "Qidiruvni tozalash",
+    },
+    categories: {
+      match: "O'yinlarni tomosha qilish",
+      sound: "Ovoz va musiqa",
+      data: "Hisob va ma'lumotlar",
+    },
+    contents: {
+      appearance: "Mavzu, rang, setka",
+      match: "Tezlik, voqealar, bayram",
+      simulation: "Kutilmagan natija, jarohat, kuch",
+      tournament: "Qur'a, ochko, tenglik",
+      sound: "Musiqa, g'alaba ovozi",
+      data: "Zaxira, bozor, tiklash",
+    },
+    groups: {
+      app: "Ilova",
+      bracket: "Setka",
+      liveMatch: "Jonli o'yin",
+      results: "Natijalar",
+      celebration: "Qur'a va bayram",
+      matchResult: "O'yin natijasi",
+      strength: "Jamoa kuchi",
+      cards: "Kartochka va jarohatlar",
+      legs: "O'yinlar soni",
+      ranking: "Ochko va o'rinlar",
+      effects: "Effektlar",
+      market: "Bozor",
     },
   },
   tournament: {
@@ -1158,10 +1174,12 @@ export default {
     },
     create: {
       name: "Turnir nomi",
-      namePlaceholder: "masalan, Bahorgi chempionat 2025",
       randomName: "Tasodifiy nom",
       teams: "Ishtirokchi jamoalar",
       format: "Turnir formati",
+      pickTeams: "Formatlarni ochish uchun jamoalarni tanlang",
+      needsTeams: "Kamida {n} ta jamoa kerak",
+      needsName: "Turnirga nom bering",
       formats: {
         bracket: "Olimpiya tizimi",
         bracketDesc: "Bir marta yutqazsangiz — chiqib ketasiz",
@@ -1956,6 +1974,7 @@ export default {
     dynamicPower: "Dinamik kuch (Elo)",
     dynamicPowerHint:
       "Simulyatsiyalar har bir jamoaning joriy reytingidan foydalanadi: boshlanishdan har 10 reyting balli yuqori yoki past bo'lsa, kuch 1 ballga o'zgaradi.",
+    rating: "Elo reytingi",
     lastChange: "Oxirgi o'yindagi o'zgarish",
     noMatches: "Hali o'yin o'tkazilmagan.",
     season: "{n}-mavsum",

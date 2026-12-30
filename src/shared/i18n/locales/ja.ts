@@ -215,7 +215,6 @@ export default {
     viewGrid: "グリッド表示",
     empty: "まだ大会がありません。「{action}」をクリックして始めましょう。",
     noMatch: '"{query}" に一致する大会はありません。',
-    live: "ライブ",
     format: {
       groupsKo: "グループ+KO",
       swiss: "スイス式",
@@ -329,13 +328,13 @@ export default {
     },
     compare: {
       title: "チーム比較",
-      entry: "比較・親善試合",
       button: "比較",
       pickTeam: "チームを選択",
       noTeams: "チームが見つかりません",
       swap: "チームを入れ替え",
       pickBoth: "比較する2チームを選んでください。",
       needTwoTeams: "比較するには2チーム以上を作成してください。",
+      headToHead: "直接対決",
       neverMet: "この2チームはまだ対戦していません。",
       goals: "得点 {a}–{b}",
       overall: "総合",
@@ -387,6 +386,7 @@ export default {
     noMatch: "フィルターに一致する選手がいません。",
     deleteAll: "すべての選手を削除",
     deleteAllConfirm: "すべての選手を削除しますか?",
+    openPage: "選手ページ",
     freeAgent: "フリー",
     pick: {
       title: "選手リストから追加",
@@ -480,6 +480,10 @@ export default {
     },
     title: "履歴",
     empty: "まだ大会がありません。",
+    lastChampion: "前回王者",
+    previousChampions: "過去の王者",
+    undecided: "優勝チーム未定",
+    search: "大会または優勝チームを検索…",
     noCompletedSeasons: "完了したシーズンはまだありません。",
     tabs: {
       players: "選手",
@@ -634,16 +638,30 @@ export default {
         label: "メインカラー",
       },
     },
-    tableRules: {
-      title: "デフォルトの順位決定ルール",
+    newTournament: {
+      intro: "大会作成ダイアログに事前入力される値です。作成時にいつでも変更できます。",
+      knockoutDraw: {
+        label: "ノックアウト抽選",
+        desc: "ランダム: 運による配置\nシード: 強豪チームを分散\n手動: 自分で配置",
+      },
+      groupDraw: {
+        label: "グループステージ抽選",
+      },
+      playoffSeeding: {
+        label: "プレーオフのシード",
+        desc: "クロス: A1対B2、B1対A2\n再戦回避: 1回戦での同組対決を回避\nランダム: 完全ランダム",
+        cross: "クロス",
+        noRematch: "再戦回避",
+      },
+      scoring: {
+        title: "デフォルトの勝ち点設定",
+        winPoints: "勝利",
+        drawPoints: "引き分け",
+        lossPoints: "敗北",
+      },
       tiebreaker: {
         label: "タイブレーク（順位決定方法）",
       },
-    },
-    matchDefaults: {
-      title: "試合のデフォルト設定",
-      intro:
-        "新しい大会を作成する際に適用されるデフォルトのレグ設定です。大会ごとに上書きすることができます。",
       groupStage: {
         label: "グループステージ",
       },
@@ -654,53 +672,14 @@ export default {
         label: "決勝戦",
       },
     },
-    newTournament: {
-      title: "新規大会のデフォルト設定",
-      intro: "大会作成ダイアログに事前入力される値です。作成時にいつでも変更できます。",
-      knockoutDraw: {
-        label: "ノックアウト抽選",
-      },
-      groupDraw: {
-        label: "グループステージ抽選",
-      },
-      playoffSeeding: {
-        label: "プレーオフのシード",
-      },
-      drawLegend: {
-        draw: "{random} — 運による配置 · {seeded} — 強豪チームを分散 · {manual} — 自分で配置",
-        playoff:
-          "{cross} — A1対B2、B1対A2 · {noRematch} — 1回戦での同組対決を回避 · {random} — 完全ランダム",
-        cross: "クロス",
-        noRematch: "再戦回避",
-        drawOptions: "抽選オプション:",
-        playoffSeeding: "プレーオフシード:",
-      },
-      scoring: {
-        title: "デフォルトの勝ち点設定",
-        winPoints: "勝利",
-        drawPoints: "引き分け",
-        lossPoints: "敗北",
-      },
-    },
-    graphics: {
-      title: "グラフィック",
-      bracketQuality: {
-        label: "トーナメント表の描画品質",
-        high: "高",
-        low: "低",
-      },
-    },
-    effects: {
-      title: "勝利エフェクト",
-    },
     display: {
-      title: "表示",
       teamAbbr: {
         label: "チームの略称",
+        desc: "正式名が入りきらないときに略称を表示します。",
       },
       bracketStyle: {
         label: "トーナメント表のスタイル",
-        desc: "{doubleSided} — 左右から中央に向かう配置 · {classic} — 左から右への従来の配置 · {auto} — ノックアウト進出チームが17以上の場合は両側、それ以外は従来",
+        desc: "両側配置: 左右から中央に向かう配置\n従来 (左から右): 左から右への従来の配置\n自動: ノックアウト進出チームが17以上の場合は両側、それ以外は従来",
         doubleSided: "両側配置",
         classic: "従来 (左から右)",
         auto: "自動",
@@ -713,23 +692,34 @@ export default {
       },
       bracketHover: {
         label: "トーナメント表の経路ハイライト",
+        desc: "選んだチームの勝ち上がりの道筋を目立たせます。",
       },
       bracketConnectorColors: {
         label: "トーナメント表の接続線の色",
+        desc: "線が大会の色になります。",
       },
       gradualReveal: {
         label: "結果の段階的な表示",
+        desc: "まとめてシミュレーションすると、スコアが1試合ずつ表示されます。",
       },
       autoAdvanceFixtureStage: {
         label: "フィクスチャの自動進行",
+        desc: "節が終わると自動で次の節に進みます。",
       },
       liveEvents: {
         label: "ライブ試合のイベント",
+      },
+      bracketQuality: {
+        label: "トーナメント表の描画品質",
+        high: "高",
+        low: "低",
+        desc: "動作が重いときは「低」を選んでください。",
       },
     },
     simulation: {
       redCardImpact: {
         label: "レッドカードの影響",
+        desc: "オフにすると、カードは表示されますがスコアには影響しません。",
       },
       injuries: {
         label: "怪我",
@@ -756,15 +746,18 @@ export default {
       },
       fatigueFactor: {
         label: "選手の疲労",
+        desc: "疲れたチームは弱くなり、選手交代が増えます。",
       },
       moraleFactor: {
         label: "チームの士気",
+        desc: "チームの連勝や連敗が強さに影響します。",
       },
       injuryFatigueImpact: {
         label: "疲労で怪我のリスク増加",
       },
       usePlayerPower: {
         label: "選手のパワーを使用",
+        desc: "選手の平均値もチームの強さに反映されます。",
       },
     },
     sampleData: {
@@ -791,15 +784,15 @@ export default {
         "「{name}」を読み込みますか?{n}人の選手がフリー選手として追加されます。チームのスカッドカードからスカッドに加えてください。読み込み後に短い広告が再生されます。",
     },
     dataManagement: {
-      title: "データ管理",
       backup: {
         label: "バックアップ",
+        desc: "チーム、選手、大会、設定を1つのファイルにまとめます。",
       },
       clearAll: {
         label: "全データをクリア",
         confirmMsg: "本当にすべてのデータをクリアしますか？ この操作は元に戻せません。",
         confirmLabel: "すべてクリア",
-        btn: "すべてクリア",
+        desc: "チーム、選手、大会を削除します。",
       },
       invalidFile: "無効なバックアップファイルです。",
       partialImport:
@@ -815,18 +808,9 @@ export default {
       importSettingsNote: "アプリの設定も置き換えられます。",
     },
     resetSettings: {
-      title: "設定をリセット",
       label: "デフォルトに戻す",
       btn: "リセット",
-    },
-    nav: {
-      appearance: "言語と表示",
-      bracket: "トーナメント表とエフェクト",
-      tournament: "大会ルール",
-      simulation: "シミュレーション",
-      music: "音楽",
-      market: "マーケット",
-      data: "データ",
+      desc: "すべての設定が初期状態に戻ります。チームと大会は残ります。",
     },
     tutorials: "チュートリアル",
     about: "アプリについて",
@@ -836,7 +820,8 @@ export default {
       prompt: "冬がやってきました！雪とイルミネーションをオンのままにしますか？",
       keep: "オンのまま",
       turnOff: "オフにする",
-      promptNote: "いつでも「設定 → トーナメント表とエフェクト」で変更できます。",
+      promptNote: "いつでも「設定 → 外観」で変更できます。",
+      desc: "雪とイルミネーション。冬の間だけ表示されます。",
     },
     otherApp: {
       title: "もうひとつのアプリ",
@@ -892,6 +877,37 @@ export default {
       tabPay: "Binance",
       tabAddress: "アドレス",
       tabWallet: "ウォレット",
+    },
+    search: {
+      placeholder: "設定を検索",
+      clear: "検索をクリア",
+    },
+    categories: {
+      match: "試合観戦",
+      sound: "サウンドと音楽",
+      data: "アカウントとデータ",
+    },
+    contents: {
+      appearance: "テーマ、色、トーナメント表",
+      match: "速度、イベント、演出",
+      simulation: "波乱、けが、強さ",
+      tournament: "抽選、勝ち点、順位決定",
+      sound: "音楽、優勝サウンド",
+      data: "バックアップ、マーケット、リセット",
+    },
+    groups: {
+      app: "アプリ",
+      bracket: "トーナメント表",
+      liveMatch: "ライブ試合",
+      results: "結果",
+      celebration: "抽選と演出",
+      matchResult: "試合結果",
+      strength: "チームの強さ",
+      cards: "カードとけが",
+      legs: "試合数",
+      ranking: "勝ち点と順位",
+      effects: "効果音",
+      market: "マーケット",
     },
   },
   tournament: {
@@ -1144,10 +1160,12 @@ export default {
     },
     create: {
       name: "大会名",
-      namePlaceholder: "例: スプリングチャンピオンシップ 2025",
       randomName: "ランダムな名前",
       teams: "参加チーム",
       format: "大会フォーマット",
+      pickTeams: "チームを選ぶと形式を選択できます",
+      needsTeams: "{n}チーム以上必要です",
+      needsName: "大会名を入力してください",
       formats: {
         bracket: "ノックアウト (トーナメント)",
         bracketDesc: "一度負けたら敗退",
@@ -1938,6 +1956,7 @@ export default {
     dynamicPower: "ダイナミックパワー（Elo）",
     dynamicPowerHint:
       "シミュレーションは各チームの現在のレーティングを使います。開始時からレーティングが10上下するごとにパワーが1変わります。",
+    rating: "Eloレーティング",
     lastChange: "直近の試合での変動",
     noMatches: "まだ試合がありません。",
     season: "シーズン{n}",

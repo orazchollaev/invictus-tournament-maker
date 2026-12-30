@@ -4,82 +4,62 @@
 /* ── Format selector ─────────────────────────────────────────── */
 .ctp-format-row {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: var(--sp-3);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
 }
-.ctp-format-config {
-  margin-top: var(--sp-4);
-}
-.ctp-format-card {
+.ctp-format-card,
+.ctp-format-card:hover {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--sp-2);
-  padding: var(--sp-4) var(--sp-3);
-  border: 1px solid var(--border-light);
-  background: var(--bg);
-  cursor: pointer;
-  text-align: center;
-  border-radius: var(--radius);
-  transition:
-    border-color var(--dur-fast),
-    box-shadow var(--dur),
-    background var(--dur-fast);
-}
-.ctp-format-card--on {
-  border-color: var(--accent) !important;
-  background: color-mix(in srgb, var(--accent) 8%, var(--bg)) !important;
-}
-.ctp-format-card:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-.ctp-format-card:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-}
-
-/* A press dims; nothing lifts. */
-.ctp-format-card:active:not(:disabled) {
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--sp-3);
+  border: 0;
+  border-radius: 14px;
+  background: var(--fill-1);
   box-shadow: none;
-  opacity: 0.6;
+  color: var(--text);
+  text-align: start;
 }
-.ctp-format-icon {
-  display: grid;
-  place-items: center;
+/* The tournament's own colours, set on the page. */
+.ctp-format-card--on,
+.ctp-format-card--on:hover {
+  background: var(--t-color);
+  color: var(--t-ink);
+}
+/* It says what it is waiting for, so it stays readable. */
+.ctp-format-card:disabled {
+  opacity: 1;
   color: var(--text-muted);
 }
+.ctp-format-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.ctp-format-icon {
+  margin-bottom: var(--sp-2);
+}
 .ctp-format-card--on .ctp-format-icon {
-  color: var(--accent);
+  color: var(--t-accent);
 }
 .ctp-format-title {
-  font-size: var(--fs-sm);
+  font-size: var(--fs-base);
   font-weight: 600;
   line-height: 1.25;
 }
 .ctp-format-desc {
   font-size: var(--fs-xs);
+  font-weight: 400;
+  line-height: 1.35;
   color: var(--text-muted);
 }
+.ctp-format-card--on .ctp-format-desc {
+  color: inherit;
+}
 
-/* ── Responsive ──────────────────────────────────────────────── */
 @media (max-width: 600px) {
   .ctp-format-row {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--sp-2);
-  }
-  .ctp-format-card {
-    flex-direction: row;
-    justify-content: flex-start;
-    gap: var(--sp-2);
-    padding: var(--sp-2) var(--sp-3);
-    min-height: 52px;
-    text-align: start;
-  }
-  .ctp-format-icon {
-    flex-shrink: 0;
-  }
-  .ctp-format-desc {
-    display: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

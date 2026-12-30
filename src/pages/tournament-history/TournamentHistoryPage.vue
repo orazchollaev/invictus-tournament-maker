@@ -29,6 +29,8 @@ import {
   useHistoryTabs,
   type HistoryTab,
 } from "@/pages/tournament-history/composables/useHistoryTabs"
+import { tournamentColorVars } from "@/shared/constants/tournamentColors"
+import { useCollapseOnScroll } from "@/shared/composables/useCollapseOnScroll"
 import { useFillViewportHeight } from "@/shared/composables/useFillViewportHeight"
 
 const route = useRoute()
@@ -67,6 +69,8 @@ const tabValue = computed({
   get: () => activeTab.value,
   set: (v) => changeTab(v as HistoryTab),
 })
+
+const collapsed = useCollapseOnScroll(tabSurface, () => activeTab.value)
 </script>
 
 <template>
@@ -74,45 +78,49 @@ const tabValue = computed({
     <AppPageHeader
       :title="name"
       :subtitle="`${allSeasons.length} ${t('common.season', allSeasons.length === 1 ? 1 : 2)}`"
+      :colors="tournamentColorVars({ name, color: first?.color })"
+      :collapsed="collapsed"
       @back="router.push('/history')"
-    />
+    >
+      <template v-if="completedSeasons.length" #tabs>
+        <AppTabs v-model="tabValue">
+          <AppTab value="champions">
+            <AppIcon :icon="Trophy" />
+            {{ t("history.tabs.champions") }}
+          </AppTab>
+          <AppTab value="finals">
+            <AppIcon :icon="Medal" />
+            {{ isLeagueSeries ? t("history.tabs.allSeasons") : t("history.tabs.allFinals") }}
+          </AppTab>
+          <AppTab value="awards">
+            <AppIcon :icon="Award" />
+            {{ t("awards.title") }}
+          </AppTab>
+          <AppTab v-if="isLeagueSeries" value="alltime">
+            <AppIcon :icon="Table2" />
+            {{ t("history.tabs.allTimeTable") }}
+          </AppTab>
+          <AppTab value="stats">
+            <AppIcon :icon="BarChart3" />
+            {{ t("history.tabs.statistics") }}
+          </AppTab>
+          <AppTab value="teams">
+            <AppIcon :icon="Users" />
+            {{ t("history.tabs.teams") }}
+          </AppTab>
+          <AppTab value="players">
+            <AppIcon :icon="Goal" />
+            {{ t("history.tabs.players") }}
+          </AppTab>
+        </AppTabs>
+      </template>
+    </AppPageHeader>
 
     <AppCard v-if="!completedSeasons.length" padding="md">
       <AppEmptyState :description="t('history.noCompletedSeasons')" />
     </AppCard>
 
     <template v-else>
-      <AppTabs v-model="tabValue">
-        <AppTab value="champions">
-          <AppIcon :icon="Trophy" />
-          {{ t("history.tabs.champions") }}
-        </AppTab>
-        <AppTab value="finals">
-          <AppIcon :icon="Medal" />
-          {{ isLeagueSeries ? t("history.tabs.allSeasons") : t("history.tabs.allFinals") }}
-        </AppTab>
-        <AppTab value="awards">
-          <AppIcon :icon="Award" />
-          {{ t("awards.title") }}
-        </AppTab>
-        <AppTab v-if="isLeagueSeries" value="alltime">
-          <AppIcon :icon="Table2" />
-          {{ t("history.tabs.allTimeTable") }}
-        </AppTab>
-        <AppTab value="stats">
-          <AppIcon :icon="BarChart3" />
-          {{ t("history.tabs.statistics") }}
-        </AppTab>
-        <AppTab value="teams">
-          <AppIcon :icon="Users" />
-          {{ t("history.tabs.teams") }}
-        </AppTab>
-        <AppTab value="players">
-          <AppIcon :icon="Goal" />
-          {{ t("history.tabs.players") }}
-        </AppTab>
-      </AppTabs>
-
       <div ref="tabSurface" class="tab-surface" :style="{ height: tabSurfaceHeight }">
         <AppSwipeView v-model="activeTab" :tabs="visibleTabs">
           <template #default="{ tab }">

@@ -1,10 +1,11 @@
 // tests/pages/tournament-settings/settingsSave.test.ts
-import { beforeEach, describe, expect, it } from "vitest"
+import { beforeEach, describe, expect, it, vi } from "vitest"
 import { computed } from "vue"
 import { createPinia, setActivePinia } from "pinia"
 import { makeTeams } from "@tests/domain/helpers"
 import { useTeamsStore } from "@/data/teams/store"
 import { useTournamentStore } from "@/data/tournament/store"
+import { storedColor, tournamentColor } from "@/shared/constants/tournamentColors"
 import { useTournamentSettingsDraft } from "@/pages/tournament-settings/composables/useTournamentSettingsDraft"
 
 beforeEach(() => {
@@ -62,5 +63,26 @@ describe("saving the settings page", () => {
     draft.name.value = "Renamed"
     draft.save()
     expect(swiss().seed).toBe(seed)
+  })
+
+  /** An unpicked colour comes from the name, so a rename alone would swap it. */
+  it("keeps the colour on screen through a rename", () => {
+    const { id, store } = createSwiss()
+    const draft = open(id)
+    const color = draft.color.value
+    for (const name of ["Alpha", "Beta", "Gamma"]) {
+      draft.name.value = name
+      draft.save()
+      expect(storedColor(tournamentColor(store.getById(id)!))).toBe(color)
+    }
+  })
+
+  it("writes the tournament to disk, so one Save is enough", () => {
+    const { id, store } = createSwiss()
+    const saveNow = vi.spyOn(store, "saveNow").mockResolvedValue(true)
+    const draft = open(id)
+    draft.name.value = "Renamed"
+    draft.save()
+    expect(saveNow).toHaveBeenCalledWith(id)
   })
 })

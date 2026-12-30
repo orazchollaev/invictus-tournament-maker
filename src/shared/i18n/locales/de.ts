@@ -219,7 +219,6 @@ export default {
     viewGrid: "Rasteransicht",
     empty: "Noch keine Turniere. Klicke auf {action}, um loszulegen.",
     noMatch: "Keine Turniere für „{query}“.",
-    live: "Live",
     format: {
       groupsKo: "Gruppen+KO",
       swiss: "Schweizer",
@@ -333,13 +332,13 @@ export default {
     },
     compare: {
       title: "Teams vergleichen",
-      entry: "Vergleichen & Freundschaftsspiel",
       button: "Vergleichen",
       pickTeam: "Team wählen",
       noTeams: "Keine Teams gefunden",
       swap: "Teams tauschen",
       pickBoth: "Wähle zwei Teams zum Vergleichen.",
       needTwoTeams: "Erstelle mindestens zwei Teams zum Vergleichen.",
+      headToHead: "Direkter Vergleich",
       neverMet: "Diese Teams sind noch nie aufeinandergetroffen.",
       goals: "Tore {a}–{b}",
       overall: "Gesamt",
@@ -391,6 +390,7 @@ export default {
     noMatch: "Keine Spieler entsprechen den Filtern.",
     deleteAll: "Alle Spieler löschen",
     deleteAllConfirm: "Alle Spieler löschen?",
+    openPage: "Spielerseite",
     freeAgent: "Vereinslos",
     pick: {
       title: "Aus Spielerliste hinzufügen",
@@ -484,6 +484,10 @@ export default {
     },
     title: "Verlauf",
     empty: "Noch keine Turniere.",
+    lastChampion: "Letzter Meister",
+    previousChampions: "Frühere Meister",
+    undecided: "Noch kein Meister",
+    search: "Turniere oder Meister suchen…",
     noCompletedSeasons: "Noch keine abgeschlossenen Saisons.",
     tabs: {
       players: "Spieler",
@@ -638,16 +642,31 @@ export default {
         label: "Hauptfarbe",
       },
     },
-    tableRules: {
-      title: "Standard-Tabellenregeln",
+    newTournament: {
+      intro:
+        "Vorausgefüllte Werte im Dialog „Turnier erstellen“. Du kannst sie dort jederzeit ändern.",
+      knockoutDraw: {
+        label: "K.-o.-Auslosung",
+        desc: "Zufällig: nach Zufall\nGesetzt: beste Teams getrennt\nManuell: du platzierst die Teams",
+      },
+      groupDraw: {
+        label: "Gruppenphasen-Auslosung",
+      },
+      playoffSeeding: {
+        label: "Playoff-Setzung",
+        desc: "Kreuz: A1 vs B2, B1 vs A2\nKeine Wiederholung: vermeidet Gegner aus derselben Gruppe in Runde 1\nZufällig: komplett zufällig",
+        cross: "Kreuz",
+        noRematch: "Keine Wiederholung",
+      },
+      scoring: {
+        title: "Standard-Punktevergabe",
+        winPoints: "Sieg",
+        drawPoints: "Unentschieden",
+        lossPoints: "Niederlage",
+      },
       tiebreaker: {
         label: "Tie-Break-Regel",
       },
-    },
-    matchDefaults: {
-      title: "Spiel-Standardeinstellungen",
-      intro:
-        "Standard-Spieleinstellungen beim Erstellen eines neuen Turniers. Du kannst sie pro Turnier weiterhin überschreiben.",
       groupStage: {
         label: "Gruppenphase",
       },
@@ -658,54 +677,14 @@ export default {
         label: "Finale",
       },
     },
-    newTournament: {
-      title: "Standardwerte für neue Turniere",
-      intro:
-        "Vorausgefüllte Werte im Dialog „Turnier erstellen“. Du kannst sie dort jederzeit ändern.",
-      knockoutDraw: {
-        label: "K.-o.-Auslosung",
-      },
-      groupDraw: {
-        label: "Gruppenphasen-Auslosung",
-      },
-      playoffSeeding: {
-        label: "Playoff-Setzung",
-      },
-      drawLegend: {
-        draw: "{random} — nach Zufall · {seeded} — beste Teams getrennt · {manual} — du platzierst die Teams",
-        playoff:
-          "{cross} — A1 vs B2, B1 vs A2 · {noRematch} — vermeidet Gegner aus derselben Gruppe in Runde 1 · {random} — komplett zufällig",
-        cross: "Kreuz",
-        noRematch: "Keine Wiederholung",
-        drawOptions: "Auslosungsoptionen:",
-        playoffSeeding: "Playoff-Setzung:",
-      },
-      scoring: {
-        title: "Standard-Punktevergabe",
-        winPoints: "Sieg",
-        drawPoints: "Unentschieden",
-        lossPoints: "Niederlage",
-      },
-    },
-    graphics: {
-      title: "Grafik",
-      bracketQuality: {
-        label: "Turnierbaum-Qualität",
-        high: "Hoch",
-        low: "Niedrig",
-      },
-    },
-    effects: {
-      title: "Sieges-Effekte",
-    },
     display: {
-      title: "Anzeige",
       teamAbbr: {
         label: "Team-Kürzel",
+        desc: "Zeigt das Kürzel, wenn der volle Name nicht passt.",
       },
       bracketStyle: {
         label: "Turnierbaum-Stil",
-        desc: "{doubleSided} — Teams auf beiden Seiten des Turnierbaums · {classic} — einzelner Baum von links nach rechts · {auto} — Doppelseitig ab 17+ K.-o.-Teams, sonst Klassisch",
+        desc: "Doppelseitig: Teams auf beiden Seiten des Turnierbaums\nKlassisch: einzelner Baum von links nach rechts\nAutomatisch: Doppelseitig ab 17+ K.-o.-Teams, sonst Klassisch",
         doubleSided: "Doppelseitig",
         classic: "Klassisch",
         auto: "Automatisch",
@@ -718,23 +697,34 @@ export default {
       },
       bracketHover: {
         label: "Turnierbaum-Pfad hervorheben",
+        desc: "Der Weg des gewählten Teams im K.-o.-Baum wird hervorgehoben.",
       },
       bracketConnectorColors: {
         label: "Farben der Verbindungslinien",
+        desc: "Die Linien haben die Farbe des Turniers.",
       },
       gradualReveal: {
         label: "Schrittweise Ergebnisanzeige",
+        desc: "Wenn du einen ganzen Spieltag simulierst, kommen die Ergebnisse nacheinander.",
       },
       autoAdvanceFixtureStage: {
         label: "Spielplan automatisch weiterschalten",
+        desc: "Nach einem gespielten Spieltag geht der Spielplan von selbst weiter.",
       },
       liveEvents: {
         label: "Live-Spielereignisse",
+      },
+      bracketQuality: {
+        label: "Turnierbaum-Qualität",
+        high: "Hoch",
+        low: "Niedrig",
+        desc: "Wähle „Niedrig“, wenn dein Handy langsam wird.",
       },
     },
     simulation: {
       redCardImpact: {
         label: "Wirkung der Roten Karte",
+        desc: "Ist es aus, wird die Karte gezeigt, ändert aber nichts am Ergebnis.",
       },
       injuries: {
         label: "Verletzungen",
@@ -761,15 +751,18 @@ export default {
       },
       fatigueFactor: {
         label: "Spielermüdigkeit",
+        desc: "Ein müder Kader wird schwächer und rotiert mehr.",
       },
       moraleFactor: {
         label: "Teammoral",
+        desc: "Sieges- und Niederlagenserien beeinflussen die Stärke des Teams.",
       },
       injuryFatigueImpact: {
         label: "Müdigkeit erhöht Verletzungsrisiko",
       },
       usePlayerPower: {
         label: "Spielerstärke verwenden",
+        desc: "Der Durchschnitt des Kaders zählt auch zur Teamstärke.",
       },
     },
     sampleData: {
@@ -797,16 +790,16 @@ export default {
         '"{name}" laden? {n} Spieler werden als Vereinslose hinzugefügt. Wähle sie über die Kader-Karte eines Teams in den Kader. Nach dem Laden wird kurz Werbung abgespielt.',
     },
     dataManagement: {
-      title: "Datenverwaltung",
       backup: {
         label: "Sicherung",
+        desc: "Teams, Spieler, Turniere und Einstellungen in einer Datei.",
       },
       clearAll: {
         label: "Alle Daten löschen",
         confirmMsg:
           "Möchtest du wirklich alle Daten löschen? Dies kann nicht rückgängig gemacht werden.",
         confirmLabel: "Alles löschen",
-        btn: "Alles löschen",
+        desc: "Löscht deine Teams, Spieler und Turniere.",
       },
       invalidFile: "Ungültige Sicherungsdatei.",
       partialImport:
@@ -822,18 +815,9 @@ export default {
       importSettingsNote: "Auch deine App-Einstellungen werden ersetzt.",
     },
     resetSettings: {
-      title: "Einstellungen zurücksetzen",
       label: "Auf Standardwerte zurücksetzen",
       btn: "Zurücksetzen",
-    },
-    nav: {
-      appearance: "Sprache & Darstellung",
-      bracket: "K.-o.-Baum & Effekte",
-      tournament: "Turnierregeln",
-      simulation: "Simulation",
-      music: "Musik",
-      market: "Market",
-      data: "Daten",
+      desc: "Alle Einstellungen gehen auf den Anfang zurück. Deine Teams und Turniere bleiben.",
     },
     tutorials: "Anleitungen",
     about: "Über",
@@ -843,7 +827,8 @@ export default {
       prompt: "Der Winter ist da! Schnee und Lichter anlassen?",
       keep: "Anlassen",
       turnOff: "Ausschalten",
-      promptNote: "Jederzeit änderbar unter Einstellungen → K.-o.-Baum & Effekte.",
+      promptNote: "Jederzeit änderbar unter Einstellungen → Erscheinungsbild.",
+      desc: "Schnee und Lichter. Nur in den Wintermonaten zu sehen.",
     },
     otherApp: {
       title: "Unsere andere App",
@@ -901,6 +886,37 @@ export default {
       tabPay: "Binance",
       tabAddress: "Adresse",
       tabWallet: "Wallet",
+    },
+    search: {
+      placeholder: "Einstellungen suchen",
+      clear: "Suche löschen",
+    },
+    categories: {
+      match: "Spiele ansehen",
+      sound: "Ton & Musik",
+      data: "Konto & Daten",
+    },
+    contents: {
+      appearance: "Design, Farbe, K.-o.-Baum",
+      match: "Tempo, Ereignisse, Jubel",
+      simulation: "Überraschungen, Verletzungen, Stärke",
+      tournament: "Auslosung, Punkte, Gleichstand",
+      sound: "Musik, Siegerton",
+      data: "Sicherung, Market, Zurücksetzen",
+    },
+    groups: {
+      app: "App",
+      bracket: "K.-o.-Baum",
+      liveMatch: "Live-Spiel",
+      results: "Ergebnisse",
+      celebration: "Auslosung & Jubel",
+      matchResult: "Spielergebnis",
+      strength: "Teamstärke",
+      cards: "Karten & Verletzungen",
+      legs: "Anzahl der Spiele",
+      ranking: "Punkte & Tabelle",
+      effects: "Effekte",
+      market: "Market",
     },
   },
   tournament: {
@@ -1156,10 +1172,12 @@ export default {
     },
     create: {
       name: "Turniername",
-      namePlaceholder: "z. B. Frühjahrsmeisterschaft 2025",
       randomName: "Zufälliger Name",
       teams: "Teilnehmende Teams",
       format: "Turnierformat",
+      pickTeams: "Wähle Teams, um die Formate freizuschalten",
+      needsTeams: "Mindestens {n} Teams nötig",
+      needsName: "Gib dem Turnier einen Namen",
       formats: {
         bracket: "K.-o.-Turnierbaum",
         bracketDesc: "Eine Niederlage und du bist raus",
@@ -1963,6 +1981,7 @@ export default {
     dynamicPower: "Dynamische Stärke (Elo)",
     dynamicPowerHint:
       "Simulationen nutzen die aktuelle Wertung jedes Teams: Je 10 Wertungspunkte über oder unter dem Start ändern die Stärke um 1.",
+    rating: "Elo-Wertung",
     lastChange: "Veränderung im letzten Spiel",
     noMatches: "Noch keine Spiele gespielt.",
     season: "Saison {n}",

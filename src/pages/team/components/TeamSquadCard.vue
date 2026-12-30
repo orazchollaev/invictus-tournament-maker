@@ -1,179 +1,184 @@
 <script setup lang="ts">
-/** Compact roster card for TeamDetailPage — lists this team's players with
- * inline add/edit/remove, reusing the players store and features/players' own modal.
- * Players can also be picked in bulk from the player list (free agents from a
- * player pack, or other squads), and released back to it. */
+/** The roster on TeamDetailPage, a card per position. Tapping a player lists
+ * what can be done with them; adding, picking from the player list and
+ * generating open from the page header, which sets `dialog`. */
 import { ref, computed } from "vue"
+import { useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
-import { AppButton, AppChip, AppIcon, AppSectionHeader } from "@/shared/ui"
-import { Pencil, Plus, Sparkles, UserMinus, UserPlus, X } from "@lucide/vue"
+import { AppButton, AppCard, AppIcon, AppListItem, AppPowerBadge, AppSheet } from "@/shared/ui"
+import { Pencil, Sparkles, Trash2, UserMinus, UserRound } from "@lucide/vue"
 import { usePlayersStore } from "@/data/players/store"
 import GeneratePlayersModal from "@/features/players/components/GeneratePlayersModal.vue"
 import PlayerAvatar from "@/features/players/components/PlayerAvatar.vue"
 import PlayerFormModal from "@/features/players/components/PlayerFormModal.vue"
+import { POSITION_COLORS } from "@/features/players/utils/positionColors"
 import SquadPickerModal from "./SquadPickerModal.vue"
-import type { Player } from "@/domain/types/player"
+import type { SquadDialog } from "../composables/useTeamDetailTabs"
+import { PLAYER_POSITIONS, type Player } from "@/domain/types/player"
 
 const props = defineProps<{ teamId: string; teamColor: string }>()
+const dialog = defineModel<SquadDialog | null>("dialog", { required: true })
 
 const { t } = useI18n()
+const router = useRouter()
 const playersStore = usePlayersStore()
 
 const squad = computed(() => playersStore.byTeam(props.teamId))
+const groups = computed(() =>
+  PLAYER_POSITIONS.map((position) => ({
+    position,
+    players: squad.value.filter((p) => p.position === position),
+  })).filter((g) => g.players.length)
+)
 
-const showAddModal = ref(false)
-const showGenerateModal = ref(false)
-const showPickModal = ref(false)
 const editingPlayer = ref<Player | null>(null)
+
+const selected = ref<Player | null>(null)
+const sheet = ref<InstanceType<typeof AppSheet> | null>(null)
+const actions = [
+  {
+    label: "players.openPage",
+    icon: UserRound,
+    run: (p: Player) => router.push(`/players/${p.id}`),
+  },
+  { label: "common.edit", icon: Pencil, run: (p: Player) => (editingPlayer.value = p) },
+  {
+    label: "players.pick.release",
+    icon: UserMinus,
+    run: (p: Player) => playersStore.release(p.id),
+  },
+  {
+    label: "common.delete",
+    icon: Trash2,
+    danger: true,
+    run: (p: Player) => playersStore.remove(p.id),
+  },
+]
+function runAction(run: (p: Player) => unknown) {
+  const player = selected.value
+  // Once the sheet is gone, so a form never opens on top of it.
+  sheet.value?.close(() => player && run(player))
+}
 </script>
 
 <template>
-  <div class="section">
-    <AppSectionHeader :title="t('players.squadTitle')">
-      <template #actions>
-        <span class="count">{{ squad.length }}</span>
-        <AppButton
-          variant="text"
-          icon-only
-          size="xs"
-          :title="t('players.generate.buttonLabel')"
-          @click="showGenerateModal = true"
-        >
-          <AppIcon :icon="Sparkles" size="xs" />
-        </AppButton>
-        <AppButton
-          variant="text"
-          icon-only
-          size="xs"
-          :title="t('players.pick.title')"
-          @click="showPickModal = true"
-        >
-          <AppIcon :icon="UserPlus" size="xs" />
-        </AppButton>
-        <AppButton variant="text" size="xs" @click="showAddModal = true">
-          <AppIcon :icon="Plus" size="xs" />
-          {{ t("players.addBtn") }}
-        </AppButton>
-      </template>
-    </AppSectionHeader>
-
-    <div v-if="squad.length" class="squad-list">
-      <div v-for="p in squad" :key="p.id" class="squad-row">
-        <PlayerAvatar
-          :name="p.name"
-          :color="teamColor"
-          :number="p.number"
-          :image="p.image"
-          :face="p.face"
-          :size="24"
-        />
-        <RouterLink :to="`/players/${p.id}`" class="squad-name">{{ p.name }}</RouterLink>
-        <AppChip
-          square
-          size="xs"
-          class="squad-position"
-          :title="t(`players.positions.${p.position}`)"
-        >
-          {{ p.position }}
-        </AppChip>
-        <AppChip square size="xs" class="squad-power">{{ p.power }}</AppChip>
-        <div class="squad-actions">
-          <AppButton
-            variant="text"
-            icon-only
-            size="xs"
-            :title="t('common.edit')"
-            @click="editingPlayer = p"
-          >
-            <AppIcon :icon="Pencil" size="xs" />
-          </AppButton>
-          <AppButton
-            variant="text"
-            icon-only
-            size="xs"
-            :title="t('players.pick.release')"
-            @click="playersStore.release(p.id)"
-          >
-            <AppIcon :icon="UserMinus" size="xs" />
-          </AppButton>
-          <AppButton
-            variant="danger"
-            icon-only
-            size="xs"
-            :title="t('common.delete')"
-            @click="playersStore.remove(p.id)"
-          >
-            <AppIcon :icon="X" size="xs" />
-          </AppButton>
-        </div>
-      </div>
+  <AppCard v-for="g in groups" :key="g.position" :title="t(`players.positions.${g.position}`)">
+    <template #actions>
+      <span class="count">{{ g.players.length }}</span>
+    </template>
+    <div class="t-list-group">
+      <AppListItem
+        v-for="p in g.players"
+        :key="p.id"
+        :title="p.name"
+        :subtitle="p.number ? `#${p.number}` : undefined"
+        @open="selected = p"
+      >
+        <template #lead>
+          <PlayerAvatar
+            :name="p.name"
+            :color="teamColor"
+            :number="p.number"
+            :image="p.image"
+            :face="p.face"
+            :size="36"
+          />
+        </template>
+        <template #trail>
+          <AppPowerBadge :value="p.power" :color="POSITION_COLORS[p.position]" />
+        </template>
+      </AppListItem>
     </div>
-    <p v-else class="empty-inline">{{ t("players.emptyOnTeam") }}</p>
+  </AppCard>
 
-    <PlayerFormModal v-if="showAddModal" :team-id="teamId" @close="showAddModal = false" />
-    <PlayerFormModal v-if="editingPlayer" :player="editingPlayer" @close="editingPlayer = null" />
-    <SquadPickerModal v-if="showPickModal" :team-id="teamId" @close="showPickModal = false" />
-    <GeneratePlayersModal
-      v-if="showGenerateModal"
-      :team-id="teamId"
-      @close="showGenerateModal = false"
-    />
-  </div>
+  <AppCard v-if="!squad.length" padding="md">
+    <div class="empty">
+      <p>{{ t("players.emptyOnTeam") }}</p>
+      <AppButton @click="dialog = 'generate'">
+        <AppIcon :icon="Sparkles" size="xs" />
+        {{ t("players.generate.buttonLabel") }}
+      </AppButton>
+    </div>
+  </AppCard>
+
+  <AppSheet
+    v-if="selected"
+    ref="sheet"
+    :title="selected.name"
+    width="380px"
+    @close="selected = null"
+  >
+    <div class="actions">
+      <button
+        v-for="a in actions"
+        :key="a.label"
+        type="button"
+        class="action"
+        :class="{ 'action--danger': a.danger }"
+        @click="runAction(a.run)"
+      >
+        <AppIcon :icon="a.icon" size="lg" />
+        {{ t(a.label) }}
+      </button>
+    </div>
+  </AppSheet>
+
+  <PlayerFormModal v-if="dialog === 'add'" :team-id="teamId" @close="dialog = null" />
+  <SquadPickerModal v-if="dialog === 'pick'" :team-id="teamId" @close="dialog = null" />
+  <GeneratePlayersModal v-if="dialog === 'generate'" :team-id="teamId" @close="dialog = null" />
+  <PlayerFormModal v-if="editingPlayer" :player="editingPlayer" @close="editingPlayer = null" />
 </template>
 
 <style scoped>
 .count {
   font-size: var(--fs-xs);
   font-weight: 400;
-  text-transform: none;
   letter-spacing: normal;
   color: var(--text-muted);
 }
 
-.squad-row {
+.empty {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: var(--sp-2);
-  padding: var(--sp-2) var(--sp-3);
-  border-bottom: 1px solid var(--border-light);
+  gap: var(--sp-3);
+  padding: var(--sp-4) 0;
+  color: var(--text-muted);
+  text-align: center;
 }
-.squad-row:last-child {
-  border-bottom: none;
+.empty p {
+  margin: 0;
 }
 
-.squad-name {
-  flex: 1;
-  min-width: 0;
+.actions {
+  padding-bottom: var(--safe-bottom);
+}
+.action,
+.action:hover {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  min-height: 52px;
+  padding: 0 var(--sp-4);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--text);
   font-size: var(--fs-base);
-  font-weight: 600;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: inherit;
-  text-decoration: none;
 }
-.squad-name:hover {
-  color: var(--accent);
+.action + .action {
+  border-top: 1px solid var(--border-light);
 }
-
-.squad-position {
-  min-width: 30px;
-  justify-content: center;
-  flex-shrink: 0;
+.action:active {
+  background: var(--bg-hover);
 }
-
-.squad-power {
-  min-width: 26px;
-  justify-content: center;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  flex-shrink: 0;
+.action--danger,
+.action--danger:hover {
+  color: var(--danger);
 }
-
-.squad-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-1);
-  flex-shrink: 0;
+.action:focus-visible {
+  box-shadow: inset var(--focus-ring);
 }
 </style>

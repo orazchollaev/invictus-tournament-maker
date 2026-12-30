@@ -1,19 +1,20 @@
 <script setup lang="ts">
 /**
- * One community dataset on the market list, on the same AppListItem as every
- * other list page: its first teams' crests (a club/country icon on listings
- * that carry none), the name over its description (or,
- * without one, its type and author), and the team and download counts.
+ * One community dataset on the market list: the name over its description (or,
+ * without one, its type and author), its first teams' crests (a club/country
+ * icon on listings that carry none), and the team and download counts. It
+ * opens the dataset's sheet, where the download is.
  */
 import { computed, ref, watch } from "vue"
 import { useI18n } from "vue-i18n"
 import { Download, Flag, Shield, Trophy } from "@lucide/vue"
-import { AppChip, AppIcon, AppListItem } from "@/shared/ui"
+import { AppIcon } from "@/shared/ui"
 import TeamCrest from "@/features/teams/components/TeamCrest.vue"
 import { toLocalTeam } from "@/features/market/utils/toLocalTeam"
 import { useMarketStore } from "@/data/market/store"
 import type { MarketListing } from "@/data/market/types"
 import type { Team } from "@/domain/types/team"
+import MarketTile from "./MarketTile.vue"
 
 const props = defineProps<{ listing: MarketListing }>()
 const emit = defineEmits<{ click: [] }>()
@@ -46,46 +47,55 @@ const subtitle = computed(
 </script>
 
 <template>
-  <AppListItem :title="listing.label" :subtitle="subtitle" @open="emit('click')">
-    <template #lead>
-      <span class="dataset-crests" aria-hidden="true">
-        <span v-for="team in crests" :key="team.id" class="dataset-crest">
-          <TeamCrest :team="team" :size="24" />
-        </span>
-        <component
-          :is="listing.type === 'country' ? Flag : Shield"
-          v-if="!crests.length"
-          :size="26"
-          :stroke-width="1.75"
-        />
+  <MarketTile
+    :title="listing.label"
+    :description="subtitle"
+    :action="t('market.download')"
+    @click="emit('click')"
+  >
+    <template v-if="champion" #badge>
+      <span class="champion">
+        <AppIcon :icon="Trophy" size="xs" />
+        {{ t("market.creators.champion") }}
       </span>
     </template>
-    <template #trail>
-      <span v-if="champion" class="champion" :title="t('market.creators.champion')">
-        <AppIcon :icon="Trophy" size="xs" />
-      </span>
-      <AppChip square>{{ t("common.teams", { n: listing.teamCount }) }}</AppChip>
+    <template #meta>
+      {{ t("common.teams", { n: listing.teamCount }) }} ·
       <span class="downloads">
         <AppIcon :icon="Download" size="xs" />
         {{ listing.downloads }}
       </span>
     </template>
-  </AppListItem>
+    <template #crests>
+      <TeamCrest v-for="team in crests" :key="team.id" :team="team" :size="28" />
+      <component
+        :is="listing.type === 'country' ? Flag : Shield"
+        v-if="!crests.length"
+        :size="26"
+        :stroke-width="1.75"
+      />
+    </template>
+  </MarketTile>
 </template>
 
-<style scoped src="./market.css"></style>
 <style scoped>
-.champion {
-  display: inline-flex;
-  color: var(--gold-text);
-}
-
 .downloads {
   display: inline-flex;
   align-items: center;
   gap: 2px;
+  white-space: nowrap;
+}
+.champion {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  max-width: 50%;
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--radius-pill);
+  background: var(--t-accent);
+  color: var(--t-accent-ink);
   font-size: var(--fs-xs);
-  font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
+  font-weight: 600;
+  line-height: 1.2;
 }
 </style>

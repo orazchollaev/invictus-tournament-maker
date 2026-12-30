@@ -85,18 +85,23 @@ function onUpdate(value: unknown) {
     box-shadow var(--dur-fast) var(--ease);
 }
 
-.btn-group--sm button {
-  height: 28px;
+.btn-group--sm button,
+.btn-group--md button {
+  /* The track adds its padding and border. */
+  height: calc(var(--control) - 6px);
   font-size: var(--fs-sm);
   padding: 0 var(--sp-3);
 }
+.btn-group--xs {
+  padding: 1px;
+}
 .btn-group--xs button {
+  height: calc(var(--control-sm) - 4px);
   font-size: var(--fs-xs);
-  padding: 2px var(--sp-2);
+  padding: 0 var(--sp-2);
 }
 
 .btn-group--md button {
-  height: 26px;
   font-size: var(--fs-xs);
   padding: 0 var(--sp-2);
 }
@@ -128,18 +133,13 @@ function onUpdate(value: unknown) {
   padding: 0;
   justify-content: center;
 }
-.btn-group--sm button.icon-only {
-  width: 24px;
-  height: 24px;
+.btn-group--sm button.icon-only,
+.btn-group--md button.icon-only {
+  width: calc(var(--control) - 6px);
 }
 /* 24px is the floor a tap target may be painted at (WCAG 2.5.8). */
 .btn-group--xs button.icon-only {
   width: 24px;
-  height: 24px;
-}
-.btn-group--md button.icon-only {
-  width: 26px;
-  height: 26px;
 }
 
 @media (max-width: 600px) {

@@ -207,6 +207,8 @@ export function normalizeTournament(raw: unknown): Tournament | null {
   if (links.length) tournament.links = links
   const linked = stringArray(raw.linkedTeamIds).filter((id) => tournament.teamIds.includes(id))
   if (linked.length) tournament.linkedTeamIds = linked
+  const color = str(raw.color)
+  if (color && /^#[0-9a-f]{6}(\/#[0-9a-f]{6})?$/i.test(color)) tournament.color = color
   const transfers = normalizeTransfers(raw.transfers)
   if (transfers) tournament.transfers = transfers
 

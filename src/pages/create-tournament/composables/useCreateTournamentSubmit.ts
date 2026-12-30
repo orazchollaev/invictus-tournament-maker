@@ -24,6 +24,7 @@ export function useCreateTournamentSubmit(draft: CreateTournamentDraft) {
 
   const {
     name,
+    color,
     selected,
     selectedTeams,
     format,
@@ -194,6 +195,7 @@ export function useCreateTournamentSubmit(draft: CreateTournamentDraft) {
     // Only a custom graph can be refused: the store validates it again. The
     // button is disabled on the same check, so this is the backstop.
     if (!id) return
+    store.setTournamentColor(id, color.value)
     // A Swiss or league table is not laid out by a drawn order.
     const drawn = format.value === "swiss" || format.value === "league" ? undefined : orderedIds
     applyAdjustments(id, drawn)

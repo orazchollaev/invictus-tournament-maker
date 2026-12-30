@@ -7,16 +7,24 @@ import GeneratePlayersModal from "@/features/players/components/GeneratePlayersM
 import PlayerFormModal from "@/features/players/components/PlayerFormModal.vue"
 import PlayerAvatar from "@/features/players/components/PlayerAvatar.vue"
 import PlayersFilterMenu from "@/pages/players/components/PlayersFilterMenu.vue"
-import { FREE_AGENT, type Player } from "@/domain/types/player"
+import {
+  FREE_AGENT,
+  PLAYER_POSITIONS,
+  type Player,
+  type PlayerPosition,
+} from "@/domain/types/player"
+import { POSITION_COLORS } from "@/features/players/utils/positionColors"
 import { NO_TEAM_OPTION } from "@/data/players/constants"
 import {
   AppButton,
-  AppChip,
+  AppCard,
+  AppChips,
   AppEmptyState,
   AppIcon,
   AppListItem,
   AppMenu,
   AppPagination,
+  AppPowerBadge,
   AppSearchInput,
   type AppMenuItem,
 } from "@/shared/ui"
@@ -36,6 +44,12 @@ const showGenerateModal = ref(false)
 const editingPlayer = ref<Player | null>(null)
 const query = ref("")
 const teamFilter = ref("all")
+const positionFilter = ref<PlayerPosition | "all">("all")
+
+const positionChips = computed(() => [
+  { value: "all" as const, label: t("teams.filter.all") },
+  ...PLAYER_POSITIONS.map((p) => ({ value: p, label: t(`players.positions.${p}`) })),
+])
 
 type MenuKey = "edit" | "delete"
 
@@ -70,12 +84,24 @@ function teamOf(player: Player) {
   return teamsById.value.get(player.teamId)
 }
 
+/** Shirt number, position and team, as far as the player has them. */
+function subtitleOf(player: Player) {
+  return [
+    player.number && `#${player.number}`,
+    t(`players.positions.${player.position}`),
+    teamOf(player)?.name ?? t("players.freeAgent"),
+  ]
+    .filter(Boolean)
+    .join(" · ")
+}
+
 const filtered = computed(() => {
   const q = debouncedQuery.value.trim().toLowerCase()
   let list = store.players.filter((p) => (q ? p.name.toLowerCase().includes(q) : true))
   if (teamFilter.value === NO_TEAM_OPTION) list = list.filter((p) => p.teamId === FREE_AGENT)
   else if (teamFilter.value !== "all") list = list.filter((p) => p.teamId === teamFilter.value)
   else list = [...list]
+  if (positionFilter.value !== "all") list = list.filter((p) => p.position === positionFilter.value)
 
   if (settings.playersSortKey === "name") {
     list.sort((a, b) =>
@@ -165,39 +191,46 @@ async function handleDeleteAll() {
       />
     </div>
 
+    <AppChips
+      v-if="store.players.length"
+      v-model="positionFilter"
+      :options="positionChips"
+      :label="t('players.form.position')"
+      class="position-chips"
+    />
+
     <div v-if="store.players.length" class="t-list">
       <p v-if="!filtered.length" class="empty-text">{{ t("players.noMatch") }}</p>
-      <TransitionGroup name="list" tag="div" :class="isGrid ? 't-grid' : 't-list-inner'">
-        <AppListItem
-          v-for="(player, i) in pagedPlayers"
-          :key="player.id"
-          :layout="isGrid ? 'grid' : 'list'"
-          :title="player.name"
-          :subtitle="teamOf(player)?.name ?? t('players.freeAgent')"
-          :menu="menuItems"
-          :menu-label="t('tournament.header.more')"
-          :style="{ '--i': i }"
-          @open="$router.push(`/players/${player.id}`)"
-          @select="onMenu(player, $event)"
-        >
-          <template #lead>
-            <PlayerAvatar
-              :name="player.name"
-              :color="teamOf(player)?.color ?? '#999'"
-              :number="player.number"
-              :image="player.image"
-              :face="player.face"
-              :size="32"
-            />
-          </template>
-          <template #trail>
-            <AppChip square :title="t(`players.positions.${player.position}`)">
-              {{ player.position }}
-            </AppChip>
-            <span class="player-power">{{ player.power }}</span>
-          </template>
-        </AppListItem>
-      </TransitionGroup>
+      <component :is="isGrid ? 'div' : AppCard" v-else>
+        <TransitionGroup name="list" tag="div" :class="isGrid ? 't-grid' : 't-list-group'">
+          <AppListItem
+            v-for="(player, i) in pagedPlayers"
+            :key="player.id"
+            :layout="isGrid ? 'grid' : 'list'"
+            :title="player.name"
+            :subtitle="subtitleOf(player)"
+            :menu="menuItems"
+            :menu-label="t('tournament.header.more')"
+            :style="{ '--i': i }"
+            @open="$router.push(`/players/${player.id}`)"
+            @select="onMenu(player, $event)"
+          >
+            <template #lead>
+              <PlayerAvatar
+                :name="player.name"
+                :color="teamOf(player)?.color ?? '#999'"
+                :number="player.number"
+                :image="player.image"
+                :face="player.face"
+                :size="isGrid ? 32 : 36"
+              />
+            </template>
+            <template #trail>
+              <AppPowerBadge :value="player.power" :color="POSITION_COLORS[player.position]" />
+            </template>
+          </AppListItem>
+        </TransitionGroup>
+      </component>
       <AppPagination v-model="page" :total-items="filtered.length" :page-size="PAGE_SIZE" />
     </div>
 
@@ -266,14 +299,7 @@ async function handleDeleteAll() {
   margin-inline-start: var(--sp-2);
 }
 
-/* Power, the number the simulation runs on. */
-.player-power {
-  min-width: 2ch;
-  font-family: var(--font-mono);
-  font-size: var(--fs-base);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--text);
-  text-align: end;
+.position-chips {
+  margin-bottom: var(--sp-3);
 }
 </style>

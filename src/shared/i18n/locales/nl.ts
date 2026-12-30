@@ -216,7 +216,6 @@ export default {
     viewGrid: "Rasterweergave",
     empty: "Nog geen toernooien. Klik op {action} om te beginnen.",
     noMatch: 'Geen toernooien voor "{query}".',
-    live: "Live",
     format: {
       groupsKo: "Groepen+KO",
       swiss: "Zwitsers",
@@ -330,13 +329,13 @@ export default {
     },
     compare: {
       title: "Teams vergelijken",
-      entry: "Vergelijken & oefenwedstrijd",
       button: "Vergelijk",
       pickTeam: "Kies een team",
       noTeams: "Geen teams gevonden",
       swap: "Teams omwisselen",
       pickBoth: "Kies twee teams om te vergelijken.",
       needTwoTeams: "Maak minstens twee teams aan om te vergelijken.",
+      headToHead: "Onderlinge duels",
       neverMet: "Deze teams hebben nog nooit tegen elkaar gespeeld.",
       goals: "Doelpunten {a}–{b}",
       overall: "Algemeen",
@@ -388,6 +387,7 @@ export default {
     noMatch: "Geen spelers voldoen aan de filters.",
     deleteAll: "Alle spelers verwijderen",
     deleteAllConfirm: "Alle spelers verwijderen?",
+    openPage: "Spelerspagina",
     freeAgent: "Clubloos",
     pick: {
       title: "Toevoegen uit spelerslijst",
@@ -480,6 +480,10 @@ export default {
     },
     title: "Geschiedenis",
     empty: "Nog geen toernooien.",
+    lastChampion: "Laatste kampioen",
+    previousChampions: "Eerdere kampioenen",
+    undecided: "Nog geen kampioen",
+    search: "Toernooien of kampioenen zoeken…",
     noCompletedSeasons: "Nog geen afgeronde seizoenen.",
     tabs: {
       players: "Spelers",
@@ -633,16 +637,31 @@ export default {
         label: "Hoofdkleur",
       },
     },
-    tableRules: {
-      title: "Standaard ranglijstregels",
+    newTournament: {
+      intro:
+        "Vooraf ingevulde waarden in het venster Toernooi maken. Je kunt ze daar altijd wijzigen.",
+      knockoutDraw: {
+        label: "Knock-outloting",
+        desc: "Willekeurig: door toeval\nGeplaatst: beste teams gescheiden\nHandmatig: jij plaatst de teams",
+      },
+      groupDraw: {
+        label: "Loting groepsfase",
+      },
+      playoffSeeding: {
+        label: "Plaatsing play-offs",
+        desc: "Kruislings: A1 vs B2, B1 vs A2\nGeen herhaling: geen tegenstanders uit dezelfde groep in ronde 1\nWillekeurig: volledig willekeurig",
+        cross: "Kruislings",
+        noRematch: "Geen herhaling",
+      },
+      scoring: {
+        title: "Standaard puntentelling",
+        winPoints: "Winst",
+        drawPoints: "Gelijk",
+        lossPoints: "Verlies",
+      },
       tiebreaker: {
         label: "Tiebreaker",
       },
-    },
-    matchDefaults: {
-      title: "Standaard wedstrijden",
-      intro:
-        "Standaardinstellingen voor wedstrijden bij het maken van een nieuw toernooi. Je kunt ze per toernooi nog aanpassen.",
       groupStage: {
         label: "Groepsfase",
       },
@@ -653,54 +672,14 @@ export default {
         label: "Finale",
       },
     },
-    newTournament: {
-      title: "Standaard nieuw toernooi",
-      intro:
-        "Vooraf ingevulde waarden in het venster Toernooi maken. Je kunt ze daar altijd wijzigen.",
-      knockoutDraw: {
-        label: "Knock-outloting",
-      },
-      groupDraw: {
-        label: "Loting groepsfase",
-      },
-      playoffSeeding: {
-        label: "Plaatsing play-offs",
-      },
-      drawLegend: {
-        draw: "{random} — door toeval · {seeded} — beste teams gescheiden · {manual} — jij plaatst de teams",
-        playoff:
-          "{cross} — A1 vs B2, B1 vs A2 · {noRematch} — geen tegenstanders uit dezelfde groep in ronde 1 · {random} — volledig willekeurig",
-        cross: "Kruislings",
-        noRematch: "Geen herhaling",
-        drawOptions: "Lotingsopties:",
-        playoffSeeding: "Plaatsing play-offs:",
-      },
-      scoring: {
-        title: "Standaard puntentelling",
-        winPoints: "Winst",
-        drawPoints: "Gelijk",
-        lossPoints: "Verlies",
-      },
-    },
-    graphics: {
-      title: "Grafische weergave",
-      bracketQuality: {
-        label: "Schemakwaliteit",
-        high: "Hoog",
-        low: "Laag",
-      },
-    },
-    effects: {
-      title: "Winsteffecten",
-    },
     display: {
-      title: "Weergave",
       teamAbbr: {
         label: "Teamafkortingen",
+        desc: "Toont de afkorting als de volledige naam niet past.",
       },
       bracketStyle: {
         label: "Schemastijl",
-        desc: "{doubleSided} — teams aan beide kanten van het schema · {classic} — één schema van links naar rechts · {auto} — Tweezijdig bij 17+ knock-outteams, anders Klassiek",
+        desc: "Tweezijdig: teams aan beide kanten van het schema\nKlassiek: één schema van links naar rechts\nAuto: Tweezijdig bij 17+ knock-outteams, anders Klassiek",
         doubleSided: "Tweezijdig",
         classic: "Klassiek",
         auto: "Auto",
@@ -713,23 +692,34 @@ export default {
       },
       bracketHover: {
         label: "Pad in schema markeren",
+        desc: "De route van het gekozen team valt op in het schema.",
       },
       bracketConnectorColors: {
         label: "Gekleurde schemalijnen",
+        desc: "De lijnen krijgen de kleur van het toernooi.",
       },
       gradualReveal: {
         label: "Uitslagen geleidelijk tonen",
+        desc: "Als je een hele ronde simuleert, komen de uitslagen een voor een.",
       },
       autoAdvanceFixtureStage: {
         label: "Programma automatisch doorzetten",
+        desc: "Het programma gaat vanzelf verder als een ronde is gespeeld.",
       },
       liveEvents: {
         label: "Live wedstrijdgebeurtenissen",
+      },
+      bracketQuality: {
+        label: "Schemakwaliteit",
+        high: "Hoog",
+        low: "Laag",
+        desc: "Kies Laag als je telefoon traag wordt.",
       },
     },
     simulation: {
       redCardImpact: {
         label: "Invloed rode kaart",
+        desc: "Staat dit uit, dan zie je de kaart wel maar verandert de uitslag niet.",
       },
       injuries: {
         label: "Blessures",
@@ -756,15 +746,18 @@ export default {
       },
       fatigueFactor: {
         label: "Spelersvermoeidheid",
+        desc: "Een vermoeide selectie wordt zwakker en wisselt meer.",
       },
       moraleFactor: {
         label: "Teammoraal",
+        desc: "Een reeks zeges of nederlagen beïnvloedt de sterkte van het team.",
       },
       injuryFatigueImpact: {
         label: "Vermoeidheid verhoogt blessurerisico",
       },
       usePlayerPower: {
         label: "Spelerssterkte gebruiken",
+        desc: "Het gemiddelde van de selectie telt ook mee voor de teamsterkte.",
       },
     },
     sampleData: {
@@ -792,16 +785,16 @@ export default {
         '"{name}" laden? {n} spelers worden als clubloze spelers toegevoegd. Kies ze voor selecties via de Selectie-kaart van een team. Na het laden wordt een korte advertentie getoond.',
     },
     dataManagement: {
-      title: "Gegevensbeheer",
       backup: {
         label: "Back-up",
+        desc: "Teams, spelers, toernooien en instellingen in één bestand.",
       },
       clearAll: {
         label: "Alle gegevens wissen",
         confirmMsg:
           "Weet je zeker dat je alle gegevens wilt wissen? Dit kan niet ongedaan worden gemaakt.",
         confirmLabel: "Alles wissen",
-        btn: "Alles wissen",
+        desc: "Verwijdert je teams, spelers en toernooien.",
       },
       invalidFile: "Ongeldig back-upbestand.",
       partialImport:
@@ -817,18 +810,9 @@ export default {
       importSettingsNote: "Ook je app-instellingen worden vervangen.",
     },
     resetSettings: {
-      title: "Instellingen resetten",
       label: "Standaardwaarden herstellen",
       btn: "Resetten",
-    },
-    nav: {
-      appearance: "Taal & uiterlijk",
-      bracket: "Schema & effecten",
-      tournament: "Toernooiregels",
-      simulation: "Simulatie",
-      music: "Muziek",
-      market: "Market",
-      data: "Gegevens",
+      desc: "Alle instellingen gaan terug naar het begin. Je teams en toernooien blijven.",
     },
     tutorials: "Handleidingen",
     about: "Over",
@@ -838,7 +822,8 @@ export default {
       prompt: "De winter is er! Sneeuw en lichtjes aan laten?",
       keep: "Aan laten",
       turnOff: "Uitzetten",
-      promptNote: "Je kunt dit altijd wijzigen in Instellingen → Schema & effecten.",
+      promptNote: "Je kunt dit altijd wijzigen in Instellingen → Uiterlijk.",
+      desc: "Sneeuw en lichtjes. Alleen te zien in de wintermaanden.",
     },
     otherApp: {
       title: "Onze andere app",
@@ -896,6 +881,37 @@ export default {
       tabPay: "Binance",
       tabAddress: "Adres",
       tabWallet: "Wallet",
+    },
+    search: {
+      placeholder: "Instellingen zoeken",
+      clear: "Zoekopdracht wissen",
+    },
+    categories: {
+      match: "Wedstrijden kijken",
+      sound: "Geluid & muziek",
+      data: "Account & gegevens",
+    },
+    contents: {
+      appearance: "Thema, kleur, schema",
+      match: "Snelheid, gebeurtenissen, feest",
+      simulation: "Verrassingen, blessures, kracht",
+      tournament: "Loting, punten, gelijke stand",
+      sound: "Muziek, winnaarsgeluid",
+      data: "Back-up, market, resetten",
+    },
+    groups: {
+      app: "App",
+      bracket: "Schema",
+      liveMatch: "Live wedstrijd",
+      results: "Uitslagen",
+      celebration: "Loting & feest",
+      matchResult: "Uitslag van de wedstrijd",
+      strength: "Teamsterkte",
+      cards: "Kaarten & blessures",
+      legs: "Aantal wedstrijden",
+      ranking: "Punten & stand",
+      effects: "Effecten",
+      market: "Market",
     },
   },
   tournament: {
@@ -1152,10 +1168,12 @@ export default {
     },
     create: {
       name: "Toernooinaam",
-      namePlaceholder: "bijv. Voorjaarskampioenschap 2025",
       randomName: "Willekeurige naam",
       teams: "Deelnemende teams",
       format: "Toernooiformat",
+      pickTeams: "Kies teams om de formats te openen",
+      needsTeams: "Minstens {n} teams nodig",
+      needsName: "Geef het toernooi een naam",
       formats: {
         bracket: "Knock-outschema",
         bracketDesc: "Eén keer verliezen en je ligt eruit",
@@ -1961,6 +1979,7 @@ export default {
     dynamicPower: "Dynamische kracht (Elo)",
     dynamicPowerHint:
       "Simulaties gebruiken de huidige rating van elk team: per 10 ratingpunten boven of onder het begin verandert de kracht 1 punt.",
+    rating: "Elo-rating",
     lastChange: "Verandering na de laatste wedstrijd",
     noMatches: "Nog geen wedstrijden gespeeld.",
     season: "Seizoen {n}",

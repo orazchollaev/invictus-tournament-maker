@@ -4,7 +4,6 @@ import { useI18n } from "vue-i18n"
 import type { Match } from "@/domain/types/tournament"
 import type { Team } from "@/domain/types/team"
 import TeamBadge from "@/features/teams/components/TeamBadge.vue"
-import { NO_TEAM_COLOR } from "@/features/teams/utils/color"
 import { getWinnerId, leg2Offset } from "@/domain"
 import { useSettingsStore } from "@/data/settings/store"
 import { useManagedTeamId } from "@/features/teams/composables/useManagedTeam"
@@ -74,10 +73,11 @@ const homeTeam = computed(() =>
 const awayTeam = computed(() =>
   props.match.awayId ? (teamById.value.get(props.match.awayId) ?? null) : null
 )
-/* Row identity colour, matching the connector strands the bracket already
-   draws in the winner's colour — the card and the line it feeds now agree. */
-const homeColor = computed(() => homeTeam.value?.color ?? NO_TEAM_COLOR)
-const awayColor = computed(() => awayTeam.value?.color ?? NO_TEAM_COLOR)
+/** The winner's own colour, which its line of the card and the strand it feeds are drawn in. */
+const winnerColor = computed(() => {
+  const id = props.match.result ? getWinnerId(props.match) : null
+  return id ? teamById.value.get(id)?.color : undefined
+})
 
 // ── Score entry ────────────────────────────────────────────────
 // A bracket card is 28px per row and lives inside a pan/zoom layer, so it holds
@@ -179,6 +179,7 @@ const wentToExtraTime = computed(() =>
       'mc--low-q': lowQuality,
       'mc--editable': canEdit,
     }"
+    :style="{ '--win': winnerColor }"
     @pointerdown="onPointerDown"
     @pointerup="onPointerUp"
     @mouseleave="$emit('hover-team', null)"
@@ -186,7 +187,6 @@ const wentToExtraTime = computed(() =>
     <div class="mc-teams">
       <div
         class="mc-row"
-        :style="{ '--tc': homeColor }"
         :class="{ winner: isWinner(match.homeId), loser: match.result && !isWinner(match.homeId) }"
         @mouseenter="match.homeId && $emit('hover-team', match.homeId)"
       >
@@ -194,7 +194,6 @@ const wentToExtraTime = computed(() =>
       </div>
       <div
         class="mc-row mc-row--away"
-        :style="{ '--tc': awayColor }"
         :class="{ winner: isWinner(match.awayId), loser: match.result && !isWinner(match.awayId) }"
         @mouseenter="match.awayId && $emit('hover-team', match.awayId)"
       >
@@ -211,7 +210,6 @@ const wentToExtraTime = computed(() =>
       <!-- Home score cell -->
       <div
         class="mc-scell"
-        :style="{ '--tc': homeColor }"
         :class="{
           winner: isWinner(match.homeId),
           loser: match.result && !isWinner(match.homeId),
@@ -234,7 +232,6 @@ const wentToExtraTime = computed(() =>
       <!-- Away score cell -->
       <div
         class="mc-scell mc-scell--away"
-        :style="{ '--tc': awayColor }"
         :class="{
           winner: isWinner(match.awayId),
           loser: match.result && !isWinner(match.awayId),
@@ -352,21 +349,31 @@ const wentToExtraTime = computed(() =>
     background var(--dur-fast) var(--ease),
     opacity var(--dur-fast) var(--ease);
 }
-.mc-row::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: var(--tc, transparent);
-}
 .mc-row--away {
   border-bottom: none;
 }
+/* The winner's line runs across both columns in a pale wash of its own colour,
+   opened by a bar of the full one. Both are pulled towards the text a little,
+   so a white or a black kit leaves a mark on either theme. */
+.mc-row.winner,
+.mc-scell.winner {
+  --win-ink: color-mix(in srgb, var(--win, var(--accent)) 85%, var(--text));
+  background: color-mix(in srgb, var(--win-ink) var(--wash, 20%), var(--surface));
+  color: var(--text);
+}
+.mc.champion {
+  --wash: 36%;
+}
 .mc-row.winner {
-  background: color-mix(in srgb, var(--tc, var(--success)) 14%, var(--surface));
   font-weight: 700;
+}
+.mc-row.winner::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 4px;
+  background: var(--win-ink);
 }
 .mc-row.loser {
   opacity: 0.5;
@@ -374,7 +381,9 @@ const wentToExtraTime = computed(() =>
 
 .mc-scores {
   position: relative;
-  width: 54px;
+  width: 55px;
+  /* Laps over the names' column: zoomed out, a seam would show in the winner's wash. */
+  margin-inline-start: -1px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
@@ -391,15 +400,15 @@ const wentToExtraTime = computed(() =>
   pointer-events: none;
 }
 
-/* On the line between the two scores: the one strip of the column that stays
-   clear whether the scores carry penalties, leg results or neither. */
+/* On the line between the two teams, just before the scores: clear of them
+   whether they carry penalties, leg results or neither. */
 .mc-aet {
   position: absolute;
   z-index: 1;
   top: 50%;
-  inset-inline-start: 0;
+  inset-inline-start: -20px;
   transform: translateY(-50%);
-  padding-inline: 2px;
+  padding: 1px 3px;
   border-radius: var(--radius-sm);
   background: var(--surface);
   font-size: var(--fs-xs);
@@ -425,17 +434,13 @@ const wentToExtraTime = computed(() =>
 .mc-scell--away {
   border-bottom: none;
 }
-.mc-scell.winner {
-  background: color-mix(in srgb, var(--tc, var(--success)) 14%, var(--surface));
-}
 .mc-scell.loser {
   opacity: 0.5;
 }
 
-/* ── Score chip ── */
-.mc.final .sc {
-  background: color-mix(in srgb, var(--gold) 16%, var(--surface));
-  color: var(--gold-text);
+/* The winner's line is the highlight; a chip on top of it would be a second one. */
+.mc .sc {
+  background: none;
 }
 
 /* Double-leg mini breakdown (e.g. "2·1") */

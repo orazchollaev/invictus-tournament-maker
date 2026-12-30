@@ -81,7 +81,8 @@ function onKey(e: KeyboardEvent) {
   align-items: center;
   gap: var(--sp-3);
   min-width: 0;
-  padding: var(--sp-2) var(--sp-1) var(--sp-2) var(--sp-3);
+  padding-block: var(--sp-2);
+  padding-inline: var(--sp-3) var(--sp-1);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
   background: var(--surface);
@@ -102,7 +103,7 @@ function onKey(e: KeyboardEvent) {
   justify-content: center;
   flex-shrink: 0;
   min-width: 32px;
-  height: 32px;
+  min-height: 32px;
   color: var(--text-muted);
 }
 
@@ -172,7 +173,7 @@ function onKey(e: KeyboardEvent) {
   grid-area: lead;
   justify-content: flex-start;
   min-width: 0;
-  height: 28px;
+  min-height: 28px;
 }
 .li--grid .li-text {
   grid-area: text;

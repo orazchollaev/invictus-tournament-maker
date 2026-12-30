@@ -11,7 +11,7 @@
 import { computed, ref, watch } from "vue"
 import { useRoute, useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
-import { Plus, Store } from "@lucide/vue"
+import { ArrowLeft, Store, Upload } from "@lucide/vue"
 import { AppButton, AppButtonGroup, AppEmptyState, AppIcon, AppSearchInput } from "@/shared/ui"
 import { useMarketStore } from "@/data/market/store"
 import { useMarketActions } from "@/features/market/composables/useMarketActions"
@@ -95,17 +95,14 @@ watch(
 
 <template>
   <div class="page market">
-    <div class="page-top">
-      <h2 class="page-title">{{ t("market.title") }}</h2>
-      <AppButton
-        v-if="market.available && tab !== 'offline'"
-        variant="filled"
-        icon-only
-        :title="t('market.publish')"
-        :aria-label="t('market.publish')"
-        @click="openPublish"
-      >
-        <AppIcon :icon="Plus" size="xs" />
+    <div class="page-top page-top--lead">
+      <AppButton icon-only :aria-label="t('common.back')" @click="router.back()">
+        <AppIcon :icon="ArrowLeft" size="md" />
+      </AppButton>
+      <h2 class="page-title market-title">{{ t("market.title") }}</h2>
+      <AppButton v-if="market.available && tab !== 'offline'" variant="filled" @click="openPublish">
+        <AppIcon :icon="Upload" size="sm" />
+        {{ t("market.publish") }}
       </AppButton>
     </div>
 
@@ -177,14 +174,23 @@ watch(
 </template>
 
 <style scoped>
+.market-title {
+  flex: 1;
+  min-width: 0;
+}
+
 .market-tabs {
   margin-bottom: var(--sp-3);
 }
 
 .market-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: var(--sp-2);
+}
+@media (min-width: 641px) {
+  .market-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .market-note {

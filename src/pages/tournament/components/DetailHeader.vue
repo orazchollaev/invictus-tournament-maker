@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /**
- * Top of the tournament page, kept to one compact row: back, the name with
- * its season switcher, and the actions.
+ * Top of the tournament page in the tournament's own colour: back and the
+ * actions, the name large below them with its season switcher and progress,
+ * then the page's tabs (the `tabs` slot).
  *
  * Every action used to be an unlabelled icon in this row, with the same check
  * mark meaning both "saved" and "advance to the knockout". Now only a step the
@@ -34,10 +35,16 @@ import {
   type AppMenuItem,
 } from "@/shared/ui"
 import { useI18n } from "vue-i18n"
+import type { ColorVars } from "@/shared/constants/tournamentColors"
 
 const props = defineProps<{
   name: string
+  colors: ColorVars
+  /** Scrolled down: only the tabs stay. */
+  collapsed?: boolean
   season: number
+  /** Matches played out of those drawn so far. */
+  progress: { played: number; total: number }
   isFinished: boolean
   /** Every group is done and the bracket hasn't been seeded yet. */
   showAdvance: boolean
@@ -184,7 +191,13 @@ function onMenu(key: MenuKey) {
 </script>
 
 <template>
-  <AppPageHeader class="dh" :title="name" @back="emit('back')">
+  <AppPageHeader
+    class="dh"
+    :title="name"
+    :colors="colors"
+    :collapsed="collapsed"
+    @back="emit('back')"
+  >
     <template #subtitle>
       <!-- A plain text dropdown under the name; AppSelect's field look is
            stripped in detail.css. -->
@@ -192,6 +205,10 @@ function onMenu(key: MenuKey) {
         <AppSelect v-model="seasonModel" size="sm" :options="seasons" />
       </span>
       <template v-else>{{ t("tournament.header.season", { n: season }) }}</template>
+      <span class="dh-bar" aria-hidden="true">
+        <span :style="{ width: `${(100 * progress.played) / (progress.total || 1)}%` }" />
+      </span>
+      <span class="dh-count">{{ progress.played }} / {{ progress.total }}</span>
     </template>
 
     <template #actions>
@@ -219,6 +236,8 @@ function onMenu(key: MenuKey) {
       </AppButton>
       <AppMenu :items="menuItems" :label="t('tournament.header.more')" @select="onMenu" />
     </template>
+
+    <template #tabs><slot name="tabs" /></template>
   </AppPageHeader>
 </template>
 

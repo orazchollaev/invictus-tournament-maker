@@ -23,7 +23,9 @@ function isMissingChunk(error: unknown): boolean {
 
 const router = createRouter({
   history: createWebHashHistory(),
-  scrollBehavior(_to, _from, savedPosition) {
+  scrollBehavior(to, _from, savedPosition) {
+    // Its tabs are routes; the page itself keeps the header folded between them.
+    if (to.path.startsWith("/settings/")) return false
     return new Promise((resolve) => {
       setTimeout(() => resolve(savedPosition ?? { top: 0, left: 0 }), 250)
     })
@@ -57,6 +59,10 @@ const router = createRouter({
       component: () => import("@/pages/create-tournament/CreateTournamentPage.vue"),
     },
     {
+      path: "/tournaments/series/:name",
+      component: () => import("@/pages/tournaments/TournamentSeasonsPage.vue"),
+    },
+    {
       path: "/tournaments/:id",
       component: () => import("@/pages/tournament/TournamentDetailPage.vue"),
     },
@@ -76,6 +82,10 @@ const router = createRouter({
     },
 
     { path: "/settings", component: () => import("@/pages/settings/SettingsPage.vue") },
+    {
+      path: "/settings/:category(appearance|match|simulation|tournament|sound|data)",
+      component: () => import("@/pages/settings/SettingsCategoryPage.vue"),
+    },
     { path: "/market", component: () => import("@/pages/market/MarketPage.vue") },
 
     { path: "/guide", component: () => import("@/pages/guide/GuidePage.vue") },

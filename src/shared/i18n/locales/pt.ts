@@ -219,7 +219,6 @@ export default {
     viewGrid: "Visualização em grade",
     empty: "Nenhum torneio ainda. Clique em {action} para começar.",
     noMatch: 'Nenhum torneio corresponde a "{query}".',
-    live: "Em andamento",
     format: {
       groupsKo: "Grupos+KO",
       swiss: "Suíço",
@@ -333,13 +332,13 @@ export default {
     },
     compare: {
       title: "Comparar equipas",
-      entry: "Comparar e amigável",
       button: "Comparar",
       pickTeam: "Escolher equipa",
       noTeams: "Nenhuma equipa encontrada",
       swap: "Trocar equipas",
       pickBoth: "Escolha duas equipas para comparar.",
       needTwoTeams: "Crie pelo menos duas equipas para comparar.",
+      headToHead: "Confrontos diretos",
       neverMet: "Estas equipas nunca se defrontaram.",
       goals: "Golos {a}–{b}",
       overall: "Geral",
@@ -391,6 +390,7 @@ export default {
     noMatch: "Nenhum jogador corresponde aos filtros.",
     deleteAll: "Excluir todos os jogadores",
     deleteAllConfirm: "Excluir todos os jogadores?",
+    openPage: "Página do jogador",
     freeAgent: "Jogador livre",
     pick: {
       title: "Adicionar da lista de jogadores",
@@ -484,6 +484,10 @@ export default {
     },
     title: "Histórico",
     empty: "Nenhum torneio ainda.",
+    lastChampion: "Último campeão",
+    previousChampions: "Campeões anteriores",
+    undecided: "Ainda sem campeão",
+    search: "Procurar torneios ou campeões…",
     noCompletedSeasons: "Nenhuma temporada concluída ainda.",
     tabs: {
       players: "Jogadores",
@@ -638,16 +642,31 @@ export default {
         label: "Cor primária",
       },
     },
-    tableRules: {
-      title: "Regras de tabela padrão",
+    newTournament: {
+      intro:
+        "Valores preenchidos na janela Criar torneio. Você pode alterá-los lá a qualquer momento.",
+      knockoutDraw: {
+        label: "Sorteio eliminatório",
+        desc: "Aleatório: por acaso\nCabeça de chave: melhores times separados\nManual: você posiciona",
+      },
+      groupDraw: {
+        label: "Sorteio de fase de grupos",
+      },
+      playoffSeeding: {
+        label: "Cabeça de chave no playoff",
+        desc: "Cruzado: A1 vs B2, B1 vs A2\nSem revanche: evita rivais do mesmo grupo na Rodada 1\nAleatório: totalmente aleatório",
+        cross: "Cruzado",
+        noRematch: "Sem revanche",
+      },
+      scoring: {
+        title: "Pontuação padrão",
+        winPoints: "Vitória",
+        drawPoints: "Empate",
+        lossPoints: "Derrota",
+      },
       tiebreaker: {
         label: "Critério de desempate",
       },
-    },
-    matchDefaults: {
-      title: "Padrões de partida",
-      intro:
-        "Configurações de ida/volta aplicadas ao criar um novo torneio. Você ainda pode alterar por torneio.",
       groupStage: {
         label: "Fase de grupos",
       },
@@ -658,54 +677,14 @@ export default {
         label: "Final",
       },
     },
-    newTournament: {
-      title: "Padrões de novo torneio",
-      intro:
-        "Valores preenchidos na janela Criar torneio. Você pode alterá-los lá a qualquer momento.",
-      knockoutDraw: {
-        label: "Sorteio eliminatório",
-      },
-      groupDraw: {
-        label: "Sorteio de fase de grupos",
-      },
-      playoffSeeding: {
-        label: "Cabeça de chave no playoff",
-      },
-      drawLegend: {
-        draw: "{random} — por acaso · {seeded} — melhores times separados · {manual} — você posiciona",
-        playoff:
-          "{cross} — A1 vs B2, B1 vs A2 · {noRematch} — evita rivais do mesmo grupo na Rodada 1 · {random} — totalmente aleatório",
-        cross: "Cruzado",
-        noRematch: "Sem revanche",
-        drawOptions: "Opções de sorteio:",
-        playoffSeeding: "Cabeça de chave no playoff:",
-      },
-      scoring: {
-        title: "Pontuação padrão",
-        winPoints: "Vitória",
-        drawPoints: "Empate",
-        lossPoints: "Derrota",
-      },
-    },
-    graphics: {
-      title: "Gráficos",
-      bracketQuality: {
-        label: "Qualidade do chave",
-        high: "Alta",
-        low: "Baixa",
-      },
-    },
-    effects: {
-      title: "Efeitos de Vitória",
-    },
     display: {
-      title: "Exibição",
       teamAbbr: {
         label: "Abreviações de times",
+        desc: "Mostra a abreviatura quando o nome completo não cabe.",
       },
       bracketStyle: {
         label: "Estilo do chave",
-        desc: "{doubleSided} — times em ambos os lados do chave · {classic} — chave único da esquerda para a direita · {auto} — Duplo para 17+ times, Clássico caso contrário",
+        desc: "Duplo: times em ambos os lados do chave\nClássico: chave único da esquerda para a direita\nAutomático: Duplo para 17+ times, Clássico caso contrário",
         doubleSided: "Duplo",
         classic: "Clássico",
         auto: "Automático",
@@ -718,23 +697,34 @@ export default {
       },
       bracketHover: {
         label: "Destaque de caminho no chave",
+        desc: "O caminho da equipa escolhida na chave fica em destaque.",
       },
       bracketConnectorColors: {
         label: "Cores dos conectores",
+        desc: "As linhas ficam com a cor do torneio.",
       },
       gradualReveal: {
         label: "Revelação gradual",
+        desc: "Ao simular uma jornada inteira, os resultados chegam um a um.",
       },
       autoAdvanceFixtureStage: {
         label: "Avanço automático do calendário",
+        desc: "O calendário avança sozinho quando a jornada é jogada.",
       },
       liveEvents: {
         label: "Eventos do jogo ao vivo",
+      },
+      bracketQuality: {
+        label: "Qualidade do chave",
+        high: "Alta",
+        low: "Baixa",
+        desc: "Escolha Baixa se o telemóvel estiver lento.",
       },
     },
     simulation: {
       redCardImpact: {
         label: "Impacto do cartão vermelho",
+        desc: "Desligado, o cartão aparece mas não afeta o resultado.",
       },
       injuries: {
         label: "Lesões",
@@ -761,15 +751,18 @@ export default {
       },
       fatigueFactor: {
         label: "Fadiga dos jogadores",
+        desc: "Um plantel cansado fica mais fraco e roda mais.",
       },
       moraleFactor: {
         label: "Moral da equipa",
+        desc: "A série de vitórias e derrotas da equipa afeta a sua força.",
       },
       injuryFatigueImpact: {
         label: "A fadiga aumenta o risco de lesão",
       },
       usePlayerPower: {
         label: "Usar poder dos jogadores",
+        desc: "A média do plantel também conta para a força da equipa.",
       },
     },
     sampleData: {
@@ -797,15 +790,15 @@ export default {
         'Carregar "{name}"? {n} jogadores serão adicionados como jogadores livres. Escolhe-os para os plantéis no cartão Plantel de uma equipa. Um anúncio curto será exibido após o carregamento.',
     },
     dataManagement: {
-      title: "Gerenciamento de dados",
       backup: {
         label: "Backup",
+        desc: "Equipas, jogadores, torneios e definições num só ficheiro.",
       },
       clearAll: {
         label: "Limpar todos os dados",
         confirmMsg: "Tem certeza que deseja limpar todos os dados? Isso não pode ser desfeito.",
         confirmLabel: "Limpar tudo",
-        btn: "Limpar tudo",
+        desc: "Apaga as suas equipas, jogadores e torneios.",
       },
       invalidFile: "Arquivo de backup inválido.",
       partialImport: "Importado, mas {count} torneio(s) não puderam ser lidos e foram ignorados.",
@@ -820,18 +813,9 @@ export default {
       importSettingsNote: "As definições da app também são substituídas.",
     },
     resetSettings: {
-      title: "Redefinir configurações",
       label: "Restaurar padrões",
       btn: "Redefinir",
-    },
-    nav: {
-      appearance: "Idioma e Aparência",
-      bracket: "Chave e Efeitos",
-      tournament: "Regras do Torneio",
-      simulation: "Simulação",
-      music: "Música",
-      market: "Market",
-      data: "Dados",
+      desc: "Todas as definições voltam ao início. As suas equipas e torneios ficam.",
     },
     tutorials: "Tutoriais",
     about: "Sobre",
@@ -841,7 +825,8 @@ export default {
       prompt: "Chegou o inverno! Manter a neve e as luzes?",
       keep: "Manter",
       turnOff: "Desligar",
-      promptNote: "Pode alterar isto a qualquer momento em Configurações → Chave e Efeitos.",
+      promptNote: "Pode alterar isto a qualquer momento em Configurações → Aparência.",
+      desc: "Neve e luzes. Só aparecem nos meses de inverno.",
     },
     otherApp: {
       title: "A nossa outra app",
@@ -897,6 +882,37 @@ export default {
       tabPay: "Binance",
       tabAddress: "Endereço",
       tabWallet: "Carteira",
+    },
+    search: {
+      placeholder: "Procurar definições",
+      clear: "Limpar pesquisa",
+    },
+    categories: {
+      match: "Ver jogos",
+      sound: "Som e música",
+      data: "Conta e dados",
+    },
+    contents: {
+      appearance: "Tema, cor, chave",
+      match: "Velocidade, eventos, festa",
+      simulation: "Surpresas, lesões, força",
+      tournament: "Sorteio, pontos, desempate",
+      sound: "Música, som de vitória",
+      data: "Backup, market, repor",
+    },
+    groups: {
+      app: "Aplicação",
+      bracket: "Chave",
+      liveMatch: "Jogo ao vivo",
+      results: "Resultados",
+      celebration: "Sorteio e festa",
+      matchResult: "Resultado do jogo",
+      strength: "Força da equipa",
+      cards: "Cartões e lesões",
+      legs: "Número de jogos",
+      ranking: "Pontos e classificação",
+      effects: "Efeitos",
+      market: "Market",
     },
   },
   tournament: {
@@ -1152,10 +1168,12 @@ export default {
     },
     create: {
       name: "Nome do torneio",
-      namePlaceholder: "ex.: Campeonato de Primavera 2025",
       randomName: "Nome aleatório",
       teams: "Times participantes",
       format: "Formato do torneio",
+      pickTeams: "Escolha equipas para ativar os formatos",
+      needsTeams: "Precisa de pelo menos {n} equipas",
+      needsName: "Dê um nome ao torneio",
       formats: {
         bracket: "Chaveamento eliminatório",
         bracketDesc: "Perdeu, está fora",
@@ -1953,6 +1971,7 @@ export default {
     dynamicPower: "Força dinâmica (Elo)",
     dynamicPowerHint:
       "As simulações usam a pontuação atual de cada equipa: a força muda 1 ponto por cada 10 pontos de pontuação acima ou abaixo do início.",
+    rating: "Pontuação Elo",
     lastChange: "Variação no último jogo",
     noMatches: "Ainda não foram jogados jogos.",
     season: "Época {n}",

@@ -42,6 +42,17 @@ export function useCrudActions(
     touched.forEach(touchedOther)
   }
 
+  /** The colour belongs to the competition, so every season of it changes. */
+  function setTournamentColor(tournamentId: string, color: string) {
+    const name = getById(tournamentId)?.name
+    if (name === undefined) return
+    for (const tr of tournaments.value) {
+      if (tr.name !== name || tr.color === color) continue
+      tr.color = color
+      if (tr.id !== tournamentId) touchedOther(tr.id)
+    }
+  }
+
   function remove(id: string) {
     tournaments.value = tournaments.value.filter((t) => t.id !== id)
     if (active.value === id) active.value = tournaments.value[0]?.id ?? null
@@ -65,5 +76,12 @@ export function useCrudActions(
     return !!t && isFinished(t)
   }
 
-  return { renameTournament, remove, getById, resetResults, isTournamentFinished }
+  return {
+    renameTournament,
+    setTournamentColor,
+    remove,
+    getById,
+    resetResults,
+    isTournamentFinished,
+  }
 }

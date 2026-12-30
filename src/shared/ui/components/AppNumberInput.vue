@@ -195,8 +195,8 @@ function onInputFocus(e: FocusEvent) {
 }
 
 .num-btn {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: calc(var(--control) - 2px);
   padding: 0;
   border: none;
   border-radius: 0;
@@ -275,8 +275,8 @@ function onInputFocus(e: FocusEvent) {
    26px row while staying a real tap target. */
 .num--sm .num-btn {
   /* 24px floor — the small variant used to paint a 20x22 target. */
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: calc(var(--control-sm) - 2px);
   font-size: var(--fs-sm);
   background: transparent;
   color: var(--text-muted);

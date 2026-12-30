@@ -78,6 +78,28 @@
   position: relative;
 }
 
+/* AppListItems inside one AppCard: rows with a hairline between them, starting at the lead. */
+.t-list-group {
+  position: relative;
+}
+.t-list-group > .li.li--list {
+  border: 0;
+  border-radius: 0;
+}
+.t-list-group > .li.li--list + .li--list::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: var(--sp-3) 0;
+  border-top: 1px solid var(--border-light);
+}
+.t-list-group > .li.li--list:not(:has(.li-menu)) {
+  padding-inline-end: var(--sp-3);
+}
+.t-list-group > .li.li--list:focus-visible {
+  box-shadow: inset var(--focus-ring);
+}
+
 /* The grid view of the same lists: two columns on a phone, as many as fit above. */
 .t-grid {
   position: relative;

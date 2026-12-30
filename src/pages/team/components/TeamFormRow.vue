@@ -1,6 +1,7 @@
 <script setup lang="ts">
+/** The latest results, each a tile in the colour of its outcome: the score over the opponent. */
 import { useI18n } from "vue-i18n"
-import { AppSectionHeader } from "@/shared/ui"
+import { AppCard } from "@/shared/ui"
 import type { MatchRow } from "@/features/teams/composables/useTeamMatchHistory"
 
 defineProps<{
@@ -9,99 +10,82 @@ defineProps<{
 }>()
 
 const { t } = useI18n()
+
+function pens(m: MatchRow) {
+  return m.penGoalsFor === null ? "" : `(${m.penGoalsFor}–${m.penGoalsAgainst})`
+}
 </script>
 
 <template>
-  <div class="section">
-    <AppSectionHeader :title="t('teams.detail.recentForm')">
-      <template #actions>
-        <span class="count">{{ t("teams.detail.last5") }}</span>
-      </template>
-    </AppSectionHeader>
+  <AppCard :title="t('teams.detail.recentForm')" padding="md">
+    <template #actions>
+      <span class="count">{{ t("teams.detail.last5") }}</span>
+    </template>
 
-    <div class="section-body">
-      <div class="form-row">
-        <div
-          v-for="(m, i) in form"
-          :key="i"
-          class="form-bubble"
-          :class="`form-bubble--${m.outcome.toLowerCase()}`"
-          :title="`${m.outcome} vs ${getTeamName(m.opponentId)} ${m.goalsFor}–${m.goalsAgainst}${m.penGoalsFor !== null ? ` (pen. ${m.penGoalsFor}–${m.penGoalsAgainst})` : ''}`"
-        >
-          {{ m.outcome }}
-        </div>
-      </div>
-
-      <div class="form-labels">
-        <span v-for="(m, i) in form" :key="i" class="form-label">
-          {{ m.goalsFor }}–{{ m.goalsAgainst }}
-          <template v-if="m.penGoalsFor !== null">
-            <br />
-            <span class="pen-tag">p.</span>
-          </template>
-        </span>
-      </div>
-    </div>
-  </div>
+    <ul class="form">
+      <li
+        v-for="(m, i) in form"
+        :key="i"
+        :class="m.outcome.toLowerCase()"
+        :title="`${getTeamName(m.opponentId)} ${m.goalsFor}–${m.goalsAgainst} ${pens(m)}`"
+      >
+        <bdi>{{ m.goalsFor }}–{{ m.goalsAgainst }}</bdi>
+        <small v-if="pens(m)">
+          <bdi>{{ pens(m) }}</bdi>
+        </small>
+        <small class="opponent">{{ getTeamName(m.opponentId) }}</small>
+      </li>
+    </ul>
+  </AppCard>
 </template>
 
 <style scoped>
-.section-body {
-  padding: var(--sp-3) var(--sp-4);
-}
-
 .count {
   font-size: var(--fs-xs);
   font-weight: 400;
-  text-transform: none;
-  letter-spacing: normal;
   color: var(--text-muted);
 }
-
-.form-row {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  margin-bottom: var(--sp-1);
+.form {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--sp-1-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-
-.form-bubble {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
+/* Mixed towards the text colour, so the light theme's white and the dark one's black both read. */
+.form li {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: var(--fs-sm);
-  font-weight: 700;
+  min-width: 0;
+  padding: var(--sp-2) 2px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--result) 78%, var(--text));
   color: var(--on-accent);
-  cursor: default;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
 }
-.form-bubble--w {
-  background: var(--success);
+.w {
+  --result: var(--success);
 }
-.form-bubble--d {
-  background: var(--draw);
+.d {
+  --result: var(--draw);
 }
-.form-bubble--l {
-  background: var(--danger);
+.l {
+  --result: var(--danger);
 }
-
-.form-labels {
-  display: flex;
-  gap: var(--sp-2);
-}
-
-.form-label {
-  width: 32px;
-  text-align: center;
+.form small {
   font-size: var(--fs-xs);
-  color: var(--text-muted);
+  font-weight: 500;
 }
-
-.pen-tag {
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
-  line-height: 1;
+.opponent {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 </style>
