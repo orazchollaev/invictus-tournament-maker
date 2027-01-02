@@ -4,7 +4,6 @@
  * full awards sheet, and the sheet's share button makes the awards image.
  */
 import { computed, defineAsyncComponent, ref } from "vue"
-import { AppCard } from "@/shared/ui"
 import { useRevealOnScroll } from "@/shared/composables/useRevealOnScroll"
 import type { Team } from "@/domain/types/team"
 import type { ShareImageFormat, Tournament } from "@/domain/types/tournament"
@@ -49,7 +48,7 @@ function onShare() {
 </script>
 
 <template>
-  <AppCard>
+  <div class="tiles">
     <AwardsSeasonRow
       v-for="season in shown"
       :key="season.id"
@@ -57,8 +56,8 @@ function onShare() {
       :teams="teams"
       @open="openId = season.id"
     />
-    <div ref="sentinel" />
-  </AppCard>
+  </div>
+  <div ref="sentinel" />
 
   <AwardsSheet
     v-if="open"
@@ -99,3 +98,5 @@ function onShare() {
     @done="exporting = null"
   />
 </template>
+
+<style scoped src="./history-tiles.css"></style>

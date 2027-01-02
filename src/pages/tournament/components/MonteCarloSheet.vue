@@ -146,9 +146,9 @@ function viewResults() {
   gap: var(--sp-3);
   width: 100%;
   padding: var(--sp-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface-2);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--fill-1);
   color: var(--text);
   font: inherit;
   text-align: start;

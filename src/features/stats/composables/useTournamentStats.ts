@@ -7,6 +7,7 @@ import { useRawTournament } from "@/data/tournament/useRawTournament"
 export interface TeamStat {
   teamId: string
   name: string
+  abbr?: string
   color: string
   flag?: string
   image?: string
@@ -41,6 +42,7 @@ export function useTournamentStats(tournament: () => Tournament | undefined, tea
         map.set(id, {
           teamId: id,
           name: team?.name ?? id,
+          abbr: team?.abbr,
           color: team?.color ?? "#888",
           flag: team?.flag,
           image: team?.image,
@@ -74,8 +76,11 @@ export function useTournamentStats(tournament: () => Tournament | undefined, tea
     [...stats.value].sort((a, b) => b.gf - a.gf || a.ga - b.ga).slice(0, 20)
   )
 
+  /** Per match: a side knocked out early has not defended better than one still playing. */
   const bestDefense = computed(() =>
-    [...stats.value].sort((a, b) => a.ga - b.ga || b.gf - a.gf).slice(0, 20)
+    [...stats.value]
+      .sort((a, b) => a.ga / a.played - b.ga / b.played || b.played - a.played || b.gf - a.gf)
+      .slice(0, 20)
   )
 
   const hasStats = computed(() => stats.value.length > 0)

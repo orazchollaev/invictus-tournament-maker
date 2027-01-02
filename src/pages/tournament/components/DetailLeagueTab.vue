@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
-import { AppCard, AppSubTabBar } from "@/shared/ui"
+import { AppCard, AppChips } from "@/shared/ui"
 import {
   directPromotionCountFor,
   getLeaguePlayoffData,
@@ -40,7 +40,8 @@ const promotionPlayoff = computed(() => promotionPlayoffOf(props.tournament, tie
 <template>
   <template v-if="tiers">
     <div class="subtab-row">
-      <AppSubTabBar
+      <AppChips
+        class="no-swipe"
         :options="tiers.map((tier, ti) => ({ value: String(ti), label: tier.name }))"
         :model-value="String(tierIdx)"
         @update:model-value="(v) => (tierIdx = Number(v))"

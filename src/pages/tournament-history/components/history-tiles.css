@@ -1,0 +1,7 @@
+/* One tile per season, side by side where there is room. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+  align-items: start;
+  gap: var(--sp-2);
+}

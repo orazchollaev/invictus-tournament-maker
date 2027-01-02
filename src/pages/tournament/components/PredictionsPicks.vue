@@ -6,19 +6,20 @@
  */
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
-import { Trophy } from "@lucide/vue"
-import { AppIcon } from "@/shared/ui"
-import TeamBadge from "@/features/teams/components/TeamBadge.vue"
+import { Check } from "@lucide/vue"
+import { AppCard, AppIcon } from "@/shared/ui"
+import { teamColorVars } from "@/shared/constants/tournamentColors"
+import TeamCrest from "@/features/teams/components/TeamCrest.vue"
 import type { Team } from "@/domain/types/team"
-import type { PredictionPicks } from "@/domain/types/tournament"
-import { reachCount, type PredictionShape } from "@/domain"
+import type { PredictionPicks, Tournament } from "@/domain/types/tournament"
+import { reachCount, reachedRound, tableDone, type PredictionShape } from "@/domain"
 import { useEngineLabels } from "@/shared/composables/useEngineLabels"
 
 const props = defineProps<{
+  tournament: Tournament
   shape: PredictionShape
   picks: PredictionPicks
   teams: Team[]
-  allTeamIds: string[]
   locked: boolean
 }>()
 
@@ -27,7 +28,7 @@ const emit = defineEmits<{ "update:picks": [picks: PredictionPicks] }>()
 const { t } = useI18n()
 const { engineLabel } = useEngineLabels()
 
-const teamById = (id: string) => props.teams.find((x) => x.id === id)
+const teamById = (id: string) => props.teams.find((x) => x.id === id) ?? { name: id, color: "" }
 
 function tableLabel(name: string) {
   return name === "league" ? t("tournament.tabs.league") : engineLabel(name)
@@ -57,12 +58,12 @@ function reachPool(d: number): string[] {
     const prev = reachPicks(outer)
     if (prev.length === reachCount(props.shape, outer)) return prev
   }
-  return props.allTeamIds
+  return props.tournament.teamIds
 }
 
 const championPool = computed(() => {
   if (props.shape.reach.includes(0) && reachPicks(0).length === 2) return reachPicks(0)
-  return props.allTeamIds
+  return props.tournament.teamIds
 })
 
 function toggleReach(d: number, teamId: string) {
@@ -93,18 +94,108 @@ function pickChampion(teamId: string) {
 }
 
 function reachLabel(d: number) {
-  return t(`predictions.reach.${d}`, { n: reachCount(props.shape, d) })
+  // The card's own counter already says how many.
+  return t(`predictions.reach.${d}`, { n: reachCount(props.shape, d) }).replace(
+    /\s*[(（]\d+[)）]/,
+    ""
+  )
 }
+
+/** Once locked there is nothing to choose, so a round nobody was called for has nothing to show. */
+const reachRounds = computed(() =>
+  [...props.shape.reach].reverse().filter((d) => !props.locked || reachPicks(d).length)
+)
+
+const reached = computed(
+  () => new Map(props.shape.reach.map((d) => [d, reachedRound(props.tournament, d)]))
+)
+const finalTables = computed(
+  () => new Map(props.shape.tables.map((x) => [x.key, tableDone(props.tournament, x.key)]))
+)
+
+/** How a pick turned out; nothing until that part of the tournament is decided. */
+type Verdict = "hit" | "miss" | undefined
+const verdict = (decided: boolean, right: boolean): Verdict =>
+  decided ? (right ? "hit" : "miss") : undefined
+
+function reachVerdict(d: number, id: string): Verdict {
+  const teams = reached.value.get(d)
+  return verdict(!!teams && reachPicks(d).includes(id), !!teams?.has(id))
+}
+function tableVerdict(key: string, id: string): Verdict {
+  const final = finalTables.value.get(key)
+  const place = tableOrder(key).indexOf(id)
+  return verdict(!!final && place >= 0, final?.[place] === id)
+}
+const championVerdict = computed(() => {
+  const { winnerId } = props.tournament
+  return verdict(!!winnerId, winnerId === props.picks.champion)
+})
 </script>
 
 <template>
-  <div class="pp">
-    <section v-for="table in shape.tables" :key="table.key" class="pp-section">
-      <h3 class="pp-title">
-        {{ tableLabel(table.name) }}
-        <span class="pp-count">{{ tableOrder(table.key).length }}/{{ table.teamIds.length }}</span>
-      </h3>
-      <div class="pp-chips">
+  <div class="grid">
+    <div
+      v-if="locked && picks.champion"
+      class="champion"
+      :class="championVerdict"
+      :style="teamColorVars(teamById(picks.champion))"
+    >
+      <TeamCrest :team="teamById(picks.champion)" :size="56" />
+      <span class="champion-name">
+        <small>{{ t("tournament.champion") }}</small>
+        <strong>{{ teamById(picks.champion).name }}</strong>
+      </span>
+      <AppIcon v-if="championVerdict === 'hit'" :icon="Check" size="lg" />
+    </div>
+    <AppCard v-else-if="!locked" :title="t('tournament.champion')">
+      <template #actions>
+        <span class="count">{{ picks.champion ? 1 : 0 }}/1</span>
+      </template>
+      <div class="picks">
+        <button
+          v-for="id in championPool"
+          :key="id"
+          type="button"
+          class="pick"
+          :aria-pressed="picks.champion === id"
+          @click="pickChampion(id)"
+        >
+          <TeamCrest :team="teamById(id)" :size="30" />
+          {{ teamById(id).name }}
+        </button>
+      </div>
+    </AppCard>
+
+    <AppCard v-for="d in reachRounds" :key="`r${d}`" :title="reachLabel(d)">
+      <template #actions>
+        <span class="count">{{ reachPicks(d).length }}/{{ reachCount(shape, d) }}</span>
+      </template>
+      <div class="picks">
+        <button
+          v-for="id in locked ? reachPicks(d) : reachPool(d)"
+          :key="id"
+          type="button"
+          class="pick"
+          :class="reachVerdict(d, id)"
+          :aria-pressed="reachPicks(d).includes(id)"
+          :disabled="
+            locked || (!reachPicks(d).includes(id) && reachPicks(d).length >= reachCount(shape, d))
+          "
+          @click="toggleReach(d, id)"
+        >
+          <TeamCrest :team="teamById(id)" :size="30" />
+          <span class="name">{{ teamById(id).name }}</span>
+          <AppIcon v-if="reachVerdict(d, id) === 'hit'" :icon="Check" size="sm" />
+        </button>
+      </div>
+    </AppCard>
+
+    <AppCard v-for="table in shape.tables" :key="table.key" :title="tableLabel(table.name)">
+      <template #actions>
+        <span class="count">{{ tableOrder(table.key).length }}/{{ table.teamIds.length }}</span>
+      </template>
+      <div class="picks">
         <button
           v-for="id in [
             ...tableOrder(table.key),
@@ -112,120 +203,109 @@ function reachLabel(d: number) {
           ]"
           :key="id"
           type="button"
-          class="pp-chip"
-          :class="{ 'pp-chip--on': tableOrder(table.key).includes(id) }"
+          class="pick"
+          :class="tableVerdict(table.key, id)"
+          :aria-pressed="tableOrder(table.key).includes(id)"
           :disabled="locked"
           @click="toggleTable(table.key, id)"
         >
-          <span v-if="tableOrder(table.key).includes(id)" class="pp-place">
-            {{ tableOrder(table.key).indexOf(id) + 1 }}
-          </span>
-          <TeamBadge :team="teamById(id)" :size="14" />
+          <TeamCrest :team="teamById(id)" :size="30" />
+          <template v-if="tableOrder(table.key).includes(id)">
+            {{ tableOrder(table.key).indexOf(id) + 1 }}.
+          </template>
+          <span class="name">{{ teamById(id).name }}</span>
+          <AppIcon v-if="tableVerdict(table.key, id) === 'hit'" :icon="Check" size="sm" />
         </button>
       </div>
-    </section>
-
-    <section v-for="d in shape.reach" :key="`r${d}`" class="pp-section">
-      <h3 class="pp-title">
-        {{ reachLabel(d) }}
-        <span class="pp-count">{{ reachPicks(d).length }}/{{ reachCount(shape, d) }}</span>
-      </h3>
-      <div class="pp-chips">
-        <button
-          v-for="id in reachPool(d)"
-          :key="id"
-          type="button"
-          class="pp-chip"
-          :class="{ 'pp-chip--on': reachPicks(d).includes(id) }"
-          :disabled="
-            locked || (!reachPicks(d).includes(id) && reachPicks(d).length >= reachCount(shape, d))
-          "
-          @click="toggleReach(d, id)"
-        >
-          <TeamBadge :team="teamById(id)" :size="14" />
-        </button>
-      </div>
-    </section>
-
-    <section class="pp-section">
-      <h3 class="pp-title">
-        <AppIcon :icon="Trophy" size="sm" />
-        {{ t("tournament.champion") }}
-      </h3>
-      <div class="pp-chips">
-        <button
-          v-for="id in championPool"
-          :key="id"
-          type="button"
-          class="pp-chip"
-          :class="{ 'pp-chip--on': picks.champion === id }"
-          :disabled="locked"
-          @click="pickChampion(id)"
-        >
-          <TeamBadge :team="teamById(id)" :size="14" />
-        </button>
-      </div>
-    </section>
+    </AppCard>
   </div>
 </template>
 
 <style scoped>
-.pp {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
-}
-.pp-section {
-  display: flex;
-  flex-direction: column;
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+  align-items: start;
   gap: var(--sp-2);
 }
-.pp-title {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  margin: 0;
-  font-size: var(--fs-xs);
-  font-weight: 700;
+.count {
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
-.pp-count {
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-.pp-chips {
+.picks {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--card-x) var(--sp-4);
 }
-.pp-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border: 1px solid var(--border-light);
+.pick,
+.pick:hover {
+  gap: var(--sp-2);
+  max-width: 100%;
+  min-height: 42px;
+  padding: var(--sp-1) 14px var(--sp-1) var(--sp-1-5);
+  border: 0;
   border-radius: var(--radius-pill);
-  background: var(--surface);
-  color: inherit;
-  font: inherit;
-  font-size: var(--fs-sm);
-  cursor: pointer;
+  background: var(--fill-1);
+  box-shadow: none;
+  color: var(--text);
+  font-size: var(--fs-base);
+  text-align: start;
 }
-.pp-chip--on {
-  border-color: var(--accent);
-  background: var(--accent-subtle);
-  font-weight: 600;
+:dir(rtl) .pick {
+  padding: var(--sp-1) var(--sp-1-5) var(--sp-1) 14px;
 }
-.pp-chip:disabled {
+.pick[aria-pressed="true"] {
+  background: var(--t-color);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 18%, transparent);
+  color: var(--t-ink);
+}
+.pick.hit[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--success) 78%, var(--text));
+  box-shadow: none;
+  color: var(--on-accent);
+}
+.pick.miss[aria-pressed="true"] {
+  background: var(--fill-1);
+  box-shadow: none;
+  color: var(--text-muted);
+}
+.miss .name,
+.champion.miss strong {
+  text-decoration: line-through;
+}
+.champion {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: var(--sp-4);
+  border-radius: var(--radius-lg);
+  --crest-ring: var(--t-ink);
+  background: var(--t-color);
+  color: var(--t-ink);
+}
+.champion-name {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.champion strong {
+  overflow: hidden;
+  font-size: var(--fs-xl);
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pick:disabled {
   cursor: default;
 }
-.pp-chip:disabled:not(.pp-chip--on) {
-  opacity: 0.5;
+.pick[aria-pressed="true"]:disabled {
+  opacity: 1;
 }
-.pp-place {
-  min-width: 16px;
-  font-weight: 800;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
+.pick:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }
 </style>

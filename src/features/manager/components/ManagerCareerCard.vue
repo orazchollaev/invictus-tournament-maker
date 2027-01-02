@@ -6,7 +6,7 @@
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { AppCard, AppChip } from "@/shared/ui"
-import TeamBadge from "@/features/teams/components/TeamBadge.vue"
+import TeamCrest from "@/features/teams/components/TeamCrest.vue"
 import { useTeamsStore } from "@/data/teams/store"
 import { useTournamentStore } from "@/data/tournament/store"
 import { useManagerStatusChips } from "../composables/useManagerStatusChips"
@@ -58,18 +58,10 @@ const rows = computed(() =>
     <ul class="mc-list">
       <li v-for="row in rows" :key="row.tournamentId">
         <RouterLink class="mc-row" :to="`/tournaments/${row.tournamentId}`">
-          <span class="mc-season">{{ t("tournament.header.season", { n: row.season }) }}</span>
-          <TeamBadge :team="row.team" :size="16" class="mc-team" />
-          <span class="mc-chips">
-            <AppChip
-              v-for="chip in row.chips"
-              :key="chip.label"
-              square
-              size="xs"
-              :variant="chip.variant"
-            >
-              {{ chip.label }}
-            </AppChip>
+          <TeamCrest v-if="row.team" :team="row.team" :size="36" />
+          <span class="mc-text">
+            <strong>{{ t("tournament.header.season", { n: row.season }) }}</strong>
+            <small>{{ row.chips.map((c) => c.label).join(" · ") }}</small>
           </span>
           <bdi class="mc-record">{{ row.won }}-{{ row.drawn }}-{{ row.lost }}</bdi>
         </RouterLink>
@@ -90,32 +82,24 @@ const rows = computed(() =>
   list-style: none;
 }
 .mc-row {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: var(--sp-1) var(--sp-3);
+  display: flex;
   align-items: center;
-  padding: var(--sp-2) 0;
+  gap: var(--sp-3);
+  min-height: 60px;
   border-top: 1px solid var(--border-light);
   color: inherit;
   text-decoration: none;
 }
-.mc-season {
-  font-size: var(--fs-sm);
-  font-weight: 700;
-}
-.mc-team {
+.mc-text {
+  display: grid;
+  flex: 1;
   min-width: 0;
-  font-size: var(--fs-sm);
 }
-.mc-chips {
-  grid-row: 2;
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-1);
+.mc-text small {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
 }
 .mc-record {
-  font-size: var(--fs-sm);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }

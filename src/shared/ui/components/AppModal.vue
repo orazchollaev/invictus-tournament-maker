@@ -106,7 +106,7 @@ defineExpose({ close })
             <DialogTitle>{{ title }}</DialogTitle>
           </VisuallyHidden>
           <DialogClose v-if="closable" class="drawer-close" :aria-label="t('common.close')">
-            <X :size="14" />
+            <X :size="18" />
           </DialogClose>
         </div>
 
@@ -174,7 +174,7 @@ defineExpose({ close })
   position: fixed;
   top: 0;
   inset-inline-end: 0;
-  background: var(--surface);
+  background: var(--bg);
   box-shadow: var(--shadow-lg);
   width: 420px;
   max-width: 100vw;
@@ -189,49 +189,43 @@ defineExpose({ close })
   animation: drawer-out 0.22s cubic-bezier(0.4, 0, 1, 1) both;
 }
 
-/* A navigation-bar style header: centred title on the sheet's own fill,
-   hairline rule, tinted close glyph. */
+/* The drawer is a page of its own: a large title on the grey ground, white cards under it. */
 .drawer-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: var(--sp-3) var(--sp-4);
-  background: color-mix(in srgb, var(--surface) 96%, transparent);
-  border-bottom: 0.5px solid var(--border);
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4) var(--sp-2);
   flex-shrink: 0;
 }
 
 .drawer-title {
-  flex: 1;
-  text-align: center;
-  font-family: var(--font);
-  font-size: var(--fs-md);
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  min-width: 0;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .drawer-close {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
   width: var(--control);
   height: var(--control);
+  margin-inline-start: auto;
   padding: 0;
   border: none;
-  background: transparent;
-  color: var(--accent);
-  border-radius: var(--radius);
+  border-radius: 50%;
+  background: var(--fill-1);
+  color: var(--text);
   cursor: pointer;
-  margin-inline-start: auto;
-  flex-shrink: 0;
-  transition:
-    background 0.12s,
-    color 0.12s;
+  transition: background var(--dur-fast);
 }
 
 .drawer-close:hover {
-  background: color-mix(in srgb, var(--border) 60%, transparent);
+  background: var(--fill-2);
 }
 
 .drawer-body {
@@ -247,27 +241,47 @@ defineExpose({ close })
 .drawer-footer {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 14px calc(10px + var(--safe-bottom));
-  border-top: 0.5px solid var(--border);
-  background: transparent;
+  gap: var(--sp-2);
+  padding: var(--sp-3) 14px calc(var(--sp-3) + var(--safe-bottom));
+  border-top: 1px solid var(--border-light);
+  background: var(--surface);
   flex-shrink: 0;
 }
 
-@media (max-width: 600px) {
+/* The way out of a window is a full-size pill; the main one takes the free width. */
+.drawer-footer :deep(.btn) {
+  --size: var(--control-lg);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-base);
+}
+.drawer-footer :deep(.btn--filled) {
+  flex: 1;
+}
+.drawer-footer :deep(.btn--outlined) {
+  border-color: transparent;
+  background: var(--fill-1);
+}
+
+@media (min-width: 601px) {
   .drawer {
-    width: 100vw;
+    border-start-start-radius: 24px;
+    border-end-start-radius: 24px;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Over the width a caller asked for: a phone has no room for a strip beside the drawer. */
+  .drawer {
+    width: 100vw !important;
     max-width: 100vw;
   }
-  .drawer-body {
+  .drawer-body:not(.drawer-body--flush) {
     padding: 12px;
   }
 }
 
-/* Painted at 24px to sit in the header; the hit area is a full tap target. */
-.drawer-close {
-  position: relative;
-}
+/* The hit area is a full tap target. */
 .drawer-close::after {
   content: "";
   position: absolute;

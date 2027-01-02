@@ -112,7 +112,7 @@ defineExpose({ close })
             </slot>
           </DialogTitle>
           <button class="sheet-close" :aria-label="t('common.close')" @click="close()">
-            <X :size="14" />
+            <X :size="18" />
           </button>
         </div>
 
@@ -197,8 +197,7 @@ defineExpose({ close })
   width: var(--sheet-width, min(400px, calc(100vw - 2 * var(--sp-4))));
   max-height: var(--sheet-max-height, calc(var(--vh-full) - 2 * var(--sp-4)));
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: 24px;
   box-shadow: var(--shadow-lg);
   display: flex;
   flex-direction: column;
@@ -215,9 +214,8 @@ defineExpose({ close })
   display: flex;
   align-items: center;
   gap: var(--sp-2);
-  padding: var(--sp-2) var(--sp-3);
-  background: var(--bg);
-  border-bottom: 1px solid var(--border-light);
+  padding: var(--sp-3) var(--sp-3) var(--sp-2) var(--sp-4);
+  background: var(--surface);
   flex-shrink: 0;
   position: sticky;
   top: 0;
@@ -233,41 +231,62 @@ defineExpose({ close })
 }
 
 .sheet-title {
-  font-family: var(--font-ui);
-  font-size: var(--fs-sm);
-  font-weight: 600;
+  min-width: 0;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--sp-2);
+  column-gap: var(--sp-2);
 }
 
 .sheet-subtitle {
-  font-size: var(--fs-xs);
-  font-weight: 600;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
 .sheet-close {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
   width: var(--control);
   height: var(--control);
-  padding: 0;
   margin-inline-start: auto;
+  padding: 0;
   border: none;
-  background: transparent;
-  color: var(--text-muted);
-  border-radius: var(--radius);
+  border-radius: 50%;
+  background: var(--fill-1);
+  color: var(--text);
   cursor: pointer;
-  flex-shrink: 0;
-  transition:
-    background 0.12s,
-    color 0.12s;
+  transition: background var(--dur-fast);
 }
 .sheet-close:hover {
-  background: color-mix(in srgb, var(--border) 60%, transparent);
-  color: var(--text);
+  background: var(--fill-2);
+}
+
+.sheet-close::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+
+/* The way out of a window is a full-size pill; the main one takes the free width. */
+.sheet-footer :deep(.btn) {
+  --size: var(--control-lg);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-base);
+}
+.sheet-footer :deep(.btn--filled) {
+  flex: 1;
+}
+.sheet-footer :deep(.btn--outlined) {
+  border-color: transparent;
+  background: var(--fill-1);
 }
 
 @media (max-width: 600px) {
@@ -282,9 +301,7 @@ defineExpose({ close })
       --sheet-max-height-mobile,
       calc(var(--vh-full) - var(--safe-top) - var(--sp-4))
     );
-    border: none;
-    border-top: 1px solid var(--border);
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    border-radius: 24px 24px 0 0;
     animation: sheet-slide-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   .sheet.closing {

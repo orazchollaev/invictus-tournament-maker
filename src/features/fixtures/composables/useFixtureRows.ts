@@ -87,14 +87,19 @@ export function useFixtureRows(tournament: () => Tournament) {
     return false
   })
 
-  const stageDone = computed(() => {
-    const stage = selectedStage.value
-    if (!stage) return false
-    if (stage.kind === "group-week")
-      return groupWeekSections.value.every((s) => s.rows.every((r) => !!r.match.result))
-    if (stage.kind === "league") return leagueRows.value.every((r) => !!r.match.result)
-    return knockoutMatches.value.every((m) => !!m.result)
+  /** How many of the stage's fixtures have been played. */
+  const stageProgress = computed(() => {
+    const matches: { result: unknown }[] = [
+      ...groupWeekSections.value.flatMap((s) => s.rows.map((r) => r.match)),
+      ...leagueRows.value.map((r) => r.match),
+      ...knockoutMatches.value,
+    ]
+    return { played: matches.filter((m) => !!m.result).length, total: matches.length }
   })
+
+  const stageDone = computed(
+    () => !!selectedStage.value && stageProgress.value.played === stageProgress.value.total
+  )
 
   return {
     ...stages,
@@ -103,6 +108,7 @@ export function useFixtureRows(tournament: () => Tournament) {
     knockoutMatches,
     stageReady,
     stageLocked,
+    stageProgress,
     stageDone,
   }
 }

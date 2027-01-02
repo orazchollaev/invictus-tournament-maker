@@ -11,9 +11,10 @@
  * `.view-toggle-btn`, `.mode-toggle`, `.dc-speed-btn`) use `AppButtonGroup`
  * instead — that is the segmented-control role, not this one.
  */
+import { nextTick, onMounted, ref, watch } from "vue"
 import { TabsRoot, TabsList } from "reka-ui"
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     modelValue: string
     size?: "sm" | "md"
@@ -24,6 +25,21 @@ withDefaults(
 )
 
 defineEmits<{ "update:modelValue": [value: string] }>()
+
+const list = ref<InstanceType<typeof TabsList> | null>(null)
+
+/** A swipe can open a tab the strip has scrolled out of sight. */
+async function centerActive() {
+  await nextTick()
+  const strip: HTMLElement | undefined = list.value?.$el
+  const tab = strip?.querySelector('[data-state="active"]')
+  if (!strip || !tab) return
+  const a = strip.getBoundingClientRect()
+  const b = tab.getBoundingClientRect()
+  strip.scrollBy({ left: b.left - a.left - (a.width - b.width) / 2 })
+}
+onMounted(centerActive)
+watch(() => props.modelValue, centerActive)
 </script>
 
 <template>
@@ -32,7 +48,7 @@ defineEmits<{ "update:modelValue": [value: string] }>()
     :dir="dir"
     @update:model-value="$emit('update:modelValue', String($event))"
   >
-    <TabsList class="tabs" :class="`tabs--${size}`">
+    <TabsList ref="list" class="tabs" :class="`tabs--${size}`">
       <slot />
     </TabsList>
     <slot name="panel" />

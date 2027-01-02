@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
+import { Check } from "@lucide/vue"
+import { AppIcon } from "@/shared/ui"
 import { useEngineLabels } from "@/shared/composables/useEngineLabels"
 import type { Team } from "@/domain/types/team"
 import type { CeremonyKind, DrawStep } from "@/domain"
 import type { CeremonySpeed } from "../composables/useDrawCeremony"
 import { useTeamLookup } from "@/features/teams/composables/useTeamLookup"
+import TeamCrest from "@/features/teams/components/TeamCrest.vue"
 import TeamBadge from "@/features/teams/components/TeamBadge.vue"
 
 const props = defineProps<{
@@ -69,75 +72,72 @@ function isRevealed(step: DrawStep) {
   return revealedIds.value.has(step.teamId)
 }
 
-function isBye(label: string) {
-  return label.startsWith("BYE")
+/** A bye's own number says nothing, so they all read the same. */
+function slotLabel(label: string) {
+  return label.startsWith("BYE") ? t("manualDraw.bye") : engineLabel(label)
 }
+
+/** A team taken out of the field mid-draw still needs something to show. */
+const crestOf = (id: string) => teamById(id) ?? { name: "?", color: "" }
+
+const done = computed(
+  () => props.sequence.length > 0 && props.revealed.length === props.sequence.length
+)
+const progress = computed(() =>
+  props.sequence.length ? (props.revealed.length / props.sequence.length) * 100 : 0
+)
 </script>
 
 <template>
   <div class="ds-wrap">
-    <div class="ds-stage">
-      <Transition
-        name="ds-capsule"
-        appear
-        :css="!instant"
-        :duration="{ enter: 760, leave: leaveMs }"
-      >
-        <div
-          v-if="current"
-          :key="current.teamId"
-          class="ds-capsule"
-          :style="{ '--ds-leave-dur': `${leaveMs}ms` }"
+    <div class="ds-pin">
+      <div class="ds-stage">
+        <span class="ds-count">{{ revealed.length }} / {{ sequence.length }}</span>
+        <Transition
+          name="ds-capsule"
+          appear
+          :css="!instant"
+          :duration="{ enter: 760, leave: leaveMs }"
         >
-          <div class="ds-paper">
-            <TeamBadge :team="teamById(current.teamId)" :size="24" class="ds-paper-face" />
+          <div
+            v-if="current"
+            :key="current.teamId"
+            class="ds-capsule"
+            :style="{ '--ds-leave-dur': `${leaveMs}ms` }"
+          >
+            <div class="ds-paper">
+              <TeamCrest :team="crestOf(current.teamId)" :size="48" />
+              <strong>{{ crestOf(current.teamId).name }}</strong>
+            </div>
+            <div v-if="kind === 'swiss'" class="ds-opponents">
+              <span v-for="oid in current.opponentIds ?? []" :key="oid">
+                {{ crestOf(oid).name }}
+              </span>
+            </div>
+            <div v-else class="ds-target">{{ slotLabel(current.targetLabel) }}</div>
           </div>
-          <div v-if="kind === 'swiss'" class="ds-opponents">
-            <TeamBadge
-              v-for="oid in current.opponentIds ?? []"
-              :key="oid"
-              :team="teamById(oid)"
-              :size="11"
-              class="ds-opponent"
-            />
-          </div>
-          <div v-else class="ds-target">{{ engineLabel(current.targetLabel) }}</div>
-        </div>
-      </Transition>
+          <AppIcon v-else-if="done" key="done" :icon="Check" size="xl" class="ds-capsule ds-done" />
+        </Transition>
+        <div class="ds-track"><span :style="{ width: `${progress}%` }" /></div>
+      </div>
     </div>
 
     <!-- Swiss: team → drawn opponents -->
-    <div v-if="kind === 'swiss'" class="ds-board ds-board--swiss">
-      <div v-for="slot in swissSlots" :key="slot.step.teamId" class="ds-slot">
+    <div v-if="kind === 'swiss'" class="ds-board">
+      <div
+        v-for="slot in swissSlots"
+        :key="slot.step.teamId"
+        class="ds-slot"
+        :class="{ 'ds-slot--now': slot.step.teamId === current?.teamId }"
+      >
         <div class="ds-slot-label ds-slot-label--team">
-          <TeamBadge :team="slot.team" :size="11" />
+          <TeamBadge :team="slot.team" :size="18" />
         </div>
         <div class="ds-slot-rows">
           <div v-for="(oid, i) in slot.opponentIds" :key="i" class="ds-row">
             <Transition name="ds-pop" :css="!instant">
-              <TeamBadge
-                v-if="isRevealed(slot.step)"
-                :team="teamById(oid)"
-                :size="12"
-                class="ds-slot-team"
-              />
-              <span v-else class="ds-row-empty" />
-            </Transition>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Group: one card per group, rows tinted by the team's pot -->
-    <div v-else-if="kind === 'group'" class="ds-board ds-board--groups">
-      <div v-for="slot in slots" :key="slot.label" class="ds-slot ds-group">
-        <div class="ds-slot-label">{{ engineLabel(slot.label) }}</div>
-        <div class="ds-slot-rows">
-          <div v-for="(step, i) in slot.steps" :key="i" class="ds-row ds-row--pot">
-            <Transition name="ds-pop" :css="!instant">
-              <span v-if="isRevealed(step)" class="ds-pot-team">
-                <span class="ds-pot-dot" :style="{ background: potColor(step.potIdx) }" />
-                <TeamBadge :team="teamById(step.teamId)" :size="12" />
+              <span v-if="isRevealed(slot.step)" class="ds-team">
+                <TeamBadge :team="teamById(oid)" :size="18" />
               </span>
               <span v-else class="ds-row-empty" />
             </Transition>
@@ -146,46 +146,30 @@ function isBye(label: string) {
       </div>
     </div>
 
-    <!-- Bracket / playoff: side-by-side match cards, byes as compact chips -->
-    <div v-else class="ds-board ds-board--matches">
+    <!-- A card per group, match or bye; a group's rows are marked with the team's pot. -->
+    <div v-else class="ds-board">
       <div
         v-for="slot in slots"
         :key="slot.label"
-        class="ds-match"
-        :class="{ 'ds-match--bye': isBye(slot.label) }"
+        class="ds-slot"
+        :class="{ 'ds-slot--now': slot.label === current?.targetLabel }"
       >
-        <div class="ds-match-label">
-          {{ isBye(slot.label) ? t("manualDraw.bye") : engineLabel(slot.label) }}
-        </div>
-
-        <template v-if="isBye(slot.label)">
-          <div class="ds-match-rows ds-match-rows--single">
+        <div class="ds-slot-label">{{ slotLabel(slot.label) }}</div>
+        <div class="ds-slot-rows">
+          <div v-for="(step, i) in slot.steps" :key="i" class="ds-row">
             <Transition name="ds-pop" :css="!instant">
-              <TeamBadge
-                v-if="isRevealed(slot.steps[0])"
-                :team="teamById(slot.steps[0].teamId)"
-                :size="13"
-                class="ds-match-team"
-              />
+              <span v-if="isRevealed(step)" class="ds-team">
+                <TeamBadge :team="teamById(step.teamId)" :size="18" />
+                <span
+                  v-if="kind === 'group'"
+                  class="ds-pot-dot"
+                  :style="{ background: potColor(step.potIdx) }"
+                />
+              </span>
               <span v-else class="ds-row-empty" />
             </Transition>
           </div>
-        </template>
-        <template v-else>
-          <div class="ds-match-rows">
-            <div v-for="(step, i) in slot.steps" :key="i" class="ds-match-row">
-              <Transition name="ds-pop" :css="!instant">
-                <TeamBadge
-                  v-if="isRevealed(step)"
-                  :team="teamById(step.teamId)"
-                  :size="13"
-                  class="ds-match-team"
-                />
-                <span v-else class="ds-row-empty" />
-              </Transition>
-            </div>
-          </div>
-        </template>
+        </div>
       </div>
     </div>
   </div>
@@ -195,108 +179,98 @@ function isBye(label: string) {
 .ds-wrap {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--sp-3);
 }
 
-/* ── Folded-paper stage ── */
+/* ── Stage ── */
+/* Stays put while the board scrolls under it, so no reveal is missed. */
+.ds-pin {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin-top: calc(-1 * var(--sp-3));
+  padding-top: var(--sp-3);
+  background: var(--bg);
+}
 .ds-stage {
-  height: 104px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 190px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--t-color, var(--accent));
+  color: var(--t-ink, var(--on-accent));
   perspective: 900px;
 }
+.ds-count {
+  position: absolute;
+  top: var(--sp-3);
+  inset-inline-end: var(--sp-4);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ds-track {
+  position: absolute;
+  inset: auto 0 0;
+  height: 6px;
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+.ds-track span {
+  display: block;
+  height: 100%;
+  background: var(--t-accent, currentColor);
+  transition: width var(--dur-slow) var(--ease);
+}
 .ds-capsule {
+  grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  transform-style: preserve-3d;
+  gap: var(--sp-3);
+  max-width: calc(100% - 2 * var(--sp-4));
 }
+/* An icon's own sizes stop at 24px. */
+.ds-done {
+  width: 64px;
+  height: 64px;
+}
+/* The slip drawn from the pot: white card stock in light and dark alike, so
+   its colours come from tokens that do not follow the theme. */
 .ds-paper {
-  position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
-  min-width: 150px;
-  padding: 12px 22px;
-  transform-style: preserve-3d;
-  /* Deliberately theme-independent: this is the physical draw slip, which is
-     white card stock in light and dark alike. The --paper-* tokens are defined
-     once, outside the dark block, precisely so they do not follow the theme. */
+  gap: var(--sp-3);
+  max-width: 100%;
+  padding: var(--sp-3) var(--sp-5) var(--sp-3) var(--sp-3);
+  border-radius: var(--radius-pill);
   background: var(--paper-face);
   color: var(--paper-text);
-  border: 1px solid var(--paper-border);
-  border-radius: 3px;
   transform-origin: top center;
+}
+.ds-paper strong {
   overflow: hidden;
-}
-/* Center crease: flashes as the paper passes through the fold, then fades
-   once it lies flat — the seam a real slip keeps after being unfolded. */
-.ds-paper::before {
-  content: "";
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  top: 50%;
-  height: 1px;
-  background: linear-gradient(to right, transparent, rgba(20, 24, 40, 0.28), transparent);
-  opacity: 0;
-  pointer-events: none;
-}
-/* Faint diagonal grain so the slip reads as paper, not a flat chip. */
-.ds-paper::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    115deg,
-    transparent,
-    transparent 3px,
-    rgba(20, 24, 40, 0.025) 3px,
-    rgba(20, 24, 40, 0.025) 4px
-  );
-  pointer-events: none;
-}
-.ds-paper-face {
-  gap: 9px;
-}
-.ds-paper-face :deep(.name) {
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-size: var(--fs-xl);
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
   white-space: nowrap;
+}
+.ds-target {
+  font-size: var(--fs-lg);
+  font-weight: 700;
 }
 .ds-opponents {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 4px 10px;
-  max-width: 380px;
-}
-.ds-opponent {
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
-}
-
-.ds-slot-label--team {
-  padding: 4px 8px;
-  text-transform: none;
-  letter-spacing: 0;
-  color: var(--text);
-}
-
-.ds-target {
-  font-size: var(--fs-xs);
+  gap: var(--sp-1) var(--sp-3);
+  max-width: 420px;
+  font-size: var(--fs-sm);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent);
 }
 
-/* The paper drops in folded (edge-on at the top crease), unfolds past flat
-   with a small overshoot, then settles — the little wobble a real slip does
-   when it lands open on a table instead of stopping dead. */
+/* The slip drops in edge-on and swings open, a little past flat. */
 @keyframes ds-unfold {
   0% {
     opacity: 0;
@@ -304,138 +278,106 @@ function isBye(label: string) {
   }
   40% {
     opacity: 1;
-    transform: translateY(0) rotateX(-88deg);
+    transform: rotateX(-88deg);
   }
   75% {
     transform: rotateX(12deg);
   }
-  90% {
-    transform: rotateX(-3deg);
-  }
   100% {
-    transform: rotateX(0deg);
+    transform: none;
   }
 }
-/* Contact shadow builds as the slip flattens toward the table — folded paper
-   barely casts one, flat paper casts its full drop shadow. */
-@keyframes ds-shadow-grow {
+@keyframes ds-target-in {
   0%,
-  45% {
-    box-shadow:
-      0 1px 3px rgba(0, 0, 0, 0.12),
-      inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  }
-  100% {
-    box-shadow:
-      0 8px 22px rgba(0, 0, 0, 0.22),
-      inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  }
-}
-@keyframes ds-crease-flash {
-  0%,
-  35% {
+  60% {
     opacity: 0;
-  }
-  55% {
-    opacity: 1;
-  }
-  85% {
-    opacity: 0.25;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-/* Name + dot stay hidden until the paper is mostly open, then pop in. */
-@keyframes ds-name-in {
-  0%,
-  55% {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  80% {
-    opacity: 1;
-    transform: scale(1.08);
+    transform: translateY(6px);
   }
   100% {
     opacity: 1;
-    transform: scale(1);
+    transform: none;
   }
 }
 .ds-capsule-enter-active .ds-paper {
-  animation:
-    ds-unfold 0.66s cubic-bezier(0.34, 1.1, 0.64, 1) both,
-    ds-shadow-grow 0.66s ease both;
+  animation: ds-unfold 0.66s cubic-bezier(0.34, 1.1, 0.64, 1) both;
 }
-.ds-capsule-enter-active .ds-paper::before {
-  animation: ds-crease-flash 0.66s ease both;
+.ds-capsule-enter-active .ds-target,
+.ds-capsule-enter-active .ds-opponents {
+  animation: ds-target-in 0.76s var(--ease) both;
 }
-.ds-capsule-enter-active .ds-paper-face {
-  animation: ds-name-in 0.66s ease both;
-}
-.ds-capsule-leave-active .ds-paper {
+.ds-capsule-leave-active {
   transition:
     opacity var(--ds-leave-dur, 0.24s) ease,
     transform var(--ds-leave-dur, 0.24s) ease;
 }
-.ds-capsule-leave-to .ds-paper {
+.ds-capsule-leave-to {
   opacity: 0;
   transform: translateY(12px) scale(0.9);
 }
 
-/* ── Board (shared grid shell) ── */
+/* ── Board ── */
 .ds-board {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 8px;
-  height: 40vh;
-  overflow-y: auto;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--sp-2);
   align-content: start;
 }
 .ds-slot {
+  min-width: 0;
+  padding: var(--sp-3);
   border: 1px solid var(--border-light);
-  background: var(--bg);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+/* Where the team on the stage is going. */
+.ds-slot--now {
+  border-color: var(--t-color, var(--accent));
+  box-shadow: inset 0 0 0 1px var(--t-color, var(--accent));
 }
 .ds-slot-label {
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  margin-bottom: var(--sp-2);
   color: var(--text-muted);
-  padding: 5px 8px;
-  border-bottom: 1px solid var(--border-light);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.ds-slot-label--team {
+  color: var(--text);
 }
 .ds-slot-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 6px;
+  display: grid;
+  gap: var(--sp-1);
 }
 .ds-row {
   position: relative;
-  height: 20px;
+  height: 32px;
 }
 .ds-row-empty {
   display: block;
   height: 100%;
-  border-radius: 3px;
-  background: repeating-linear-gradient(
-    -45deg,
-    transparent,
-    transparent 4px,
-    color-mix(in srgb, var(--border-light) 55%, transparent) 4px,
-    color-mix(in srgb, var(--border-light) 55%, transparent) 5px
-  );
-  opacity: 0.5;
+  border-radius: var(--radius-sm);
+  background: var(--fill-1);
 }
-.ds-slot-team {
+.ds-team {
   position: absolute;
   inset: 0;
-  gap: 6px;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-base);
+  font-weight: 600;
+}
+.ds-team > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.ds-pot-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
 }
 
-/* team drops into its (already-sized) slot — no layout shift */
+/* A team lands in a slot that already has its size: nothing around it moves. */
 .ds-pop-enter-active {
   transition:
     opacity 0.3s ease,
@@ -446,81 +388,26 @@ function isBye(label: string) {
   transform: translateY(-7px) scale(0.92);
 }
 
-/* ── Group cards: pot-colored dot per row ── */
-.ds-group {
-}
-.ds-group .ds-slot-label {
-  border-left: none;
-}
-.ds-row--pot {
-  height: 22px;
-}
-.ds-pot-team {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.ds-pot-dot {
-  flex-shrink: 0;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-}
-
-/* ── Bracket match cards: two rows joined by a "vs" divider ── */
-.ds-board--matches {
-  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-}
-.ds-match {
-  border: 1px solid var(--border-light);
-  background: var(--bg);
-  border-radius: var(--radius);
-}
-.ds-match-label {
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  padding: 5px 8px;
-  border-bottom: 1px solid var(--border-light);
-}
-.ds-match--bye .ds-match-label {
-  color: var(--warning);
-}
-.ds-match-rows {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: 4px 8px;
-}
-.ds-match-row {
-  position: relative;
-  height: 30px;
-  border-bottom: 1px dashed var(--border-light);
-}
-.ds-match-row:last-of-type {
-  border-bottom: none;
-}
-.ds-match-rows--single .ds-row-empty,
-.ds-match-rows--single {
-  height: 26px;
-}
-.ds-match-team {
-  position: absolute;
-  inset: 0;
-  gap: 7px;
-}
-
 @media (max-width: 600px) {
-  .ds-board {
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-    height: 65vh;
+  .ds-stage {
+    height: 160px;
   }
-  .ds-board--matches {
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  .ds-board {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+  .ds-slot {
+    padding: var(--sp-2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-capsule-enter-active .ds-paper,
+  .ds-capsule-enter-active .ds-target,
+  .ds-capsule-enter-active .ds-opponents {
+    animation: none;
+  }
+  .ds-pop-enter-active,
+  .ds-track span {
+    transition: none;
   }
 }
 </style>

@@ -45,7 +45,6 @@ const {
   current,
   errors,
   canStart,
-  progress,
   orderedIds,
   rulesIgnored,
   resetPots,
@@ -140,9 +139,6 @@ function onClosed() {
         @reset="resetPots"
       />
       <template v-else>
-        <div class="dc-progress">
-          <div class="dc-progress-bar" :style="{ width: `${Math.round(progress * 100)}%` }" />
-        </div>
         <DrawStage
           :revealed="revealed"
           :current="current"
@@ -191,20 +187,6 @@ function onClosed() {
 }
 .dc-rules--warn {
   color: var(--warning);
-}
-
-.dc-progress {
-  height: 4px;
-  margin-bottom: var(--sp-3);
-  overflow: hidden;
-  border-radius: 2px;
-  background: var(--border-light);
-}
-
-.dc-progress-bar {
-  height: 100%;
-  background: var(--accent);
-  transition: width var(--dur-slow) var(--ease);
 }
 
 @media (max-width: 600px) {

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue"
 import { useI18n } from "vue-i18n"
-import { AppSubTabBar } from "@/shared/ui"
+import { AppLockedPanel, AppChips } from "@/shared/ui"
 import type { Team } from "@/domain/types/team"
 import type { Tournament, TournamentPhase } from "@/domain/types/tournament"
 import { phaseTournamentView } from "@/domain/phases/phaseView"
@@ -60,7 +60,7 @@ const phaseView = computed(() => {
 
 <template>
   <div v-if="options.length > 1" class="subtab-row">
-    <AppSubTabBar v-model="phaseId" :options="options" />
+    <AppChips v-model="phaseId" class="no-swipe" :options="options" />
   </div>
   <PhaseLockNote v-if="phaseView" :tournament="tournament" :phase-id="phaseId" />
   <FixturesPanel
@@ -70,8 +70,6 @@ const phaseView = computed(() => {
     :teams="teams"
     :phase-id="phaseId"
   />
-  <div v-else-if="isCustom" class="locked-panel">
-    {{ t("tournament.phases.notStarted") }}
-  </div>
+  <AppLockedPanel v-else-if="isCustom" :text="t('tournament.phases.notStarted')" />
   <FixturesPanel v-else :tournament="tournament" :teams="teams" />
 </template>

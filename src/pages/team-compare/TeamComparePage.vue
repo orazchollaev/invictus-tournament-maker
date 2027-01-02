@@ -188,14 +188,13 @@ const statRows = computed(() => {
           :teams="teamsStore.teams"
         />
 
-        <AppCard v-if="meetings.length">
-          <TeamMatchList
-            selected="all"
-            :matches="meetings"
-            :teams="teamsStore.teams"
-            :tournament-options="[]"
-          />
-        </AppCard>
+        <TeamMatchList
+          v-if="meetings.length"
+          selected="all"
+          :matches="meetings"
+          :teams="teamsStore.teams"
+          :tournament-options="[]"
+        />
       </template>
     </div>
 

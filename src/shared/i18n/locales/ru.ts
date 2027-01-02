@@ -511,6 +511,7 @@ export default {
       seasons: "Сезоны",
       matchesPlayed: "Сыграно матчей",
       played: "Сыграно",
+      playedShort: "И",
       won: "Победы",
       drawn: "Ничьи",
       lost: "Поражения",
@@ -518,6 +519,7 @@ export default {
       goalsAgainst: "Голы пропущенные",
       goalDiff: "Разница голов",
       points: "Очки",
+      pointsShort: "О",
       cleanSheets: "Сухие матчи",
     },
     stats: {
@@ -1768,6 +1770,7 @@ export default {
     result: "Счёт",
     place: "{ordinal} место",
     eliminated: "Выбыл · {round}",
+    stillIn: "Ещё в игре",
   },
   rounds: {
     winnersRound: "Раунд победителей {n}",

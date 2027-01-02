@@ -5,7 +5,7 @@ import type { TeamRef } from "../utils/types"
 export const UNKNOWN_TEAM_NAME = "?"
 export const UNKNOWN_TEAM_COLOR = "#888"
 
-/** Resolves team ids to the name/colour/flag triple every history row carries. */
+/** Resolves team ids to the name, colour and crest every history row carries. */
 export function useTeamRef() {
   const teamsStore = useTeamsStore()
 
@@ -18,8 +18,10 @@ export function useTeamRef() {
     const team = teamById(id)
     return {
       name: team?.name ?? UNKNOWN_TEAM_NAME,
+      abbr: team?.abbr,
       color: team?.color ?? UNKNOWN_TEAM_COLOR,
       flag: team?.flag,
+      image: team?.image,
     }
   }
 

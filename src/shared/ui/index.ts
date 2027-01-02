@@ -12,6 +12,7 @@ export { default as AppEmptyState } from "@/shared/ui/components/AppEmptyState.v
 export { default as AppField } from "@/shared/ui/components/AppField.vue"
 export { default as AppIcon } from "@/shared/ui/components/AppIcon.vue"
 export { default as AppListItem } from "@/shared/ui/components/AppListItem.vue"
+export { default as AppLockedPanel } from "@/shared/ui/components/AppLockedPanel.vue"
 export { default as AppMenu } from "@/shared/ui/components/AppMenu.vue"
 export type { AppMenuItem } from "@/shared/ui/components/AppMenu.vue"
 export { default as AppModal } from "@/shared/ui/components/AppModal.vue"

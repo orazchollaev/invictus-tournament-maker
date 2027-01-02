@@ -50,8 +50,8 @@ const visibleGroups = computed(() => (props.tournament.groups ?? []).slice(0, sh
 
 .gs-groups {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-  gap: var(--sp-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: var(--sp-2);
 }
 
 @media (max-width: 600px) {

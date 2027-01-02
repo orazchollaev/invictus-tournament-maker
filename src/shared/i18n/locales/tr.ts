@@ -509,6 +509,7 @@
       seasons: "Sezonlar",
       matchesPlayed: "Oynanan Maçlar",
       played: "Oynanan",
+      playedShort: "O",
       won: "Galibiyet",
       drawn: "Beraberlik",
       lost: "Mağlubiyet",
@@ -516,6 +517,7 @@
       goalsAgainst: "Yenen Gol",
       goalDiff: "Gol Farkı",
       points: "Puan",
+      pointsShort: "P",
       cleanSheets: "Gol Yemeden",
     },
     stats: {
@@ -1751,6 +1753,7 @@
     result: "Sonuç",
     place: "{ordinal} Sıra",
     eliminated: "Elendi · {round}",
+    stillIn: "Hâlâ yarışta",
   },
   rounds: {
     winnersRound: "Kazananlar Turu {n}",

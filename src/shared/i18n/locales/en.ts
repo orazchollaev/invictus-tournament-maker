@@ -507,6 +507,7 @@
       seasons: "Seasons",
       matchesPlayed: "Matches Played",
       played: "Played",
+      playedShort: "P",
       won: "Won",
       drawn: "Drawn",
       lost: "Lost",
@@ -514,6 +515,7 @@
       goalsAgainst: "Goals Against",
       goalDiff: "Goal Difference",
       points: "Points",
+      pointsShort: "Pts",
       cleanSheets: "Clean Sheets",
     },
     stats: {
@@ -1749,6 +1751,7 @@
     result: "Result",
     place: "{ordinal} Place",
     eliminated: "Eliminated · {round}",
+    stillIn: "Still in",
   },
   rounds: {
     winnersRound: "Winners Round {n}",

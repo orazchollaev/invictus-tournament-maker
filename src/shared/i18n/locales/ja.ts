@@ -507,6 +507,7 @@ export default {
       seasons: "シーズン",
       matchesPlayed: "試合数",
       played: "試合",
+      playedShort: "試",
       won: "勝",
       drawn: "分",
       lost: "負",
@@ -514,6 +515,7 @@ export default {
       goalsAgainst: "失点",
       goalDiff: "得失点差",
       points: "勝点",
+      pointsShort: "点",
       cleanSheets: "クリーンシート",
     },
     stats: {
@@ -1758,6 +1760,7 @@ export default {
     result: "結果",
     place: "{ordinal}位",
     eliminated: "敗退 · {round}",
+    stillIn: "勝ち残り",
   },
   rounds: {
     winnersRound: "勝者側 {n}回戦",

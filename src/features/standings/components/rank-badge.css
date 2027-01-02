@@ -1,0 +1,43 @@
+/* A place in a table: a small square whose fill says where the place leads.
+   Shared by the table and the key under it. */
+.badge {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+/* The hairline keeps a white or black tournament colour visible on either theme. */
+.badge.through {
+  background: var(--t-color);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 18%, transparent);
+  color: var(--t-ink);
+}
+.badge.maybe {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--t-color) 60%, var(--text));
+}
+/* Mixed towards the text colour, so the light theme's white and the dark one's black both read. */
+.badge.up {
+  background: color-mix(in srgb, var(--success) 78%, var(--text));
+  color: var(--on-accent);
+}
+.badge.down {
+  background: color-mix(in srgb, var(--danger) 78%, var(--text));
+  color: var(--on-accent);
+}
+.badge.band-1 {
+  background: var(--pos-2);
+  color: var(--on-accent);
+}
+.badge.band-2 {
+  background: var(--accent-2);
+  color: var(--ink-dark);
+}
+.badge.band-3 {
+  background: var(--pos-3);
+  color: var(--on-accent);
+}

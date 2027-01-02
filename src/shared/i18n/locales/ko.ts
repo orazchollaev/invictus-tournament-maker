@@ -506,6 +506,7 @@ export default {
       seasons: "시즌",
       matchesPlayed: "경기 수",
       played: "경기",
+      playedShort: "경",
       won: "승",
       drawn: "무",
       lost: "패",
@@ -513,6 +514,7 @@ export default {
       goalsAgainst: "실점",
       goalDiff: "득실차",
       points: "승점",
+      pointsShort: "승점",
       cleanSheets: "무실점",
     },
     stats: {
@@ -1751,6 +1753,7 @@ export default {
     result: "결과",
     place: "{ordinal}위",
     eliminated: "탈락 · {round}",
+    stillIn: "생존",
   },
   rounds: {
     winnersRound: "승자조 {n}라운드",

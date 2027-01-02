@@ -40,16 +40,10 @@ export function useHistoryOverviewStats(completedSeasons: ComputedRef<Tournament
         biggestWinDiff = diff
         const [wId, lId, wG, lG] =
           homeG > awayG ? [homeId, awayId, homeG, awayG] : [awayId, homeId, awayG, homeG]
-        const w = teamRef(wId)
-        const l = teamRef(lId)
         biggestWin = {
           score: `${wG}–${lG}`,
-          winnerName: w.name,
-          winnerColor: w.color,
-          winnerFlag: w.flag,
-          loserName: l.name,
-          loserColor: l.color,
-          loserFlag: l.flag,
+          winner: teamRef(wId),
+          loser: teamRef(lId),
         }
       }
     }

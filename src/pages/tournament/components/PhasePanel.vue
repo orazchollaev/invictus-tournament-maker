@@ -14,7 +14,7 @@ import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import type { Team } from "@/domain/types/team"
 import type { Tournament, TournamentPhase } from "@/domain/types/tournament"
-import { AppSubTabBar } from "@/shared/ui"
+import { AppLockedPanel, AppChips } from "@/shared/ui"
 import { phaseDestinations, playoffWinnerCount } from "@/domain"
 import { phaseTournamentView } from "@/domain/phases/phaseView"
 import PhaseLockNote from "./PhaseLockNote.vue"
@@ -99,16 +99,15 @@ const groupView = ref<"groups" | "wildcards">("groups")
   <div v-if="phase && view" class="phase-panel">
     <!-- Only a bracket is edited here; tables are edited from the fixtures tab. -->
     <PhaseLockNote v-if="phase.kind === 'playoff'" :tournament="tournament" :phase-id="phase.id" />
-    <div v-if="phase.status === 'pending'" class="locked-panel">
-      {{ t("tournament.phases.notStarted") }}
-    </div>
+    <AppLockedPanel v-if="phase.status === 'pending'" :text="t('tournament.phases.notStarted')" />
 
     <template v-else-if="phase.kind === 'group'">
       <!-- Same pair of views the fixed group format offers: the tables, and the
            race for the wildcard places when the phase has any. -->
       <div v-if="hasWildcards" class="subtab-row">
-        <AppSubTabBar
+        <AppChips
           v-model="groupView"
+          class="no-swipe"
           :options="[
             { value: 'groups', label: t('tournament.tabs.groups') },
             { value: 'wildcards', label: t('tournament.tabs.wildcards') },

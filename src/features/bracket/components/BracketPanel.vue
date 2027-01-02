@@ -17,7 +17,9 @@ import { useBracketViewport } from "../composables/useBracketViewport"
 import { useBracketZoomHint } from "../composables/useBracketZoomHint"
 import { provideBracketTeams } from "../composables/useBracketTeams"
 import { provideBracketLock } from "../composables/useBracketLock"
-import { Download, Maximize2, Shuffle, Share2 } from "@lucide/vue"
+import { teamColorVars } from "@/shared/constants/tournamentColors"
+import TeamCrest from "@/features/teams/components/TeamCrest.vue"
+import { Download, Maximize2, Shuffle, Share2, Trophy } from "@lucide/vue"
 
 const props = defineProps<{
   tournament: Tournament
@@ -63,6 +65,13 @@ const activeBracket = computed(() => {
   const knockoutTeams = (props.tournament.rounds[0]?.matches.length ?? 0) * 2
   return knockoutTeams >= 17 ? BracketDoubleSide : BracketClassic
 })
+
+/** The double-sided layout crowns its champion inside the bracket. */
+const champion = computed(() =>
+  activeBracket.value === BracketDoubleSide
+    ? undefined
+    : props.teams.find((team) => team.id === props.tournament.winnerId)
+)
 
 const zoomHint = useBracketZoomHint()
 
@@ -141,6 +150,14 @@ const { isExporting, exportPng } = useBracketExport({
 
 <template>
   <div class="bracket-panel">
+    <div v-if="champion" class="bracket-champion" :style="teamColorVars(champion)">
+      <TeamCrest :team="champion" :size="40" />
+      <span class="bracket-champion-name">
+        <small>{{ t("tournament.champion") }}</small>
+        <strong>{{ champion.name }}</strong>
+      </span>
+      <Trophy :size="28" aria-hidden="true" />
+    </div>
     <div class="bracket-header">
       <span
         v-if="tournament.redrawRounds && !tournament.doubleElim"
@@ -228,14 +245,43 @@ const { isExporting, exportPng } = useBracketExport({
   flex-direction: column;
   min-width: 0;
   height: 100%;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+.bracket-champion {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--sp-3);
+  margin: var(--sp-2) var(--sp-2) 0;
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--radius);
+  --crest-ring: var(--t-ink);
+  background: var(--t-color);
+  /* A white champion's strip would melt into the panel. */
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent);
+  color: var(--t-ink);
+}
+.bracket-champion-name {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.bracket-champion strong {
+  overflow: hidden;
+  font-size: var(--fs-lg);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .bracket-header {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  padding-inline-start: 0;
-  padding-inline-end: 0;
-  background: transparent;
+  padding: var(--sp-2) var(--sp-2) 0;
 }
 
 .bracket-redraw {

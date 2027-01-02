@@ -90,16 +90,10 @@ export function useChampions(completedSeasons: ComputedRef<Tournament[]>) {
   const finals = computed<FinalEntry[]>(() =>
     completedSeasons.value.map((t) => {
       const fm = decidingMatch(t)
-      const champ = teamRef(t.winnerId)
-      const runner = teamRef(t.winnerId ? (runnerUpOf(t, t.winnerId) ?? null) : null)
       return {
         season: t.season,
-        champName: champ.name,
-        champColor: champ.color,
-        champFlag: champ.flag,
-        runnerName: runner.name,
-        runnerColor: runner.color,
-        runnerFlag: runner.flag,
+        champ: teamRef(t.winnerId),
+        runner: teamRef(t.winnerId ? runnerUpOf(t, t.winnerId) : null),
         score: fm ? buildScore(fm, t.winnerId) : "?",
       }
     })

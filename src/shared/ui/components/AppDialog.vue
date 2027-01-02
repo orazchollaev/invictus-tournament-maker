@@ -92,70 +92,67 @@ watch(
   background: var(--scrim);
 }
 
-/* An alert: a narrow blurred card with the buttons welded to the bottom
-   edge, split by hairlines and drawn as plain accent text rather than as
-   filled buttons. */
 .dialog-card {
   position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: var(--z-toast);
-  background: color-mix(in srgb, var(--surface) 96%, transparent);
-  border: none;
-  border-radius: 14px;
-  padding: 19px 16px 0;
-  width: 270px;
-  max-width: 270px;
+  width: min(340px, calc(100vw - 2 * var(--sp-4)));
+  padding: var(--sp-5) var(--sp-4) var(--sp-4);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
   text-align: center;
-  box-shadow: var(--elev-3);
 }
 
 .dialog-msg {
+  margin: 0 0 var(--sp-5);
   white-space: pre-line;
-  font-size: 13px;
-  color: var(--text);
+  font-size: var(--fs-md);
+  font-weight: 600;
   line-height: 1.4;
-  margin-bottom: 18px;
+  color: var(--text);
 }
 .dialog-msg--noted {
   margin-bottom: var(--sp-2);
 }
 .dialog-note {
-  font-size: 11px;
-  color: var(--text-muted);
+  margin: 0 0 var(--sp-5);
+  font-size: var(--fs-sm);
   line-height: 1.4;
-  margin-bottom: 16px;
+  color: var(--text-muted);
 }
 
 .dialog-actions {
   display: flex;
-  justify-content: flex-end;
-  margin: 0 -16px;
-  border-top: 0.5px solid var(--border);
+  flex-wrap: wrap;
+  gap: var(--sp-2);
 }
 .dialog-actions > button {
   flex: 1;
   justify-content: center;
-  padding: 11px var(--sp-2);
+  min-height: var(--control-lg);
+  padding: var(--sp-2) var(--sp-3);
   border: none;
-  border-radius: 0;
-  background: none;
-  font-size: 17px;
-  font-weight: 400;
-  color: var(--accent);
-}
-.dialog-actions > button + button {
-  border-inline-start: 0.5px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--fill-1);
+  color: var(--text);
+  font-size: var(--fs-base);
   font-weight: 600;
 }
-/* Qualified by the container so it outranks the plain button rule above. */
+/* Qualified by the container so they outrank the plain button rule above. */
+.dialog-actions > .dialog-confirm {
+  background: var(--accent);
+  color: var(--on-accent);
+}
 .dialog-actions > .dialog-confirm--danger {
-  color: var(--danger);
+  background: var(--danger);
+  color: var(--on-accent);
 }
 .dialog-actions > button:hover {
-  background: var(--bg-hover);
   box-shadow: none;
+  filter: brightness(0.94);
 }
 
 /* ── Transitions ─────────────────────────────────────────── */

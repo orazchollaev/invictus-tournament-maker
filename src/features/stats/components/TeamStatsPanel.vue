@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { ref, computed, defineAsyncComponent } from "vue"
 import { useI18n } from "vue-i18n"
+import { useRouter } from "vue-router"
 import type { Tournament, League } from "@/domain/types/tournament"
 import type { Team } from "@/domain/types/team"
-import { useTournamentStats } from "../composables/useTournamentStats"
+import { useTournamentStats, type TeamStat } from "../composables/useTournamentStats"
 import { isCustomFormat, isLeagueLike } from "@/domain"
-import TeamBadge from "@/features/teams/components/TeamBadge.vue"
-import { AppCard, AppTable, AppButtonGroup, AppSelect } from "@/shared/ui"
+import RankedList from "@/features/teams/components/RankedList.vue"
+import { AppChips, AppSelect } from "@/shared/ui"
 import { useEngineLabels } from "@/shared/composables/useEngineLabels"
 
 const props = defineProps<{
@@ -24,6 +25,31 @@ const { topScorers, bestDefense, hasStats } = useTournamentStats(
   () => props.tournament,
   () => props.teams
 )
+
+const router = useRouter()
+
+const played = (s: TeamStat) => `${s.played} ${t("playerDetail.apps")}`
+/** The rest of the field is in the participants tab, in the same order. */
+const TOP = 5
+const scorers = computed(() =>
+  topScorers.value.slice(0, TOP).map((s) => ({
+    key: s.teamId,
+    team: s,
+    title: s.name,
+    value: s.gf,
+    sub: `${played(s)} · ${s.ga} ${t("playerDetail.conceded")}`,
+  }))
+)
+const defenders = computed(() =>
+  bestDefense.value.slice(0, TOP).map((s) => ({
+    key: s.teamId,
+    team: s,
+    title: s.name,
+    value: (s.ga / s.played).toFixed(1),
+    sub: `${played(s)} · ${s.ga} ${t("playerDetail.conceded")}`,
+  }))
+)
+const openTeam = (id: string) => router.push(`/teams/${id}`)
 
 const { engineLabel } = useEngineLabels()
 
@@ -91,10 +117,12 @@ const tabs = computed(() => {
   return []
 })
 
-/** Past this many tables the button group wraps into a wall; use a dropdown instead. */
-const MAX_BUTTON_TABS = 4
+/** Past this many tables a row of chips is a long scroll; a searchable dropdown finds one faster. */
+const MAX_CHIPS = 8
 
-const tierOptions = computed(() => tabs.value.map((label, i) => ({ value: String(i), label })))
+const tierOptions = computed(() =>
+  tabs.value.map((label, i) => ({ value: String(i), label: engineLabel(label) }))
+)
 
 const chartTitle = computed(() => {
   if (isCustom.value) {
@@ -106,7 +134,7 @@ const chartTitle = computed(() => {
     return t("stats.standingsProgress", { name })
   }
   if (isGroupBracket.value && props.tournament.groups) {
-    const name = props.tournament.groups[activeIdx.value]?.name ?? t("stats.group")
+    const name = engineLabel(props.tournament.groups[activeIdx.value]?.name) || t("stats.group")
     return t("stats.standingsProgress", { name })
   }
   return t("stats.defaultStandingsProgress")
@@ -117,16 +145,16 @@ const chartTitle = computed(() => {
   <div v-if="hasStats" class="stats-wrap">
     <template v-if="showChart && activeLeague">
       <AppSelect
-        v-if="tabs.length > MAX_BUTTON_TABS"
+        v-if="tabs.length > MAX_CHIPS"
         class="table-select"
         :model-value="String(activeIdx)"
         :options="tierOptions"
         searchable
         @update:model-value="(v) => (activeIdx = Number(v))"
       />
-      <AppButtonGroup
+      <AppChips
         v-else-if="tabs.length > 1"
-        size="xs"
+        class="no-swipe"
         :model-value="String(activeIdx)"
         :options="tierOptions"
         @update:model-value="(v) => (activeIdx = Number(v))"
@@ -141,55 +169,18 @@ const chartTitle = computed(() => {
     </template>
 
     <div class="stats-grid">
-      <AppCard variant="outlined" :title="t('stats.topScorers')">
-        <AppTable dense class="stats-table">
-          <thead>
-            <tr>
-              <th class="col-rank">#</th>
-              <th class="col-team">{{ t("stats.team") }}</th>
-              <th :title="t('stats.goalsForTitle')">{{ t("stats.gf") }}</th>
-              <th :title="t('stats.goalsAgainstTitle')">{{ t("stats.ga") }}</th>
-              <th :title="t('stats.matchesPlayedTitle')">{{ t("stats.mp") }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="(s, i) in topScorers" :key="s.teamId">
-              <td class="col-rank">{{ i + 1 }}</td>
-              <td class="col-team" :style="{ '--tc': s.color }">
-                <TeamBadge :team="s" class="team-cell" />
-              </td>
-              <td class="col-highlight">{{ s.gf }}</td>
-              <td class="col-muted">{{ s.ga }}</td>
-              <td class="col-muted">{{ s.played }}</td>
-            </tr>
-          </tbody>
-        </AppTable>
-      </AppCard>
-
-      <AppCard variant="outlined" :title="t('stats.bestDefense')">
-        <AppTable dense class="stats-table">
-          <thead>
-            <tr>
-              <th class="col-rank">#</th>
-              <th class="col-team">{{ t("stats.team") }}</th>
-              <th :title="t('stats.goalsAgainstTitle')">{{ t("stats.ga") }}</th>
-              <th :title="t('stats.goalsForTitle')">{{ t("stats.gf") }}</th>
-              <th :title="t('stats.matchesPlayedTitle')">{{ t("stats.mp") }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="(s, i) in bestDefense" :key="s.teamId">
-              <td class="col-rank">{{ i + 1 }}</td>
-              <td class="col-team" :style="{ '--tc': s.color }">
-                <TeamBadge :team="s" class="team-cell" />
-              </td>
-              <td class="col-highlight">{{ s.ga }}</td>
-              <td class="col-muted">{{ s.gf }}</td>
-              <td class="col-muted">{{ s.played }}</td>
-            </tr>
-          </tbody>
-        </AppTable>
-      </AppCard>
+      <RankedList
+        :items="scorers"
+        :label="t('stats.topScorers')"
+        :unit="t('playerDetail.goals')"
+        @open="openTeam"
+      />
+      <RankedList
+        :items="defenders"
+        :label="t('stats.bestDefense')"
+        :unit="t('history.stats.goalsPerMatch')"
+        @open="openTeam"
+      />
     </div>
   </div>
 </template>
@@ -205,49 +196,7 @@ const chartTitle = computed(() => {
 }
 .stats-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--sp-3);
-}
-.stats-table :deep(thead th),
-.stats-table :deep(tbody td) {
-  text-align: center;
-}
-.stats-table .col-rank {
-  width: 18px;
-  color: var(--text-muted);
-}
-.stats-table .col-team {
-  position: relative;
-  text-align: start;
-  min-width: 110px;
-  padding-inline-start: 11px;
-}
-.stats-table .col-team::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 2px;
-  top: 3px;
-  bottom: 3px;
-  width: 3px;
-  border-radius: 1px;
-  background: var(--tc, transparent);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
-}
-.col-highlight {
-  font-weight: 700;
-  color: var(--accent);
-}
-.col-muted {
-  color: var(--text-muted);
-}
-.team-cell {
-  display: flex;
-  align-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
   gap: var(--sp-2);
-}
-@media (max-width: 600px) {
-  .stats-grid {
-    grid-template-columns: 1fr;
-  }
 }
 </style>

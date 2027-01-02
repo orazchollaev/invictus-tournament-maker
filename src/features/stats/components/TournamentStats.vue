@@ -6,7 +6,7 @@
  */
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { AppSubTabBar } from "@/shared/ui"
+import { AppChips } from "@/shared/ui"
 import type { Tournament } from "@/domain/types/tournament"
 import type { Team } from "@/domain/types/team"
 import TeamStatsPanel from "./TeamStatsPanel.vue"
@@ -23,22 +23,17 @@ type StatsView = "teams" | "players"
 const view = ref<StatsView>("teams")
 
 const options = computed(() => [
-  { value: "teams", label: t("stats.teamStats") },
-  { value: "players", label: t("stats.playerStats") },
+  { value: "teams" as const, label: t("stats.teamStats") },
+  { value: "players" as const, label: t("stats.playerStats") },
 ])
 </script>
 
 <template>
   <div class="stats-tab">
-    <AppSubTabBar
-      block
-      :options="options"
-      :model-value="view"
-      @update:model-value="(v) => (view = v as StatsView)"
-    />
+    <AppChips v-model="view" class="no-swipe" :options="options" />
 
     <TeamStatsPanel v-if="view === 'teams'" :tournament="props.tournament" :teams="props.teams" />
-    <PlayerStatsPanel v-else :tournament="props.tournament" :teams="props.teams" />
+    <PlayerStatsPanel v-else :tournament="props.tournament" />
   </div>
 </template>
 

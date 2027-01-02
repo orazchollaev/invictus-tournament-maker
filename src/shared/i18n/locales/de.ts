@@ -511,6 +511,7 @@ export default {
       seasons: "Saisons",
       matchesPlayed: "Gespielte Spiele",
       played: "Spiele",
+      playedShort: "Sp",
       won: "Siege",
       drawn: "Unentschieden",
       lost: "Niederlagen",
@@ -518,6 +519,7 @@ export default {
       goalsAgainst: "Gegentore",
       goalDiff: "Tordifferenz",
       points: "Punkte",
+      pointsShort: "Pkt",
       cleanSheets: "Zu-Null-Spiele",
     },
     stats: {
@@ -1780,6 +1782,7 @@ export default {
     result: "Ergebnis",
     place: "{ordinal} Platz",
     eliminated: "Ausgeschieden · {round}",
+    stillIn: "Noch dabei",
   },
   rounds: {
     winnersRound: "Gewinner-Runde {n}",

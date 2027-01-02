@@ -508,6 +508,7 @@ export default {
       seasons: "Mùa giải",
       matchesPlayed: "Trận đã đấu",
       played: "Đã đấu",
+      playedShort: "ST",
       won: "Thắng",
       drawn: "Hòa",
       lost: "Thua",
@@ -515,6 +516,7 @@ export default {
       goalsAgainst: "Bàn thua",
       goalDiff: "Hiệu số bàn thắng",
       points: "Điểm",
+      pointsShort: "Đ",
       cleanSheets: "Giữ sạch lưới",
     },
     stats: {
@@ -1760,6 +1762,7 @@ export default {
     result: "Kết quả",
     place: "Hạng {ordinal}",
     eliminated: "Bị loại · {round}",
+    stillIn: "Còn trong giải",
   },
   rounds: {
     winnersRound: "Vòng nhánh thắng {n}",

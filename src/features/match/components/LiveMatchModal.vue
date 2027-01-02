@@ -237,20 +237,21 @@ onMounted(live.start)
 }
 
 .lm-title {
-  font-family: var(--font-ui);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  color: var(--accent);
+  min-width: 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--sp-2);
+  column-gap: var(--sp-2);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 .lm-subtitle {
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0;
   color: var(--text-muted);
-  text-transform: none;
 }
 
 /* Fills the drawer body's full height so the rail below is the only part
@@ -267,10 +268,11 @@ onMounted(live.start)
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: var(--sp-2);
+  margin: 0 var(--sp-3);
   padding: var(--sp-4) var(--sp-3) var(--sp-3);
   border-radius: var(--radius-lg);
-  /* A friendly is played outside any tournament, so on the plain surface. */
-  background: var(--t-color, var(--fill-1));
+  /* A friendly is played outside any tournament, so on a plain card. */
+  background: var(--t-color, var(--surface));
   color: var(--t-ink, var(--text));
 }
 .lm-team {
@@ -350,13 +352,6 @@ onMounted(live.start)
 }
 
 @media (max-width: 380px) {
-  .lm-title {
-    font-size: var(--fs-xs);
-    gap: var(--sp-1);
-  }
-  .lm-subtitle {
-    font-size: var(--fs-xs);
-  }
   .lm-goals {
     font-size: 44px;
   }

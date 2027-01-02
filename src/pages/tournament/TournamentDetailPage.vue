@@ -2,6 +2,7 @@
 import { computed, defineAsyncComponent, ref } from "vue"
 import { useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
+import { ChartColumn } from "@lucide/vue"
 
 // Single files, not the folder barrels: a barrel pulls in everything it
 // lists (the phases one brings the whole @vue-flow graph editor), and this page
@@ -19,7 +20,7 @@ import LinkedEntrantsNote from "@/pages/tournament/components/new-season/LinkedE
 import ParticipantsTable from "@/pages/tournament/components/participants/ParticipantsTable.vue"
 import PhasePanel from "@/pages/tournament/components/PhasePanel.vue"
 import TournamentStats from "@/features/stats/components/TournamentStats.vue"
-import { AppSwipeView } from "@/shared/ui"
+import { AppLockedPanel, AppSwipeView } from "@/shared/ui"
 import { advancablePhases, matchProgress } from "@/domain"
 import { useRawTournament } from "@/data/tournament/useRawTournament"
 import { hasPendingManagedFixture } from "@/domain/manager/managerFixtures"
@@ -314,32 +315,40 @@ const showStartPlayoffButton = computed(
                 :phases="orderedPhases"
               />
             </div>
-            <div v-else-if="tab === 'bracket'" class="tab-panel">
+            <div v-else-if="tab === 'bracket'" class="tab-panel" :class="{ flush: bracketReady }">
               <BracketPanel
                 v-if="bracketReady"
                 :tournament="tournament"
                 :teams="allTeams"
                 :title="trns('tournament.tabs.bracket')"
               />
-              <div v-else class="locked-panel">
-                {{
+              <AppLockedPanel
+                v-else
+                :text="
                   trns(
                     isGroupFormat
-                      ? "tournament.locked.bracketNeedsGroups"
-                      : "tournament.locked.bracketNeedsPlayoff"
+                      ? 'tournament.locked.bracketNeedsGroups'
+                      : 'tournament.locked.bracketNeedsPlayoff'
                   )
-                }}
-              </div>
+                "
+                :action="trns('tournament.tabs.fixtures')"
+                @action="changeTab('fixtures')"
+              />
             </div>
             <div v-else-if="tab === 'stats'" class="tab-panel">
               <TournamentStats v-if="hasAnyResults" :tournament="tournament" :teams="allTeams" />
-              <div v-else class="locked-panel">{{ trns("tournament.locked.stats") }}</div>
+              <AppLockedPanel
+                v-else
+                :text="trns('tournament.locked.stats')"
+                :icon="ChartColumn"
+                :action="trns('tournament.tabs.fixtures')"
+                @action="changeTab('fixtures')"
+              />
             </div>
             <div v-else-if="tab === 'predictions'" class="tab-panel">
               <PredictionsPanel :tournament="tournament" :teams="allTeams" />
             </div>
-            <!-- The table draws its own cell padding. -->
-            <div v-else class="tab-panel tab-panel--flush">
+            <div v-else class="tab-panel">
               <ParticipantsTable :teams="allTeams" :tournament="tournament" />
             </div>
           </template>
@@ -419,25 +428,21 @@ const showStartPlayoffButton = computed(
 </template>
 
 <style scoped>
+/* Out to the page's edge: the panels' own padding puts the cards back in line,
+   and the bracket runs all the way across a phone. */
 .tab-surface {
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
+  margin-inline: calc(var(--sp-2) * -1);
   overflow: hidden;
 }
 
 .tab-panel {
   min-width: 0;
   height: 100%;
-  padding: var(--sp-3);
+  padding: var(--sp-3) var(--sp-2);
   /* Both axes are named on purpose: a lone overflow-y turns overflow-x into
      auto, and a horizontal scroller here would eat the swipe. */
   overflow-x: hidden;
   overflow-y: auto;
-}
-
-.tab-panel--flush {
-  padding: 0;
 }
 
 .not-found {
@@ -445,14 +450,12 @@ const showStartPlayoffButton = computed(
 }
 
 @media (max-width: 600px) {
-  .tab-surface {
-    margin-inline: calc(var(--sp-2) * -1);
-    border-inline: none;
-    border-radius: 0;
+  .tab-panel.flush {
+    padding: 0;
   }
-
-  .tab-panel {
-    padding: var(--sp-2);
+  .flush :deep(.bracket-panel) {
+    border-inline: 0;
+    border-radius: 0;
   }
 }
 </style>

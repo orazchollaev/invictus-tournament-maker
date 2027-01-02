@@ -19,6 +19,7 @@ defineProps<{ colors: ColorVars }>()
   padding: var(--sp-4);
   border: 0;
   border-radius: var(--radius-lg);
+  --crest-ring: var(--t-ink);
   background: var(--t-color);
   color: var(--t-ink);
   font-size: var(--fs-sm);

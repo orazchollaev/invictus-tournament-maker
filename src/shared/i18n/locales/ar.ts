@@ -506,6 +506,7 @@ export default {
       seasons: "المواسم",
       matchesPlayed: "المباريات الملعوبة",
       played: "لعب",
+      playedShort: "لع",
       won: "فوز",
       drawn: "تعادل",
       lost: "خسارة",
@@ -513,6 +514,7 @@ export default {
       goalsAgainst: "أهداف عليه",
       goalDiff: "فارق الأهداف",
       points: "النقاط",
+      pointsShort: "نق",
       cleanSheets: "الشباك النظيفة",
     },
     stats: {
@@ -1746,6 +1748,7 @@ export default {
     result: "النتيجة",
     place: "المركز {ordinal}",
     eliminated: "خرج · {round}",
+    stillIn: "ما زال في المنافسة",
   },
   rounds: {
     winnersRound: "جولة الفائزين {n}",

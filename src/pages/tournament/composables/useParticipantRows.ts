@@ -7,26 +7,9 @@ import { buildFinishContext, buildRow } from "../utils/participants/rowBuilders"
 import { type ParticipantRow, type SortKey, type TeamStats } from "../utils/participants/types"
 import { useRawTournament } from "@/data/tournament/useRawTournament"
 
-/** Sorts that read better ascending on first click. */
-const ASCENDING_FIRST: SortKey[] = ["name", "group"]
-
 export function useParticipantRows(tournament: Ref<Tournament>, teams: Ref<Team[]>) {
   const rawOf = useRawTournament()
   const sortKey = ref<SortKey>("result")
-  const sortAsc = ref(true)
-
-  function toggleSort(key: SortKey) {
-    if (sortKey.value === key) sortAsc.value = !sortAsc.value
-    else {
-      sortKey.value = key
-      sortAsc.value = ASCENDING_FIRST.includes(key)
-    }
-  }
-
-  function sortIcon(key: SortKey): string {
-    if (sortKey.value !== key) return "↕"
-    return sortAsc.value ? "↑" : "↓"
-  }
 
   const statsByTeam = computed(() => {
     const map = new Map<string, TeamStats>()
@@ -77,33 +60,21 @@ export function useParticipantRows(tournament: Ref<Tournament>, teams: Ref<Team[
       .map((team) => buildRow(ctx, team, statsByTeam.value.get(team.id)))
   })
 
-  const sortedRows = computed<ParticipantRow[]>(() => {
-    const dir = sortAsc.value ? 1 : -1
-    return [...rows.value].sort((a, b) => {
+  /** Best first, whatever it is sorted by. */
+  const sortedRows = computed<ParticipantRow[]>(() =>
+    [...rows.value].sort((a, b) => {
       switch (sortKey.value) {
-        case "name":
-          return dir * a.team.name.localeCompare(b.team.name)
-        case "group":
-          return dir * (a.groupName ?? "").localeCompare(b.groupName ?? "")
         case "power":
-          return dir * (b.team.power - a.team.power)
-        case "wins":
-          return dir * (b.stats.wins - a.stats.wins)
-        case "draws":
-          return dir * (b.stats.draws - a.stats.draws)
-        case "losses":
-          return dir * (b.stats.losses - a.stats.losses)
+          return b.team.power - a.team.power
         case "gf":
-          return dir * (b.stats.gf - a.stats.gf)
-        case "ga":
-          return dir * (a.stats.ga - b.stats.ga)
+          return b.stats.gf - a.stats.gf
         case "gd":
-          return dir * (b.stats.gf - b.stats.ga - (a.stats.gf - a.stats.ga))
+          return b.stats.gf - b.stats.ga - (a.stats.gf - a.stats.ga)
         default:
-          return dir * (resultScore(a) - resultScore(b))
+          return resultScore(a) - resultScore(b) || b.team.power - a.team.power
       }
     })
-  })
+  )
 
-  return { sortKey, sortAsc, toggleSort, sortIcon, rows, sortedRows }
+  return { sortKey, sortedRows }
 }

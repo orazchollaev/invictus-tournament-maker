@@ -21,7 +21,7 @@
   --border: #c6c6c8;
   --border-light: #e5e5ea;
   --text: #1c1c1e;
-  --text-muted: #8e8e93;
+  --text-muted: #6c6c72;
 
   --bg-hover: color-mix(in srgb, var(--text) 5%, transparent);
   --focus-ring: 0 0 0 4px var(--accent-subtle);
@@ -67,7 +67,7 @@
   --border: #38383a;
   --border-light: #2c2c2e;
   --text: #ffffff;
-  --text-muted: #98989d;
+  --text-muted: #a0a0a6;
 
   --bg-hover: color-mix(in srgb, var(--text) 9%, transparent);
 

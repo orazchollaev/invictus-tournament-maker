@@ -7,6 +7,7 @@ import NumberPickerModal from "./NumberPickerModal.vue"
 import TeamImageSourceModal from "@/features/teams/components/TeamImageSourceModal.vue"
 import PlayerFaceModal from "./PlayerFaceModal.vue"
 import TeamImageUrlModal from "@/features/teams/components/TeamImageUrlModal.vue"
+import { teamColorVars } from "@/shared/constants/tournamentColors"
 import { resizeImageFile } from "@/features/teams/utils/imageUtils"
 import { showAlert } from "@/shared/composables/useDialog"
 import { usePlayersStore } from "@/data/players/store"
@@ -123,13 +124,8 @@ function submit() {
     :title="isEdit ? t('players.form.editTitle') : t('players.form.addTitle')"
     @close="emit('close')"
   >
-    <div
-      class="form"
-      :style="{
-        '--player-color': selectedTeam?.color ?? '#999',
-      }"
-    >
-      <div class="preview">
+    <div class="form">
+      <div class="preview" :style="teamColorVars({ color: selectedTeam?.color ?? '#999999' })">
         <!-- Tap the avatar to add a photo from the gallery or a URL. -->
         <div class="avatar">
           <button
@@ -179,7 +175,7 @@ function submit() {
         </div>
       </div>
 
-      <div class="section">
+      <div class="form-panel">
         <AppField layout="stack" :label="t('players.form.name')">
           <div class="input-wrap">
             <input
@@ -225,7 +221,7 @@ function submit() {
         </div>
       </div>
 
-      <div class="section">
+      <div class="form-panel">
         <AppField layout="stack">
           <template #label>
             <span class="label-row">
@@ -277,7 +273,7 @@ function submit() {
 .form {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-4);
+  gap: var(--sp-2);
   min-width: 0;
   max-width: 100%;
 }
@@ -286,12 +282,12 @@ function submit() {
 .preview {
   display: flex;
   align-items: center;
-  gap: var(--sp-3);
-  padding: var(--sp-3);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-light);
-  background: color-mix(in srgb, var(--player-color) 8%, var(--surface));
+  gap: var(--sp-4);
   min-width: 0;
+  padding: var(--sp-4);
+  border-radius: var(--radius-lg);
+  background: var(--t-color);
+  color: var(--t-ink);
 }
 
 .visually-hidden {
@@ -350,22 +346,23 @@ function submit() {
   pointer-events: none;
 }
 .preview-text {
+  --text: var(--t-ink);
+  --text-muted: var(--t-ink);
   min-width: 0;
 }
 
 .preview-name {
   margin: 0;
-  font-family: var(--font);
-  font-size: var(--fs-lg);
-  font-weight: 600;
-  line-height: 1.25;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .preview-name--empty {
-  color: var(--text-muted);
-  font-weight: 400;
+  opacity: 0.75;
 }
 
 .preview-meta {
@@ -374,17 +371,7 @@ function submit() {
   color: var(--text-muted);
 }
 .preview-meta strong {
-  font-family: var(--font-mono);
-  color: var(--text);
-}
-
-/* ── Sections ─────────────────────────────────────────────────── */
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-3);
-  padding-top: var(--sp-4);
-  border-top: 1px solid var(--border-light);
+  font-variant-numeric: tabular-nums;
 }
 
 .label-row {
@@ -422,10 +409,8 @@ function submit() {
 
 /* ── Power slider ─────────────────────────────────────────────── */
 .power-value {
-  font-family: var(--font-mono);
   font-size: var(--fs-md);
   font-weight: 700;
-  color: var(--player-color);
-  text-shadow: 0 0 1px color-mix(in srgb, var(--text) 25%, transparent);
+  font-variant-numeric: tabular-nums;
 }
 </style>

@@ -211,27 +211,29 @@ function generate() {
     <div class="form">
       <p class="hint">{{ t("players.generate.hint") }}</p>
 
-      <div v-if="!teamId" class="form-row">
-        <span class="form-label form-label--md">{{ t("players.generate.fillAllTeams") }}</span>
-        <AppToggle v-model="fillAllTeams" :aria-label="t('players.generate.fillAllTeams')" />
-      </div>
+      <div v-if="!teamId" class="form-panel">
+        <div class="form-row">
+          <span class="form-label form-label--md">{{ t("players.generate.fillAllTeams") }}</span>
+          <AppToggle v-model="fillAllTeams" :aria-label="t('players.generate.fillAllTeams')" />
+        </div>
 
-      <AppField v-if="!teamId && !fillAllTeams" layout="stack" :label="t('players.generate.team')">
-        <TeamSelect
-          v-model="selectedTeamId"
-          :teams="teamsStore.teams"
-          :placeholder="t('players.form.teamPlaceholder')"
+        <AppField v-if="!fillAllTeams" layout="stack" :label="t('players.generate.team')">
+          <TeamSelect
+            v-model="selectedTeamId"
+            :teams="teamsStore.teams"
+            :placeholder="t('players.form.teamPlaceholder')"
+          />
+        </AppField>
+
+        <AppStepper
+          v-if="fillAllTeams"
+          v-model="minSquadSize"
+          :min="1"
+          :max="SQUAD_TARGET_SIZE"
+          :label="t('players.generate.minSquadSize')"
+          :hint="t('players.generate.minSquadSizeHint')"
         />
-      </AppField>
-
-      <AppStepper
-        v-if="fillAllTeams"
-        v-model="minSquadSize"
-        :min="1"
-        :max="SQUAD_TARGET_SIZE"
-        :label="t('players.generate.minSquadSize')"
-        :hint="t('players.generate.minSquadSizeHint')"
-      />
+      </div>
 
       <div class="plan-summary">
         <template v-if="totalToAdd > 0">
@@ -260,7 +262,7 @@ function generate() {
         </span>
       </div>
 
-      <div class="section">
+      <div class="form-panel">
         <AppField layout="stack" :label="t('players.generate.firstNames')">
           <div class="names-block">
             <textarea
@@ -396,14 +398,6 @@ function generate() {
   color: var(--text-muted);
 }
 
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-3);
-  padding-top: var(--sp-4);
-  border-top: 1px solid var(--border-light);
-}
-
 .names-textarea {
   width: 100%;
   resize: vertical;
@@ -411,8 +405,8 @@ function generate() {
   font-size: var(--fs-sm);
   padding: var(--sp-2);
   border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border: 1px solid transparent;
+  background: var(--fill-1);
   color: var(--text);
 }
 
@@ -425,8 +419,7 @@ function generate() {
   color: var(--text-muted);
   padding: var(--sp-2);
   border-radius: var(--radius);
-  border: 1px dashed var(--border);
-  background: var(--surface-2);
+  background: var(--fill-1);
 }
 
 /* AppField's control slot is a flex row; this wrapper keeps the textarea

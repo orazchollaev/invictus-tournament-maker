@@ -101,7 +101,8 @@ export function predictionShape(t: Tournament): PredictionShape | null {
   return { tables, reach, bracketSize: bracketSize(t, rounds), champion: true }
 }
 
-function tableDone(t: Tournament, key: string): string[] | null {
+/** A table's final order, or null while it is still being played. */
+export function tableDone(t: Tournament, key: string): string[] | null {
   if (key === "league") {
     const league = t.league
     if (!league || !league.matchdays.every((md) => md.matches.every((m) => m.result))) return null
@@ -118,7 +119,7 @@ function tableDone(t: Tournament, key: string): string[] | null {
  * has it reached the round as surely as anyone playing in it; an empty slot
  * there, or a missing side in any later round, is still to be decided.
  */
-function reachedRound(t: Tournament, distance: number): Set<string> | null {
+export function reachedRound(t: Tournament, distance: number): Set<string> | null {
   const index = t.rounds.length - 1 - distance
   const round = t.rounds[index]
   if (!round?.matches.length) return null

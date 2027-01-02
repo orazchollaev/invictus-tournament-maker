@@ -38,6 +38,18 @@
   flex-shrink: 0;
 }
 
+/* A group of fields in a drawer: a white card on its grey ground. */
+.form-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  min-width: 0;
+  padding: var(--sp-4);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
 /* ── Option rows ─────────────────────────────────────────────────
    The settings-page row: label (and an optional hint under it) on the
    left, the control — usually an AppToggle — pushed to the right, with a

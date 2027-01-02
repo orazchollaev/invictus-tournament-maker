@@ -76,20 +76,20 @@ function assign() {
 <style scoped>
 .dl-wrap {
   position: relative;
-  min-height: 30px;
+  min-height: 48px;
 }
 .dl-list {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  min-height: 30px;
+  gap: var(--sp-1);
+  min-height: 48px;
   padding: 3px;
-  border: 1px dashed var(--border-light);
-  border-radius: var(--radius);
+  border: 1px dashed var(--border);
+  border-radius: 24px;
   transition: border-color 0.15s;
 }
 .dl-wrap--full .dl-list {
-  border-style: solid;
+  border-color: transparent;
 }
 .dl-wrap--armable .dl-list {
   border-color: var(--accent);
@@ -109,7 +109,5 @@ function assign() {
 }
 .dl-ghost {
   opacity: 0.45;
-  border-style: dashed;
-  border-color: var(--accent);
 }
 </style>

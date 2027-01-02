@@ -1,263 +1,112 @@
 <script setup lang="ts">
-import { Zap, Shield, Flame, Star, Trophy } from "@lucide/vue"
+import { computed } from "vue"
 import { useI18n } from "vue-i18n"
-import { AppCard, AppChip, AppIcon } from "@/shared/ui"
-import TeamBadge from "@/features/teams/components/TeamBadge.vue"
-import type { HistoryStats } from "../utils/types"
+import { AppBigStats, AppCard } from "@/shared/ui"
+import DuelTile from "@/features/teams/components/DuelTile.vue"
+import TeamCrest from "@/features/teams/components/TeamCrest.vue"
+import type { HistoryStats, TeamRef } from "../utils/types"
 
-defineProps<{ stats: HistoryStats }>()
+const props = defineProps<{ stats: HistoryStats }>()
 
 const { t } = useI18n()
+
+const totals = computed(() => [
+  { label: t("history.stats.completedSeasons"), value: props.stats.totalSeasons },
+  { label: t("history.stats.totalMatches"), value: props.stats.totalMatches },
+  { label: t("history.stats.totalGoals"), value: props.stats.totalGoals },
+  { label: t("history.stats.goalsPerMatch"), value: props.stats.avgGoals },
+])
+
+interface Line {
+  label: string
+  team: TeamRef
+  value: string | number
+}
+
+const sections = computed(() => {
+  const s = props.stats
+  const records: Line[] = []
+  if (s.topScoringTeam)
+    records.push({
+      label: t("history.stats.topScorer"),
+      team: s.topScoringTeam,
+      value: t("history.stats.goals", { n: s.topScoringTeam.goals }),
+    })
+  if (s.mostCleanSheets)
+    records.push({
+      label: t("history.stats.cleanSheets"),
+      team: s.mostCleanSheets,
+      value: s.mostCleanSheets.count,
+    })
+
+  const achievements: Line[] = []
+  if (s.currentStreak)
+    achievements.push({
+      label: t("history.stats.defending"),
+      team: s.currentStreak,
+      value: t("history.stats.consecutive", { n: s.currentStreak.count }),
+    })
+  if (s.firstChampion)
+    achievements.push({
+      label: t("history.stats.firstChampion"),
+      team: s.firstChampion,
+      value: t("history.stats.season", { n: s.firstChampion.season }),
+    })
+  if (s.longestStreak)
+    achievements.push({
+      label: t("history.stats.longestStreak"),
+      team: s.longestStreak,
+      value: t("history.stats.inARow", { n: s.longestStreak.count }),
+    })
+
+  return [
+    { title: t("history.stats.records"), lines: records },
+    { title: t("history.stats.achievements"), lines: achievements },
+  ].filter((section) => section.lines.length)
+})
 </script>
 
 <template>
   <div class="stack">
-    <AppCard padding="md">
-      <div class="stats-grid">
-        <AppCard variant="filled" padding="md" class="stat-card">
-          <div class="stat-value">{{ stats.totalSeasons }}</div>
-          <div class="stat-label">{{ t("history.stats.completedSeasons") }}</div>
-        </AppCard>
-        <AppCard variant="filled" padding="md" class="stat-card">
-          <div class="stat-value">{{ stats.totalMatches }}</div>
-          <div class="stat-label">{{ t("history.stats.totalMatches") }}</div>
-        </AppCard>
-        <AppCard variant="filled" padding="md" class="stat-card">
-          <div class="stat-value">{{ stats.totalGoals }}</div>
-          <div class="stat-label">{{ t("history.stats.totalGoals") }}</div>
-        </AppCard>
-        <AppCard variant="filled" padding="md" class="stat-card">
-          <div class="stat-value">{{ stats.avgGoals }}</div>
-          <div class="stat-label">{{ t("history.stats.goalsPerMatch") }}</div>
-        </AppCard>
-      </div>
+    <AppCard>
+      <AppBigStats class="totals" :items="totals" />
     </AppCard>
 
-    <AppCard
-      v-if="stats.biggestWin || stats.topScoringTeam || stats.mostCleanSheets"
-      padding="md"
-      :title="t('history.stats.records')"
-    >
-      <div class="record-list">
-        <div v-if="stats.biggestWin" class="record-row">
-          <AppIcon :icon="Zap" size="xs" class="record-icon" />
-          <div class="record-key">{{ t("history.stats.biggestWin") }}</div>
-          <div class="record-val">
-            <TeamBadge
-              :team="{
-                name: stats.biggestWin.winnerName,
-                color: stats.biggestWin.winnerColor,
-                flag: stats.biggestWin.winnerFlag,
-              }"
-            />
-            <AppChip square class="score-chip">{{ stats.biggestWin.score }}</AppChip>
-            <TeamBadge
-              :team="{
-                name: stats.biggestWin.loserName,
-                color: stats.biggestWin.loserColor,
-                flag: stats.biggestWin.loserFlag,
-              }"
-            />
-          </div>
-        </div>
+    <DuelTile
+      v-if="stats.biggestWin"
+      :winner="stats.biggestWin.winner"
+      :loser="stats.biggestWin.loser"
+      :score="stats.biggestWin.score"
+      :label="t('history.stats.biggestWin')"
+    />
 
-        <div v-if="stats.topScoringTeam" class="record-row">
-          <AppIcon :icon="Trophy" size="xs" class="record-icon" />
-          <div class="record-key">{{ t("history.stats.topScorer") }}</div>
-          <div class="record-val">
-            <TeamBadge :team="stats.topScoringTeam" />
-            <span class="record-num">
-              {{ t("history.stats.goals", { n: stats.topScoringTeam.goals }) }}
-            </span>
-          </div>
-        </div>
-
-        <div v-if="stats.mostCleanSheets" class="record-row">
-          <AppIcon :icon="Shield" size="xs" class="record-icon" />
-          <div class="record-key">{{ t("history.stats.cleanSheets") }}</div>
-          <div class="record-val">
-            <TeamBadge :team="stats.mostCleanSheets" />
-            <span class="record-num">{{ stats.mostCleanSheets.count }}</span>
-          </div>
-        </div>
-      </div>
-    </AppCard>
-
-    <AppCard
-      v-if="stats.firstChampion || stats.longestStreak || stats.currentStreak"
-      padding="md"
-      :title="t('history.stats.achievements')"
-    >
-      <div class="badge-grid">
-        <AppCard v-if="stats.firstChampion" variant="filled" padding="sm" class="badge-card">
-          <AppIcon :icon="Star" size="sm" class="badge-icon badge-star" />
-          <div class="badge-title">{{ t("history.stats.firstChampion") }}</div>
-          <div class="badge-team">
-            <TeamBadge :team="stats.firstChampion" />
-          </div>
-          <div class="badge-meta">
-            {{ t("history.stats.season", { n: stats.firstChampion.season }) }}
-          </div>
-        </AppCard>
-
-        <AppCard v-if="stats.longestStreak" variant="filled" padding="sm" class="badge-card">
-          <AppIcon :icon="Flame" size="sm" class="badge-icon badge-flame" />
-          <div class="badge-title">{{ t("history.stats.longestStreak") }}</div>
-          <div class="badge-team">
-            <TeamBadge :team="stats.longestStreak" />
-          </div>
-          <div class="badge-meta">
-            {{ t("history.stats.inARow", { n: stats.longestStreak.count }) }}
-          </div>
-        </AppCard>
-
-        <AppCard
-          v-if="stats.currentStreak"
-          variant="filled"
-          padding="sm"
-          class="badge-card badge-card--current"
-        >
-          <AppIcon :icon="Trophy" size="sm" class="badge-icon badge-trophy" />
-          <div class="badge-title">{{ t("history.stats.defending") }}</div>
-          <div class="badge-team">
-            <TeamBadge :team="stats.currentStreak" />
-          </div>
-          <div class="badge-meta">
-            {{ t("history.stats.consecutive", { n: stats.currentStreak.count }) }}
-          </div>
-        </AppCard>
+    <AppCard v-for="section in sections" :key="section.title" :title="section.title">
+      <div v-for="line in section.lines" :key="line.label" class="row">
+        <TeamCrest :team="line.team" :size="40" />
+        <span class="text">
+          <strong>{{ line.team.name }}</strong>
+          <small>{{ line.label }}</small>
+        </span>
+        <span class="value">{{ line.value }}</span>
       </div>
     </AppCard>
   </div>
 </template>
 
+<style scoped src="@/features/teams/components/list-row.css"></style>
 <style scoped>
-/* ── Summary tiles ───────────────────────────────────────────── */
-.stats-grid {
+.stack {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: var(--sp-3);
-}
-
-.stat-card :deep(.card-body) {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
-}
-
-.stat-value {
-  font-size: var(--fs-2xl);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-
-.stat-label {
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
-  font-weight: 500;
-  font-family: var(--font-ui);
-}
-
-/* ── Records ─────────────────────────────────────────────────── */
-.record-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-3);
-}
-
-.record-row {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  font-size: var(--fs-sm);
-}
-
-.record-icon {
-  color: var(--text-muted);
-}
-
-.record-key {
-  min-width: 88px;
-  flex-shrink: 0;
-  color: var(--text-muted);
-  font-weight: 600;
-  font-family: var(--font-ui);
-  font-size: var(--fs-xs);
-}
-
-.record-val {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-1);
-  flex-wrap: wrap;
-  font-weight: 500;
-}
-
-.score-chip {
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.record-num {
-  color: var(--text-muted);
-  font-size: var(--fs-xs);
-}
-
-/* ── Achievements ────────────────────────────────────────────── */
-.badge-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
   gap: var(--sp-2);
 }
-
-.badge-card :deep(.card-body) {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
+.totals {
+  padding: var(--sp-4) 0;
 }
-
-.badge-card--current {
-  border-color: var(--accent);
-}
-
-.badge-icon {
-  margin-bottom: 2px;
-}
-.badge-star {
-  color: var(--medal-gold);
-}
-.badge-flame {
-  color: var(--danger);
-}
-.badge-trophy {
-  color: var(--accent);
-}
-
-.badge-title {
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  color: var(--text-muted);
-  font-family: var(--font-ui);
-}
-
-.badge-team {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-1);
-  font-size: var(--fs-base);
-  font-weight: 600;
-}
-
-.badge-meta {
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
-}
-
 @media (max-width: 600px) {
-  .stats-grid,
-  .badge-grid {
-    grid-template-columns: 1fr 1fr;
+  .totals {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-4) 0;
   }
 }
 </style>

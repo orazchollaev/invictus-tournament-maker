@@ -14,6 +14,7 @@ import {
   predictionShape,
   PREDICTION_POINTS,
   reachCount,
+  reachedRound,
   scorePredictions,
 } from "@/domain/season/predictions"
 import { makeTeams } from "@tests/domain/helpers"
@@ -88,6 +89,14 @@ describe("scorePredictions", () => {
     expect(s.champion).toBe(PREDICTION_POINTS.champion)
     expect(s.reach).toBe(2 * PREDICTION_POINTS.reach[0])
     expect(s.total).toBe(s.max)
+  })
+
+  it("knows who reached a round only once every side of it is filled", () => {
+    const t = createTournament("cup", makeTeams(8))
+    expect(reachedRound(t, 0)).toBeNull()
+    simulateKnockoutAll(t, makeTeams(8))
+    const final = t.rounds.at(-1)!.matches[0]
+    expect(reachedRound(t, 0)).toEqual(new Set([final.homeId, final.awayId]))
   })
 
   it("scores a finished group by exact place and qualification", () => {

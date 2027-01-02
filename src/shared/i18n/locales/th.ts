@@ -506,6 +506,7 @@ export default {
       seasons: "ฤดูกาล",
       matchesPlayed: "จำนวนนัด",
       played: "ลงเล่น",
+      playedShort: "ลง",
       won: "ชนะ",
       drawn: "เสมอ",
       lost: "แพ้",
@@ -513,6 +514,7 @@ export default {
       goalsAgainst: "ประตูเสีย",
       goalDiff: "ผลต่างประตู",
       points: "คะแนน",
+      pointsShort: "คะแนน",
       cleanSheets: "คลีนชีต",
     },
     stats: {
@@ -1728,6 +1730,7 @@ export default {
     result: "ผลการแข่งขัน",
     place: "อันดับที่ {ordinal}",
     eliminated: "ตกรอบ · {round}",
+    stillIn: "ยังอยู่ในการแข่งขัน",
   },
   rounds: {
     winnersRound: "รอบสายผู้ชนะ {n}",

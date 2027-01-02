@@ -5,7 +5,7 @@ import type { ParticipantRow, TeamStats } from "./types"
 type Translate = (key: string, params?: Record<string, unknown>) => string
 
 /** English keeps real ordinal suffixes; other locales use a plain marker the message wraps. */
-export function ordinalSuffix(n: number, locale: string): string {
+function ordinalSuffix(n: number, locale: string): string {
   if (locale === "es" || locale === "pt") return `${n}º`
   if (locale === "ru") return `${n}-й`
   if (locale === "tr") return `${n}.`
@@ -20,28 +20,18 @@ export function ordinalSuffix(n: number, locale: string): string {
   return `${n}th`
 }
 
-const PLACE_COLORS: Record<number, string> = {
-  1: "var(--medal-gold)",
-  2: "var(--pos-2)",
-  3: "var(--pos-3)",
-  4: "var(--live)",
-}
-
-export function placeLabel(pos: number, t: Translate, locale: string): string {
+function placeLabel(pos: number, t: Translate, locale: string): string {
   return t("participants.place", { ordinal: ordinalSuffix(pos, locale) })
 }
 
-export function leaguePlaceTag(
-  pos: number,
-  t: Translate,
-  locale: string
-): { label: string; color: string } {
-  return { label: placeLabel(pos, t, locale), color: PLACE_COLORS[pos] ?? "var(--text-muted)" }
-}
-
-export function eliminationLabel(row: ParticipantRow, t: Translate): string {
+function eliminationLabel(row: ParticipantRow, t: Translate): string {
   if (!row.eliminatedRound) return ""
-  return t("participants.eliminated", { round: createEngineLabel(t)(row.eliminatedRound) })
+  // Every group's losers went out at the same stage, whatever their group is called.
+  const round =
+    row.eliminatedRound === row.groupName
+      ? t("tournament.tabs.groups")
+      : createEngineLabel(t)(row.eliminatedRound)
+  return t("participants.eliminated", { round })
 }
 
 export function goalDiff(s: TeamStats): string {
@@ -49,14 +39,31 @@ export function goalDiff(s: TeamStats): string {
   return d > 0 ? `+${d}` : `${d}`
 }
 
-/** The badge number in the rank column, or null to fall back to the row index. */
-export function finishRank(row: ParticipantRow): number | null {
-  if (row.isWinner) return 1
-  if (row.leaguePosition !== null) return row.leaguePosition
-  if (row.isSecondPlace) return 2
-  if (row.isThirdPlace) return 3
-  if (row.isFourthPlace) return 4
-  return null
+/** What a team's finish is called; empty when it has none. A table's places share a name. */
+function finishLabel(row: ParticipantRow, t: Translate, locale: string): string {
+  if (row.leaguePosition !== null) return row.tierLabel ?? t("tournament.tabs.league")
+  if (row.isWinner) return t("tournament.champion")
+  if (row.isSecondPlace) return placeLabel(2, t, locale)
+  if (row.isThirdPlace) return placeLabel(3, t, locale)
+  if (row.isFourthPlace) return placeLabel(4, t, locale)
+  return eliminationLabel(row, t)
+}
+
+/** Rows already in result order, cut into blocks that finished alike. */
+export function groupByFinish(rows: ParticipantRow[], t: Translate, locale: string) {
+  const blocks = new Map<string, ParticipantRow[]>()
+  for (const row of rows) {
+    const label = finishLabel(row, t, locale)
+    const block = blocks.get(label)
+    if (block) block.push(row)
+    else blocks.set(label, [row])
+  }
+  // With a champion crowned nobody is still playing, and before the first exit everybody is.
+  const racing = blocks.size > 1 && !rows.some((r) => r.isWinner)
+  return [...blocks].map(([label, rows]) => ({
+    label: label || (racing ? t("participants.stillIn") : ""),
+    rows,
+  }))
 }
 
 /**
@@ -72,6 +79,7 @@ export function resultScore(r: ParticipantRow): number {
   if (r.eliminatedRoundIdx >= 1000) return 10 + (9999 - r.eliminatedRoundIdx)
   // League table position (pure league, or non-qualifiers below the playoff cutoff).
   if (r.leaguePosition !== null) return 20000 + r.leaguePosition
-  if (r.eliminatedRoundIdx === -1) return 40000
+  // Still playing: behind whoever has a medal, ahead of everyone who is out.
+  if (!r.eliminatedRound && r.eliminatedRoundIdx === -1) return 5
   return 30000 - r.eliminatedRoundIdx
 }

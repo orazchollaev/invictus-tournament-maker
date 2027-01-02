@@ -510,6 +510,7 @@ export default {
       seasons: "Saisons",
       matchesPlayed: "Matchs joués",
       played: "Joués",
+      playedShort: "J",
       won: "Victoires",
       drawn: "Nuls",
       lost: "Défaites",
@@ -517,6 +518,7 @@ export default {
       goalsAgainst: "Buts encaissés",
       goalDiff: "Différence de buts",
       points: "Points",
+      pointsShort: "Pts",
       cleanSheets: "Clean sheets",
     },
     stats: {
@@ -1781,6 +1783,7 @@ export default {
     result: "Résultat",
     place: "{ordinal} place",
     eliminated: "Éliminé · {round}",
+    stillIn: "Encore en lice",
   },
   rounds: {
     winnersRound: "Tour des gagnants {n}",

@@ -1,7 +1,10 @@
 <script setup lang="ts">
+import { computed } from "vue"
 import type { Team } from "@/domain/types/team"
 import { getWinnerId, leg2Offset, type AggregateOffset } from "@/domain"
-import TeamBadge from "@/features/teams/components/TeamBadge.vue"
+import { AppCard } from "@/shared/ui"
+import TeamCrest from "@/features/teams/components/TeamCrest.vue"
+import TeamNameAuto from "@/features/teams/components/TeamNameAuto.vue"
 import FixtureLegRow from "./FixtureLegRow.vue"
 import type { FlatMatch } from "../utils/types"
 
@@ -23,21 +26,19 @@ function getTeam(id: string | null): Team | null {
   return props.teams.find((t) => t.id === id) ?? null
 }
 
-function aggLabel(match: FlatMatch): string | null {
-  if (!match.result || !match.leg2Result) return null
-  const h = match.result.home + match.leg2Result.away
-  const hPen = (match.result?.penAway || 0) + (match.leg2Result?.penAway || 0)
-  const a = match.result.away + match.leg2Result.home
-  const aPen = (match.result?.penHome || 0) + (match.leg2Result?.penHome || 0)
+const homeTeam = computed(() => getTeam(props.match.homeId))
+const awayTeam = computed(() => getTeam(props.match.awayId))
 
-  if (hPen || aPen) return `${h + hPen} – ${a + aPen}p`
-  return `${h} – ${a}`
-}
-
-function aggWinnerId(match: FlatMatch): string | null {
-  if (!match.result || !match.leg2Result) return null
-  return getWinnerId(match)
-}
+/** Both legs together, in the tie's home and away order; leg 2 is played the other way round. */
+const aggregate = computed(() => {
+  const { result, leg2Result } = props.match
+  if (!result || !leg2Result) return null
+  return {
+    score: `${result.home + leg2Result.away}–${result.away + leg2Result.home}`,
+    pens: leg2Result.penHome === undefined ? "" : `(${leg2Result.penAway}–${leg2Result.penHome}p)`,
+  }
+})
+const winnerId = computed(() => (aggregate.value ? getWinnerId(props.match) : null))
 
 /** Leg 2's row frame is home=awayId/away=homeId, so leg 1's score offsets swapped. */
 function leg2AggregateOffset(match: FlatMatch): AggregateOffset | null {
@@ -46,8 +47,22 @@ function leg2AggregateOffset(match: FlatMatch): AggregateOffset | null {
 </script>
 
 <template>
-  <div class="tie-card">
-    <div class="tie-legs">
+  <AppCard>
+    <div class="tie">
+      <span class="side" :class="{ beaten: winnerId && winnerId !== match.homeId }">
+        <TeamCrest v-if="homeTeam" :team="homeTeam" :size="52" />
+        <TeamNameAuto :team="homeTeam" />
+      </span>
+      <span class="total">
+        <strong>{{ aggregate?.score ?? "–" }}</strong>
+        <small v-if="aggregate?.pens">{{ aggregate.pens }}</small>
+      </span>
+      <span class="side" :class="{ beaten: winnerId && winnerId !== match.awayId }">
+        <TeamCrest v-if="awayTeam" :team="awayTeam" :size="52" />
+        <TeamNameAuto :team="awayTeam" />
+      </span>
+    </div>
+    <div class="legs">
       <FixtureLegRow
         :match="match"
         :leg="1"
@@ -74,70 +89,49 @@ function leg2AggregateOffset(match: FlatMatch): AggregateOffset | null {
         @clear-result="(leg) => emit('clear-result', match, leg)"
       />
     </div>
-
-    <!-- Total score, below both legs — badges only, so it reads as "whose
-         score this is" without repeating the names again. -->
-    <div class="tie-agg">
-      <TeamBadge :team="getTeam(match.homeId)" :size="16" class="tie-agg-badge home" reverse />
-      <span v-if="aggLabel(match)" class="agg" :class="{ 'agg--decided': aggWinnerId(match) }">
-        {{ aggLabel(match) }}
-      </span>
-      <span v-else class="agg agg--tbd">–</span>
-      <TeamBadge :team="getTeam(match.awayId)" :size="16" class="tie-agg-badge" />
-    </div>
-  </div>
+  </AppCard>
 </template>
 
 <style scoped>
-.tie-card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  overflow: hidden;
-  animation: fade-up var(--dur) var(--ease) both;
-}
-
-.tie-legs {
-  display: flex;
-  flex-direction: column;
-}
-.tie-legs > :first-child {
-  border-bottom: 1px solid var(--border-light);
-}
-
-/* Total score, below both legs. */
-.tie-agg {
-  display: flex;
+.tie {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-4) var(--sp-3) var(--sp-3);
+  text-align: center;
+  font-weight: 600;
+}
+.side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--sp-2);
+}
+.beaten {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.total {
+  display: grid;
+}
+.total strong {
+  font-size: 38px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.total small {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.legs {
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: var(--sp-2);
-  padding: var(--sp-2);
-  border-top: 1px solid var(--border-light);
-  background: var(--bg);
-}
-
-.agg {
-  font-family: var(--font-mono);
-  font-size: var(--fs-md);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--text);
-  white-space: nowrap;
-  line-height: 1.1;
-}
-.agg--decided {
-  color: var(--accent);
-}
-.agg--tbd {
-  color: var(--text-muted);
-  opacity: 0.6;
-}
-
-.tie-agg-badge.home:deep(.name) {
-  text-align: end;
-}
-.tie-agg-badge {
-  flex: 0 0 130px;
-  width: 130px;
+  padding: 0 var(--sp-3) 14px;
 }
 </style>

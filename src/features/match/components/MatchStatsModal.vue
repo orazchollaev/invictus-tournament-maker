@@ -11,7 +11,7 @@
  */
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { AppModal, AppSubTabBar } from "@/shared/ui"
+import { AppModal, AppChips } from "@/shared/ui"
 import { useModal } from "@/shared/composables/useModal"
 import { statsOf } from "@/domain"
 import TeamBadge from "@/features/teams/components/TeamBadge.vue"
@@ -115,8 +115,7 @@ const activeTab = ref<ReportTab>("timeline")
       </header>
 
       <template v-if="stats">
-        <AppSubTabBar
-          block
+        <AppChips
           :options="tabs"
           :model-value="activeTab"
           @update:model-value="(v) => (activeTab = v as ReportTab)"
@@ -185,8 +184,9 @@ const activeTab = ref<ReportTab>("timeline")
   gap: var(--sp-3);
   padding: var(--sp-4) var(--sp-3);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border-light);
-  background: var(--bg);
+  --text-muted: currentColor;
+  background: var(--t-color, var(--accent));
+  color: var(--t-ink, var(--on-accent));
 }
 
 .score-side {
@@ -211,8 +211,8 @@ const activeTab = ref<ReportTab>("timeline")
   gap: var(--sp-2);
   margin: 0;
   font-family: var(--font-mono);
-  font-size: var(--fs-2xl);
-  font-weight: 700;
+  font-size: 44px;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }

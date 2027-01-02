@@ -35,7 +35,7 @@ import {
   SelectItemText,
   SelectItemIndicator,
 } from "reka-ui"
-import { ChevronDown, Check } from "@lucide/vue"
+import { ChevronDown, ChevronsUpDown, Check } from "@lucide/vue"
 import AppIcon from "./AppIcon.vue"
 import AppSearchInput from "./AppSearchInput.vue"
 import { useBackHandler } from "@/shared/composables/useBackStack"
@@ -52,6 +52,8 @@ const props = withDefaults(
     /** "sm" trims the trigger and every popup row — a tab-strip-style picker
      *  (round/matchday select) rather than a form field. */
     size?: "sm" | "md"
+    /** A tall rounded picker that heads a list, instead of a form field. */
+    pill?: boolean
   }>(),
   { size: "md" }
 )
@@ -83,12 +85,15 @@ useBackHandler(
 
 <template>
   <SelectRoot v-model="model" v-model:open="open" @update:open="onOpenChange">
-    <SelectTrigger class="asel-trigger" :class="{ 'asel-trigger--sm': size === 'sm' }">
+    <SelectTrigger
+      class="asel-trigger"
+      :class="{ 'asel-trigger--sm': size === 'sm', 'asel-trigger--pill': pill }"
+    >
       <SelectValue class="asel-value" :placeholder="placeholder">
         <slot v-if="$slots.value" name="value" :option="selectedOption" />
       </SelectValue>
       <SelectIcon class="asel-icon">
-        <AppIcon :icon="ChevronDown" size="xs" />
+        <AppIcon :icon="pill ? ChevronsUpDown : ChevronDown" :size="pill ? 'md' : 'xs'" />
       </SelectIcon>
     </SelectTrigger>
     <SelectPortal>
@@ -156,6 +161,14 @@ useBackHandler(
   min-height: var(--control-sm);
   padding: 0 var(--sp-2);
   font-size: var(--fs-sm);
+}
+
+.asel-trigger--pill {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-base);
+  font-weight: 600;
 }
 
 .asel-value {

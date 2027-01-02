@@ -1,60 +1,70 @@
 <script setup lang="ts">
+import { computed } from "vue"
+import { useRouter } from "vue-router"
 import { Trophy } from "@lucide/vue"
 import { useI18n } from "vue-i18n"
-import { AppCard, AppTable } from "@/shared/ui"
-import TeamBadge from "@/features/teams/components/TeamBadge.vue"
+import { AppCard } from "@/shared/ui"
+import TeamCrest from "@/features/teams/components/TeamCrest.vue"
+import TeamPodium from "@/features/teams/components/TeamPodium.vue"
 import type { ChampEntry } from "../utils/types"
 
-defineProps<{ champions: ChampEntry[]; finalsLabel?: string }>()
+const props = defineProps<{ champions: ChampEntry[]; finalsLabel?: string }>()
 
 const { t } = useI18n()
+const router = useRouter()
+
+const PODIUM = 3
+
+const sub = (entry: ChampEntry) =>
+  `${props.finalsLabel ?? t("history.table.finals")}: ${entry.finals}`
+
+const podium = computed(() =>
+  props.champions.slice(0, PODIUM).map((entry) => ({
+    key: entry.teamId,
+    team: entry,
+    value: entry.wins,
+    sub: sub(entry),
+  }))
+)
 </script>
 
 <template>
-  <AppCard>
-    <AppTable>
-      <thead>
-        <tr>
-          <th class="col-rank">#</th>
-          <th>{{ t("history.table.team") }}</th>
-          <th class="col-num">{{ t("history.table.titles") }}</th>
-          <th class="col-num">{{ finalsLabel ?? t("history.table.finals") }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="(entry, i) in champions" :key="entry.teamId">
-          <td class="col-rank muted">{{ i + 1 }}</td>
-          <td>
-            <TeamBadge :team="entry" class="team-cell" />
-          </td>
-          <td class="col-num">
-            <span v-if="entry.wins > 0" class="win-count">
-              <Trophy :size="12" />
-              {{ entry.wins }}
-            </span>
-            <span v-else class="muted">—</span>
-          </td>
-          <td class="col-num muted">{{ entry.finals }}</td>
-        </tr>
-      </tbody>
-    </AppTable>
-  </AppCard>
+  <div class="stack">
+    <TeamPodium :items="podium" @pick="(id) => router.push(`/teams/${id}`)">
+      <template #value="{ item }">
+        <Trophy :size="18" :aria-label="t('history.table.titles')" />
+        {{ item.value }}
+      </template>
+    </TeamPodium>
+    <AppCard v-if="champions.length > PODIUM">
+      <RouterLink
+        v-for="(entry, i) in champions.slice(PODIUM)"
+        :key="entry.teamId"
+        class="row"
+        :to="`/teams/${entry.teamId}`"
+      >
+        <span class="rank">{{ i + PODIUM + 1 }}</span>
+        <TeamCrest :team="entry" :size="36" />
+        <span class="text">
+          <strong>{{ entry.name }}</strong>
+          <small>{{ sub(entry) }}</small>
+        </span>
+        <span class="value" :class="{ none: !entry.wins }">
+          <Trophy v-if="entry.wins" :size="18" :aria-label="t('history.table.titles')" />
+          {{ entry.wins }}
+        </span>
+      </RouterLink>
+    </AppCard>
+  </div>
 </template>
 
+<style scoped src="@/features/teams/components/list-row.css"></style>
 <style scoped>
-.col-rank {
-  width: 36px;
-  text-align: center;
+.stack {
+  display: grid;
+  gap: var(--sp-2);
 }
-.col-num {
-  width: 100px;
-  text-align: center;
-}
-.win-count {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-1);
-  color: var(--accent);
-  font-weight: 700;
+.none {
+  color: var(--text-muted);
 }
 </style>

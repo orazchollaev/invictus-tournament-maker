@@ -1,16 +1,10 @@
 <script setup lang="ts">
-/**
- * One leg of a two-legged tie, styled as the same row FixtureMatchCard uses
- * for a single fixture — side, score button, side — with just a small leg
- * marker in front, so a tie reads as two ordinary fixtures stacked, not a
- * different kind of card.
- */
+/** One leg of a two-legged tie: its score as a pill, in the tie's own home and away order. */
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import type { AggregateOffset } from "@/domain"
 import type { Team } from "@/domain/types/team"
 import type { MatchResult } from "@/domain/types/tournament"
-import TeamBadge from "@/features/teams/components/TeamBadge.vue"
 import MatchScoreModal from "@/features/match/components/MatchScoreModal.vue"
 import MatchStatsButton from "@/features/match/components/MatchStatsButton.vue"
 import type { FlatMatch } from "../utils/types"
@@ -51,46 +45,25 @@ const canEdit = computed(
   () => !!props.match.homeId && !!props.match.awayId && !props.disabled && !props.locked
 )
 
+/** Leg 2 is played the other way round. */
+const score = computed(() => {
+  const r = props.result
+  if (!r) return "–"
+  return props.leg === 1 ? `${r.home}–${r.away}` : `${r.away}–${r.home}`
+})
+
 /** Only the deciding leg offers a shootout. */
 const requiresWinner = computed(() => props.leg === 2)
 </script>
 
 <template>
-  <div class="leg" :class="{ 'leg--locked': disabled || locked }">
-    <span class="leg-no">L{{ leg }}</span>
-
-    <TeamBadge
-      :team="homeTeam"
-      :size="14"
-      reverse
-      class="fx-team fx-team--home"
-      :class="{ dim: result && result.home < result.away }"
-    />
-
-    <button
-      class="fx-score-btn"
-      :class="{ 'fx-score-btn--played': !!result }"
-      :disabled="!canEdit"
-      @click="editing = true"
-    >
-      <template v-if="result">
-        {{ result.home }} – {{ result.away }}
-        <span v-if="result.ft" class="pen-sup">({{ t("matchStats.aet") }})</span>
-        <span v-if="result.penHome !== undefined" class="pen-sup">
-          ({{ result.penHome }}-{{ result.penAway }}p)
-        </span>
-      </template>
-      <template v-else>vs</template>
+  <div class="leg">
+    <button type="button" class="pill" :disabled="!canEdit" @click="editing = true">
+      L{{ leg }}
+      <bdi>{{ score }}</bdi>
+      <small v-if="result?.ft">{{ t("matchStats.aet") }}</small>
     </button>
-
-    <TeamBadge
-      :team="awayTeam"
-      :size="14"
-      class="fx-team fx-team--away"
-      :class="{ dim: result && result.away < result.home }"
-    />
-
-    <span class="fx-report">
+    <span v-if="result?.stats" class="report">
       <MatchStatsButton
         :home-team="homeTeam"
         :away-team="awayTeam"
@@ -117,33 +90,37 @@ const requiresWinner = computed(() => props.leg === 2)
   </div>
 </template>
 
-<style scoped src="./fixture-row.css"></style>
 <style scoped>
 .leg {
-  display: grid;
-  grid-template-columns: 18px 1fr auto 1fr 18px;
+  display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
-  font-size: var(--fs-sm);
-  padding: var(--sp-1);
-  min-width: 0;
 }
-
-/* Leg 2 before leg 1 is entered. Readable, not invisible — you should still
-   be able to see who it is between. */
-.leg--locked {
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-/* Leg number reads as a marker, not as content — same weight as the round
-   labels elsewhere in the fixture list. */
-.leg-no {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: 0.04em;
+.pill,
+.pill:hover {
+  min-height: var(--control);
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--fill-1);
+  box-shadow: none;
   color: var(--text-muted);
-  text-align: center;
+  font-weight: 500;
+}
+.pill bdi {
+  color: var(--text);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.pill:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.pill:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.report {
+  display: flex;
 }
 </style>

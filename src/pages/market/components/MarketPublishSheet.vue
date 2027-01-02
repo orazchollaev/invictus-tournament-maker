@@ -241,9 +241,9 @@ async function submit() {
   width: 100%;
   min-height: var(--tap-min);
   padding: var(--sp-1) var(--sp-3);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius);
-  background: var(--surface);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--fill-1);
   color: inherit;
   font: inherit;
   text-align: start;
@@ -262,7 +262,7 @@ async function submit() {
   width: 20px;
   height: 20px;
   border: 1.5px solid var(--border);
-  border-radius: 6px;
+  border-radius: 50%;
   color: var(--on-accent);
 }
 
@@ -298,7 +298,5 @@ async function submit() {
 
 .mps-footer {
   padding: var(--sp-3) var(--sp-4) calc(var(--sp-3) + var(--safe-bottom));
-  border-top: 1px solid var(--border-light);
-  background: var(--bg);
 }
 </style>

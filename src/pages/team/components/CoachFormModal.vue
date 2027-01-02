@@ -66,46 +66,47 @@ function sack() {
   <AppModal ref="modal" :title="t('coach.form.title')" @close="emit('close')">
     <div class="form">
       <p class="hint">{{ t("coach.form.hint") }}</p>
+      <div class="form-panel">
+        <AppField layout="stack" :label="t('coach.form.name')">
+          <input
+            v-model="name"
+            type="text"
+            maxlength="40"
+            :placeholder="t('coach.form.namePlaceholder')"
+          />
+        </AppField>
 
-      <AppField layout="stack" :label="t('coach.form.name')">
-        <input
-          v-model="name"
-          type="text"
-          maxlength="40"
-          :placeholder="t('coach.form.namePlaceholder')"
-        />
-      </AppField>
+        <AppField
+          layout="stack"
+          :label="t('coach.form.formation')"
+          :hint="t('coach.form.formationHint')"
+        >
+          <AppSelect v-model="formation" :options="formationOptions" />
+        </AppField>
 
-      <AppField
-        layout="stack"
-        :label="t('coach.form.formation')"
-        :hint="t('coach.form.formationHint')"
-      >
-        <AppSelect v-model="formation" :options="formationOptions" />
-      </AppField>
+        <AppField
+          layout="stack"
+          :label="t('coach.form.style')"
+          :hint="t(`coach.styleHints.${style}`)"
+        >
+          <AppButtonGroup v-model="style" :options="styleOptions" block />
+        </AppField>
 
-      <AppField
-        layout="stack"
-        :label="t('coach.form.style')"
-        :hint="t(`coach.styleHints.${style}`)"
-      >
-        <AppButtonGroup v-model="style" :options="styleOptions" block />
-      </AppField>
+        <AppField layout="stack">
+          <template #label>
+            <span class="label-row">
+              {{ t("coach.form.power") }}
+              <span class="power-value">{{ power }}</span>
+            </span>
+          </template>
+          <AppSlider v-model="power" :min="1" :max="99" :aria-label="t('coach.form.power')" />
+        </AppField>
 
-      <AppField layout="stack">
-        <template #label>
-          <span class="label-row">
-            {{ t("coach.form.power") }}
-            <span class="power-value">{{ power }}</span>
-          </span>
-        </template>
-        <AppSlider v-model="power" :min="1" :max="99" :aria-label="t('coach.form.power')" />
-      </AppField>
-
-      <AppButton variant="text" size="xs" @click="randomize">
-        <Dices :size="14" />
-        {{ t("coach.form.randomize") }}
-      </AppButton>
+        <AppButton variant="text" size="xs" @click="randomize">
+          <Dices :size="14" />
+          {{ t("coach.form.randomize") }}
+        </AppButton>
+      </div>
     </div>
 
     <template #footer>
@@ -126,6 +127,10 @@ function sack() {
   flex-direction: column;
   gap: var(--sp-4);
   min-width: 0;
+}
+
+.form-panel input {
+  width: 100%;
 }
 
 .hint {

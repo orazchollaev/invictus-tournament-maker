@@ -3,17 +3,8 @@ import { computed, ref } from "vue"
 import { useRoute, useRouter } from "vue-router"
 import { useTournamentStore } from "@/data/tournament/store"
 import { isLeagueLike } from "@/domain"
-import { Trophy, Medal, BarChart3, Table2, Users, Goal, Award } from "@lucide/vue"
 import { useI18n } from "vue-i18n"
-import {
-  AppCard,
-  AppEmptyState,
-  AppIcon,
-  AppPageHeader,
-  AppSwipeView,
-  AppTab,
-  AppTabs,
-} from "@/shared/ui"
+import { AppCard, AppEmptyState, AppPageHeader, AppSwipeView, AppTab, AppTabs } from "@/shared/ui"
 import ChampionsTab from "@/pages/tournament-history/components/ChampionsTab.vue"
 import AllFinalsTab from "@/pages/tournament-history/components/AllFinalsTab.vue"
 import LeagueSeasonsTab from "@/pages/tournament-history/components/LeagueSeasonsTab.vue"
@@ -51,6 +42,7 @@ const completedSeasons = computed(() =>
 )
 
 const first = computed(() => allSeasons.value[0])
+const colors = computed(() => tournamentColorVars({ name: name.value, color: first.value?.color }))
 const isLeagueSeries = computed(() => !!first.value && isLeagueLike(first.value))
 
 // The tab surface is sized to the rest of the screen, so each panel scrolls
@@ -74,42 +66,35 @@ const collapsed = useCollapseOnScroll(tabSurface, () => activeTab.value)
 </script>
 
 <template>
-  <div class="page">
+  <div class="page" :style="colors">
     <AppPageHeader
       :title="name"
       :subtitle="`${allSeasons.length} ${t('common.season', allSeasons.length === 1 ? 1 : 2)}`"
-      :colors="tournamentColorVars({ name, color: first?.color })"
+      :colors="colors"
       :collapsed="collapsed"
       @back="router.push('/history')"
     >
       <template v-if="completedSeasons.length" #tabs>
         <AppTabs v-model="tabValue">
           <AppTab value="champions">
-            <AppIcon :icon="Trophy" />
             {{ t("history.tabs.champions") }}
           </AppTab>
           <AppTab value="finals">
-            <AppIcon :icon="Medal" />
             {{ isLeagueSeries ? t("history.tabs.allSeasons") : t("history.tabs.allFinals") }}
           </AppTab>
           <AppTab value="awards">
-            <AppIcon :icon="Award" />
             {{ t("awards.title") }}
           </AppTab>
           <AppTab v-if="isLeagueSeries" value="alltime">
-            <AppIcon :icon="Table2" />
             {{ t("history.tabs.allTimeTable") }}
           </AppTab>
           <AppTab value="stats">
-            <AppIcon :icon="BarChart3" />
             {{ t("history.tabs.statistics") }}
           </AppTab>
           <AppTab value="teams">
-            <AppIcon :icon="Users" />
             {{ t("history.tabs.teams") }}
           </AppTab>
           <AppTab value="players">
-            <AppIcon :icon="Goal" />
             {{ t("history.tabs.players") }}
           </AppTab>
         </AppTabs>
@@ -153,32 +138,19 @@ const collapsed = useCollapseOnScroll(tabSurface, () => activeTab.value)
 </template>
 
 <style scoped>
+/* Out to the page's edge, so a card's focus ring is not cut off; the panels' padding evens it out. */
 .tab-surface {
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
+  margin-inline: calc(var(--sp-2) * -1);
   overflow: hidden;
 }
 
 .tab-panel {
   min-width: 0;
   height: 100%;
-  padding: var(--sp-3);
+  padding: var(--sp-3) var(--sp-2);
   /* Both axes are named on purpose: a lone overflow-y turns overflow-x into
      auto, and a horizontal scroller here would eat the swipe. */
   overflow-x: hidden;
   overflow-y: auto;
-}
-
-@media (max-width: 600px) {
-  .tab-surface {
-    margin-inline: calc(var(--sp-2) * -1);
-    border-inline: none;
-    border-radius: 0;
-  }
-
-  .tab-panel {
-    padding: var(--sp-2);
-  }
 }
 </style>

@@ -507,6 +507,7 @@ export default {
       seasons: "Sezony",
       matchesPlayed: "Rozegrane mecze",
       played: "Rozegrane",
+      playedShort: "M",
       won: "Zwycięstwa",
       drawn: "Remisy",
       lost: "Porażki",
@@ -514,6 +515,7 @@ export default {
       goalsAgainst: "Bramki stracone",
       goalDiff: "Różnica bramek",
       points: "Punkty",
+      pointsShort: "Pkt",
       cleanSheets: "Czyste konta",
     },
     stats: {
@@ -1767,6 +1769,7 @@ export default {
     result: "Wynik",
     place: "{ordinal} miejsce",
     eliminated: "Odpadł · {round}",
+    stillIn: "Wciąż w grze",
   },
   rounds: {
     winnersRound: "Runda zwycięzców {n}",

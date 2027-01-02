@@ -55,6 +55,8 @@ withDefaults(
 
 <style scoped>
 .card {
+  /* What the header is inset by, for rows that line up with it. */
+  --card-x: var(--sp-4);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-light);
   background: var(--surface);
@@ -128,6 +130,9 @@ withDefaults(
 }
 
 @media (max-width: 600px) {
+  .card {
+    --card-x: var(--sp-3);
+  }
   .card-body--md,
   .card-body--lg {
     padding: var(--sp-3);

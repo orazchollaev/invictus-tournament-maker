@@ -510,6 +510,7 @@ export default {
       seasons: "Stagioni",
       matchesPlayed: "Partite Giocate",
       played: "Giocate",
+      playedShort: "G",
       won: "Vinte",
       drawn: "Pareggiate",
       lost: "Perse",
@@ -517,6 +518,7 @@ export default {
       goalsAgainst: "Gol Subiti",
       goalDiff: "Differenza Reti",
       points: "Punti",
+      pointsShort: "Pt",
       cleanSheets: "Porta Inviolata",
     },
     stats: {
@@ -1775,6 +1777,7 @@ export default {
     result: "Risultato",
     place: "{ordinal} Posto",
     eliminated: "Eliminata · {round}",
+    stillIn: "Ancora in gara",
   },
   rounds: {
     winnersRound: "Turno dei vincenti {n}",

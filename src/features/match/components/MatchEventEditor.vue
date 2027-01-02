@@ -11,7 +11,7 @@
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import { Goal, ListOrdered, Repeat } from "@lucide/vue"
-import { AppButton, AppField, AppModal, AppSubTabBar, AppToggle } from "@/shared/ui"
+import { AppButton, AppField, AppModal, AppChips, AppToggle } from "@/shared/ui"
 import { useModal } from "@/shared/composables/useModal"
 import {
   draftFromStats,
@@ -182,7 +182,7 @@ function apply() {
         />
       </AppField>
 
-      <AppSubTabBar
+      <AppChips
         :options="tabs"
         :model-value="tab"
         @update:model-value="(v) => (activeTab = v as EditorTab)"
@@ -236,7 +236,6 @@ function apply() {
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
-  padding: var(--sp-3);
 }
 .score {
   display: flex;
@@ -244,9 +243,10 @@ function apply() {
   justify-content: space-between;
   gap: var(--sp-3);
   padding: var(--sp-3);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius);
-  background: var(--bg);
+  border-radius: var(--radius-lg);
+  --text-muted: currentColor;
+  background: var(--t-color, var(--accent));
+  color: var(--t-ink, var(--on-accent));
 }
 .score-team {
   flex: 1;
@@ -262,8 +262,9 @@ function apply() {
   justify-content: center;
   gap: var(--sp-2);
   font-family: var(--font-ui);
-  font-size: var(--fs-xl);
-  font-weight: 700;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 .score-dash {

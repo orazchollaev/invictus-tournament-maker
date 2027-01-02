@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
-import { ChevronLeft, ChevronRight } from "@lucide/vue"
+import { ChevronLeft, ChevronRight, FastForward } from "@lucide/vue"
 import type { Tournament } from "@/domain/types/tournament"
 import type { Team } from "@/domain/types/team"
 import { isGroupFormat } from "@/domain"
@@ -12,9 +12,8 @@ import { useGradualSim } from "../composables/useGradualSim"
 import { useMatchCalendar } from "../composables/useMatchCalendar"
 import { useTeamLookup } from "@/features/teams/composables/useTeamLookup"
 import { isManagedMatch } from "@/domain/manager/managerFixtures"
-import { AppSelect, AppButton, AppIcon } from "@/shared/ui"
-import LeagueMatchRow from "./LeagueMatchRow.vue"
-import FixtureMatchCard from "./FixtureMatchCard.vue"
+import { AppButton, AppCard, AppIcon, AppLockedPanel, AppSelect } from "@/shared/ui"
+import FixtureRow from "./FixtureRow.vue"
 import FixtureTieCard from "./FixtureTieCard.vue"
 import FixtureCalendarLine from "./FixtureCalendarLine.vue"
 
@@ -50,6 +49,7 @@ const {
   knockoutMatches,
   stageReady,
   stageLocked,
+  stageProgress,
   stageDone,
 } = useFixtureRows(() => props.tournament)
 const results = useFixtureResults(props, selectedStage)
@@ -69,6 +69,8 @@ const isManagerMode = computed(() => !!props.tournament.manager)
 function rowLocked(matchId: string, leg: 1 | 2 = 1): boolean {
   return isManagerMode.value && !isManagedMatch(props.tournament, matchId, leg)
 }
+
+const isTwoLegged = computed(() => knockoutMatches.value.some((m) => m.leg2Result !== undefined))
 
 const knockoutLockedMessage = computed(() =>
   t(
@@ -123,17 +125,26 @@ async function simStage() {
     <div class="fp-nav">
       <AppButton
         icon-only
-        variant="text"
+        class="fp-step"
         :disabled="isFirst"
         :aria-label="t('common.back')"
         @click="goPrev"
       >
         <AppIcon :icon="ChevronLeft" size="md" />
       </AppButton>
-      <AppSelect v-model="stageModel" class="fp-select" size="sm" :options="options" />
+      <div class="fp-select">
+        <AppSelect v-model="stageModel" pill :options="options">
+          <template #value="{ option }">
+            {{ option?.label }}
+            <bdi v-if="stageProgress.total" class="fp-count">
+              {{ stageProgress.played }}/{{ stageProgress.total }}
+            </bdi>
+          </template>
+        </AppSelect>
+      </div>
       <AppButton
         icon-only
-        variant="text"
+        class="fp-step"
         :disabled="isLast"
         :aria-label="t('common.next')"
         @click="goNext"
@@ -142,22 +153,28 @@ async function simStage() {
       </AppButton>
       <AppButton
         v-if="!stageLocked && stageReady && !isManagerMode"
-        variant="tonal"
+        variant="filled"
+        class="fp-sim"
         :disabled="stageDone"
         :title="t('tournament.fixtures.simulateStage')"
         @click="simStage"
       >
+        <AppIcon :icon="FastForward" size="md" />
         {{ t("matchScore.simulate") }}
       </AppButton>
     </div>
 
     <div v-if="selectedStage" class="fp-body">
       <template v-if="selectedStage.kind === 'group-week'">
-        <div v-for="section in groupWeekSections" :key="section.groupIdx" class="fp-group-section">
-          <div class="fp-group-label">{{ section.groupName }}</div>
-          <div class="fp-rows">
+        <div class="fp-grid">
+          <AppCard
+            v-for="section in groupWeekSections"
+            :key="section.groupIdx"
+            class="fp-rows"
+            :title="section.groupName"
+          >
             <template v-for="row in section.rows" :key="row.match.id">
-              <LeagueMatchRow
+              <FixtureRow
                 :home-team="teamById(row.match.homeId)"
                 :away-team="teamById(row.match.awayId)"
                 :result="row.match.result"
@@ -169,7 +186,7 @@ async function simStage() {
               />
               <FixtureCalendarLine :entry="calendar.get(row.match.id)" />
             </template>
-          </div>
+          </AppCard>
         </div>
         <div v-if="!groupWeekSections.length" class="empty-inline">
           {{ t("tournament.noFixtures") }}
@@ -177,9 +194,9 @@ async function simStage() {
       </template>
 
       <template v-else-if="selectedStage.kind === 'league'">
-        <div class="fp-rows">
+        <AppCard class="fp-rows">
           <template v-for="row in leagueRows" :key="row.match.id">
-            <LeagueMatchRow
+            <FixtureRow
               :home-team="teamById(row.match.homeId)"
               :away-team="teamById(row.match.awayId)"
               :result="row.match.result"
@@ -194,37 +211,41 @@ async function simStage() {
           <div v-if="!leagueRows.length" class="empty-inline">
             {{ t("tournament.noFixtures") }}
           </div>
-        </div>
+        </AppCard>
       </template>
 
       <template v-else>
-        <div v-if="!stageReady" class="locked-panel">
-          {{ knockoutLockedMessage }}
+        <AppLockedPanel v-if="!stageReady" :text="knockoutLockedMessage" />
+        <div v-else-if="!knockoutMatches.length" class="empty-inline">
+          {{ t("tournament.noFixtures") }}
         </div>
-        <div v-else class="fp-rows">
-          <template v-for="match in knockoutMatches" :key="match.id">
+        <div v-else-if="isTwoLegged" class="fp-grid">
+          <div v-for="match in knockoutMatches" :key="match.id" class="fp-tie">
             <FixtureTieCard
-              v-if="match.leg2Result !== undefined"
               :match="match"
               :teams="teams"
               :locked="stageLocked || rowLocked(match.id)"
               @set-result="results.setTieLeg"
               @clear-result="results.clearTieLeg"
             />
-            <FixtureMatchCard
-              v-else
-              :match="match"
-              :teams="teams"
+            <FixtureCalendarLine :entry="calendar.get(match.id)" />
+          </div>
+        </div>
+        <AppCard v-else class="fp-rows">
+          <template v-for="match in knockoutMatches" :key="match.id">
+            <FixtureRow
+              :home-team="teamById(match.homeId)"
+              :away-team="teamById(match.awayId)"
+              :result="match.result"
+              :match-id="match.id"
               :locked="stageLocked || rowLocked(match.id)"
-              @set-result="results.setTie"
-              @clear-result="results.clearTie"
+              requires-winner
+              @save="(h, a, ph, pa) => results.setTie(match, h, a, ph, pa)"
+              @clear="results.clearTie(match)"
             />
             <FixtureCalendarLine :entry="calendar.get(match.id)" />
           </template>
-          <div v-if="!knockoutMatches.length" class="empty-inline">
-            {{ t("tournament.noFixtures") }}
-          </div>
-        </div>
+        </AppCard>
       </template>
     </div>
   </div>
@@ -253,31 +274,60 @@ async function simStage() {
   min-width: 0;
 }
 
-.fp-body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-3);
+.fp-nav .fp-step {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fill-1);
+  color: var(--text);
 }
-
-.fp-group-section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
+:dir(rtl) .fp-step {
+  transform: scaleX(-1);
 }
-
-.fp-group-label {
-  font-size: var(--fs-xs);
-  font-weight: 700;
+.fp-count {
+  margin-inline-start: var(--sp-1);
   color: var(--text-muted);
-  padding: 0 var(--sp-1);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
-.fp-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  max-width: 520px;
-  margin: 0 auto;
-  width: 100%;
+/* The tournament's own colour, over the button's accent. */
+.fp-nav .fp-sim,
+.fp-nav .fp-sim:hover:not(:disabled) {
+  height: 44px;
+  border-radius: var(--radius-pill);
+  border-color: transparent;
+  background: var(--t-color);
+  color: var(--t-ink);
+}
+
+.fp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr));
+  align-items: start;
+  gap: var(--sp-2);
+}
+.fp-tie {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.fp-rows :deep(.fixture ~ .fixture) {
+  border-top: 1px solid var(--border-light);
+}
+.fp-rows :deep(.fx-cal) {
+  padding-bottom: var(--sp-2);
+}
+
+@media (max-width: 600px) {
+  .fp-nav {
+    flex-wrap: wrap;
+  }
+  .fp-nav .fp-sim {
+    flex: 1 0 100%;
+    justify-content: center;
+  }
 }
 </style>

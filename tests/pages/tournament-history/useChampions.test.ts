@@ -71,8 +71,8 @@ describe("useChampions with a custom format", () => {
     const { finals } = champsOf([t])
     expect(finals.value).toHaveLength(1)
     const teamName = (id: string | null) => TEAMS.find((x) => x.id === id)?.name
-    expect(finals.value[0].champName).toBe(teamName(t.winnerId))
-    expect(finals.value[0].runnerName).toBe(teamName(loser))
+    expect(finals.value[0].champ.name).toBe(teamName(t.winnerId))
+    expect(finals.value[0].runner.name).toBe(teamName(loser))
     // A real final was played, so there is a real score to show.
     expect(finals.value[0].score).not.toBe("?")
   })
@@ -88,8 +88,8 @@ describe("useChampions with a custom format", () => {
   it("names the runner-up from the table when no final was played", () => {
     const t = tableFinal()
     const { finals, champions } = champsOf([t])
-    expect(finals.value[0].champName).toBe("Team 1")
-    expect(finals.value[0].runnerName).toBe("Team 2")
+    expect(finals.value[0].champ.name).toBe("Team 1")
+    expect(finals.value[0].runner.name).toBe("Team 2")
     // No final, so no score and no finalist appearance for the champion.
     expect(finals.value[0].score).toBe("?")
     expect(champions.value.find((c) => c.teamId === "t1")!.finals).toBe(0)

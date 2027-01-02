@@ -509,6 +509,7 @@ export default {
       seasons: "Musim",
       matchesPlayed: "Pertandingan Dimainkan",
       played: "Main",
+      playedShort: "Mn",
       won: "Menang",
       drawn: "Seri",
       lost: "Kalah",
@@ -516,6 +517,7 @@ export default {
       goalsAgainst: "Gol Kemasukan",
       goalDiff: "Selisih Gol",
       points: "Poin",
+      pointsShort: "Poin",
       cleanSheets: "Nirbobol",
     },
     stats: {
@@ -1768,6 +1770,7 @@ export default {
     result: "Hasil",
     place: "Peringkat ke-{ordinal}",
     eliminated: "Tersingkir · {round}",
+    stillIn: "Masih bertahan",
   },
   rounds: {
     winnersRound: "Babak Pemenang {n}",

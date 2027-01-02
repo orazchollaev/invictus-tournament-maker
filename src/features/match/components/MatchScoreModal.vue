@@ -301,20 +301,21 @@ function onMore(key: MoreKey) {
 
 <style scoped>
 .ms-title {
-  font-family: var(--font-ui);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  color: var(--text);
+  min-width: 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--sp-2);
+  column-gap: var(--sp-2);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 .ms-subtitle {
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0;
   color: var(--text-muted);
-  text-transform: none;
 }
 
 .ms-manage-prompt {
@@ -340,6 +341,9 @@ function onMore(key: MoreKey) {
   flex-direction: column;
   gap: var(--sp-2);
   padding: var(--sp-2) var(--sp-3) calc(var(--sp-3) + var(--safe-bottom));
+}
+.ms-footer :deep(.btn) {
+  border-radius: var(--radius-pill);
 }
 .ms-acts {
   display: flex;

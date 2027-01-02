@@ -1,12 +1,13 @@
 <script setup lang="ts">
-/** One finished season in the awards hall: its champion and headline individual awards. */
+/** One finished season in the awards hall: its champion's tile with the headline awards on it. */
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { ChevronRight } from "@lucide/vue"
-import { AppChip, AppIcon } from "@/shared/ui"
+import { AppIcon, AppTile } from "@/shared/ui"
 import type { Team } from "@/domain/types/team"
 import type { Tournament } from "@/domain/types/tournament"
-import TeamBadge from "@/features/teams/components/TeamBadge.vue"
+import { teamColorVars } from "@/shared/constants/tournamentColors"
+import TeamCrest from "@/features/teams/components/TeamCrest.vue"
 import { useTournamentAwards } from "@/features/awards/composables/useTournamentAwards"
 
 const props = defineProps<{ season: Tournament; teams: Team[] }>()
@@ -18,6 +19,8 @@ const { rows } = useTournamentAwards(
   () => props.teams
 )
 
+const champion = computed(() => props.teams.find((team) => team.id === props.season.winnerId))
+
 /** The player awards when there are any, else the team ones after the title. */
 const highlights = computed(() => {
   const players = rows.value.filter((r) => r.playerName)
@@ -26,74 +29,69 @@ const highlights = computed(() => {
 </script>
 
 <template>
-  <button type="button" class="asr" @click="emit('open')">
-    <AppChip square>S{{ season.season }}</AppChip>
-    <span class="asr-body">
-      <TeamBadge v-if="season.winnerId" :team-id="season.winnerId" :teams="teams" />
-      <span class="asr-highlights">
-        <span v-for="h in highlights" :key="h.key" class="asr-highlight">
-          <AppIcon :icon="h.icon" size="xs" />
-          <bdi>{{ h.playerName ?? teams.find((tm) => tm.id === h.teamId)?.name }}</bdi>
-          <bdi class="asr-detail">{{ h.detail }}</bdi>
-        </span>
+  <AppTile :colors="teamColorVars(champion)" class="season" @click="emit('open')">
+    <span class="top">
+      {{ t("history.stats.season", { n: season.season }) }}
+      <AppIcon :icon="ChevronRight" size="lg" class="chevron" :aria-label="t('awards.view')" />
+    </span>
+    <span v-if="champion" class="who">
+      <TeamCrest :team="champion" :size="48" />
+      <span class="text">
+        {{ t("history.table.champion") }}
+        <strong>{{ champion.name }}</strong>
       </span>
     </span>
-    <AppIcon :icon="ChevronRight" size="sm" class="asr-chevron" :aria-label="t('awards.view')" />
-  </button>
+    <span class="highlights">
+      <span v-for="h in highlights" :key="h.key" class="highlight">
+        <AppIcon :icon="h.icon" size="md" />
+        <bdi>{{ h.playerName ?? teams.find((tm) => tm.id === h.teamId)?.name }}</bdi>
+        <bdi>{{ h.detail }}</bdi>
+      </span>
+    </span>
+  </AppTile>
 </template>
 
 <style scoped>
-.asr {
+.season {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent);
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-base);
+  font-weight: 600;
+}
+.who {
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  width: 100%;
-  padding: var(--sp-2) var(--sp-3);
-  background: none;
-  border: none;
-  border-top: 1px solid var(--border-light);
-  color: var(--text);
-  font: inherit;
-  text-align: start;
-  cursor: pointer;
 }
-.asr:first-child {
-  border-top: none;
-}
-.asr:hover {
-  background: var(--bg-hover);
-}
-.asr-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 4px;
+.text {
+  display: grid;
   min-width: 0;
-  font-weight: 600;
 }
-.asr-highlights {
+.text strong {
+  overflow: hidden;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.highlights {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-1) var(--sp-3);
-  font-weight: 400;
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
+  gap: var(--sp-1) var(--sp-4);
+  font-size: var(--fs-base);
 }
-.asr-highlight {
+.highlight {
   display: inline-flex;
   align-items: center;
-  gap: var(--sp-1);
+  gap: var(--sp-1-5);
   min-width: 0;
 }
-.asr-detail {
-  opacity: 0.8;
-}
-.asr-chevron {
-  flex-shrink: 0;
-  color: var(--text-muted);
-}
 /* Points the way the page reads. */
-:dir(rtl) .asr-chevron {
+:dir(rtl) .chevron {
   transform: scaleX(-1);
 }
 </style>

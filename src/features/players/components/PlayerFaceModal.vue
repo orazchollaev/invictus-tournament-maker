@@ -76,7 +76,7 @@ function save() {
         </AppButton>
       </div>
 
-      <div class="controls">
+      <div class="controls form-panel">
         <AppField :label="t('players.face.skin')" layout="stack">
           <div class="swatches">
             <button
@@ -156,8 +156,7 @@ function save() {
   justify-content: center;
   gap: var(--sp-3);
   padding: var(--sp-2) 0;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border-light);
+  background: var(--bg);
 }
 
 .preview-face {
@@ -219,9 +218,9 @@ function save() {
   width: 32px;
   height: 32px;
   padding: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
+  border: none;
+  border-radius: 50%;
+  background: var(--fill-1);
   color: var(--text);
 }
 

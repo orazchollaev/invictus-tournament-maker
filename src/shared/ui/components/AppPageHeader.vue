@@ -133,6 +133,7 @@ const { t } = useI18n()
    puts in the slots follows without rules of its own. */
 .page-header--color {
   --surface: transparent;
+  --crest-ring: var(--t-ink);
   --text: var(--t-ink);
   --text-muted: var(--t-ink);
   --border: transparent;

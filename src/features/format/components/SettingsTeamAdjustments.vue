@@ -118,7 +118,7 @@ function summaryFor(kind: AdjKind): string | undefined {
   margin-top: var(--sp-3);
   overflow: hidden;
   border: 1px solid var(--border-light);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   background: var(--surface);
 }
 

@@ -3,202 +3,90 @@ import { computed, toRef } from "vue"
 import { useI18n } from "vue-i18n"
 import type { Team } from "@/domain/types/team"
 import type { Tournament } from "@/domain/types/tournament"
-import TeamBadge from "@/features/teams/components/TeamBadge.vue"
-import { AppChip, AppTable } from "@/shared/ui"
-import ParticipantResultCell from "./ParticipantResultCell.vue"
-import { finishRank, goalDiff } from "@/pages/tournament/utils/participants/formatters"
-import type { SortKey } from "@/pages/tournament/utils/participants/types"
+import TeamCrest from "@/features/teams/components/TeamCrest.vue"
+import { AppCard, AppChips, AppPowerBadge } from "@/shared/ui"
+import { useEngineLabels } from "@/shared/composables/useEngineLabels"
+import { goalDiff, groupByFinish } from "@/pages/tournament/utils/participants/formatters"
+import type { ParticipantRow } from "@/pages/tournament/utils/participants/types"
 import { useParticipantRows } from "@/pages/tournament/composables/useParticipantRows"
 
 const props = defineProps<{ teams: Team[]; tournament: Tournament }>()
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const { engineLabel } = useEngineLabels()
 
-const { toggleSort, sortIcon, sortedRows } = useParticipantRows(
+const { sortKey, sortedRows } = useParticipantRows(
   toRef(props, "tournament"),
   toRef(props, "teams")
 )
 
-// The Group column exists wherever a group stage does — including inside a
-// custom tournament's phases, where the groups are not on the tournament itself.
-const isGroupFormat = computed(
-  () =>
-    props.tournament.format === "group+bracket" ||
-    (props.tournament.phases ?? []).some((p) => !!p.groups?.length)
+const sorts = computed(() => [
+  { value: "result" as const, label: t("participants.result") },
+  { value: "power" as const, label: t("teams.detail.powerRating") },
+  { value: "gd" as const, label: t("history.table.goalDiff") },
+  { value: "gf" as const, label: t("history.table.goalsFor") },
+])
+
+/** By result the list is cut into blocks of teams that finished alike; any other order is one list. */
+const sections = computed(() =>
+  sortKey.value === "result"
+    ? groupByFinish(sortedRows.value, t, locale.value)
+    : [{ label: "", rows: sortedRows.value }]
 )
 
-const columns = computed(() => {
-  const cols: { key: SortKey; label: string; cls: string }[] = [
-    { key: "result", label: t("participants.rank"), cls: "col-rank" },
-    { key: "name", label: t("participants.team"), cls: "col-team" },
-    { key: "group", label: t("participants.group"), cls: "col-group" },
-    { key: "wins", label: t("participants.wins"), cls: "col-stat" },
-    { key: "draws", label: t("participants.draws"), cls: "col-stat" },
-    { key: "losses", label: t("participants.losses"), cls: "col-stat" },
-    { key: "gf", label: t("participants.gf"), cls: "col-stat" },
-    { key: "ga", label: t("participants.ga"), cls: "col-stat" },
-    { key: "gd", label: t("participants.gd"), cls: "col-gd" },
-    { key: "power", label: t("participants.power"), cls: "col-power" },
-    { key: "result", label: t("participants.result"), cls: "col-result" },
-  ]
-  return cols.filter((c) => c.cls !== "col-group" || isGroupFormat.value)
-})
+function record({ stats, groupName }: ParticipantRow) {
+  const wdl = [
+    `${stats.wins} ${t("participants.wins")}`,
+    `${stats.draws} ${t("participants.draws")}`,
+    `${stats.losses} ${t("participants.losses")}`,
+  ].join(" ")
+  return groupName ? `${engineLabel(groupName)} · ${wdl}` : wdl
+}
 </script>
 
 <template>
-  <AppTable dense flush class="pt no-swipe">
-    <thead>
-      <tr>
-        <th
-          v-for="col in columns"
-          :key="col.cls + col.label"
-          class="sortable"
-          :class="col.cls"
-          @click="toggleSort(col.key)"
-        >
-          {{ col.label }}
-          <span class="sort-icon">{{ sortIcon(col.key) }}</span>
-        </th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr
-        v-for="(row, i) in sortedRows"
+  <div class="participants">
+    <AppChips
+      v-model="sortKey"
+      class="no-swipe"
+      :options="sorts"
+      :label="t('participants.result')"
+    />
+    <AppCard v-for="(section, i) in sections" :key="section.label || i" :title="section.label">
+      <template v-if="section.label && section.rows.length > 1" #actions>
+        <span class="count">{{ section.rows.length }}</span>
+      </template>
+      <RouterLink
+        v-for="row in section.rows"
         :key="row.team.id"
-        :class="{
-          'row--winner': row.isWinner,
-          'row--top4': row.isSecondPlace || row.isThirdPlace || row.isFourthPlace,
-        }"
+        class="row"
+        :to="`/teams/${row.team.id}`"
       >
-        <td class="col-rank">
-          <span class="rank-badge" :class="`rank-badge--${finishRank(row) ?? 'none'}`">
-            {{ finishRank(row) ?? i + 1 }}
-          </span>
-        </td>
-        <td class="col-team">
-          <TeamBadge :team="row.team" class="team-cell" :size="16" />
-        </td>
-        <td v-if="isGroupFormat" class="col-group">
-          <AppChip square>{{ row.groupName ?? "—" }}</AppChip>
-        </td>
-        <td class="col-stat stat-wins">{{ row.stats.wins }}</td>
-        <td class="col-stat stat-draws">{{ row.stats.draws }}</td>
-        <td class="col-stat stat-losses">{{ row.stats.losses }}</td>
-        <td class="col-stat">{{ row.stats.gf }}</td>
-        <td class="col-stat">{{ row.stats.ga }}</td>
-        <td
-          class="col-gd"
-          :class="{
-            'gd--pos': row.stats.gf > row.stats.ga,
-            'gd--neg': row.stats.gf < row.stats.ga,
-          }"
-        >
-          {{ row.stats.played > 0 ? goalDiff(row.stats) : "—" }}
-        </td>
-        <td class="col-power">{{ row.team.power }}</td>
-        <td class="col-result">
-          <ParticipantResultCell :row="row" />
-        </td>
-      </tr>
-    </tbody>
-  </AppTable>
+        <TeamCrest :team="row.team" :size="40" />
+        <span class="text">
+          <strong>{{ row.team.name }}</strong>
+          <small>{{ record(row) }}</small>
+        </span>
+        <span v-if="sortKey === 'gd'" class="value">{{ goalDiff(row.stats) }}</span>
+        <span v-else-if="sortKey === 'gf'" class="value">{{ row.stats.gf }}</span>
+        <span v-else-if="sortKey === 'result' && row.leaguePosition !== null" class="value">
+          {{ row.posInTier ?? row.leaguePosition }}.
+        </span>
+        <AppPowerBadge v-else :value="row.team.power" :color="row.team.color" />
+      </RouterLink>
+    </AppCard>
+  </div>
 </template>
 
+<style scoped src="@/features/teams/components/list-row.css"></style>
 <style scoped>
-.row--winner td {
-  background: color-mix(in srgb, var(--accent-2) 10%, transparent);
-}
-
-.sortable {
-  cursor: pointer;
-  user-select: none;
-}
-.sortable:hover {
-  color: var(--text);
-}
-
-.sort-icon {
-  font-size: var(--fs-xs);
-  color: var(--accent);
-}
-
-.col-rank,
-.col-stat {
-  width: 36px;
-  text-align: center;
-}
-
-.col-gd {
-  width: 40px;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-
-.col-power {
-  width: 48px;
-  text-align: center;
-}
-
-.col-group {
-  width: 64px;
-}
-
-.col-result {
-  text-align: start;
-  white-space: nowrap;
-}
-
-.rank-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  font-size: var(--fs-xs);
-  font-weight: 700;
+.count {
   color: var(--text-muted);
-  background: transparent;
+  font-size: var(--fs-sm);
 }
-.rank-badge--1 {
-  background: var(--medal-gold);
-  color: var(--on-accent);
-}
-.rank-badge--2 {
-  background: color-mix(in srgb, var(--medal-silver) 70%, transparent);
-  color: var(--on-accent);
-}
-.rank-badge--3 {
-  background: color-mix(in srgb, var(--medal-bronze) 70%, transparent);
-  color: var(--on-accent);
-}
-.rank-badge--4 {
-  color: var(--text-muted);
-  background: var(--border-light);
-}
-
-.team-cell {
+.participants {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: var(--sp-2);
-}
-
-.stat-wins {
-  color: color-mix(in srgb, var(--success) 80%, var(--text));
-  font-weight: 600;
-}
-.stat-draws {
-  color: var(--text-muted);
-}
-.stat-losses {
-  color: color-mix(in srgb, var(--danger) 80%, var(--text));
-}
-
-.gd--pos {
-  color: color-mix(in srgb, var(--success) 80%, var(--text));
-  font-weight: 600;
-}
-.gd--neg {
-  color: color-mix(in srgb, var(--danger) 80%, var(--text));
 }
 </style>

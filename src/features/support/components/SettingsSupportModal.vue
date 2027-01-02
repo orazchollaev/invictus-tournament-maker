@@ -314,8 +314,8 @@ async function copy(key: "payId" | "address", text: string) {
 }
 .support-value {
   padding: var(--sp-2);
-  border: 1px solid var(--border-light);
   border-radius: var(--radius);
+  background: var(--fill-1);
   font-size: var(--fs-xs);
   line-height: 1.35;
   word-break: break-all;

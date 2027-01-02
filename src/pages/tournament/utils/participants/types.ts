@@ -30,8 +30,7 @@ export interface ParticipantRow {
   posInTier: number | null
 }
 
-export type SortKey =
-  "result" | "name" | "group" | "power" | "wins" | "draws" | "losses" | "gf" | "ga" | "gd"
+export type SortKey = "result" | "power" | "gf" | "gd"
 
 export const EMPTY_STATS: TeamStats = {
   played: 0,

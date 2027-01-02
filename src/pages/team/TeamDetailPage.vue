@@ -37,7 +37,7 @@ const router = useRouter()
 const { t } = useI18n()
 const teamsStore = useTeamsStore()
 const tournamentStore = useTournamentStore()
-const { getTeamName } = useTeamLookup(() => teamsStore.teams)
+const { getTeamAbbr } = useTeamLookup(() => teamsStore.teams)
 
 const teamId = computed(() => route.params.id as string)
 const team = computed(() => teamsStore.teams.find((t) => t.id === teamId.value))
@@ -121,13 +121,9 @@ const collapsed = useCollapseOnScroll(tabSurface, () => activeTab.value)
             <div v-if="tab === 'overview'" class="tab-panel">
               <TeamStatsGrid :stats="stats" :titles="tournamentWins.length" />
 
-              <TeamFormRow v-if="matches.length" :form="recentForm" :get-team-name="getTeamName" />
+              <TeamFormRow v-if="matches.length" :form="recentForm" :get-team-abbr="getTeamAbbr" />
 
-              <AppCard
-                v-if="seasonStats.length"
-                padding="md"
-                :title="t('teams.detail.seasonHistory')"
-              >
+              <AppCard v-if="seasonStats.length" :title="t('teams.detail.seasonHistory')">
                 <template #actions>
                   <span class="count">
                     {{ seasonStats.length }}
@@ -150,14 +146,12 @@ const collapsed = useCollapseOnScroll(tabSurface, () => activeTab.value)
             </div>
 
             <div v-else class="tab-panel">
-              <AppCard>
-                <TeamMatchList
-                  v-model:selected="selectedTournamentKey"
-                  :matches="filteredMatches"
-                  :teams="teamsStore.teams"
-                  :tournament-options="tournamentOptions"
-                />
-              </AppCard>
+              <TeamMatchList
+                v-model:selected="selectedTournamentKey"
+                :matches="filteredMatches"
+                :teams="teamsStore.teams"
+                :tournament-options="tournamentOptions"
+              />
             </div>
           </template>
         </AppSwipeView>

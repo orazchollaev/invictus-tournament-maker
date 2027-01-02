@@ -171,20 +171,18 @@ function confirm() {
 
 .gd-pool {
   border: 1px solid var(--border-light);
-  background: var(--bg);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
 }
 
 .gd-pool-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: var(--sp-3) var(--sp-3) var(--sp-2);
+  color: var(--text-muted);
   font-size: var(--fs-sm);
   font-weight: 600;
-  font-family: var(--font);
-  padding: 5px 8px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border-light);
-  letter-spacing: 0.03em;
 }
 
 .gd-count {
@@ -197,39 +195,37 @@ function confirm() {
 .gd-pool :deep(.dl-list) {
   flex-direction: row;
   flex-wrap: wrap;
-  max-height: 120px;
+  max-height: 190px;
   overflow-y: auto;
-  padding: 6px;
+  margin: 0 var(--sp-2) var(--sp-2);
+  padding: var(--sp-1);
 }
 
 .gd-groups {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   gap: 8px;
-  overflow-y: auto;
 }
 
 .gd-group {
+  min-width: 0;
   border: 1px solid var(--border-light);
-  background: var(--bg);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
 }
 
 .gd-group-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: var(--sp-3) var(--sp-3) var(--sp-2);
+  color: var(--text-muted);
   font-size: var(--fs-sm);
   font-weight: 600;
-  font-family: var(--font);
-  padding: 5px 8px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border-light);
-  letter-spacing: 0.03em;
 }
 
 .gd-group :deep(.dl-list) {
-  padding: 6px;
-  min-height: 60px;
+  margin: 0 var(--sp-2) var(--sp-2);
 }
 
 .gd-actions {

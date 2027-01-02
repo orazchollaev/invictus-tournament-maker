@@ -9,7 +9,7 @@ import {
   AppField,
   AppIcon,
   AppModal,
-  AppSubTabBar,
+  AppChips,
   AppToggle,
 } from "@/shared/ui"
 import type { CrestPart, CrestPlacement, CrestSpec, CrestText } from "@/domain/crest"
@@ -152,14 +152,14 @@ function apply() {
           </AppButton>
         </div>
 
-        <AppSubTabBar v-model="tab" :options="tabs" class="tabs" />
+        <AppChips v-model="tab" :options="tabs" class="tabs" />
       </div>
 
       <section v-if="tab === 'shape'">
         <CrestOptionGrid v-model="spec.shape" :options="shapeOptions" />
       </section>
 
-      <section v-else-if="tab === 'colors'" class="stack">
+      <section v-else-if="tab === 'colors'" class="form-panel">
         <div>
           <p class="label">{{ t("teams.crest.palettes") }}</p>
           <div class="palettes">
@@ -190,7 +190,7 @@ function apply() {
         <CrestOptionGrid v-model="spec.pattern" :options="patternOptions" />
       </section>
 
-      <section v-else-if="tab === 'emblem'" class="stack">
+      <section v-else-if="tab === 'emblem'" class="form-panel">
         <CrestPlacementControl
           v-if="spec.emblem.kind !== 'none'"
           :positions="engine.CREST_POSITIONS.emblem"
@@ -220,7 +220,7 @@ function apply() {
         </div>
       </section>
 
-      <section v-else class="stack">
+      <section v-else class="form-panel">
         <AppField layout="stack" :label="t('teams.crest.stars')">
           <AppButtonGroup
             :options="starOptions"
@@ -306,7 +306,7 @@ function apply() {
   gap: var(--sp-3);
   margin: -14px -14px 0;
   padding: 14px 14px var(--sp-2);
-  background: var(--surface);
+  background: var(--bg);
 }
 
 .stage {
@@ -354,12 +354,6 @@ function apply() {
 
 .tabs {
   align-self: stretch;
-}
-
-.stack {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-3);
 }
 
 .label {

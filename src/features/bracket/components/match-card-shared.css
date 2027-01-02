@@ -1,6 +1,4 @@
-/* Score chip and shootout suffix — shared by every match card
-   (BracketMatchCard, FixtureMatchCard, FixtureLegRow). Imported scoped, so
-   each component still owns its own layout.
+/* Score chip and shootout suffix of BracketMatchCard.
 
    The inputs and per-card action buttons that used to live here are gone: a
    card only displays a result now, and MatchScoreModal owns entering one. */

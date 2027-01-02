@@ -17,34 +17,36 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: var(--fs-xs);
+  padding: 0 var(--sp-1);
   color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-weight: 600;
 }
 
 /* ── Team pool ─────────────────────────────────────────────── */
 .md-pool {
   border: 1px solid var(--border-light);
-  background: var(--bg);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
 }
 
 .md-pool-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: var(--sp-3) var(--sp-3) var(--sp-2);
+  color: var(--text-muted);
   font-size: var(--fs-sm);
   font-weight: 600;
-  padding: var(--sp-1) var(--sp-2);
-  background: var(--surface);
-  border-bottom: 1px solid var(--border-light);
-  letter-spacing: 0.03em;
 }
 
 .md-pool :deep(.dl-list) {
   flex-direction: row;
   flex-wrap: wrap;
-  max-height: 120px;
+  max-height: 190px;
   overflow-y: auto;
-  padding: var(--sp-2);
+  margin: 0 var(--sp-2) var(--sp-2);
+  padding: var(--sp-1);
 }
 
 .md-count {
@@ -64,18 +66,17 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--sp-2);
-  max-height: 360px;
-  overflow-y: auto;
-  padding-inline-end: 2px;
 }
 
 .md-card {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-1);
-  padding: var(--sp-2);
+  gap: var(--sp-2);
+  min-width: 0;
+  padding: var(--sp-3);
   border: 1px solid var(--border-light);
-  background: var(--bg);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
 }
 
 .md-card-num {

@@ -51,9 +51,8 @@
      NOT redefined in the dark block. They live here rather than inline so
      the one place that renders paper reads from the palette like everything
      else. */
-  --paper-face: linear-gradient(to bottom, #ffffff 0%, #f3f4f8 49%, #e7e9f0 51%, #f6f7fa 100%);
+  --paper-face: #ffffff;
   --paper-text: #1a2234;
-  --paper-border: #c2c7d4;
 
   --scrim: rgba(18, 21, 19, 0.45);
   --scrim-strong: rgba(18, 21, 19, 0.62);

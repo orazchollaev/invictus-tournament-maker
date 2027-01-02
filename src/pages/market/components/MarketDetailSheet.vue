@@ -249,9 +249,9 @@ const report = (reason: ReportReason) => run(() => actions.report(props.listing,
   width: 100%;
   min-height: var(--tap-min);
   padding: var(--sp-1) var(--sp-3);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius);
-  background: var(--surface);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--fill-1);
   color: inherit;
   font: inherit;
   text-align: start;
@@ -270,7 +270,7 @@ const report = (reason: ReportReason) => run(() => actions.report(props.listing,
   width: 20px;
   height: 20px;
   border: 1.5px solid var(--border);
-  border-radius: 6px;
+  border-radius: 50%;
   color: var(--on-accent);
 }
 
@@ -305,7 +305,5 @@ const report = (reason: ReportReason) => run(() => actions.report(props.listing,
   justify-content: space-between;
   gap: var(--sp-2);
   padding: var(--sp-2) var(--sp-3) calc(var(--sp-2) + var(--safe-bottom));
-  border-top: 1px solid var(--border-light);
-  background: var(--bg);
 }
 </style>

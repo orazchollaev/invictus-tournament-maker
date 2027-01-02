@@ -72,8 +72,8 @@ function rStart(ri: number): number {
 }
 
 // ── Layout constants ──────────────────────────────────────────
-const CARD_H = 62
-const CARD_GAP = 22
+const CARD_H = 72
+const CARD_GAP = 14
 const CARD_W = 220
 const COL_GAP = 48
 const HEADER_H = 28
@@ -113,7 +113,7 @@ const champion = computed(() => {
   return (winnerId && teamById.value.get(winnerId)) || null
 })
 
-const champBannerTop = computed(() => HEADER_H + bracketH.value / 2 + CARD_H / 2 + -120)
+const champBannerTop = computed(() => HEADER_H + bracketH.value / 2 + CARD_H / 2 - 132)
 
 const containerH = computed(() => {
   let h = HEADER_H + bracketH.value
@@ -493,9 +493,6 @@ const sides = computed(() => {
   );
   border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--border-light));
   border-radius: var(--radius);
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--gold) 20%, transparent),
-    0 2px 12px color-mix(in srgb, var(--gold) 18%, transparent);
   animation: champ-appear 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   box-sizing: border-box;
 }

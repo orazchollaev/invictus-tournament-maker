@@ -512,6 +512,7 @@ export default {
       seasons: "Mavsumlar",
       matchesPlayed: "O'tkazilgan o'yinlar",
       played: "O'yinlar",
+      playedShort: "O'",
       won: "G'alaba",
       drawn: "Durang",
       lost: "Mag'lubiyat",
@@ -519,6 +520,7 @@ export default {
       goalsAgainst: "O'tkazilgan gollar",
       goalDiff: "Gollar farqi",
       points: "Ochkolar",
+      pointsShort: "Och",
       cleanSheets: "Quruq o'yinlar",
     },
     stats: {
@@ -1774,6 +1776,7 @@ export default {
     result: "Natija",
     place: "{ordinal}-o'rin",
     eliminated: "Chiqib ketdi · {round}",
+    stillIn: "Hali kurashda",
   },
   rounds: {
     winnersRound: "G'oliblar {n}-raundi",

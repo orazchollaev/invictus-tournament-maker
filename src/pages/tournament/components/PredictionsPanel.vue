@@ -8,7 +8,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue"
 import { useI18n } from "vue-i18n"
 import { Copy, Lock, Trash2, UserPlus } from "@lucide/vue"
-import { AppButton, AppCard, AppField, AppIcon } from "@/shared/ui"
+import { AppButton, AppCard, AppField, AppIcon, AppLockedPanel } from "@/shared/ui"
 import type { Team } from "@/domain/types/team"
 import type { PredictionPicks, Tournament } from "@/domain/types/tournament"
 import {
@@ -116,21 +116,16 @@ const board = computed(() =>
 
 <template>
   <div v-if="shape" class="pred">
-    <AppCard padding="md">
-      <div class="pred-score">
-        <div>
-          <div class="pred-score-label">{{ t("predictions.score") }}</div>
-          <div class="pred-score-value">
-            {{ t("predictions.points", { n: score.total }) }}
-            <span class="pred-muted">/ {{ score.max }}</span>
-          </div>
-        </div>
-        <p class="pred-muted pred-note">
-          <AppIcon v-if="locked" :icon="Lock" size="xs" />
-          {{ locked ? t("predictions.locked") : t("predictions.intro") }}
-        </p>
-      </div>
-      <p v-if="score.started" class="pred-muted pred-breakdown">
+    <section class="pred-hero">
+      <span class="pred-note">
+        <AppIcon v-if="locked" :icon="Lock" size="md" />
+        {{ locked ? t("predictions.locked") : t("predictions.intro") }}
+      </span>
+      <span class="pred-score">
+        <strong>{{ score.total }}</strong>
+        <span>{{ t("predictions.score") }} / {{ score.max }}</span>
+      </span>
+      <span v-if="score.started">
         {{
           t("predictions.breakdown", {
             tables: score.tables,
@@ -138,21 +133,19 @@ const board = computed(() =>
             champion: score.champion,
           })
         }}
-      </p>
-    </AppCard>
+      </span>
+    </section>
 
-    <AppCard padding="md">
-      <template #title>{{ t("predictions.yourPicks") }}</template>
-      <PredictionsPicks
-        :shape="shape"
-        :picks="picks"
-        :teams="teams"
-        :all-team-ids="tournament.teamIds"
-        :locked="locked"
-        @update:picks="updatePicks"
-      />
-      <p v-if="locked && !hasPicks(picks)" class="pred-muted">{{ t("predictions.noPicks") }}</p>
-    </AppCard>
+    <AppLockedPanel v-if="locked && !hasPicks(picks)" :text="t('predictions.noPicks')" />
+    <PredictionsPicks
+      v-else
+      :tournament="tournament"
+      :shape="shape"
+      :picks="picks"
+      :teams="teams"
+      :locked="locked"
+      @update:picks="updatePicks"
+    />
 
     <AppCard padding="md">
       <template #title>{{ t("predictions.compare") }}</template>
@@ -218,38 +211,39 @@ const board = computed(() =>
 .pred {
   display: flex;
   flex-direction: column;
+  gap: var(--sp-2);
+}
+.pred-hero {
+  display: grid;
+  gap: 14px;
+  padding: var(--sp-4);
+  border-radius: var(--radius-lg);
+  background: var(--t-color);
+  color: var(--t-ink);
+  font-weight: 500;
+}
+.pred-note {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1-5);
+  font-weight: 600;
+}
+.pred-score {
+  display: flex;
+  align-items: end;
   gap: var(--sp-3);
+}
+.pred-score strong {
+  color: var(--t-accent);
+  font-size: 72px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
 }
 .pred-muted {
   margin: 0;
   font-size: var(--fs-sm);
   color: var(--text-muted);
-}
-.pred-score {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-3);
-}
-.pred-score-label {
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  color: var(--text-muted);
-}
-.pred-score-value {
-  font-size: 24px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-.pred-note {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  max-width: 320px;
-}
-.pred-breakdown {
-  margin-top: var(--sp-2);
 }
 .pred-code {
   display: flex;
@@ -281,13 +275,15 @@ const board = computed(() =>
   display: flex;
   align-items: center;
   gap: var(--sp-2);
-  min-height: 36px;
-  font-size: var(--fs-sm);
+  min-height: 52px;
+  padding: 0 var(--sp-2);
 }
 .pred-board-row + .pred-board-row {
   border-top: 1px solid var(--border-light);
 }
 .pred-board-row--you {
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--t-color) 12%, transparent);
   font-weight: 700;
 }
 .pred-rank {
@@ -303,6 +299,7 @@ const board = computed(() =>
   white-space: nowrap;
 }
 .pred-pts {
+  font-size: 17px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }

@@ -15,6 +15,7 @@ import TeamCategoryEditor from "./TeamCategoryEditor.vue"
 import TeamImageSourceModal from "@/features/teams/components/TeamImageSourceModal.vue"
 import TeamImageUrlModal from "@/features/teams/components/TeamImageUrlModal.vue"
 import CrestBuilderModal from "@/pages/teams/components/crest/CrestBuilderModal.vue"
+import { teamColorVars } from "@/shared/constants/tournamentColors"
 import { flagPrimaryColor } from "@/features/teams/utils/flags"
 import { isDrawnCrest, resizeImageFile } from "@/features/teams/utils/imageUtils"
 import { categoriesToRows, categoryRowsValid, rowsToCategories } from "../utils/categories"
@@ -208,7 +209,7 @@ function submit() {
   >
     <div class="form" :style="{ '--team-color': color }">
       <!-- Live identity preview: click the crest to pick a flag or a custom image. -->
-      <div class="preview">
+      <div class="preview" :style="teamColorVars({ color })">
         <div
           class="crest"
           :class="{ 'crest--filled': flag || shownImage, 'crest--drawn': isDrawnCrest(shownImage) }"
@@ -273,7 +274,7 @@ function submit() {
         </AppButton>
       </div>
 
-      <div class="section">
+      <div class="form-panel">
         <AppField layout="stack" :label="t('teams.form.name')">
           <div class="input-wrap">
             <input
@@ -307,7 +308,7 @@ function submit() {
         </AppField>
       </div>
 
-      <div class="section">
+      <div class="form-panel">
         <AppField layout="stack">
           <template #label>
             <span class="label-row">
@@ -325,13 +326,13 @@ function submit() {
         </AppField>
       </div>
 
-      <div class="section">
+      <div class="form-panel">
         <AppField layout="stack" :label="t('teams.form.color')">
           <AppColorPicker v-model="color" />
         </AppField>
       </div>
 
-      <div class="section">
+      <div class="form-panel">
         <AppField layout="stack" :label="t('teams.categories.label')">
           <TeamCategoryEditor v-model="categoryRows" />
         </AppField>
@@ -385,7 +386,7 @@ function submit() {
 .form {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-4);
+  gap: var(--sp-2);
   min-width: 0;
   max-width: 100%;
 }
@@ -394,12 +395,12 @@ function submit() {
 .preview {
   display: flex;
   align-items: center;
-  gap: var(--sp-3);
-  padding: var(--sp-3);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-light);
-  background: color-mix(in srgb, var(--team-color) 8%, var(--surface));
+  gap: var(--sp-4);
   min-width: 0;
+  padding: var(--sp-4);
+  border-radius: var(--radius-lg);
+  background: var(--t-color);
+  color: var(--t-ink);
 }
 
 .crest {
@@ -409,6 +410,7 @@ function submit() {
   flex-shrink: 0;
   border-radius: var(--radius-pill);
   background: var(--team-color);
+  box-shadow: inset 0 0 0 3px var(--t-ink);
   display: grid;
   place-items: center;
   transition: background var(--dur) var(--ease);
@@ -424,12 +426,17 @@ function submit() {
 }
 .crest--filled {
   background: transparent;
+  box-shadow: none;
 }
 
 .crest--drawn .crest-img {
   border-radius: 0;
 }
 
+.crest-roll,
+.crest-roll:hover {
+  color: inherit;
+}
 .crest-roll {
   margin-inline-start: auto;
   flex-shrink: 0;
@@ -483,22 +490,23 @@ function submit() {
 }
 
 .preview-text {
+  --text: var(--t-ink);
+  --text-muted: var(--t-ink);
   min-width: 0;
 }
 
 .preview-name {
   margin: 0;
-  font-family: var(--font);
-  font-size: var(--fs-lg);
-  font-weight: 600;
-  line-height: 1.25;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .preview-name--empty {
-  color: var(--text-muted);
-  font-weight: 400;
+  opacity: 0.75;
 }
 
 .preview-meta {
@@ -507,22 +515,12 @@ function submit() {
   color: var(--text-muted);
 }
 .preview-meta strong {
-  font-family: var(--font-mono);
-  color: var(--text);
+  font-variant-numeric: tabular-nums;
 }
 
 .preview-stars {
   margin-inline-start: var(--sp-1);
   vertical-align: -1px;
-}
-
-/* ── Sections ─────────────────────────────────────────────────── */
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-3);
-  padding-top: var(--sp-4);
-  border-top: 1px solid var(--border-light);
 }
 
 .label-row {
@@ -567,12 +565,9 @@ function submit() {
 
 /* ── Power slider ─────────────────────────────────────────────── */
 .power-value {
-  font-family: var(--font-mono);
   font-size: var(--fs-md);
   font-weight: 700;
-  color: var(--team-color);
-  /* Keeps the number legible when the team colour is near-white. */
-  text-shadow: 0 0 1px color-mix(in srgb, var(--text) 25%, transparent);
+  font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {

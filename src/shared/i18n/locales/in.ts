@@ -506,6 +506,7 @@ export default {
       seasons: "सीज़न",
       matchesPlayed: "खेले गए मैच",
       played: "खेले",
+      playedShort: "P",
       won: "जीते",
       drawn: "ड्रॉ",
       lost: "हारे",
@@ -513,6 +514,7 @@ export default {
       goalsAgainst: "खाए गए गोल",
       goalDiff: "गोल अंतर",
       points: "अंक",
+      pointsShort: "Pts",
       cleanSheets: "क्लीन शीट",
     },
     stats: {
@@ -1746,6 +1748,7 @@ export default {
     result: "परिणाम",
     place: "{ordinal} स्थान",
     eliminated: "बाहर · {round}",
+    stillIn: "अब भी दौड़ में",
   },
   rounds: {
     winnersRound: "विजेता राउंड {n}",

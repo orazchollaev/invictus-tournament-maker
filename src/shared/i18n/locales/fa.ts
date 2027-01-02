@@ -509,6 +509,7 @@ export default {
       seasons: "فصل‌ها",
       matchesPlayed: "بازی‌های انجام‌شده",
       played: "بازی",
+      playedShort: "ب",
       won: "برد",
       drawn: "تساوی",
       lost: "باخت",
@@ -516,6 +517,7 @@ export default {
       goalsAgainst: "گل خورده",
       goalDiff: "تفاضل گل",
       points: "امتیاز",
+      pointsShort: "ام",
       cleanSheets: "کلین‌شیت",
     },
     stats: {
@@ -1760,6 +1762,7 @@ export default {
     result: "نتیجه",
     place: "مقام {ordinal}",
     eliminated: "حذف · {round}",
+    stillIn: "هنوز در رقابت",
   },
   rounds: {
     winnersRound: "دور برنده‌ها {n}",

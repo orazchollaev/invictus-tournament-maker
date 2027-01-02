@@ -80,7 +80,7 @@ watch(
   border-radius: 50%;
   flex-shrink: 0;
   border-style: solid;
-  border-color: color-mix(in srgb, var(--dot-color) 65%, #000);
+  border-color: var(--crest-ring, color-mix(in srgb, var(--dot-color) 65%, #000));
   background: var(--dot-color);
 }
 .crest-img {

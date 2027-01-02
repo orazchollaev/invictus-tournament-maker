@@ -11,7 +11,7 @@ withDefaults(
     removable?: boolean
     armed?: boolean
   }>(),
-  { size: 13, removable: false, armed: false }
+  { size: 18, removable: false, armed: false }
 )
 
 const emit = defineEmits<{ remove: []; click: [] }>()
@@ -40,7 +40,7 @@ const { t } = useI18n()
       :aria-label="`${t('common.remove')}: ${item.team.name}`"
       @click.stop="emit('remove')"
     >
-      <X :size="11" />
+      <X :size="14" />
     </button>
   </div>
 </template>
@@ -49,11 +49,13 @@ const { t } = useI18n()
 .dc-chip {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 6px;
-  background: var(--surface);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius);
+  gap: var(--sp-1-5);
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 var(--sp-3) 0 var(--sp-2);
+  border-radius: var(--radius-pill);
+  background: var(--fill-1);
+  font-weight: 600;
   cursor: grab;
   touch-action: manipulation;
   user-select: none;
@@ -62,8 +64,9 @@ const { t } = useI18n()
   cursor: grabbing;
 }
 .dc-chip--armed {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
+  --text-muted: currentColor;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .dc-name {
   font-size: var(--fs-sm);
@@ -76,16 +79,18 @@ const { t } = useI18n()
   white-space: nowrap;
 }
 .dc-remove {
+  position: relative;
   flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-inline: auto calc(-1 * var(--sp-1-5));
   padding: 0;
-  color: var(--text-muted);
-  background: transparent;
   border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
 }
 .dc-remove:hover {
   color: var(--text);

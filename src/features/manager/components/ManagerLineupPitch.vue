@@ -69,7 +69,6 @@ function shortName(name: string): string {
 
 <template>
   <div class="pitch">
-    <div class="pitch-stripes" aria-hidden="true" />
     <div class="pitch-halfway" aria-hidden="true" />
     <div class="pitch-circle" aria-hidden="true" />
     <div class="pitch-box pitch-box--penalty" aria-hidden="true" />
@@ -94,7 +93,7 @@ function shortName(name: string): string {
             :image="playerAt(index)!.image"
             :face="playerAt(index)!.face"
             :color="teamColor"
-            :size="36"
+            :size="40"
           />
           <span v-else class="pitch-shirt pitch-shirt--empty">+</span>
         </span>
@@ -129,22 +128,11 @@ function shortName(name: string): string {
   flex-direction: column;
   justify-content: space-between;
   gap: var(--sp-3);
-  padding: var(--sp-4) var(--sp-2);
-  border: 2px solid rgba(255, 255, 255, 0.35);
-  border-radius: var(--radius-lg);
-  background: linear-gradient(180deg, #1f7a3f, #14602f);
+  min-height: 440px;
+  padding: var(--sp-4) var(--sp-1);
+  border-radius: 14px;
+  background: #14602f;
   overflow: hidden;
-}
-.pitch-stripes {
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.05) 0,
-    rgba(255, 255, 255, 0.05) 10%,
-    transparent 10%,
-    transparent 20%
-  );
 }
 .pitch-halfway {
   position: absolute;
@@ -186,9 +174,7 @@ function shortName(name: string): string {
   position: relative;
   display: flex;
   align-items: flex-start;
-  justify-content: center;
-  gap: var(--sp-2);
-  flex-wrap: wrap;
+  justify-content: space-around;
 }
 
 .pitch-slot {
@@ -196,7 +182,8 @@ function shortName(name: string): string {
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  width: 56px;
+  flex: 0 1 72px;
+  min-width: 0;
   padding: 0;
   border: none;
   background: none;
@@ -225,8 +212,8 @@ function shortName(name: string): string {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 2px dashed rgba(255, 255, 255, 0.55);
   background: rgba(255, 255, 255, 0.08);
@@ -266,7 +253,6 @@ function shortName(name: string): string {
   font-size: var(--fs-xs);
   font-weight: 600;
   color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -282,7 +268,6 @@ function shortName(name: string): string {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   font-weight: 700;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
 }
 .pitch-slot-power {
   color: rgba(255, 224, 130, 0.95);

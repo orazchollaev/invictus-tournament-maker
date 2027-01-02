@@ -8,8 +8,10 @@
 /** The badge-able subset of a team, with fallbacks already applied. */
 export interface TeamRef {
   name: string
+  abbr?: string
   color: string
   flag?: string
+  image?: string
 }
 
 export interface ChampEntry extends TeamRef {
@@ -20,12 +22,8 @@ export interface ChampEntry extends TeamRef {
 
 export interface FinalEntry {
   season: number
-  champName: string
-  champColor: string
-  champFlag?: string
-  runnerName: string
-  runnerColor: string
-  runnerFlag?: string
+  champ: TeamRef
+  runner: TeamRef
   score: string
 }
 
@@ -52,12 +50,8 @@ export interface AllTimeRow extends TeamRef {
 
 export interface BiggestWin {
   score: string
-  winnerName: string
-  winnerColor: string
-  winnerFlag?: string
-  loserName: string
-  loserColor: string
-  loserFlag?: string
+  winner: TeamRef
+  loser: TeamRef
 }
 
 export interface RecordTeam extends TeamRef {

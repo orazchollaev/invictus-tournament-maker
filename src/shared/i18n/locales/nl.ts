@@ -507,6 +507,7 @@ export default {
       seasons: "Seizoenen",
       matchesPlayed: "Wedstrijden gespeeld",
       played: "Gespeeld",
+      playedShort: "GS",
       won: "Gewonnen",
       drawn: "Gelijk",
       lost: "Verloren",
@@ -514,6 +515,7 @@ export default {
       goalsAgainst: "Doelpunten tegen",
       goalDiff: "Doelsaldo",
       points: "Punten",
+      pointsShort: "Ptn",
       cleanSheets: "De nul gehouden",
     },
     stats: {
@@ -1778,6 +1780,7 @@ export default {
     result: "Uitslag",
     place: "{ordinal} plaats",
     eliminated: "Uitgeschakeld · {round}",
+    stillIn: "Nog in de race",
   },
   rounds: {
     winnersRound: "Winnaarsronde {n}",

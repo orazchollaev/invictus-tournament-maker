@@ -511,6 +511,7 @@ export default {
       seasons: "Temporadas",
       matchesPlayed: "Partidas jogadas",
       played: "Jogados",
+      playedShort: "J",
       won: "Vitórias",
       drawn: "Empates",
       lost: "Derrotas",
@@ -518,6 +519,7 @@ export default {
       goalsAgainst: "Gols contra",
       goalDiff: "Saldo de gols",
       points: "Pontos",
+      pointsShort: "Pts",
       cleanSheets: "Jogos sem sofrer gols",
     },
     stats: {
@@ -1772,6 +1774,7 @@ export default {
     result: "Resultado",
     place: "{ordinal} Lugar",
     eliminated: "Eliminado · {round}",
+    stillIn: "Ainda em prova",
   },
   rounds: {
     winnersRound: "Ronda dos vencedores {n}",

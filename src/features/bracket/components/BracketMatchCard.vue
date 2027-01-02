@@ -3,6 +3,7 @@ import { ref, computed } from "vue"
 import { useI18n } from "vue-i18n"
 import type { Match } from "@/domain/types/tournament"
 import type { Team } from "@/domain/types/team"
+import { teamColorVars } from "@/shared/constants/tournamentColors"
 import TeamBadge from "@/features/teams/components/TeamBadge.vue"
 import { getWinnerId, leg2Offset } from "@/domain"
 import { useSettingsStore } from "@/data/settings/store"
@@ -73,10 +74,11 @@ const homeTeam = computed(() =>
 const awayTeam = computed(() =>
   props.match.awayId ? (teamById.value.get(props.match.awayId) ?? null) : null
 )
-/** The winner's own colour, which its line of the card and the strand it feeds are drawn in. */
-const winnerColor = computed(() => {
+
+/** The winner's colours, which its line of the card is filled with. */
+const winnerColors = computed(() => {
   const id = props.match.result ? getWinnerId(props.match) : null
-  return id ? teamById.value.get(id)?.color : undefined
+  return id ? teamColorVars(teamById.value.get(id)) : undefined
 })
 
 // ── Score entry ────────────────────────────────────────────────
@@ -179,7 +181,7 @@ const wentToExtraTime = computed(() =>
       'mc--low-q': lowQuality,
       'mc--editable': canEdit,
     }"
-    :style="{ '--win': winnerColor }"
+    :style="winnerColors"
     @pointerdown="onPointerDown"
     @pointerup="onPointerUp"
     @mouseleave="$emit('hover-team', null)"
@@ -190,14 +192,14 @@ const wentToExtraTime = computed(() =>
         :class="{ winner: isWinner(match.homeId), loser: match.result && !isWinner(match.homeId) }"
         @mouseenter="match.homeId && $emit('hover-team', match.homeId)"
       >
-        <TeamBadge :team="homeTeam" :size="14" />
+        <TeamBadge :team="homeTeam" :size="18" />
       </div>
       <div
         class="mc-row mc-row--away"
         :class="{ winner: isWinner(match.awayId), loser: match.result && !isWinner(match.awayId) }"
         @mouseenter="match.awayId && $emit('hover-team', match.awayId)"
       >
-        <TeamBadge :team="awayTeam" :size="14" />
+        <TeamBadge :team="awayTeam" :size="18" />
       </div>
     </div>
 
@@ -290,9 +292,8 @@ const wentToExtraTime = computed(() =>
 .mc {
   display: flex;
   flex-direction: row;
-  border: 1px solid var(--border-light);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: color-mix(in srgb, var(--text) 6%, var(--surface));
   /* No drop shadow: the pan layer is re-rasterised on every zoom step, and a
      blurred shadow per card is the most expensive thing in it to paint. */
   font-size: var(--fs-sm);
@@ -307,9 +308,6 @@ const wentToExtraTime = computed(() =>
 .mc--editable {
   cursor: pointer;
 }
-.mc.final {
-  border-color: var(--gold);
-}
 .mc.dimmed {
   opacity: 0.22;
 }
@@ -321,9 +319,6 @@ const wentToExtraTime = computed(() =>
 .mc.mc--low-q :deep(.sc),
 .mc.mc--static :deep(.sc) {
   animation: none;
-}
-.mc.champion {
-  box-shadow: 0 0 0 2px var(--gold-soft);
 }
 
 /* ── Teams column (left, fills remaining width) ── */
@@ -339,41 +334,33 @@ const wentToExtraTime = computed(() =>
   position: relative;
   display: flex;
   align-items: center;
-  height: 28px;
+  height: 36px;
   padding: 0 6px 0 10px;
   gap: 4px;
-  border-bottom: 1px solid var(--border-light);
   box-sizing: border-box;
   overflow: hidden;
   transition:
     background var(--dur-fast) var(--ease),
     opacity var(--dur-fast) var(--ease);
 }
-.mc-row--away {
-  border-bottom: none;
-}
-/* The winner's line runs across both columns in a pale wash of its own colour,
-   opened by a bar of the full one. Both are pulled towards the text a little,
-   so a white or a black kit leaves a mark on either theme. */
+/* The winner's line runs across both columns, filled with its own colour. */
 .mc-row.winner,
 .mc-scell.winner {
-  --win-ink: color-mix(in srgb, var(--win, var(--accent)) 85%, var(--text));
-  background: color-mix(in srgb, var(--win-ink) var(--wash, 20%), var(--surface));
-  color: var(--text);
-}
-.mc.champion {
-  --wash: 36%;
+  --text-muted: currentColor;
+  --gold-text: currentColor;
+  --crest-ring: currentColor;
+  background: var(--t-color);
+  /* A white or black team's line would melt into the card; no side edges, they'd show as a seam. */
+  box-shadow:
+    inset 0 1px color-mix(in srgb, var(--text) 16%, transparent),
+    inset 0 -1px color-mix(in srgb, var(--text) 16%, transparent);
+  color: var(--t-ink);
 }
 .mc-row.winner {
   font-weight: 700;
 }
-.mc-row.winner::before {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  width: 4px;
-  background: var(--win-ink);
+.mc.final {
+  box-shadow: 0 0 0 2px var(--gold);
 }
 .mc-row.loser {
   opacity: 0.5;
@@ -388,8 +375,6 @@ const wentToExtraTime = computed(() =>
   display: flex;
   flex-direction: column;
   transition: background var(--dur-fast) var(--ease);
-}
-.mc--editable:hover .mc-scores {
 }
 .mc-edit-hint {
   position: absolute;
@@ -419,20 +404,16 @@ const wentToExtraTime = computed(() =>
 }
 
 .mc-scell {
-  height: 28px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 3px;
   padding: 0 4px;
-  border-bottom: 1px solid var(--border-light);
   box-sizing: border-box;
   transition:
     background var(--dur-fast) var(--ease),
     opacity var(--dur-fast) var(--ease);
-}
-.mc-scell--away {
-  border-bottom: none;
 }
 .mc-scell.loser {
   opacity: 0.5;
@@ -532,8 +513,7 @@ const wentToExtraTime = computed(() =>
   min-width: 220px;
   padding: var(--sp-4);
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: 24px;
   box-shadow: var(--shadow-lg);
   transform: translate(-50%, -50%);
   animation: leg-pick-dialog-in 0.18s var(--ease) both;
@@ -542,10 +522,9 @@ const wentToExtraTime = computed(() =>
   animation: leg-pick-dialog-out 0.18s var(--ease) both;
 }
 .leg-pick-title {
-  font-family: var(--font-ui);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--text-muted);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
   text-align: center;
 }
 .leg-pick-btns {
@@ -561,9 +540,7 @@ const wentToExtraTime = computed(() =>
     width: 100%;
     min-width: 0;
     transform: none;
-    border: none;
-    border-top: 1px solid var(--border);
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    border-radius: 24px 24px 0 0;
     padding: var(--sp-4) var(--sp-3) calc(var(--sp-3) + var(--safe-bottom));
     animation: leg-pick-sheet-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
@@ -601,18 +578,6 @@ const wentToExtraTime = computed(() =>
 }
 
 .mc--third {
-  border-color: color-mix(in srgb, var(--accent-2) 35%, var(--border-light));
-  box-shadow: none;
   animation: none;
-}
-.mc--third .mc-row,
-.mc--third .mc-scell {
-  border-bottom-color: color-mix(in srgb, var(--accent-2) 25%, var(--border-light));
-}
-.mc--third .mc-row--away,
-.mc--third .mc-scell--away {
-  border-bottom: none;
-}
-.mc--third .mc-scores {
 }
 </style>

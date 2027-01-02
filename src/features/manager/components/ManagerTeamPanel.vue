@@ -10,17 +10,9 @@
  */
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { Users } from "@lucide/vue"
-import {
-  AppButton,
-  AppButtonGroup,
-  AppCard,
-  AppChip,
-  AppEmptyState,
-  AppField,
-  AppSelect,
-} from "@/shared/ui"
-import TeamBadge from "@/features/teams/components/TeamBadge.vue"
+import { AppButton, AppButtonGroup, AppCard, AppEmptyState, AppField, AppSelect } from "@/shared/ui"
+import { teamColorVars } from "@/shared/constants/tournamentColors"
+import TeamCrest from "@/features/teams/components/TeamCrest.vue"
 import MatchScoreModal from "@/features/match/components/MatchScoreModal.vue"
 import ManagerCareerCard from "./ManagerCareerCard.vue"
 import ManagerOpponentCard from "./ManagerOpponentCard.vue"
@@ -210,52 +202,52 @@ function open11() {
 
 <template>
   <div v-if="manager && managedTeam" class="mp">
-    <section class="mp-hero" :style="{ '--team': managedTeam.color }">
-      <div class="mp-hero-head">
-        <TeamBadge :team="managedTeam" :size="30" class="mp-hero-team" />
-        <AppChip
-          v-if="moraleAdjustment !== 0"
-          square
-          :variant="moraleAdjustment > 0 ? 'success' : 'danger'"
-        >
+    <section class="mp-hero" :style="teamColorVars(managedTeam)">
+      <div class="mp-head">
+        <strong>{{ fixture ? stageLabel : managedTeam.name }}</strong>
+        <span v-if="moraleAdjustment !== 0" class="mp-pill">
           {{ moraleEmoji }} {{ t("manager.morale.label") }}
-        </AppChip>
+        </span>
       </div>
 
-      <div v-if="statusChips.length" class="mp-status">
-        <AppChip
-          v-for="chip in statusChips"
-          :key="chip.label"
-          square
-          size="sm"
-          :variant="chip.variant"
-        >
-          {{ chip.label }}
-        </AppChip>
-      </div>
-
-      <div class="mp-next">
-        <template v-if="fixture">
-          <div class="mp-next-label">
-            {{ t("manager.panel.nextMatch") }}
-            <span class="mp-next-stage">· {{ stageLabel }}</span>
+      <template v-if="fixture">
+        <div class="mp-fixture">
+          <span class="mp-side">
+            <TeamCrest v-if="homeTeam" :team="homeTeam" :size="64" />
+            {{ homeTeam?.name }}
+          </span>
+          <span class="mp-vs">{{ t("common.vs") }}</span>
+          <span class="mp-side">
+            <TeamCrest v-if="awayTeam" :team="awayTeam" :size="64" />
+            {{ awayTeam?.name }}
+          </span>
+        </div>
+        <div v-if="statusChips.length" class="mp-status">
+          <span v-for="chip in statusChips" :key="chip.label" class="mp-pill">
+            {{ chip.label }}
+          </span>
+        </div>
+        <button type="button" class="mp-play" :disabled="!lineupReady" @click="open11">
+          {{ t("manager.banner.play") }}
+        </button>
+        <p v-if="!lineupReady" class="mp-note">
+          {{ t("manager.lineup.incomplete", { n: missingCount }) }}
+        </p>
+      </template>
+      <template v-else>
+        <div class="mp-idle">
+          <TeamCrest :team="managedTeam" :size="56" />
+          <div class="mp-status">
+            <span v-for="chip in statusChips" :key="chip.label" class="mp-pill">
+              {{ chip.label }}
+            </span>
           </div>
-          <div class="mp-fixture-row">
-            <TeamBadge :team="homeTeam" :size="24" reverse class="mp-side" />
-            <span class="mp-vs">{{ t("common.vs") }}</span>
-            <TeamBadge :team="awayTeam" :size="24" class="mp-side" />
-          </div>
-          <AppButton variant="filled" block :disabled="!lineupReady" @click="open11">
-            {{ t("manager.banner.play") }}
-          </AppButton>
-          <p v-if="!lineupReady" class="mp-fixture-hint">
-            {{ t("manager.lineup.incomplete", { n: missingCount }) }}
-          </p>
-        </template>
-        <ManagerSeasonSummary v-else-if="tournament?.winnerId" :tournament="tournament" />
-        <p v-else class="mp-empty">{{ emptyMessage }}</p>
-      </div>
+        </div>
+        <p v-if="!tournament?.winnerId" class="mp-note">{{ emptyMessage }}</p>
+      </template>
     </section>
+
+    <ManagerSeasonSummary v-if="!fixture && tournament?.winnerId" :tournament="tournament" />
 
     <ManagerOpponentCard
       v-if="tournament && fixture && opponent"
@@ -279,21 +271,15 @@ function open11() {
 
     <AppCard padding="md">
       <template #title>
-        <Users :size="15" class="mp-icon" />
         {{ t("manager.lineup.title") }}
       </template>
       <template #actions>
-        <AppChip size="xs" square :variant="lineupReady ? 'accent' : undefined">
-          {{ t("manager.lineup.count", { n: lineupIds.size }) }}
-        </AppChip>
+        <span class="mp-count">{{ t("manager.lineup.count", { n: lineupIds.size }) }}</span>
       </template>
-
-      <p class="mp-lineup-hint">{{ t("manager.lineup.hint") }}</p>
 
       <AppEmptyState v-if="!squad.length" :title="t('manager.lineup.noSquad')" />
       <ManagerLineupPitch
         v-else
-        class="mp-pitch"
         :slots="slots"
         :player-by-id="playerById"
         :team-color="managedTeam.color"
@@ -301,6 +287,7 @@ function open11() {
         :fatigue-slot-values="fatigueSlotValues"
         @tap-slot="openSlot"
       />
+      <p class="mp-hint">{{ t("manager.lineup.hint") }}</p>
     </AppCard>
 
     <ManagerCareerCard v-if="tournament" :tournament="tournament" />
@@ -342,86 +329,87 @@ function open11() {
 .mp {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-3);
+  gap: var(--sp-2);
   padding-bottom: var(--sp-3);
 }
 
-/* ── Hero: who you are, where you stand, what's next ── */
+/* ── Hero: what's next, in the side's own colour ── */
 .mp-hero {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-3);
+  display: grid;
+  gap: var(--sp-4);
   padding: var(--sp-4);
-  border: 1px solid color-mix(in srgb, var(--team, var(--accent)) 35%, var(--border-light));
   border-radius: var(--radius-lg);
-  background:
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--team, var(--accent)) 14%, transparent),
-      transparent 60%
-    ),
-    var(--surface);
-  box-shadow: var(--elev-1);
+  --crest-ring: var(--t-ink);
+  background: var(--t-color);
+  color: var(--t-ink);
 }
-
-.mp-hero-head {
+.mp-head {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--sp-2);
+  min-height: 28px;
 }
-
-.mp-hero-team {
-  min-width: 0;
+.mp-pill {
+  padding: var(--sp-1) 10px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--t-ink) 14%, transparent);
+  font-size: var(--fs-sm);
+  font-weight: 600;
 }
-.mp-hero-team :deep(.name) {
-  font-size: var(--fs-lg);
-}
-
 .mp-status {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-2);
+  justify-content: center;
+  gap: var(--sp-1-5);
 }
-
-.mp-next {
-  padding-top: var(--sp-3);
-  border-top: 1px solid var(--border-light);
-}
-
-.mp-next-label {
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  color: var(--text-muted);
-}
-.mp-next-stage {
-  font-weight: 500;
-  letter-spacing: normal;
-  text-transform: none;
-}
-
-.mp-fixture-row {
+.mp-fixture {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+}
+.mp-side {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+  overflow-wrap: anywhere;
+}
+.mp-vs {
+  font-size: var(--fs-base);
+  font-weight: 500;
+}
+.mp-idle {
+  display: flex;
   align-items: center;
   gap: var(--sp-3);
-  padding: var(--sp-3) 0;
 }
-
-.mp-side {
-  min-width: 0;
+.mp-idle .mp-status {
+  justify-content: flex-start;
 }
-
-.mp-vs {
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
+.mp-play,
+.mp-play:hover {
+  justify-content: center;
+  width: 100%;
+  height: 52px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--t-accent);
+  box-shadow: none;
+  color: var(--t-accent-ink);
+  font-size: var(--fs-md);
 }
-
-.mp-fixture-hint,
-.mp-empty {
-  margin: var(--sp-2) 0 0;
+.mp-play:focus-visible {
+  outline: 2px solid var(--t-ink);
+  outline-offset: 2px;
+}
+.mp-note {
+  margin: 0;
   text-align: center;
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
+  font-size: var(--fs-sm);
 }
 
 /* ── Tactics ── */
@@ -433,18 +421,13 @@ function open11() {
 }
 
 /* ── Lineup ── */
-.mp-icon {
-  color: var(--accent);
-}
-
-.mp-lineup-hint {
-  margin: 0 0 var(--sp-2);
+.mp-count,
+.mp-hint {
   font-size: var(--fs-sm);
   color: var(--text-muted);
 }
-
-.mp-pitch {
-  margin-bottom: var(--sp-1);
+.mp-hint {
+  margin: var(--sp-2) 0 0;
 }
 
 .mp-footer {
@@ -456,9 +439,6 @@ function open11() {
 }
 
 @media (max-width: 600px) {
-  .mp-hero {
-    padding: var(--sp-3);
-  }
   .mp-tactics {
     grid-template-columns: 1fr;
   }

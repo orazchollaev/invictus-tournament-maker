@@ -12,7 +12,7 @@
 import { computed, onMounted, ref, watch, nextTick } from "vue"
 import { useI18n } from "vue-i18n"
 import { ClipboardList, Pause, Play, RefreshCw, SkipForward } from "@lucide/vue"
-import { AppButton, AppButtonGroup, AppModal, AppSubTabBar } from "@/shared/ui"
+import { AppButton, AppButtonGroup, AppModal, AppChips } from "@/shared/ui"
 import TeamBadge from "@/features/teams/components/TeamBadge.vue"
 import MatchTimeline from "./MatchTimeline.vue"
 import MatchTeamCompare from "./MatchTeamCompare.vue"
@@ -274,33 +274,35 @@ onMounted(match.start)
     </template>
 
     <div class="mm-body">
-      <div class="mm-scoreboard">
-        <TeamBadge :team="homeTeam" :size="26" class="mm-team mm-team--home" />
-        <div class="mm-score">
-          <span class="mm-goals">{{ match.score.value.home }}</span>
-          <span class="mm-dash">–</span>
-          <span class="mm-goals">{{ match.score.value.away }}</span>
+      <div class="mm-hero">
+        <div class="mm-scoreboard">
+          <TeamBadge :team="homeTeam" :size="26" class="mm-team mm-team--home" />
+          <div class="mm-score">
+            <span class="mm-goals">{{ match.score.value.home }}</span>
+            <span class="mm-dash">–</span>
+            <span class="mm-goals">{{ match.score.value.away }}</span>
+          </div>
+          <TeamBadge :team="awayTeam" :size="26" class="mm-team" />
         </div>
-        <TeamBadge :team="awayTeam" :size="26" class="mm-team" />
+
+        <div class="mm-clock-row">
+          <span class="mm-clock" :class="{ 'mm-clock--live': !match.finished.value }">
+            {{ clockLabel }}
+          </span>
+          <span v-if="match.inExtraTime.value && !match.finished.value" class="mm-tag">
+            {{ t("liveMatch.extraTimeShort") }}
+          </span>
+          <span v-if="showShootout" class="mm-tag mm-tag--pens">
+            {{ match.penScore.value.home }}–{{ match.penScore.value.away }}
+          </span>
+          <span class="mm-tag mm-tag--tactics">
+            {{ match.tactics.value.formation }} ·
+            {{ t(`coach.styles.${match.tactics.value.style}`) }}
+          </span>
+        </div>
       </div>
 
-      <div class="mm-clock-row">
-        <span class="mm-clock" :class="{ 'mm-clock--live': !match.finished.value }">
-          {{ clockLabel }}
-        </span>
-        <span v-if="match.inExtraTime.value && !match.finished.value" class="mm-tag">
-          {{ t("liveMatch.extraTimeShort") }}
-        </span>
-        <span v-if="showShootout" class="mm-tag mm-tag--pens">
-          {{ match.penScore.value.home }}–{{ match.penScore.value.away }}
-        </span>
-        <span class="mm-tag mm-tag--tactics">
-          {{ match.tactics.value.formation }} ·
-          {{ t(`coach.styles.${match.tactics.value.style}`) }}
-        </span>
-      </div>
-
-      <AppSubTabBar
+      <AppChips
         class="mm-subtabs"
         :options="[
           { value: 'timeline', label: t('matchStats.timeline') },
@@ -432,20 +434,21 @@ onMounted(match.start)
 }
 
 .mm-title {
-  font-family: var(--font-ui);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  color: var(--accent);
+  min-width: 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--sp-2);
+  column-gap: var(--sp-2);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 .mm-subtitle {
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0;
   color: var(--text-muted);
-  text-transform: none;
 }
 
 .mm-body {
@@ -455,6 +458,15 @@ onMounted(match.start)
   flex-direction: column;
 }
 
+.mm-hero {
+  flex-shrink: 0;
+  margin: 0 var(--sp-3);
+  padding: var(--sp-2) 0;
+  border-radius: var(--radius-lg);
+  --text-muted: currentColor;
+  background: var(--t-color, var(--accent));
+  color: var(--t-ink, var(--on-accent));
+}
 .mm-scoreboard {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -480,8 +492,8 @@ onMounted(match.start)
   font-variant-numeric: tabular-nums;
 }
 .mm-goals {
-  font-size: var(--fs-2xl);
-  font-weight: 700;
+  font-size: 44px;
+  font-weight: 800;
   line-height: 1;
 }
 .mm-dash {
@@ -494,8 +506,7 @@ onMounted(match.start)
   justify-content: center;
   flex-wrap: wrap;
   gap: var(--sp-2);
-  padding-bottom: var(--sp-2);
-  border-bottom: 1px solid var(--border-light);
+  padding: 0 var(--sp-3) var(--sp-2);
 }
 .mm-clock {
   font-family: var(--font-mono);
@@ -504,25 +515,21 @@ onMounted(match.start)
   color: var(--text-muted);
 }
 .mm-clock--live {
-  color: var(--accent);
   animation: mm-pulse 1.6s ease-in-out infinite;
 }
 .mm-tag {
   padding: 1px var(--sp-2);
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-light);
+  border: 1px solid currentColor;
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   color: var(--text-muted);
 }
 .mm-tag--pens {
-  color: var(--accent-2);
-  border-color: color-mix(in srgb, var(--accent-2) 40%, var(--border-light));
+  font-weight: 700;
 }
 .mm-tag--tactics {
   font-family: var(--font-ui);
-  color: var(--accent);
-  border-color: color-mix(in srgb, var(--accent) 35%, var(--border-light));
 }
 
 .mm-subtabs {
@@ -550,6 +557,10 @@ onMounted(match.start)
   padding: 0;
   display: flex;
   flex-direction: column;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
 }
 .mm-onpitch-row {
   display: flex;
@@ -617,13 +628,6 @@ onMounted(match.start)
 }
 
 @media (max-width: 380px) {
-  .mm-title {
-    font-size: var(--fs-xs);
-    gap: var(--sp-1);
-  }
-  .mm-subtitle {
-    font-size: var(--fs-xs);
-  }
   .mm-goals {
     font-size: var(--fs-xl);
   }

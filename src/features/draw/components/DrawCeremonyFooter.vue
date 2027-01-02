@@ -103,9 +103,11 @@ const speedOptions = computed(() => [
 
 @media (max-width: 600px) {
   .dc-footer {
-    flex-wrap: wrap-reverse;
+    flex-wrap: wrap;
   }
   .dc-push-right {
+    order: -1;
+    justify-content: center;
     margin-inline-start: 0;
     width: 100%;
   }

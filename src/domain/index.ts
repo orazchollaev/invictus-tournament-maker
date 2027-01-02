@@ -475,6 +475,8 @@ export {
   reachCount,
   predictionShape,
   scorePredictions,
+  tableDone,
+  reachedRound,
   hasPicks,
   encodePicks,
   decodePicks,

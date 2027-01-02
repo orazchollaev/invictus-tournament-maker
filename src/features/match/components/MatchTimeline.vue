@@ -194,6 +194,10 @@ const rows = computed(() =>
   flex-direction: column;
   min-width: 0;
 }
+/* Pushed to the end, a long line would otherwise overflow its start instead of being cut. */
+.tl-text > * {
+  max-width: 100%;
+}
 
 .tl-name {
   font-size: var(--fs-base);

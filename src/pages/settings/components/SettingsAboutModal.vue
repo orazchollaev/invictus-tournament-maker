@@ -101,7 +101,7 @@ const CREDITS = [
   flex-direction: column;
   align-items: center;
   gap: var(--sp-2);
-  padding: var(--sp-5) var(--sp-3) var(--sp-3);
+  padding: var(--sp-3) 0;
   text-align: center;
 }
 
@@ -145,18 +145,18 @@ const CREDITS = [
 
 .about-thanks {
   width: 100%;
-  margin-top: var(--sp-4);
-  padding-top: var(--sp-4);
-  border-top: 1px solid var(--border-light);
+  margin-top: var(--sp-2);
+  padding: var(--sp-4);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  text-align: start;
 }
 .about-thanks-title {
   display: block;
   font-size: var(--fs-base);
   font-weight: 600;
   margin-bottom: var(--sp-2);
-}
-.about-thanks-title::after {
-  content: ":";
 }
 .about-thanks-list {
   margin: 0;

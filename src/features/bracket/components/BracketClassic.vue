@@ -56,9 +56,9 @@ const displayRounds = computed(
 )
 
 // ── Layout constants ──────────────────────────────────────────
-const CARD_H = 58 // 28 home + 28 away + 2px outer borders
-const CARD_H_DOUBLE = 58 // same: no extra rows
-const CARD_GAP = 20
+const CARD_H = 72 // 36 home + 36 away
+const CARD_H_DOUBLE = 72 // same: no extra rows
+const CARD_GAP = 14
 const CARD_W = 190
 const COL_GAP = 32
 const HEADER_H = 28

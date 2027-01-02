@@ -173,9 +173,9 @@ async function removeSaved(format: SavedFormat) {
   gap: 2px;
   width: 100%;
   padding: var(--sp-2) var(--sp-3);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius);
-  background: var(--surface);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--fill-1);
   color: inherit;
   font: inherit;
   text-align: start;

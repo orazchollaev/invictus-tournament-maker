@@ -1,10 +1,13 @@
 <script setup lang="ts">
+/** A team's played matches, a card for each tournament it played them in. */
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
-import { AppSectionHeader } from "@/shared/ui"
-import TeamBadge from "./TeamBadge.vue"
+import { AppCard, AppSelect } from "@/shared/ui"
+import { useEngineLabels } from "@/shared/composables/useEngineLabels"
+import TeamCrest from "./TeamCrest.vue"
 import type { Team } from "@/domain/types/team"
-import type { MatchRow, RoundPhase } from "../composables/useTeamMatchHistory"
+import { useTeamLookup } from "../composables/useTeamLookup"
+import type { MatchRow } from "../composables/useTeamMatchHistory"
 
 const props = defineProps<{
   matches: MatchRow[]
@@ -15,209 +18,104 @@ const props = defineProps<{
 const selected = defineModel<string>("selected", { required: true })
 
 const { t } = useI18n()
+const { engineLabel } = useEngineLabels()
+const { teamById, getTeamName } = useTeamLookup(() => props.teams)
 
-const tournamentSelectOptions = computed(() => [
+const options = computed(() => [
   { value: "all", label: t("teams.detail.allTournaments") },
   ...props.tournamentOptions.map((opt) => ({ value: opt.key, label: opt.label })),
 ])
 
-const PHASE_LABEL: Record<RoundPhase, string> = { group: "GS", league: "LG", knockout: "KO" }
+const groups = computed(() => {
+  const byTournament = new Map<string, { title: string; matches: MatchRow[] }>()
+  for (const m of props.matches) {
+    const key = `${m.tournamentName}|${m.tournamentSeason}`
+    const group = byTournament.get(key)
+    if (group) group.matches.push(m)
+    else
+      byTournament.set(key, {
+        title: `${m.tournamentName} S${m.tournamentSeason}`,
+        matches: [m],
+      })
+  }
+  return [...byTournament.values()]
+})
 </script>
 
 <template>
-  <div class="section">
-    <AppSectionHeader :title="t('teams.detail.matchHistory')">
+  <div class="matches">
+    <AppSelect v-if="tournamentOptions.length > 1" v-model="selected" pill :options="options" />
+
+    <AppCard v-for="group in groups" :key="group.title" :title="group.title">
       <template #actions>
-        <span class="count">{{ t("teams.detail.matchCount", { n: matches.length }) }}</span>
-        <select v-if="tournamentOptions.length > 1" v-model="selected" class="tour-select">
-          <option v-for="opt in tournamentSelectOptions" :key="opt.value" :value="opt.value">
-            {{ opt.label }}
-          </option>
-        </select>
+        <span class="count">
+          {{ t("teams.detail.matchCount", { n: group.matches.length }) }}
+        </span>
       </template>
-    </AppSectionHeader>
-
-    <div v-if="matches.length" class="match-list">
-      <div v-for="(m, i) in matches" :key="i" class="match-row">
-        <span class="outcome-badge" :class="`outcome-badge--${m.outcome.toLowerCase()}`">
-          {{ m.outcome }}
+      <div v-for="(m, i) in group.matches" :key="i" class="row">
+        <span class="score" :class="m.outcome.toLowerCase()">
+          <bdi>{{ m.goalsFor }}–{{ m.goalsAgainst }}</bdi>
+          <small v-if="m.penGoalsFor !== null">
+            <bdi>({{ m.penGoalsFor }}–{{ m.penGoalsAgainst }}p)</bdi>
+          </small>
         </span>
-
-        <span class="match-score">
-          {{ m.goalsFor }}–{{ m.goalsAgainst }}
-          <span v-if="m.penGoalsFor !== null" class="pen-suffix">
-            (p. {{ m.penGoalsFor }}–{{ m.penGoalsAgainst }})
-          </span>
+        <TeamCrest v-if="teamById(m.opponentId)" :team="teamById(m.opponentId)!" :size="36" />
+        <span class="text">
+          <strong>{{ getTeamName(m.opponentId) }}</strong>
+          <small>{{ engineLabel(m.round) }}</small>
         </span>
-
-        <span class="vs-label">vs</span>
-
-        <TeamBadge :team-id="m.opponentId" :teams="teams" class="match-opponent" />
-
-        <span class="match-round">
-          <span class="phase-chip" :class="`phase-chip--${m.roundPhase}`">
-            {{ PHASE_LABEL[m.roundPhase] }}
-          </span>
-          {{ m.round }}
-        </span>
-
-        <span class="match-tournament">{{ m.tournamentName }} S{{ m.tournamentSeason }}</span>
       </div>
-    </div>
+    </AppCard>
 
-    <p v-else class="empty-inline">
-      {{
-        selected === "all"
-          ? t("teams.detail.noMatchesPlayed")
-          : t("teams.detail.noMatchesTournament")
-      }}
-    </p>
+    <AppCard v-if="!matches.length">
+      <p class="empty-inline">
+        {{
+          selected === "all"
+            ? t("teams.detail.noMatchesPlayed")
+            : t("teams.detail.noMatchesTournament")
+        }}
+      </p>
+    </AppCard>
   </div>
 </template>
 
+<style scoped src="./list-row.css"></style>
 <style scoped>
+.matches {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
 .count {
   font-size: var(--fs-xs);
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: normal;
   color: var(--text-muted);
 }
-
-/* Native <select> on purpose: a custom popup here fights the OS picker on
-   mobile for no benefit — this list is plain values, no search, no rich
-   rows. Narrow trigger — it only ever needs to fit a tournament name. */
-.tour-select {
-  width: auto;
-  min-width: 140px;
-  font-size: var(--fs-sm);
-}
-
-.match-list {
-  overflow-y: auto;
-}
-
-.match-row {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  padding: var(--sp-2) var(--sp-3);
-  border-bottom: 1px solid var(--border-light);
-  font-size: var(--fs-base);
-  min-width: 0;
-}
-.match-row:last-child {
-  border-bottom: none;
-}
-
-.outcome-badge {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius);
-  font-size: var(--fs-xs);
-  font-weight: 700;
+.score {
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-content: center;
+  width: 60px;
+  height: 40px;
+  border-radius: 10px;
+  /* Mixed towards the text colour, so the light theme's white and the dark one's black both read. */
+  background: color-mix(in srgb, var(--result) 78%, var(--text));
   color: var(--on-accent);
-}
-.outcome-badge--w {
-  background: var(--success);
-}
-.outcome-badge--d {
-  background: var(--draw);
-}
-.outcome-badge--l {
-  background: var(--danger);
-}
-
-.match-score {
-  font-family: var(--font);
-  font-size: var(--fs-base);
-  text-align: center;
-  flex-shrink: 0;
-}
-
-.pen-suffix {
-  font-family: var(--font-ui);
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
-}
-
-.vs-label {
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
-  flex-shrink: 0;
-}
-
-.match-opponent {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.match-round {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-1);
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
-  flex-shrink: 0;
-}
-
-.match-tournament {
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
-  flex-shrink: 0;
-}
-
-/* ── Phase chip ──────────────────────────────────────────────── */
-.phase-chip {
-  display: inline-block;
-  padding: 1px var(--sp-1);
-  border-radius: var(--radius);
-  border: 1px solid transparent;
-  font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
 }
-.phase-chip--group {
-  background: color-mix(in srgb, var(--accent) 15%, transparent);
-  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
-  color: var(--accent);
+.score small {
+  font-size: 11px;
+  font-weight: 500;
 }
-.phase-chip--knockout {
-  background: color-mix(in srgb, var(--danger) 12%, transparent);
-  border-color: color-mix(in srgb, var(--danger) 25%, transparent);
-  color: var(--danger);
+.w {
+  --result: var(--success);
 }
-.phase-chip--league {
-  background: color-mix(in srgb, var(--success) 12%, transparent);
-  border-color: color-mix(in srgb, var(--success) 25%, transparent);
-  color: var(--success);
+.d {
+  --result: var(--draw);
 }
-
-@media (max-width: 600px) {
-  .tour-select {
-    min-width: 0;
-    max-width: 110px;
-    padding: var(--sp-1) var(--sp-2);
-    font-size: var(--fs-xs);
-  }
-
-  .match-tournament {
-    display: none;
-  }
-  .match-row {
-    flex-wrap: wrap;
-    row-gap: 2px;
-  }
-  .match-round {
-    order: 5;
-    flex: 1 1 100%;
-  }
+.l {
+  --result: var(--danger);
 }
 </style>

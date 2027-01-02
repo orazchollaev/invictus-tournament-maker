@@ -1,55 +1,35 @@
 import type { GroupStanding } from "@/domain/types/tournament"
 
+/** The numbers one line of a standings table carries, whatever table it is in. */
+export type StandingsRow = Pick<
+  GroupStanding,
+  "teamId" | "played" | "won" | "drawn" | "lost" | "gf" | "ga" | "gd" | "pts"
+>
+
 /**
- * The group card and the league table are two renderings of the same standings
- * row. They used to hardcode their own header abbreviations and tooltips, which
- * is how the league table ended up with untranslated English headers while the
- * group card was localised. One definition, both tables read it.
- *
- * `key` is the field on the standings row, `abbr` the column header, and
+ * `key` is the field on the standings row, `abbrKey` the i18n key of the column header, and
  * `titleKey` the i18n key for its tooltip.
  */
 export interface StandingsColumn {
-  key: keyof Pick<GroupStanding, "played" | "won" | "drawn" | "lost" | "gf" | "ga" | "gd" | "pts">
-  abbr: string
+  key: Exclude<keyof StandingsRow, "teamId">
+  abbrKey: string
   titleKey: string
+  /** Left off a phone and out of group cards; a tap on the row shows it. */
+  wide?: boolean
 }
 
-const COLUMNS: Record<string, StandingsColumn> = {
-  played: { key: "played", abbr: "P", titleKey: "history.table.played" },
-  won: { key: "won", abbr: "W", titleKey: "history.table.won" },
-  drawn: { key: "drawn", abbr: "D", titleKey: "history.table.drawn" },
-  lost: { key: "lost", abbr: "L", titleKey: "history.table.lost" },
-  gf: { key: "gf", abbr: "GF", titleKey: "history.table.goalsFor" },
-  ga: { key: "ga", abbr: "GA", titleKey: "history.table.goalsAgainst" },
-  gd: { key: "gd", abbr: "GD", titleKey: "history.table.goalDiff" },
-  pts: { key: "pts", abbr: "Pts", titleKey: "history.table.points" },
-}
-
-/** League table — W is dropped in favour of GF/GA, which carry more signal
- *  per column of screen width. */
-export const LEAGUE_COLUMNS: StandingsColumn[] = [
-  COLUMNS.played,
-  COLUMNS.drawn,
-  COLUMNS.lost,
-  COLUMNS.gf,
-  COLUMNS.ga,
-  COLUMNS.gd,
-  COLUMNS.pts,
+export const STANDINGS_COLUMNS: StandingsColumn[] = [
+  { key: "played", abbrKey: "history.table.playedShort", titleKey: "history.table.played" },
+  { key: "won", abbrKey: "participants.wins", titleKey: "history.table.won", wide: true },
+  { key: "drawn", abbrKey: "participants.draws", titleKey: "history.table.drawn", wide: true },
+  { key: "lost", abbrKey: "participants.losses", titleKey: "history.table.lost", wide: true },
+  { key: "gf", abbrKey: "participants.gf", titleKey: "history.table.goalsFor", wide: true },
+  { key: "ga", abbrKey: "participants.ga", titleKey: "history.table.goalsAgainst", wide: true },
+  { key: "gd", abbrKey: "participants.gd", titleKey: "history.table.goalDiff" },
+  { key: "pts", abbrKey: "history.table.pointsShort", titleKey: "history.table.points" },
 ]
 
-/** Group card table — same compact rule as the league table: W out, GF/GA in. */
-export const GROUP_COLUMNS: StandingsColumn[] = [
-  COLUMNS.played,
-  COLUMNS.drawn,
-  COLUMNS.lost,
-  COLUMNS.gf,
-  COLUMNS.ga,
-  COLUMNS.gd,
-  COLUMNS.pts,
-]
-
-/** Signed goal difference, the way both tables show it. */
+/** Signed goal difference, the way every table shows it. */
 export function formatGoalDiff(gd: number): string {
   return gd > 0 ? `+${gd}` : `${gd}`
 }

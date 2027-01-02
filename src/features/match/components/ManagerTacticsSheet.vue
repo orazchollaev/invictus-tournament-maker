@@ -74,7 +74,5 @@ function apply() {
   align-items: center;
   gap: var(--sp-2);
   padding: var(--sp-2) var(--sp-3) calc(var(--sp-2) + var(--safe-bottom));
-  border-top: 1px solid var(--border-light);
-  background: var(--bg);
 }
 </style>
