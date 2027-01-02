@@ -62,6 +62,7 @@ interface Custom extends Base {
   id:
     | "primaryColor"
     | "proThemes"
+    | "proFonts"
     | "liveEventFilter"
     | "points"
     | "tiebreaker"
@@ -174,6 +175,12 @@ export const SETTING_CATEGORIES: SettingCategory[] = [
             id: "proThemes",
             label: "pro.themes",
             keywords: "tema altın stadyum okyanus retro siyah çim gold stadium ocean black pitch",
+          },
+          {
+            type: "custom",
+            id: "proFonts",
+            label: "pro.fonts",
+            keywords: "yazı tipi harf font typeface nunito montserrat roboto slab ibm plex",
           },
           {
             type: "toggle",

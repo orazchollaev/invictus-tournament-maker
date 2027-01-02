@@ -1,7 +1,7 @@
 import { computed, ref, watch } from "vue"
 import { defineStore } from "pinia"
-import { FREE_LOOK, POSTER_STYLES, PRO_THEMES, SIGNATURE_MAX } from "./constants"
-import type { PosterLook, PosterStyle, ProTheme } from "./types"
+import { FREE_LOOK, POSTER_STYLES, PRO_FONTS, PRO_THEMES, SIGNATURE_MAX } from "./constants"
+import type { PosterLook, PosterStyle, ProFont, ProTheme } from "./types"
 import { formatRemaining, passActive } from "./proPass"
 
 const HOUR_MS = 3_600_000
@@ -9,7 +9,7 @@ const TICK_MS = 30_000
 
 /**
  * The Pro pass and what the user picked with it. The picks outlive the pass:
- * read them through `look`, `activeTheme` and `activeColor`, which fall back to
+ * read them through `look`, `activeTheme`, `activeColor` and `activeFont`, which fall back to
  * the free look once it ends and bring the picks back with the next one.
  */
 export const useProStore = defineStore("pro", () => {
@@ -20,6 +20,7 @@ export const useProStore = defineStore("pro", () => {
   const signature = ref("")
   const theme = ref<ProTheme | null>(null)
   const color = ref<string | null>(null)
+  const font = ref<ProFont | null>(null)
 
   // Not returned, so it is never saved: only the clock the pass is read against.
   const now = ref(Date.now())
@@ -49,6 +50,9 @@ export const useProStore = defineStore("pro", () => {
     active.value && theme.value && Object.hasOwn(PRO_THEMES, theme.value) ? theme.value : null
   )
   const activeColor = computed(() => (active.value ? color.value : null))
+  const activeFont = computed(() =>
+    active.value && font.value && Object.hasOwn(PRO_FONTS, font.value) ? font.value : null
+  )
 
   function grant(hours: number) {
     refresh()
@@ -75,12 +79,14 @@ export const useProStore = defineStore("pro", () => {
     signature,
     theme,
     color,
+    font,
     active,
     remaining,
     saved,
     look,
     activeTheme,
     activeColor,
+    activeFont,
     grant,
     revoke,
     saveLook,

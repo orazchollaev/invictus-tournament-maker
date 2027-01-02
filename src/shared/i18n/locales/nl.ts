@@ -1805,7 +1805,7 @@ export default {
   pro: {
     title: "Invictus Pro",
     pitch:
-      "Bekijk één advertentie voor {hours} uur Pro: posterstijlen, je eigen foto en naam op afbeeldingen, app-thema’s en elke kleur. De eerste {adFree} uur geen advertenties op volledig scherm.",
+      "Bekijk één advertentie voor {hours} uur Pro: posterstijlen, je eigen foto en naam op afbeeldingen, app-thema’s, lettertypen en elke kleur. De eerste {adFree} uur geen advertenties op volledig scherm.",
     active: "Pro staat aan. Resterend: {time}",
     unlock: "Bekijk en krijg Pro",
     loading: "Advertentie laden…",
@@ -1813,6 +1813,7 @@ export default {
       "De advertentie kon niet worden geladen, dus Pro staat nog niet aan. Probeer het zo nog eens.",
     androidOnly: "Pro ontgrendel je door een advertentie te bekijken in de Android-app.",
     themes: "Pro-thema’s",
+    fonts: "Pro-lettertypen",
     anyColor: "Elke kleur",
     style: "Stijl",
     photo: "Achtergrondfoto",

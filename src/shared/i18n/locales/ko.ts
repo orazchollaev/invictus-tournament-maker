@@ -1778,13 +1778,14 @@ export default {
   pro: {
     title: "Invictus Pro",
     pitch:
-      "광고 한 편을 보면 Pro를 {hours}시간 이용할 수 있어요: 포스터 스타일, 이미지에 내 사진과 이름, 앱 테마, 원하는 색상. 처음 {adFree}시간은 전면 광고가 없습니다.",
+      "광고 한 편을 보면 Pro를 {hours}시간 이용할 수 있어요: 포스터 스타일, 이미지에 내 사진과 이름, 앱 테마, 글꼴, 원하는 색상. 처음 {adFree}시간은 전면 광고가 없습니다.",
     active: "Pro 사용 중. 남은 시간: {time}",
     unlock: "광고 보고 Pro 켜기",
     loading: "광고 불러오는 중…",
     failed: "광고를 불러오지 못해 Pro가 켜지지 않았습니다. 잠시 후 다시 시도해 주세요.",
     androidOnly: "Pro는 Android 앱에서 광고를 보면 켜집니다.",
     themes: "Pro 테마",
+    fonts: "Pro 글꼴",
     anyColor: "원하는 색상",
     style: "스타일",
     photo: "배경 사진",

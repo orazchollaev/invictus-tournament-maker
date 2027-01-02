@@ -1795,13 +1795,14 @@ export default {
   pro: {
     title: "Invictus Pro",
     pitch:
-      "Tonton satu iklan untuk {hours} jam Pro: gaya poster, foto dan namamu di gambar, tema aplikasi, dan warna apa pun. Tanpa iklan layar penuh selama {adFree} jam pertama.",
+      "Tonton satu iklan untuk {hours} jam Pro: gaya poster, foto dan namamu di gambar, tema aplikasi, font, dan warna apa pun. Tanpa iklan layar penuh selama {adFree} jam pertama.",
     active: "Pro aktif. Sisa waktu: {time}",
     unlock: "Tonton iklan, buka Pro",
     loading: "Memuat iklan…",
     failed: "Iklan gagal dimuat, jadi Pro belum aktif. Coba lagi sebentar lagi.",
     androidOnly: "Pro dibuka dengan menonton iklan di aplikasi Android.",
     themes: "Tema Pro",
+    fonts: "Font Pro",
     anyColor: "Warna apa pun",
     style: "Gaya",
     photo: "Foto latar",

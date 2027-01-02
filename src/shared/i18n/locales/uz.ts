@@ -1801,13 +1801,14 @@ export default {
   pro: {
     title: "Invictus Pro",
     pitch:
-      "Bitta reklama ko‘ring va {hours} soat Pro oling: poster uslublari, rasmlarda o‘z suratingiz va ismingiz, ilova mavzulari va istalgan rang. Dastlabki {adFree} soatda to‘liq ekranli reklama yo‘q.",
+      "Bitta reklama ko‘ring va {hours} soat Pro oling: poster uslublari, rasmlarda o‘z suratingiz va ismingiz, ilova mavzulari, shriftlar va istalgan rang. Dastlabki {adFree} soatda to‘liq ekranli reklama yo‘q.",
     active: "Pro yoqilgan. Qolgan vaqt: {time}",
     unlock: "Reklama ko‘rib, Pro oling",
     loading: "Reklama yuklanmoqda…",
     failed: "Reklama yuklanmadi, shuning uchun Pro yoqilmadi. Birozdan keyin qayta urinib ko‘ring.",
     androidOnly: "Pro Android ilovasida reklama ko‘rish orqali yoqiladi.",
     themes: "Pro mavzular",
+    fonts: "Pro shriftlar",
     anyColor: "Istalgan rang",
     style: "Uslub",
     photo: "Fon surati",

@@ -3,6 +3,8 @@ export type PosterStyle =
 
 export type ProTheme = "black" | "stadium" | "gold" | "pitch" | "ocean" | "retro"
 
+export type ProFont = "nunito" | "montserrat" | "roboto-slab"
+
 /** How a shared image is dressed. The standard look with no extras is free. */
 export interface PosterLook {
   style: PosterStyle

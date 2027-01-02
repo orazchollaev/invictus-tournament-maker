@@ -1787,13 +1787,14 @@ export default {
   pro: {
     title: "Invictus Pro",
     pitch:
-      "Xem một quảng cáo để dùng Pro trong {hours} giờ: kiểu áp phích, ảnh và tên của bạn trên hình, giao diện ứng dụng và màu bất kỳ. Không có quảng cáo toàn màn hình trong {adFree} giờ đầu.",
+      "Xem một quảng cáo để dùng Pro trong {hours} giờ: kiểu áp phích, ảnh và tên của bạn trên hình, giao diện ứng dụng, phông chữ và màu bất kỳ. Không có quảng cáo toàn màn hình trong {adFree} giờ đầu.",
     active: "Pro đang bật. Còn lại: {time}",
     unlock: "Xem quảng cáo, mở Pro",
     loading: "Đang tải quảng cáo…",
     failed: "Không tải được quảng cáo nên Pro chưa được bật. Vui lòng thử lại sau ít phút.",
     androidOnly: "Pro được mở bằng cách xem quảng cáo trong ứng dụng Android.",
     themes: "Giao diện Pro",
+    fonts: "Phông chữ Pro",
     anyColor: "Màu bất kỳ",
     style: "Kiểu",
     photo: "Ảnh nền",

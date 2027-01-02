@@ -1,6 +1,8 @@
+import { createPinia, setActivePinia } from "pinia"
 import { describe, expect, it } from "vitest"
 import { FREE_LOOK } from "@/data/pro/constants"
 import { needsDarkText } from "@/features/pro/utils/color"
+import { useProStore } from "@/data/pro/store"
 import { formatRemaining, lookNeedsPro, passActive } from "@/data/pro/proPass"
 
 const HOUR = 3_600_000
@@ -27,6 +29,28 @@ describe("formatRemaining", () => {
     expect(formatRemaining(HOUR + 61_000)).toBe("1:02")
     expect(formatRemaining(1)).toBe("0:01")
     expect(formatRemaining(-5)).toBe("0:00")
+  })
+})
+
+describe("activeFont", () => {
+  it("lasts as long as the pass and comes back with the next one", () => {
+    setActivePinia(createPinia())
+    const pro = useProStore()
+    pro.font = "nunito"
+    expect(pro.activeFont).toBeNull()
+    pro.grant(1)
+    expect(pro.activeFont).toBe("nunito")
+    pro.revoke()
+    expect(pro.activeFont).toBeNull()
+    expect(pro.font).toBe("nunito")
+  })
+
+  it("ignores a saved font the app no longer has", () => {
+    setActivePinia(createPinia())
+    const pro = useProStore()
+    pro.grant(1)
+    Reflect.set(pro, "font", "gone")
+    expect(pro.activeFont).toBeNull()
   })
 })
 

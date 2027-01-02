@@ -10,7 +10,7 @@ import { useProStore } from "@/data/pro/store"
 // AdMob unit "Pro Rewarded".
 const PRO_REWARDED_AD_UNIT_ID = "ca-app-pub-5867331300737777/6264920082"
 
-export type ProSource = "settings" | "theme" | "color" | "poster"
+export type ProSource = "settings" | "theme" | "color" | "font" | "poster"
 
 const loading = ref(false)
 

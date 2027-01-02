@@ -11,6 +11,7 @@ import { useMusicStore } from "@/data/music/store"
 import { useProStore } from "@/data/pro/store"
 import { useSettingsStore } from "@/data/settings/store"
 import TiebreakerOrderList from "@/features/format/components/TiebreakerOrderList.vue"
+import ProFontPicker from "@/features/pro/components/ProFontPicker.vue"
 import ProThemePicker from "@/features/pro/components/ProThemePicker.vue"
 import { markWinterAnswered } from "@/features/winter/composables/useWinter"
 import type { SettingItem } from "../utils/settingsIndex"
@@ -129,6 +130,7 @@ const options = computed(() =>
     </div>
     <SettingPrimaryColor v-else-if="item.id === 'primaryColor'" />
     <ProThemePicker v-else-if="item.id === 'proThemes'" />
+    <ProFontPicker v-else-if="item.id === 'proFonts'" />
     <SettingLiveEvents v-else-if="item.id === 'liveEventFilter'" />
     <SettingPoints v-else-if="item.id === 'points'" />
     <TiebreakerOrderList v-else-if="item.id === 'tiebreaker'" v-model="settings.tiebreaker" />

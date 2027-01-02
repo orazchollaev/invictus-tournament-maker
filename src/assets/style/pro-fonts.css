@@ -1,0 +1,20 @@
+@import "@fontsource-variable/nunito";
+@import "@fontsource-variable/montserrat";
+@import "@fontsource-variable/roboto-slab";
+
+/* ── Pro fonts ───────────────────────────────────────────────────
+   Selected by attribute like the Pro themes, so the picker can write each name
+   in its own font. A face is only loaded once something on screen uses it, and
+   a script it has no letters for falls through to the device's font. */
+[data-pro-font="nunito"] {
+  --font: "Nunito Variable", sans-serif;
+  --font-ui: var(--font);
+}
+[data-pro-font="montserrat"] {
+  --font: "Montserrat Variable", sans-serif;
+  --font-ui: var(--font);
+}
+[data-pro-font="roboto-slab"] {
+  --font: "Roboto Slab Variable", serif;
+  --font-ui: var(--font);
+}

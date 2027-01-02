@@ -1794,7 +1794,7 @@ export default {
   pro: {
     title: "Invictus Pro",
     pitch:
-      "Obejrzyj jedną reklamę i zyskaj {hours} godz. Pro: style plakatów, własne zdjęcie i nazwa na obrazach, motywy i dowolny kolor. Bez reklam pełnoekranowych przez pierwsze {adFree} godz.",
+      "Obejrzyj jedną reklamę i zyskaj {hours} godz. Pro: style plakatów, własne zdjęcie i nazwa na obrazach, motywy, czcionki i dowolny kolor. Bez reklam pełnoekranowych przez pierwsze {adFree} godz.",
     active: "Pro jest włączone. Pozostało: {time}",
     unlock: "Obejrzyj i włącz Pro",
     loading: "Ładowanie reklamy…",
@@ -1802,6 +1802,7 @@ export default {
       "Nie udało się wczytać reklamy, więc Pro nie jest włączone. Spróbuj ponownie za chwilę.",
     androidOnly: "Pro włącza się po obejrzeniu reklamy w aplikacji na Androida.",
     themes: "Motywy Pro",
+    fonts: "Czcionki Pro",
     anyColor: "Dowolny kolor",
     style: "Styl",
     photo: "Zdjęcie w tle",

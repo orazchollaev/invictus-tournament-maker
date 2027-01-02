@@ -1807,7 +1807,7 @@ export default {
   pro: {
     title: "Invictus Pro",
     pitch:
-      "Sieh dir eine Werbung an und erhalte {hours} Std. Pro: Posterstile, dein Foto und dein Name auf Bildern, App-Designs und jede Farbe. In den ersten {adFree} Std. keine Vollbildwerbung.",
+      "Sieh dir eine Werbung an und erhalte {hours} Std. Pro: Posterstile, dein Foto und dein Name auf Bildern, App-Designs, Schriften und jede Farbe. In den ersten {adFree} Std. keine Vollbildwerbung.",
     active: "Pro ist aktiv. Verbleibend: {time}",
     unlock: "Werbung ansehen, Pro nutzen",
     loading: "Werbung wird geladen…",
@@ -1815,6 +1815,7 @@ export default {
       "Die Werbung konnte nicht geladen werden, daher ist Pro noch nicht aktiv. Versuche es gleich noch einmal.",
     androidOnly: "Pro wird durch Ansehen einer Werbung in der Android-App freigeschaltet.",
     themes: "Pro-Designs",
+    fonts: "Pro-Schriften",
     anyColor: "Beliebige Farbe",
     style: "Stil",
     photo: "Hintergrundfoto",

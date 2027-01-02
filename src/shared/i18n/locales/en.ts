@@ -1776,13 +1776,14 @@
   pro: {
     title: "Invictus Pro",
     pitch:
-      "Watch one ad for {hours} h of Pro: poster styles, your own photo and name on images, app themes and any color. No full-screen ads for the first {adFree} h.",
+      "Watch one ad for {hours} h of Pro: poster styles, your own photo and name on images, app themes, fonts and any color. No full-screen ads for the first {adFree} h.",
     active: "Pro is on. Time left: {time}",
     unlock: "Watch ad, get Pro",
     loading: "Loading ad…",
     failed: "The ad could not load, so Pro is not on yet. Please try again shortly.",
     androidOnly: "Pro is unlocked by watching an ad in the Android app.",
     themes: "Pro themes",
+    fonts: "Pro fonts",
     anyColor: "Any color",
     style: "Style",
     photo: "Background photo",

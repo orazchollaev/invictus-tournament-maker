@@ -1778,13 +1778,14 @@
   pro: {
     title: "Invictus Pro",
     pitch:
-      "Bir reklam izle, {hours} saat Pro aç: poster stilleri, resimlerde kendi fotoğrafın ve adın, uygulama temaları ve istediğin renk. İlk {adFree} saat tam ekran reklam yok.",
+      "Bir reklam izle, {hours} saat Pro aç: poster stilleri, resimlerde kendi fotoğrafın ve adın, uygulama temaları, yazı tipleri ve istediğin renk. İlk {adFree} saat tam ekran reklam yok.",
     active: "Pro açık. Kalan süre: {time}",
     unlock: "Reklam izle, Pro aç",
     loading: "Reklam yükleniyor…",
     failed: "Reklam yüklenemedi, bu yüzden Pro açılmadı. Biraz sonra tekrar dene.",
     androidOnly: "Pro, Android uygulamasında reklam izleyerek açılır.",
     themes: "Pro temalar",
+    fonts: "Pro yazı tipleri",
     anyColor: "İstediğin renk",
     style: "Stil",
     photo: "Arka plan fotoğrafı",
