@@ -12,7 +12,7 @@
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { phaseErrorText } from "@/features/format/utils/phaseErrorText"
-import { Handle, Position } from "@vue-flow/core"
+import { Handle, Position } from "@xyflow/vue"
 import {
   LayoutGrid,
   List,

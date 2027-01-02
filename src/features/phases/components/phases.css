@@ -48,8 +48,9 @@
   overflow: hidden;
 }
 
-.phase-canvas :deep(.vue-flow__background) {
-  color: var(--border-light);
+/* The canvas is the surface; Vue Flow's dark theme would paint its own over it. */
+.phase-canvas {
+  --xy-background-color: transparent;
 }
 
 .phase-canvas :deep(.vue-flow__edge-path) {
@@ -83,7 +84,7 @@
 .phase-canvas :deep(.vue-flow__controls-button) {
   background: var(--bg);
   border-bottom: 1px solid var(--border-light);
-  fill: var(--text-muted);
+  color: var(--text-muted);
 }
 
 .phase-canvas :deep(.vue-flow__controls-button:hover) {
@@ -291,8 +292,8 @@
 
 /* Dragging a connection out of a port is the one gesture that has to land, so
    the port stays visible while it is happening rather than only on hover. */
-.phase-canvas :deep(.vue-flow__handle-connecting),
-.phase-canvas :deep(.vue-flow__handle-valid) {
+.phase-canvas :deep(.vue-flow__handle.connectingto),
+.phase-canvas :deep(.vue-flow__handle.valid) {
   background: var(--success, var(--accent));
 }
 

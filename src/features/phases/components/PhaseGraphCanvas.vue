@@ -10,17 +10,22 @@
  * whole of an edge's state, so a custom component would exist only to render
  * one line of text.
  */
-import { computed } from "vue"
+import { shallowRef, watch } from "vue"
 import { useI18n } from "vue-i18n"
-import { VueFlow, type Connection, type Edge, type Node, type NodeDragEvent } from "@vue-flow/core"
-import { Background } from "@vue-flow/background"
-import { Controls } from "@vue-flow/controls"
+import {
+  Background,
+  Controls,
+  VueFlow,
+  type Connection,
+  type Edge,
+  type Node,
+  type NodeDragEvent,
+} from "@xyflow/vue"
 import type { PhaseGraphError } from "@/domain"
 import type { PhaseEdge, TournamentPhase } from "@/domain/types/tournament"
 import { phaseEdgeLabel } from "../utils/phaseEdgeLabel"
 import PhaseNode from "./PhaseNode.vue"
-import "@vue-flow/core/dist/style.css"
-import "@vue-flow/controls/dist/style.css"
+import "@xyflow/vue/style.css"
 
 const props = withDefaults(
   defineProps<{
@@ -46,7 +51,14 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 
-const nodes = computed<Node[]>(() =>
+type FlowNode = Node<InstanceType<typeof PhaseNode>["$props"]["data"]>
+
+// Vue Flow only moves and selects what it may write back to, so it gets its own
+// copy through v-model, replaced whenever the graph changes.
+const nodes = shallowRef<FlowNode[]>([])
+const flowEdges = shallowRef<Edge[]>([])
+
+const graphNodes = (): FlowNode[] =>
   props.phases.map((phase) => ({
     id: phase.id,
     type: "phase",
@@ -59,7 +71,6 @@ const nodes = computed<Node[]>(() =>
       readonly: props.readonly,
     },
   }))
-)
 
 /** What the connection says on the canvas — see phaseEdgeLabel. */
 function edgeLabel(edge: PhaseEdge): string {
@@ -67,7 +78,7 @@ function edgeLabel(edge: PhaseEdge): string {
   return phaseEdgeLabel(t, edge, source, source ? props.intakeOf(source.id) : 0)
 }
 
-const flowEdges = computed<Edge[]>(() =>
+const graphEdges = (): Edge[] =>
   props.edges.map((edge) => ({
     id: edge.id,
     source: edge.fromPhaseId,
@@ -83,7 +94,9 @@ const flowEdges = computed<Edge[]>(() =>
     labelBgBorderRadius: 4,
     class: props.errors.some((e) => e.edgeId === edge.id) ? "phase-edge--error" : undefined,
   }))
-)
+
+watch(graphNodes, (next) => (nodes.value = next), { immediate: true })
+watch(graphEdges, (next) => (flowEdges.value = next), { immediate: true })
 
 function onConnect(connection: Connection) {
   if (props.readonly) return
@@ -99,17 +112,17 @@ function onNodeDragStop({ node }: NodeDragEvent) {
 <template>
   <div class="phase-canvas">
     <VueFlow
-      :nodes="nodes"
-      :edges="flowEdges"
+      v-model:nodes="nodes"
+      v-model:edges="flowEdges"
       :nodes-connectable="!readonly"
       :nodes-draggable="!readonly"
-      :edges-updatable="false"
+      :edges-reconnectable="false"
       :zoom-on-double-click="false"
       :min-zoom="0.4"
       :max-zoom="1.6"
       :connect-on-click="!readonly"
       :connection-radius="44"
-      fit-view-on-init
+      fit-view
       @connect="onConnect"
       @node-drag-stop="onNodeDragStop"
       @edge-click="!readonly && emit('editEdge', $event.edge.id)"
