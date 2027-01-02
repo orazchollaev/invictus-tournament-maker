@@ -77,11 +77,18 @@
   cursor: pointer;
 }
 
+/* Vue Flow ships its styles in a CSS layer, so the app-wide "*" and "button"
+   rules beat them: the margin and the button box have to be set again here. */
 .phase-canvas :deep(.vue-flow__controls) {
+  margin: 15px;
   box-shadow: var(--shadow-sm);
 }
 
 .phase-canvas :deep(.vue-flow__controls-button) {
+  padding: 4px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
   background: var(--bg);
   border-bottom: 1px solid var(--border-light);
   color: var(--text-muted);
